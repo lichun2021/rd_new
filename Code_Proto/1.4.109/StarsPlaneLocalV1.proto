@@ -1,0 +1,82 @@
+syntax = "proto2";
+package StarsPlaneLocalV1;
+option java_package = "com.hawk.game.protocol";
+option java_outer_classname = "StarsPlaneLocalV1";
+
+// Authored local wire contract. NOT the recovered official Starsplane wire format.
+// Values were checked against both current protocol trees before integration.
+enum WireCode {
+    STARS_LOCAL_QUERY_C = 310801;
+    STARS_LOCAL_MUTATE_C = 310802;
+    STARS_LOCAL_SYNC_S = 310803;
+}
+enum Operation {
+    AIRPORT_UPGRADE = 1;
+    FIGHTER_UNLOCK = 2;
+    FIGHTER_UPGRADE = 3;
+    FIGHTER_STAR_UP = 4;
+    PLAN_SET = 5;
+    PLAN_SWITCH = 6;
+    PLAN_RENAME = 7;
+}
+enum Result {
+    OK = 0;
+    DISABLED = 1;
+    INVALID_REQUEST = 2;
+    REVISION_CONFLICT = 3;
+    REQUEST_CONFLICT = 4;
+    REQUIREMENT_NOT_MET = 5;
+    INSUFFICIENT_ITEMS = 6;
+    STORAGE_UNAVAILABLE = 7;
+}
+message Fighter {
+    required uint32 cfgId = 1;
+    required uint32 level = 2;
+    required uint32 starLevel = 3;
+    required uint32 stepLevel = 4;
+}
+message Plan {
+    required uint32 id = 1;
+    required string name = 2;
+    repeated uint32 fighterIds = 3; // Exactly three slots; zero is empty.
+}
+message State {
+    required uint32 schemaVersion = 1;
+    required uint32 revision = 2; // Local v1 caps at INT_MAX, exact in Lua numbers.
+    required uint32 airportLevel = 3;
+    required uint32 currentPlan = 4;
+    repeated Fighter fighters = 5;
+    repeated Plan plans = 6;
+}
+message Query {
+    required uint32 schemaVersion = 1;
+}
+message Command {
+    required uint32 schemaVersion = 1;
+    required string requestId = 2;
+    required uint32 expectedRevision = 3;
+    required Operation operation = 4;
+    optional uint32 fighterId = 5;
+    optional uint32 planId = 6;
+    repeated uint32 fighterIds = 7;
+    optional string planName = 8;
+}
+message Sync {
+    required uint32 schemaVersion = 1;
+    required Result result = 2;
+    required bool available = 3; // Service readiness, not player unlock state.
+    required bool baseUnlocked = 4;
+    optional string requestId = 5;
+    optional State state = 6;
+}
+// Server-only persistence envelope. Never send receipts to clients.
+message Receipt {
+    required string requestId = 1;
+    required bytes commandSha256 = 2;
+    required uint32 revision = 3;
+}
+message StoredState {
+    required uint32 schemaVersion = 1;
+    required State state = 2;
+    repeated Receipt receipts = 3;
+}

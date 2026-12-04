@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "scope": [
+    1011,
+    2010
+  ],
+  "sourceFactsSha256": "0c65f4aa73956186bdc4ff46cf8d452d6cd451bd619ced1119d01b414dd44e27",
+  "sourceFacts": {
+    "manhattan_sw_conf": {
+      "path": "E:\\LocalRed\\Temp\\Migration2026_20261106\\ab19\\source-lua\\manhattan_sw_conf.lua",
+      "sha256": "5a061487d5ec803bb338ec797f9b040754702de00ec77a47130c4a1c9c384cff"
+    },
+    "manhattan_sw_level_conf": {
+      "path": "E:\\LocalRed\\Temp\\Migration2026_20261106\\ab19\\source-lua\\manhattan_sw_level_conf.lua",
+      "sha256": "8513f5aa229ec1647bb3fd3150604b3caa1ad0a2f5da983a072f8f7b25d47130"
+    },
+    "manhattan_sw_stage_conf": {
+      "path": "E:\\LocalRed\\Temp\\Migration2026_20261106\\ab19\\source-lua\\manhattan_sw_stage_conf.lua",
+      "sha256": "4c5c68b25584439090a0bc91250f4a88502e032f4817084f1f841eba2e236052"
+    },
+    "manhattan_sw_skill_conf": {
+      "path": "E:\\LocalRed\\Temp\\Migration2026_20261106\\ab19\\source-lua\\manhattan_sw_skill_conf.lua",
+      "sha256": "c2cf934ccf3e06238ffdd653f586b08a575ee4f5155bee8f0f0500fa35cc7cb9"
+    },
+    "item_conf": {
+      "path": "E:\\LocalRed\\Temp\\Migration2026_20261106\\ab19\\source-lua\\item_conf.lua",
+      "sha256": "ba6601ed46623a8278453ebe03a81bb59f449ee542f9b9074da9775e6bd6d312"
+    },
+    "effectid_conf": {
+      "path": "E:\\LocalRed\\Temp\\Migration2026_20261106\\ab19\\source-lua\\effectid_conf.lua",
+      "sha256": "1e8fae562eed3cf49a7283586b60afc2e2ddd7b74650c542983716ecf1de2982"
+    },
+    "lang_zh_cn": {
+      "path": "E:\\LocalRed\\Temp\\Migration2026_20261106\\ab19\\source-lua\\lang_zh_cn.lua",
+      "sha256": "4e9897db26cddd6310c011b834abb4bc80c334baf481a780e18633f4d0594867"
+    },
+    "html_zh_cn": {
+      "path": "E:\\LocalRed\\Temp\\Migration2026_20261106\\ab19\\source-lua\\html_zh_cn.lua",
+      "sha256": "7bd84c59473c01ebca9ea85598a80bbe5aa2212480c247a1dbdfbb7619d52e2d"
+    }
+  },
+  "sourceRules": [
+    "1011 attacking, every 5 rounds, random commander/all troops, next5-round outgoing reduction, helicopter strictly>50% doubles both",
+    "all IDs, costs, stage prerequisites, showTime and six-level skill values"
+  ],
+  "authoredRules": [
+    "first trigger5; per-player stable real initial largest carrier; no reselection on death",
+    "Battle phase after both sides' existing roundStart1/2/3 including11098 DoT, before ordinary attacks; additionalAttack uses current getHurtVal/forceField/kill/report",
+    "uniform sorted commander HawkRand; no queue count weighting",
+    "different sources take max; same source refresh retains current interval and schedules next",
+    "2010 defense only:13012 incoming reduction,13013 current attacker outgoing reduction in this incoming hit; multiplicative, no global debuff",
+    "caps and fail-closed config; source atk100/hp102 expanded to strength schema; cumulative refund from source costs"
+  ],
+  "battle": {
+    "id": 1,
+    "firstRound": 5,
+    "period": 5,
+    "debuffDuration": 5,
+    "damageRateCap": 20000,
+    "debuffReductionCap": 9000,
+    "selfReductionCap": 9000,
+    "attackerReductionCap": 9000
+  },
+  "effects": {
+    "SW_1011_DAMAGE_RATE": 13003,
+    "SW_1011_OUTGOING_REDUCTION": 13004,
+    "SW_2010_INCOMING_REDUCTION": 13012,
+    "SW_2010_ATTACKER_REDUCTION": 13013
+  },
+  "skillValues": {
+    "13003": [
+      3000,
+      3500,
+      4000,
+      4500,
+      5000,
+      6000
+    ],
+    "13004": [
+      150,
+      175,
+      200,
+      225,
+      250,
+      300
+    ],
+    "13012": [
+      300,
+      350,
+      400,
+      450,
+      500,
+      600
+    ],
+    "13013": [
+      300,
+      350,
+      400,
+      450,
+      500,
+      600
+    ]
+  }
+}

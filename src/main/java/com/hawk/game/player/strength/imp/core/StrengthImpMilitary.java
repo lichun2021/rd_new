@@ -29,6 +29,8 @@ public class StrengthImpMilitary implements StrengthBaseImp {
 			atkValue += chip.getCfg().getBaseAtkAttr(soldierType.getNumber());
 			hpValue += chip.getCfg().getBaseHpAttr(soldierType.getNumber());
 		}
+		com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral general = playerData.getPlantSoldierSchoolEntity().getPlantSchoolObj().getSoldierGeneralByType(soldierType);
+		if (general != null) { atkValue += general.getBaseAtk(); hpValue += general.getBaseHp(); }
 		cell.setAtk(atkValue);
 		cell.setHp(hpValue);
 	}

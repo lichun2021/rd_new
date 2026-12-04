@@ -1375,6 +1375,7 @@ public class PlayerPush {
 		
 		json.put("appUrl", GameUtil.getAppUrl(player));
 		json.put("openCollege", CollegeConstCfg.getInstance().getIsSysterOpen());
+		com.hawk.game.config.AnniversaryThemeCfg.appendClientConfig(json, HawkTime.getMillisecond() / 1000L);
 		
 		json.put("heroHide", getHeroHideInfo()); //heroId:time, heroId:time, heroId:time
 		json.put("heroSkinHide", getHeroSkinHideInfo());

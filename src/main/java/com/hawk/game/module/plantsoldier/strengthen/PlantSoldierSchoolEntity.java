@@ -60,6 +60,13 @@ public class PlantSoldierSchoolEntity extends HawkDBEntity {
 	@IndexProp(id = 21)
 	private String switchInfo;
 	
+	@Column(name = "generalSerialized", columnDefinition = "MEDIUMTEXT")
+	@IndexProp(id = 22)
+	private String generalSerialized;
+
+	public String getGeneralSerialized() { return generalSerialized; }
+	public void setGeneralSerialized(String value) { generalSerialized = value; }
+
 	@Transient
 	private PlantSoldierSchool plantSchoolObj;
 
@@ -79,6 +86,7 @@ public class PlantSoldierSchoolEntity extends HawkDBEntity {
 			strengthenSerialized = plantSchoolObj.strengthenSerialize();
 			militarySerialized = plantSchoolObj.militarySerialize();
 			militarySerialized3 = plantSchoolObj.militarySerialize3();
+			generalSerialized = plantSchoolObj.generalSerialize();
 			switchInfo = plantSchoolObj.switchSerialize();
 		}
 		super.beforeWrite();

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <root>
       <data id="100" type="1" heroEffectImmBool="0" />
       <data id="101" type="0" heroEffectImmBool="0" />
@@ -2452,7 +2452,7 @@
       <data id="12991" type="1" heroEffectImmBool="0" />
       <data id="12992" type="1" heroEffectImmBool="0" />
       <data id="12993" type="1" heroEffectImmBool="0" />
-      <data id="12994" type="0" heroEffectImmBool="0" />
+      <data id="12994" type="1" heroEffectImmBool="0" />
       <data id="12995" type="1" heroEffectImmBool="0" />
       <data id="12996" type="1" heroEffectImmBool="0" />
       <data id="12997" type="1" heroEffectImmBool="0" />
@@ -2473,7 +2473,7 @@
       <data id="12921" type="1" heroEffectImmBool="0" />
       <data id="12922" type="1" heroEffectImmBool="0" />
       <data id="12923" type="1" heroEffectImmBool="0" />
-      <data id="12924" type="0" heroEffectImmBool="0" />
+      <data id="12924" type="1" heroEffectImmBool="0" />
       <data id="13005" type="1" heroEffectImmBool="0" />
       <data id="13006" type="1" heroEffectImmBool="0" />
       <data id="13007" type="1" heroEffectImmBool="0" />
@@ -2487,4 +2487,9 @@
       <data id="2221" type="1" heroEffectImmBool="0" />
       <data id="2222" type="1" heroEffectImmBool="0" />
       <data id="2223" type="1" heroEffectImmBool="0" />
+      <data heroEffectImmBool="0" id="13003" type="1" />
+      <data heroEffectImmBool="0" id="13004" type="1" />
+      <data heroEffectImmBool="0" id="13012" type="1" />
+      <data heroEffectImmBool="0" id="13013" type="1" />
+      <data heroEffectImmBool="0" id="10119" type="1" />
 </root>

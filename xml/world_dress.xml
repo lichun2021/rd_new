@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <root>
       <data id="10100" dressId="101" continueTime="0" />
       <data id="10300" dressId="103" continueTime="0" item="9000001" />
@@ -4212,4 +4212,43 @@
       <data id="1064000" dressId="1064" continueTime="0" item="13064000" />
       <data id="1065000" dressId="1065" continueTime="0" item="13065000" />
       <data id="1066000" dressId="1066" continueTime="0" item="13066000" />
+      <data id="2386000" dressId="2386" continueTime="0" exchangeItem="30000_840399_240" item="11386000" />
+      <data id="2386001" dressId="2386" continueTime="86400" exchangeItem="30000_840399_2" item="11386001" />
+      <data id="2386003" dressId="2386" continueTime="259200" exchangeItem="30000_840399_6" item="11386003" />
+      <data id="2386007" dressId="2386" continueTime="604800" exchangeItem="30000_840399_14" item="11386007" />
+      <data id="2386014" dressId="2386" continueTime="1209600" exchangeItem="30000_840399_28" item="11386014" />
+      <data id="2386030" dressId="2386" continueTime="2592000" exchangeItem="30000_840399_60" item="11386030" />
+      <data id="1160000" dressId="1160" continueTime="0" item="10160000" />
+      <data id="1160001" dressId="1160" continueTime="86400" item="10160001" />
+      <data id="1160003" dressId="1160" continueTime="259200" item="10160003" />
+      <data id="1160007" dressId="1160" continueTime="604800" item="10160007" />
+      <data id="1160014" dressId="1160" continueTime="1209600" item="10160014" />
+      <data id="1160030" dressId="1160" continueTime="2592000" item="10160030" />
+      <data id="2504000" dressId="2504" continueTime="0" item="11504000" />
+      <data id="2504001" dressId="2504" continueTime="86400" item="11504001" />
+      <data id="2504003" dressId="2504" continueTime="259200" item="11504003" />
+      <data id="2504007" dressId="2504" continueTime="604800" item="11504007" />
+      <data id="2504014" dressId="2504" continueTime="1209600" item="11504014" />
+      <data id="2504030" dressId="2504" continueTime="2592000" item="11504030" />
+      <data id="535000" dressId="535" continueTime="0" exchangeItem="30000_840399_120" item="9535000" />
+      <data id="535001" dressId="535" continueTime="86400" exchangeItem="30000_840399_1" item="9535001" />
+      <data id="535003" dressId="535" continueTime="259200" exchangeItem="30000_840399_3" item="9535003" />
+      <data id="535007" dressId="535" continueTime="604800" exchangeItem="30000_840399_7" item="9535007" />
+      <data id="535014" dressId="535" continueTime="1209600" exchangeItem="30000_840399_14" item="9535014" />
+      <data id="535030" dressId="535" continueTime="2592000" exchangeItem="30000_840399_30" item="9535030" />
+      <data id="657000" dressId="657" continueTime="0" exchangeItem="30000_840399_120" item="9657000" />
+      <data id="657001" dressId="657" continueTime="86400" exchangeItem="30000_840399_1" item="9657001" />
+      <data id="657003" dressId="657" continueTime="259200" exchangeItem="30000_840399_3" item="9657003" />
+      <data id="657007" dressId="657" continueTime="604800" exchangeItem="30000_840399_7" item="9657007" />
+      <data id="657014" dressId="657" continueTime="1209600" exchangeItem="30000_840399_14" item="9657014" />
+      <data id="657030" dressId="657" continueTime="2592000" exchangeItem="30000_840399_30" item="9657030" />
+      <data id="1204000" dressId="1204" continueTime="0" item="10204000" />
+      <data id="1204001" dressId="1204" continueTime="86400" item="10204001" />
+      <data id="1204003" dressId="1204" continueTime="259200" item="10204003" />
+      <data id="1204007" dressId="1204" continueTime="604800" item="10204007" />
+      <data id="1204014" dressId="1204" continueTime="1209600" item="10204014" />
+      <data id="1204030" dressId="1204" continueTime="2592000" item="10204030" />
+      <data id="1204060" dressId="1204" continueTime="5184000" item="10204060" />
+      <data id="1204090" dressId="1204" continueTime="7776000" item="10204090" />
+      <data id="1204180" dressId="1204" continueTime="15552000" item="10204180" />
 </root>

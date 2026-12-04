@@ -724,4 +724,17 @@
       <data id="822" itemId="30000_11350000_1" exchangeItemId="30000_1400011_960" canExchangetimes="2" />
       <data id="823" itemId="30000_9354000_1" exchangeItemId="30000_1400011_480" canExchangetimes="2" />
       <data id="824" itemId="30000_1150083_1" exchangeItemId="30000_1150288_1" canExchangetimes="9999" />
+      <data canExchangetimes="100" exchangeItemId="30000_1400034_1" id="831" itemId="30000_9990070_1" />
+      <data canExchangetimes="100" exchangeItemId="30000_1400034_1" id="832" itemId="30000_9990061_1" />
+      <data canExchangetimes="100" exchangeItemId="30000_1400034_1" id="833" itemId="30000_9990065_1" />
+      <data canExchangetimes="100" exchangeItemId="30000_1400034_1" id="834" itemId="30000_9990067_1" />
+      <data canExchangetimes="100" exchangeItemId="30000_1400034_1" id="835" itemId="30000_9990069_1" />
+      <data canExchangetimes="100" exchangeItemId="30000_1400034_1" id="836" itemId="30000_9990071_1" />
+      <data canExchangetimes="100" exchangeItemId="30000_1400034_1" id="837" itemId="30000_9990072_1" />
+      <data canExchangetimes="100" exchangeItemId="30000_1400034_1" id="838" itemId="30000_9990066_1" />
+      <data canExchangetimes="100" exchangeItemId="30000_1400034_1" id="839" itemId="30000_9990068_1" />
+      <data canExchangetimes="100" exchangeItemId="30000_1400034_1" id="840" itemId="30000_9990073_1" />
+      <data canExchangetimes="100" exchangeItemId="30000_1400034_1" id="908" itemId="30000_9990075_1" />
+      <data id="936" itemId="30000_9990080_1" exchangeItemId="30000_1400034_1" canExchangetimes="100" />
+      <data id="937" itemId="30000_9990081_1" exchangeItemId="30000_1400034_1" canExchangetimes="100" />
 </root>

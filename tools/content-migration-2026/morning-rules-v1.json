@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "heroId": 1125,
+  "provenance": "AI-authored local balance v1, not recovered official behavior",
+  "parameters": {
+    "id": 1,
+    "planFirstRound": 3,
+    "planPeriod": 3,
+    "probabilityCap": 10000,
+    "impactBonusCap": 50000,
+    "planReductionCap": 8000,
+    "tankDuelBonusCap": 20000,
+    "activeReductionCap": 9000,
+    "activeBonusCap": 20000,
+    "soulReductionCap": 9000,
+    "soulBonusCap": 20000,
+    "prismReductionCap": 9000
+  },
+  "activeFormula": "ceil(coefficient * attr101), no skillLevel multiplier",
+  "passiveFormula": "ceil((base + coefficient * skillLevel) * attrId)",
+  "sourceSelection": "one real initial-count mainTank type2 stack per player; count descending, level descending, UUID ascending; exclude Solomon pets/Guarder summons; retain identity after death",
+  "prismAdapter": "only Hero1116Param.skill12722Atk extra damage12722; no global extra-attack reduction"
+}

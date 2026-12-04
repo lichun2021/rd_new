@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <root>
       <data id="810000" itemType="1" speedUpType="0,15" speedUpTime="300" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="4" />
       <data id="810001" itemType="1" speedUpType="0,15" speedUpTime="3600" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="40" />
@@ -6295,7 +6295,7 @@
       <data id="21062411" itemType="141" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="9999" />
       <data id="21062413" itemType="141" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="9999" />
       <data id="21062414" itemType="141" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="9999" />
-      <data id="21062415" itemType="141" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="9999" />      
+      <data id="21062415" itemType="141" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="9999" />
       <data id="21062416" itemType="141" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="9999" />
       <data id="21062417" itemType="141" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="9999" />
       <data id="21062412" itemType="141" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="9999" />
@@ -6330,7 +6330,7 @@
       <data id="21063025" itemType="999" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="10" />
       <data id="21063026" itemType="999" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="10" />
       <data id="21063027" itemType="213" num="10" pile_max="999999" cityLevel="1" use="1" useAll="1" sellPrice="10" />
-	  <data id="21063028" itemType="999" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="10" />
+      <data id="21063028" itemType="999" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="10" />
       <data id="21063029" itemType="999" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="10" />
       <data id="21063030" itemType="999" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="10" />
       <data id="21063031" itemType="999" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="10" />
@@ -8262,7 +8262,7 @@
       <data id="10046090" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1046090" />
       <data id="10046180" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1046180" />
       <data id="11104180" itemType="3" buffId="233180" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
-      <data id="11105180" itemType="3" buffId="200172" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="11105180" itemType="3" buffId="200247" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
       <data id="9940000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="940000" />
       <data id="9940001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="940001" />
       <data id="9940003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="940003" />
@@ -8661,8 +8661,8 @@
       <data id="11380007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2380007" canGive="1" protectionPeriod="7776000" protectionConsume="2" />
       <data id="11380014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2380014" canGive="1" protectionPeriod="7776000" protectionConsume="2" />
       <data id="11380030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2380030" canGive="1" protectionPeriod="7776000" protectionConsume="2" />
-      <data id="1001125" itemType="10" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="100" exchangeItem="30000_1000005_1" />
-      <data id="1101125" itemType="11" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="3000" resolveList="30000_1001125_10" />
+      <data id="1001125" itemType="10" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="100" exchangeItem="30000_1000005_1" dressId="0" />
+      <data id="1101125" itemType="11" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="100" resolveList="30000_1001125_10" dressId="0" />
       <data id="1002002" itemType="10" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="100" exchangeItem="30000_1000005_1" />
       <data id="1102002" itemType="11" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="3000" resolveList="30000_1002002_10" />
       <data id="9359000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="359000" />
@@ -8707,36 +8707,36 @@
       <data id="9655007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="655007" canGive="1" />
       <data id="9655014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="655014" canGive="1" />
       <data id="9655030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="655030" canGive="1" />
-      <data id="9656000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="656000" />
-      <data id="9656001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="656001" />
-      <data id="9656003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="656003" />
-      <data id="9656007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="656007" />
-      <data id="9656014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="656014" />
-      <data id="9656030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="656030" />
-      <data id="10094000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094000" />
-      <data id="10094001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094001" />
-      <data id="10094003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094003" />
-      <data id="10094007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094007" />
-      <data id="10094014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094014" />
-      <data id="10094030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094030" />
-      <data id="10094090" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094090" />
-      <data id="10094180" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094180" />
-      <data id="10095000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095000" />
-      <data id="10095001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095001" />
-      <data id="10095003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095003" />
-      <data id="10095007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095007" />
-      <data id="10095014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095014" />
-      <data id="10095030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095030" />
-      <data id="10095090" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095090" />
-      <data id="10095180" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095180" />
-      <data id="10096000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096000" />
-      <data id="10096001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096001" />
-      <data id="10096003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096003" />
-      <data id="10096007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096007" />
-      <data id="10096014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096014" />
-      <data id="10096030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096030" />
-      <data id="10096090" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096090" />
-      <data id="10096180" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096180" />
+      <data id="9656000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="656000" canGive="1" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="9656001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="656001" canGive="1" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="9656003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="656003" canGive="1" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="9656007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="656007" canGive="1" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="9656014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="656014" canGive="1" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="9656030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="656030" canGive="1" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="10094000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094000" canGive="0" />
+      <data id="10094001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094001" canGive="0" />
+      <data id="10094003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094003" canGive="0" />
+      <data id="10094007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094007" canGive="0" />
+      <data id="10094014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094014" canGive="0" />
+      <data id="10094030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094030" canGive="0" />
+      <data id="10094090" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094090" canGive="0" />
+      <data id="10094180" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1094180" canGive="0" />
+      <data id="10095000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095000" canGive="0" />
+      <data id="10095001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095001" canGive="0" />
+      <data id="10095003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095003" canGive="0" />
+      <data id="10095007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095007" canGive="0" />
+      <data id="10095014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095014" canGive="0" />
+      <data id="10095030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095030" canGive="0" />
+      <data id="10095090" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095090" canGive="0" />
+      <data id="10095180" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1095180" canGive="0" />
+      <data id="10096000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096000" canGive="0" />
+      <data id="10096001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096001" canGive="0" />
+      <data id="10096003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096003" canGive="0" />
+      <data id="10096007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096007" canGive="0" />
+      <data id="10096014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096014" canGive="0" />
+      <data id="10096030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096030" canGive="0" />
+      <data id="10096090" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096090" canGive="0" />
+      <data id="10096180" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1096180" canGive="0" />
       <data id="10097000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1097000" />
       <data id="10097001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1097001" />
       <data id="10097003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1097003" />
@@ -8746,18 +8746,18 @@
       <data id="10097060" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1097060" />
       <data id="10097090" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1097090" />
       <data id="10097180" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1097180" />
-      <data id="10158000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1158000" />
-      <data id="10158001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1158001" />
-      <data id="10158003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1158003" />
-      <data id="10158007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1158007" />
-      <data id="10158014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1158014" />
-      <data id="10158030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1158030" />
-      <data id="10159000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1159000" />
-      <data id="10159001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1159001" />
-      <data id="10159003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1159003" />
-      <data id="10159007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1159007" />
-      <data id="10159014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1159014" />
-      <data id="10159030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1159030" />
+      <data id="10158000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="1158000" />
+      <data id="10158001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="1158001" />
+      <data id="10158003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="1158003" />
+      <data id="10158007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="1158007" />
+      <data id="10158014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="1158014" />
+      <data id="10158030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="1158030" />
+      <data id="10159000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="1159000" />
+      <data id="10159001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="1159001" />
+      <data id="10159003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="1159003" />
+      <data id="10159007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="1159007" />
+      <data id="10159014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="1159014" />
+      <data id="10159030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="1159030" />
       <data id="11381000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2381000" canGive="1" protectionPeriod="7776000" protectionConsume="2" />
       <data id="11381001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2381001" canGive="1" protectionPeriod="7776000" protectionConsume="2" />
       <data id="11381003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2381003" canGive="1" protectionPeriod="7776000" protectionConsume="2" />
@@ -8765,61 +8765,183 @@
       <data id="11381014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2381014" canGive="1" protectionPeriod="7776000" protectionConsume="2" />
       <data id="11381030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2381030" canGive="1" protectionPeriod="7776000" protectionConsume="2" />
       <data id="11382000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2382000" />
-      <data id="11383000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2383000" />
-      <data id="11383001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2383001" />
-      <data id="11383003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2383003" />
-      <data id="11383007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2383007" />
-      <data id="11383014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2383014" />
-      <data id="11383030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2383030" />
-      <data id="11384000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2384000" />
-      <data id="11384001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2384001" />
-      <data id="11384003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2384003" />
-      <data id="11384007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2384007" />
-      <data id="11384014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2384014" />
-      <data id="11384030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2384030" />
-      <data id="11385000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2385000" />
-      <data id="11502000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2502000" />
-      <data id="11502001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2502001" />
-      <data id="11502003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2502003" />
-      <data id="11502007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2502007" />
-      <data id="11502014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2502014" />
-      <data id="11502030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2502030" />
-      <data id="11503000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2503000" />
-      <data id="11503001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2503001" />
-      <data id="11503003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2503003" />
-      <data id="11503007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2503007" />
-      <data id="11503014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2503014" />
-      <data id="11503030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2503030" />
-      <data id="6103501" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="103501" />
-      <data id="6103601" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="103601" />
-      <data id="60010031" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="103901" />
-      <data id="6104001" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104001" />
-      <data id="6104101" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104101" />
-      <data id="6104201" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104201" />
-      <data id="6104301" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104301" />
-      <data id="6104401" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104401" />
-      <data id="6104501" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104501" />
-      <data id="6104601" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104601" />
-      <data id="6104701" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104701" />
-      <data id="6104801" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104801" />
-      <data id="6104901" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104901" />
-      <data id="6105001" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="105001" />
+      <data id="11383000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2383000" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="11383001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2383001" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="11383003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2383003" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="11383007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2383007" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="11383014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2383014" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="11383030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2383030" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="11384000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2384000" canGive="1" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="11384001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2384001" canGive="1" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="11384003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2384003" canGive="1" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="11384007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2384007" canGive="1" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="11384014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2384014" canGive="1" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="11384030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2384030" canGive="1" protectionConsume="2" protectionPeriod="7776000" />
+      <data id="11385000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="2385000" canGive="1" />
+      <data id="11502000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="2502000" />
+      <data id="11502001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="2502001" />
+      <data id="11502003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="2502003" />
+      <data id="11502007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="2502007" />
+      <data id="11502014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="2502014" />
+      <data id="11502030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="2502030" />
+      <data id="11503000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="2503000" />
+      <data id="11503001" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="2503001" />
+      <data id="11503003" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="2503003" />
+      <data id="11503007" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="2503007" />
+      <data id="11503014" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="2503014" />
+      <data id="11503030" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="10" dressId="2503030" />
+      <data id="6103501" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="103501" dressId="0" />
+      <data id="6103601" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="103601" dressId="0" />
+      <data id="60010031" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="103901" dressId="0" />
+      <data id="6104001" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104001" dressId="0" />
+      <data id="6104101" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104101" dressId="0" />
+      <data id="6104201" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104201" dressId="0" />
+      <data id="6104301" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104301" dressId="0" />
+      <data id="6104401" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104401" dressId="0" />
+      <data id="6104501" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104501" dressId="0" />
+      <data id="6104601" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104601" dressId="0" />
+      <data id="6104701" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104701" dressId="0" />
+      <data id="6104801" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104801" dressId="0" />
+      <data id="6104901" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="104901" dressId="0" />
+      <data id="6105001" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="105001" dressId="0" />
       <data id="6105101" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="105101" />
-      <data id="6105201" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="105201" />
-      <data id="6105301" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="105301" />
-      <data id="6105401" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="105401" />
+      <data id="6105201" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="105201" dressId="0" />
+      <data id="6105301" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="105301" dressId="0" />
+      <data id="6105401" itemType="300" pile_max="9999999" cityLevel="1" use="0" useAll="0" sellPrice="99999" buildId="105401" dressId="0" />
       <data id="9990043" itemType="999" pile_max="999999" cityLevel="1" use="0" useAll="0" sellPrice="200" />
       <data id="603401" itemType="210" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="99999" />
       <data id="603402" itemType="210" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="99999" />
       <data id="840395" itemType="4" rewardId="5200218" pile_max="999999" cityLevel="1" use="1" useAll="1" sellPrice="24" />
-      <data id="13057000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1057000" />
-      <data id="13058000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1058000" />
-      <data id="13059000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1059000" />
-      <data id="13060000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1060000" />
-      <data id="13061000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1061000" />
-      <data id="13062000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1062000" />
-      <data id="13063000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1063000" />
-      <data id="13064000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1064000" />
-      <data id="13065000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1065000" />
-      <data id="13066000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1066000" />
+      <data id="13057000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1057000" canGive="0" />
+      <data id="13058000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1058000" canGive="0" />
+      <data id="13059000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1059000" canGive="0" />
+      <data id="13060000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1060000" canGive="0" />
+      <data id="13061000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1061000" canGive="0" />
+      <data id="13062000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1062000" canGive="0" />
+      <data id="13063000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1063000" canGive="0" />
+      <data id="13064000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1064000" canGive="0" />
+      <data id="13065000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1065000" canGive="0" />
+      <data id="13066000" itemType="141" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" dressId="1066000" canGive="0" />
+      <data id="21065002" itemType="203" pile_max="999999" cityLevel="1" use="0" useAll="1" sellPrice="250" cannotConvert="1" />
+      <data id="13014000" itemType="3" effect="13014000" buffId="200248" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13014001" itemType="3" effect="13014001" buffId="200249" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13014003" itemType="3" effect="13014003" buffId="200250" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13014007" itemType="3" effect="13014007" buffId="200251" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13014014" itemType="3" effect="13014014" buffId="200252" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13014030" itemType="3" effect="13014030" buffId="200253" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13014060" itemType="3" effect="13014060" buffId="200254" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13014090" itemType="3" effect="13014090" buffId="200255" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13014180" itemType="3" effect="13014180" buffId="200256" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13015000" itemType="3" effect="13015000" buffId="200257" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13015001" itemType="3" effect="13015001" buffId="200258" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13015003" itemType="3" effect="13015003" buffId="200259" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13015007" itemType="3" effect="13015007" buffId="200260" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13015014" itemType="3" effect="13015014" buffId="200261" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13015030" itemType="3" effect="13015030" buffId="200262" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13015060" itemType="3" effect="13015060" buffId="200263" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13015090" itemType="3" effect="13015090" buffId="200264" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13015180" itemType="3" effect="13015180" buffId="200265" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13016000" itemType="3" effect="13016000" buffId="200266" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13016001" itemType="3" effect="13016001" buffId="200267" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13016003" itemType="3" effect="13016003" buffId="200268" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13016007" itemType="3" effect="13016007" buffId="200269" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13016014" itemType="3" effect="13016014" buffId="200270" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13016030" itemType="3" effect="13016030" buffId="200271" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13016060" itemType="3" effect="13016060" buffId="200272" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13016090" itemType="3" effect="13016090" buffId="200273" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13016180" itemType="3" effect="13016180" buffId="200274" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13017000" itemType="3" effect="13017000" buffId="200275" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13017001" itemType="3" effect="13017001" buffId="200276" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13017003" itemType="3" effect="13017003" buffId="200277" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13017007" itemType="3" effect="13017007" buffId="200278" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13017014" itemType="3" effect="13017014" buffId="200279" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13017030" itemType="3" effect="13017030" buffId="200280" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13017060" itemType="3" effect="13017060" buffId="200281" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13017090" itemType="3" effect="13017090" buffId="200282" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13017180" itemType="3" effect="13017180" buffId="200283" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13019000" itemType="3" effect="13019000" buffId="200285" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13019001" itemType="3" effect="13019001" buffId="200286" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13019003" itemType="3" effect="13019003" buffId="200287" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13019007" itemType="3" effect="13019007" buffId="200288" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13019014" itemType="3" effect="13019014" buffId="200289" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13019030" itemType="3" effect="13019030" buffId="200290" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13019060" itemType="3" effect="13019060" buffId="200291" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13019090" itemType="3" effect="13019090" buffId="200292" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data id="13019180" itemType="3" effect="13019180" buffId="200293" pile_max="999999" cityLevel="1" use="1" useAll="0" sellPrice="100" />
+      <data dressId="0" id="1400034" itemType="115" cityLevel="1" pile_max="999999" sellPrice="10" use="0" useAll="0" />
+      <data dressId="0" id="9990080" itemType="216" cityLevel="1" pile_max="999999" sellPrice="200" use="1" useAll="0" />
+      <data dressId="0" id="9990081" itemType="216" cityLevel="1" pile_max="999999" sellPrice="200" use="1" useAll="0" />
+      <data buildId="105501" dressId="0" id="6105501" itemType="300" pile_max="9999999" sellPrice="99999" use="0" useAll="0" />
+      <data buildId="105601" dressId="0" id="6105601" itemType="300" pile_max="9999999" sellPrice="99999" use="0" useAll="0" />
+      <data buildId="105701" dressId="0" id="6105701" itemType="300" pile_max="9999999" sellPrice="99999" use="0" useAll="0" />
+      <data buildId="105801" dressId="0" id="6105801" itemType="300" pile_max="9999999" sellPrice="99999" use="0" useAll="0" />
+      <data buildId="105901" dressId="0" id="6105901" itemType="300" pile_max="9999999" sellPrice="99999" use="0" useAll="0" />
+      <data buildId="106001" dressId="0" id="6106001" itemType="300" pile_max="9999999" sellPrice="99999" use="0" useAll="0" />
+      <data buildId="106101" dressId="0" id="6106101" itemType="300" pile_max="9999999" sellPrice="99999" use="0" useAll="0" />
+      <data buildId="106201" dressId="0" id="6106201" itemType="300" pile_max="9999999" sellPrice="99999" use="0" useAll="0" />
+      <data id="11386000" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="2386000" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="11386001" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="2386001" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="11386003" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="2386003" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="11386007" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="2386007" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="11386014" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="2386014" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="11386030" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="2386030" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="10160000" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1160000" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="10160001" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1160001" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="10160003" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1160003" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="10160007" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1160007" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="10160014" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1160014" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="10160030" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1160030" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="11504000" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="2504000" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="11504001" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="2504001" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="11504003" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="2504003" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="11504007" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="2504007" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="11504014" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="2504014" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="11504030" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="2504030" canGive="1" protectionPeriod="7776000" protectionConsume="2" itemType="141" cityLevel="1" />
+      <data id="9535000" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="535000" canGive="1" itemType="141" cityLevel="1" />
+      <data id="9535001" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="535001" canGive="1" itemType="141" cityLevel="1" />
+      <data id="9535003" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="535003" canGive="1" itemType="141" cityLevel="1" />
+      <data id="9535007" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="535007" canGive="1" itemType="141" cityLevel="1" />
+      <data id="9535014" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="535014" canGive="1" itemType="141" cityLevel="1" />
+      <data id="9535030" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="535030" canGive="1" itemType="141" cityLevel="1" />
+      <data id="9657000" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="657000" canGive="1" itemType="141" cityLevel="1" />
+      <data id="9657001" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="657001" canGive="1" itemType="141" cityLevel="1" />
+      <data id="9657003" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="657003" canGive="1" itemType="141" cityLevel="1" />
+      <data id="9657007" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="657007" canGive="1" itemType="141" cityLevel="1" />
+      <data id="9657014" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="657014" canGive="1" itemType="141" cityLevel="1" />
+      <data id="9657030" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="657030" canGive="1" itemType="141" cityLevel="1" />
+      <data id="10204000" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1204000" itemType="141" cityLevel="1" />
+      <data id="13021000" buffId="200304" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="0" itemType="3" cityLevel="1" />
+      <data id="10204001" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1204001" itemType="141" cityLevel="1" />
+      <data id="13021001" buffId="200305" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="0" itemType="3" cityLevel="1" />
+      <data id="10204003" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1204003" itemType="141" cityLevel="1" />
+      <data id="13021003" buffId="200306" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="0" itemType="3" cityLevel="1" />
+      <data id="10204007" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1204007" itemType="141" cityLevel="1" />
+      <data id="13021007" buffId="200307" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="0" itemType="3" cityLevel="1" />
+      <data id="10204014" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1204014" itemType="141" cityLevel="1" />
+      <data id="13021014" buffId="200308" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="0" itemType="3" cityLevel="1" />
+      <data id="10204030" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1204030" itemType="141" cityLevel="1" />
+      <data id="13021030" buffId="200309" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="0" itemType="3" cityLevel="1" />
+      <data id="10204060" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1204060" itemType="141" cityLevel="1" />
+      <data id="13021060" buffId="200310" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="0" itemType="3" cityLevel="1" />
+      <data id="10204090" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1204090" itemType="141" cityLevel="1" />
+      <data id="13021090" buffId="200311" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="0" itemType="3" cityLevel="1" />
+      <data id="10204180" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="1204180" itemType="141" cityLevel="1" />
+      <data id="13021180" buffId="200312" pile_max="999999" use="1" useAll="0" sellPrice="100" dressId="0" itemType="3" cityLevel="1" />
+      <data id="7000001" pile_max="999999" use="0" useAll="0" sellPrice="100" dressId="0" itemType="999" cityLevel="1" />
+      <data id="7000002" pile_max="999999" use="0" useAll="0" sellPrice="100" dressId="0" itemType="999" cityLevel="1" />
+      <data id="7100001" pile_max="999999" use="0" useAll="0" sellPrice="100" dressId="0" itemType="400" cityLevel="1" />
+      <data id="7100002" pile_max="999999" use="0" useAll="0" sellPrice="100" dressId="0" itemType="400" cityLevel="1" />
+      <data id="7100003" pile_max="999999" use="0" useAll="0" sellPrice="100" dressId="0" itemType="400" cityLevel="1" />
+      <data id="24200072" pile_max="999999" use="0" useAll="0" sellPrice="99999" dressId="0" itemType="999" cityLevel="1" />
+      <data id="24200073" pile_max="999999" use="0" useAll="0" sellPrice="99999" dressId="0" itemType="999" cityLevel="1" />
+      <data id="24200074" pile_max="999999" use="0" useAll="0" sellPrice="99999" dressId="0" itemType="999" cityLevel="1" />
+      <data id="150000045" pile_max="999999" use="0" useAll="0" sellPrice="9999" dressId="0" itemType="180" cityLevel="1" />
+      <data id="23800178" pile_max="999999" use="0" useAll="0" sellPrice="99999" dressId="0" itemType="999" cityLevel="1" />
+      <data id="23800177" pile_max="999999" use="0" useAll="0" sellPrice="99999" dressId="0" itemType="999" cityLevel="1" />
+      <data id="150000039" pile_max="999999" use="0" useAll="0" sellPrice="9999" dressId="0" itemType="180" cityLevel="1" />
+      <data id="150000040" pile_max="999999" use="0" useAll="0" sellPrice="9999" dressId="0" itemType="180" cityLevel="1" />
+      <data id="150000041" pile_max="999999" use="0" useAll="0" sellPrice="9999" dressId="0" itemType="180" cityLevel="1" />
+      <data id="150000042" pile_max="999999" use="0" useAll="0" sellPrice="9999" dressId="0" itemType="180" cityLevel="1" />
+      <data id="150000043" pile_max="999999" use="0" useAll="0" sellPrice="9999" dressId="0" itemType="180" cityLevel="1" />
+      <data id="150000044" pile_max="999999" use="0" useAll="0" sellPrice="9999" dressId="0" itemType="180" cityLevel="1" />
 </root>

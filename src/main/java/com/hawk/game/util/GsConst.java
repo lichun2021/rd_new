@@ -749,6 +749,8 @@ public class GsConst {
 
 		//秘藏寻踪
 		public static final int FIND_STORE_HOUSE = 138;
+        // Authored local SLF protocol; writer remains unavailable.
+        public static final int STARS_PLANE_LOCAL = 139;
 		// 账号模块
 		public static final int ACCOUNT_MOUDLE = 199;
 		

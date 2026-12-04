@@ -1,0 +1,92 @@
+option java_package = "com.hawk.game.protocol";
+
+message ManhattanSWInfo
+{
+	required string manhattanId = 1;
+	required int32 cfgId = 2;
+	required int32 stage = 3;
+	optional int32 deployed = 4;
+	repeated ManhattanPosInfo posLevels = 5;
+	optional int64 showTime = 6;
+	optional int32 cityShow = 7;
+}
+
+message ManhattanPosInfo
+{
+	required int32 cfgId = 1;
+	required int32 posId = 2;
+	required int32 level = 3;
+}
+
+message ManhattanInfoSync
+{
+	required int32 funcUnlocked = 1;
+	optional PBManhattanInfo manhattanInfo = 2;
+	optional int32 omegaUnlocked = 3;
+}
+
+message PBManhattanInfo
+{
+	optional int32 baseStage = 1;
+	repeated ManhattanPosInfo basePosLevels = 2;
+	repeated ManhattanSWInfo swInfos = 3;
+	optional int32 power = 4;
+	repeated ManhattanPosInfo omegaPosLevels = 5;
+}
+
+enum ManhattanSWType
+{
+	ATT = 1;
+	DEF = 2;
+}
+
+message ManhattanBaseLevelUpReq
+{
+	required int32 posId = 1;
+}
+
+message ManhattanOmegaLevelUpReq
+{
+	required int32 posId = 1;
+}
+
+message ManhattanSWUnlockReq
+{
+	required int32 cfgId = 1;
+	optional int32 count = 2;
+}
+
+message ManhattanSWStageUpReq
+{
+	required int32 cfgId = 1;
+}
+
+message ManhattanSWLevelUpReq
+{
+	required int32 cfgId = 1;
+	required int32 posId = 2;
+}
+
+message ManhattanSWDeployReq
+{
+	required int32 cfgId = 1;
+}
+
+message ManhattanSWUnDeployReq
+{
+	required int32 cfgId = 1;
+}
+
+message ManhattanSWShowReq
+{
+	required int32 cfgId = 1;
+	optional int32 show = 2;
+}
+
+message PBDeployedSwInfo
+{
+	optional int32 atkSwId = 1;
+	optional int32 atkSwSkillId = 2;
+	optional int32 defSwId = 3;
+	optional int32 defSwSkillId = 4;
+}

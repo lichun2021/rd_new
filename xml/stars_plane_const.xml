@@ -1,0 +1,6 @@
+# Original ab19 star-plane constants.
+planNum = 8
+unlockBaseLevel = 40
+unlockSlot1 = 1
+unlockSlot2 = 30
+unlockSlot3 = 50

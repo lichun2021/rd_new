@@ -60,6 +60,10 @@ import com.hawk.game.battle.effect.impl.hero1116.Debuff12724;
 import com.hawk.game.battle.effect.impl.hero1116.Hero1116Rules;
 import com.hawk.game.battle.effect.impl.hero1118.Debuff12785;
 import com.hawk.game.battle.effect.impl.hero1122.Hero1122Runtime;
+import com.hawk.game.battle.effect.impl.hero1125.Hero1125Runtime;
+import com.hawk.game.battle.effect.impl.homeland.authored.HomelandAuthoredRuntime;
+import com.hawk.game.battle.effect.impl.manhattan.authored.ManhattanAuthoredRuntime;
+import com.hawk.game.battle.effect.impl.hero2002.Hero2002Runtime;
 import com.hawk.game.battle.guarder.GuarderPlayer;
 import com.hawk.game.battle.sssSolomon.ISSSSolomonPet;
 import com.hawk.game.config.BattleSoldierCfg;
@@ -354,6 +358,7 @@ public abstract class BattleSoldier implements IBattleSoldier {
 		skillMap = ImmutableMap.copyOf(map);
 
 		kezhiXishuMap = new EnumMap<>(SoldierType.class);
+		Hero2002Runtime.snapshotOwnership(this, player);
 	}
 
 	public void initKezhi() {
@@ -403,144 +408,6 @@ public abstract class BattleSoldier implements IBattleSoldier {
 		kunNa1652();
 		eff12541SoldierAtk();
 		effect12701Atk();
-		hero2002HuntOrder();
-	}
-
-	private int buff12901Round;
-	private int buff12901AddHurtPct;
-	private int buff12901ReduceHurtPct;
-
-	private void addBuff12901AddHurt(int round, int val, int maxVal) {
-		if (buff12901Round != round) {
-			buff12901Round = round;
-			buff12901AddHurtPct = 0;
-			buff12901ReduceHurtPct = 0;
-		}
-		buff12901AddHurtPct = Math.min(maxVal, buff12901AddHurtPct + val);
-	}
-
-	private void addBuff12901ReduceHurt(int round, int val, int maxVal) {
-		if (buff12901Round != round) {
-			buff12901Round = round;
-			buff12901AddHurtPct = 0;
-			buff12901ReduceHurtPct = 0;
-		}
-		buff12901ReduceHurtPct = Math.min(maxVal, buff12901ReduceHurtPct + val);
-	}
-
-	private void hero2002HuntOrder() {
-		try {
-			int round = getBattleRound();
-			if (round <= 0 || round % 5 != 0 || getEffVal(EffType.HERO_12901) <= 0 || !isAlive()) {
-				return;
-			}
-			int hurtRate = getEffVal(EffType.HERO_12901) + getEffVal(EffType.HERO_12921);
-			boolean isMass = BattleConst.WarEff.MASS.check(getTroop().getWarEff());
-			SoldierType selfType = getType();
-			if (isMass && (selfType == SoldierType.TANK_SOLDIER_2 || selfType == SoldierType.PLANE_SOLDIER_3
-					|| selfType == SoldierType.FOOT_SOLDIER_5 || selfType == SoldierType.FOOT_SOLDIER_6)) {
-				hurtRate *= 2;
-			}
-
-			List<BattleSoldier> enemies = getTroop().getEnemyTroop().getSoldierList().stream()
-					.filter(BattleSoldier::isAlive)
-					.filter(BattleSoldier::canBeAttack)
-					.collect(Collectors.toList());
-			if (enemies.isEmpty()) {
-				return;
-			}
-
-			BattleSoldier target = null;
-			switch (selfType) {
-			case TANK_SOLDIER_2:
-				target = pickHuntTarget(enemies, SoldierType.PLANE_SOLDIER_3, true);
-				break;
-			case PLANE_SOLDIER_3:
-				target = pickHuntTarget(enemies, SoldierType.FOOT_SOLDIER_6, false);
-				break;
-			case FOOT_SOLDIER_5:
-				target = pickHuntTarget(enemies, SoldierType.TANK_SOLDIER_2, true);
-				break;
-			case FOOT_SOLDIER_6:
-				target = pickHuntTarget(enemies, SoldierType.FOOT_SOLDIER_5, false);
-				break;
-			case TANK_SOLDIER_1:
-				target = pickHuntTarget(enemies, null, true);
-				for (BattleSoldier ally : getTroop().getSoldierList()) {
-					if (ally.isAlive() && ally.isSoldier()) {
-						ally.addBuff12901ReduceHurt(round, 500, 1000);
-					}
-				}
-				break;
-			case CANNON_SOLDIER_8:
-				target = pickHuntTarget(enemies, null, true);
-				for (BattleSoldier ally : getTroop().getSoldierList()) {
-					if (ally.isAlive() && ally.isJinZhan()) {
-						ally.addBuff12901ReduceHurt(round, 1000, 2000);
-					}
-				}
-				break;
-			case PLANE_SOLDIER_4:
-				target = pickHuntTarget(enemies, null, false);
-				for (BattleSoldier ally : getTroop().getSoldierList()) {
-					if (ally.isAlive() && ally.isSoldier()) {
-						ally.addBuff12901AddHurt(round, 5000, 10000);
-					}
-				}
-				break;
-			case CANNON_SOLDIER_7:
-				target = pickHuntTarget(enemies, null, false);
-				for (BattleSoldier ally : getTroop().getSoldierList()) {
-					if (ally.isAlive() && ally.isYuanCheng()) {
-						ally.addBuff12901ReduceHurt(round, 1000, 2000);
-					}
-				}
-				break;
-			default:
-				break;
-			}
-
-			if (target != null && hurtRate > 0) {
-				additionalAttack(target, hurtRate, true, false, "【12901】猎杀指令");
-			}
-		} catch (Exception e) {
-			HawkException.catchException(e);
-		}
-	}
-
-	private BattleSoldier pickHuntTarget(List<BattleSoldier> enemies, SoldierType preferredType, boolean preferMelee) {
-		if (preferredType != null) {
-			List<BattleSoldier> pref = enemies.stream().filter(s -> s.getType() == preferredType).collect(Collectors.toList());
-			if (!pref.isEmpty()) {
-				return HawkRand.randomObject(pref);
-			}
-		}
-		List<BattleSoldier> line = enemies.stream()
-				.filter(s -> preferMelee ? s.isJinZhan() : s.isYuanCheng())
-				.collect(Collectors.toList());
-		if (!line.isEmpty()) {
-			return HawkRand.randomObject(line);
-		}
-		return HawkRand.randomObject(enemies);
-	}
-
-	private boolean isEnemyMaxSoldierType(BattleSoldier defSoldier) {
-		if (defSoldier == null || defSoldier.getTroop() == null) {
-			return false;
-		}
-		Map<SoldierType, Long> countByType = new EnumMap<>(SoldierType.class);
-		long maxCount = 0;
-		for (BattleSoldier s : defSoldier.getTroop().getSoldierList()) {
-			if (!s.isSoldier()) {
-				continue;
-			}
-			long next = countByType.getOrDefault(s.getType(), 0L) + s.getOriCnt();
-			countByType.put(s.getType(), next);
-			if (next > maxCount) {
-				maxCount = next;
-			}
-		}
-		return maxCount > 0 && countByType.getOrDefault(defSoldier.getType(), 0L) == maxCount;
 	}
 	
 	private void checkebuff2211() {
@@ -979,7 +846,10 @@ public abstract class BattleSoldier implements IBattleSoldier {
 		}
 		double hp = solderStarCfg.getHp() * (1 - getEffVal(EffType.BASE_HPD) * GsConst.EFF_PER)
 				+ tupleValue(BattleTupleType.Type.HP_BASE, SoldierType.XXXXXXXXXXXMAN).first * GsConst.EFF_PER;
-		double result = hp * GsConst.EFF_PER * (GsConst.EFF_RATE + totalEff);
+		int homelandHp = HomelandAuthoredRuntime.defenseHpBonus(this);
+		long gloryHp = Hero2002Runtime.statBonus(this);
+		double result = hp * GsConst.EFF_PER * (homelandHp == 0 && gloryHp == 0 ? GsConst.EFF_RATE + totalEff
+				: (long) GsConst.EFF_RATE + totalEff + homelandHp + gloryHp);
 
 		result *= (1 - getEffVal(EffType.GC_1496) * GsConst.EFF_PER);
 		result = tbly17XXVal(result);
@@ -1167,7 +1037,7 @@ public abstract class BattleSoldier implements IBattleSoldier {
 		int eff12392 = getEffVal(EffType.HERO_12392) * getTroop().lossRatePct();
 		double attack = solderStarCfg.getAttack() * (1 - getEffVal(EffType.BASE_ATKD) * GsConst.EFF_PER)
 				+ tupleValue(BattleTupleType.Type.ATK_BASE, SoldierType.XXXXXXXXXXXMAN).first * GsConst.EFF_PER;
-		double val = attack * GsConst.EFF_PER * (totalEffNum + eff12392);
+		double val = attack * GsConst.EFF_PER * (totalEffNum + eff12392 + (fire ? 0 : Hero2002Runtime.statBonus(this)));
 		int battleFreeCnt = battleFreeCnt(true);
 		double result = val * Math.pow(battleFreeCnt, BattleConst.Const.POW.getNumber() * 0.01);
 
@@ -1217,7 +1087,7 @@ public abstract class BattleSoldier implements IBattleSoldier {
 				- getDebuff12561(defSoldier) - debuff44601
 				+ eff12662Val - skillIgnore - getAstiaya12674DebuffVal(false) + eff12675 + eff11088 + buff11094Val + buff11102Val - debuff12786 + buff12787 
 				+ buff2209.atkVal + buff2210.atkVal + buff2211.atkVal + buff2213 + buff2107and2108
-				+ Hero1122Runtime.attackAdjustment(this);
+				+ Hero1122Runtime.attackAdjustment(this) + HomelandAuthoredRuntime.attackBonus(this);
 
 		totalEffNum = Math.max(5000, totalEffNum); // 最多降到一半防御
 		return totalEffNum;
@@ -1308,7 +1178,7 @@ public abstract class BattleSoldier implements IBattleSoldier {
 				+ eff12391 - skill11043DebuffVal() + getEffVal(EffType.HERO_12464) + getEffVal(EffType.HERO_12483) - debuffEffect12553Value - debuffEffect12554Value
 				+ getBuff12574Val(EffType.EFF_12574)
 				- skill12642DebuffVal() - debuffSkill24601 + eff12676 + eff110889 + buff11092Val + buff12787
-				- buff2209.dicVal - buff2210.dicVal - debuff2211.dicVal + buff2212.atkVal - debuff2212.dicVal + buff2214 + buff2107and2108;
+				- buff2209.dicVal - buff2210.dicVal - debuff2211.dicVal + buff2212.atkVal - debuff2212.dicVal + buff2214 + buff2107and2108 + (double) HomelandAuthoredRuntime.defenseHpBonus(this) + Hero2002Runtime.statBonus(this);
 		return totalEffNum;
 	}
 
@@ -1343,7 +1213,9 @@ public abstract class BattleSoldier implements IBattleSoldier {
 				? getEffVal(EffType.HERO_12393) : 0;
 		int eff12451 = eff12451Val();
 		effPer = effPer + eff12393 + eff12451 + buff12651Val(defSoldier);
-		hurtVal = hurtVal * (GsConst.EFF_RATE + skillPer + effPer) / GsConst.EFF_RATE + effNum;
+		double homelandDamage = HomelandAuthoredRuntime.damageBonus(this, defSoldier);
+		hurtVal = hurtVal * (homelandDamage == 0 ? GsConst.EFF_RATE + skillPer + effPer
+				: (long) GsConst.EFF_RATE + skillPer + effPer + homelandDamage) / GsConst.EFF_RATE + effNum;
 		final double oldHurtVal = hurtVal;
 		// 伤害加
 		hurtVal = addHurtValPct(defSoldier, hurtVal);
@@ -1547,6 +1419,10 @@ public abstract class BattleSoldier implements IBattleSoldier {
 		}
 		hurtVal *= (1 + Hero1122Runtime.outgoingDamageBonus(this) * GsConst.EFF_PER);
 		hurtVal *= (1 + Hero1122Runtime.windFieldExtraDamage(this) * GsConst.EFF_PER);
+		hurtVal *= (1 + Hero2002Runtime.huntDamageBonus(this, defSoldier) * GsConst.EFF_PER);
+		hurtVal = Hero2002Runtime.outgoingDamage(this, hurtVal);
+		hurtVal = Hero1125Runtime.outgoingDamage(this, defSoldier, hurtVal);
+		hurtVal = ManhattanAuthoredRuntime.outgoingDamage(this, hurtVal);
 		hurtVal = hurtVal * (1 - skill12362DebuffVal() * GsConst.EFF_PER);
 		if (debuff12517Val > 0) {
 			hurtVal = hurtVal
@@ -1554,9 +1430,6 @@ public abstract class BattleSoldier implements IBattleSoldier {
 			addDebugLog("###{} 【12517】 - 且受伤害的单位的- 触发条件本质为重力缠绕解除，关联【12515】- 伤害效率降低 {}", getUUID(), debuff12517Val, hurtVal);
 		}
 		hurtVal *= (1 - GsConst.EFF_PER * buff12811(defSoldier).second);
-		if (buff12901Round == getBattleRound() && buff12901AddHurtPct > 0) {
-			hurtVal *= (1 + buff12901AddHurtPct * GsConst.EFF_PER);
-		}
 		return hurtVal;
 	}
 
@@ -1568,17 +1441,15 @@ public abstract class BattleSoldier implements IBattleSoldier {
 			hurtVal *= (1 - effVal * GsConst.EFF_PER);
 			troop.getBattle().addDebugLog("###Soldier={} effVal={} 伤害减少的作用号在计算时为累乘算式, 操作后伤害值 {}", getUUID(), effVal, hurtVal);
 		}
-		if (getBattleRound() > 1) {
-			hurtVal = adjustHero2002WillDecayReduceHurt(hurtVal, EffType.HERO_12907);
-			hurtVal = adjustHero2002WillDecayReduceHurt(hurtVal, EffType.HERO_12923);
-		}
-		if (buff12901Round == getBattleRound() && buff12901ReduceHurtPct > 0) {
-			hurtVal *= (1 - buff12901ReduceHurtPct * GsConst.EFF_PER);
-		}
 		if (getBattleRound() <= 20 && getEffVal(EffType.EFF_2222) > 0) {
 			hurtVal *= (1 - getEffVal(EffType.EFF_2222) * GsConst.EFF_PER);
 		}
 		hurtVal *= (1 - Hero1122Runtime.incomingDamageReduction(this) * GsConst.EFF_PER);
+		hurtVal *= (1 - Hero2002Runtime.huntIncomingReduction(this, atkSoldier) * GsConst.EFF_PER);
+		hurtVal = Hero2002Runtime.incomingDamage(this, hurtVal);
+		hurtVal = Hero1125Runtime.incomingDamage(this, hurtVal);
+		hurtVal = ManhattanAuthoredRuntime.incomingDamage(this, atkSoldier, hurtVal);
+		hurtVal = HomelandAuthoredRuntime.incomingDamage(this, atkSoldier, hurtVal);
 		hurtVal *= (1 - getBuff1652(getTroop().getBattle().getBattleRound()) * GsConst.EFF_PER);
 		hurtVal *= (1 - getEffVal(EffType.EFF_12103) * GsConst.EFF_PER - getEffVal(EffType.EFF_12104) * GsConst.EFF_PER);
 
@@ -1651,25 +1522,6 @@ public abstract class BattleSoldier implements IBattleSoldier {
 		return hurtVal;
 	}
 
-	private double adjustHero2002WillDecayReduceHurt(double hurtVal, EffType effType) {
-		int baseVal = getEffVal(effType);
-		if (baseVal <= 0 || baseVal >= GsConst.EFF_RATE) {
-			return hurtVal;
-		}
-		int round = getBattleRound();
-		int curVal = round > 10 ? 0 : (int) (baseVal * (11L - round) / 10);
-		return hurtVal / (1 - baseVal * GsConst.EFF_PER) * (1 - curVal * GsConst.EFF_PER);
-	}
-
-	private int hero2002WillDecayStatPenalty() {
-		int baseVal = getEffVal(EffType.HERO_12906);
-		if (baseVal <= 0 || getBattleRound() <= 1) {
-			return 0;
-		}
-		int decayedSteps = Math.min(10, getBattleRound() - 1);
-		return (int) (baseVal * (long) decayedSteps / 10);
-	}
-
 	/** 遇到需要叠加减伤覆盖 */
 	public int skillReduceHurtPer(BattleSoldier atkSoldier) {
 		return 0;
@@ -1682,10 +1534,6 @@ public abstract class BattleSoldier implements IBattleSoldier {
 	 */
 	public int skillAtkExactly(BattleSoldier defSoldier) {
 		int result = getBattleRound() * getEffVal(EffType.EFF_10093);
-		if (getEffVal(EffType.HERO_12882) > 0 && defSoldier != null && isEnemyMaxSoldierType(defSoldier)) {
-			result += getEffVal(EffType.HERO_12882);
-		}
-		result -= hero2002WillDecayStatPenalty();
 		return result;
 	}
 
@@ -1711,11 +1559,11 @@ public abstract class BattleSoldier implements IBattleSoldier {
 	 * @return 万分比
 	 */
 	public int skillDefExactly(BattleSoldier atkSoldier) {
-		return -hero2002WillDecayStatPenalty();
+		return 0;
 	}
 
 	public int skillHPExactly() {
-		return -hero2002WillDecayStatPenalty();
+		return 0;
 	}
 
 	public int skillHPExactly(BattleSoldier atkSoldier) {

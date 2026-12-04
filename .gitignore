@@ -5,3 +5,10 @@
 /build
 /logs
 /src/test
+
+# Imported protocol/activity source trees: keep local compiler output out of Git.
+/Code_Proto/**/build/
+/Code_Proto/**/.gradle/
+/GameAcitivity/**/build/
+/GameAcitivity/**/.gradle/
+**/__pycache__/

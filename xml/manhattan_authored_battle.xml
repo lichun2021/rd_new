@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+      <data id="1" firstRound="5" period="5" debuffDuration="5" damageRateCap="20000" debuffReductionCap="9000" selfReductionCap="9000" attackerReductionCap="9000" />
+</root>

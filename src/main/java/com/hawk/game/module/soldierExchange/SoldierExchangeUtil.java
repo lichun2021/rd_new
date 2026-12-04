@@ -71,7 +71,16 @@ public class SoldierExchangeUtil {
 		this.toType = toType;
 	}
 
-	public static SoldierExchangeUtil create(Player player, SoldierType fromType, SoldierType toType) {
+	public static boolean canExchangeGeneral(Player player,SoldierType fromType,SoldierType toType) {
+        if(fromType==null || toType==null || fromType.getNumber()<1 || fromType.getNumber()>8 || toType.getNumber()<1 || toType.getNumber()>8)return false;
+        PlantSoldierSchool school=player.getPlantSoldierSchool();
+        com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral from=school.getSoldierGeneralByType(fromType),to=school.getSoldierGeneralByType(toType);
+        return com.hawk.game.module.plantsoldier.strengthen.general.GeneralServiceCfg.gate().allowsExchange(from==null?null:from.getState(),to==null?null:to.getState());
+    }
+
+    public static SoldierExchangeUtil create(Player player, SoldierType fromType, SoldierType toType) {
+        // Defense for non-protocol callers, before the first conversion of any system.
+        if(!canExchangeGeneral(player,fromType,toType))throw new IllegalStateException("General progress prevents soldier exchange while General writes are disabled");
 		SoldierExchangeUtil result = new SoldierExchangeUtil(player, fromType, toType);
 		return result;
 	}
@@ -335,6 +344,9 @@ public class SoldierExchangeUtil {
 		doZhuanMilitary3(frommilitary3, fromType, toType);
 		doZhuanMilitary3(tomilitary3, toType, fromType);
 
+		if (com.hawk.game.module.plantsoldier.strengthen.general.GeneralServiceCfg.gate().isAvailable()) {
+			plantSoldierSchool.getSoldierGeneralByType(fromType).exchangeProgress(plantSoldierSchool.getSoldierGeneralByType(toType));
+		}
 		doZhuanSchoolSwitch(plantSoldierSchool, fromType, toType);
 
 		plantSoldierSchool.checkUnlock();

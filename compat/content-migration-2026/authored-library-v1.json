@@ -1,0 +1,375 @@
+{
+  "schema": "authored-library-v1",
+  "policy": "Immutable v1; preserve these assignments and append future members only. These authored log encodings are not recovered official analytics codes.",
+  "Action": [
+    {
+      "name": "ALLIANCE_RUSH_ACHIEVE_REWARD",
+      "itemVal": 1201,
+      "expVal": -1
+    },
+    {
+      "name": "ALLIANCE_RUSH_ALLIANCE_POINT_REWARD",
+      "itemVal": 1202,
+      "expVal": -1
+    },
+    {
+      "name": "ALLIANCE_RUSH_PERSONAL_POINT_REWARD",
+      "itemVal": 1203,
+      "expVal": -1
+    },
+    {
+      "name": "ALLIANCE_RUSH_POINT_REWARD",
+      "itemVal": 1204,
+      "expVal": -1
+    },
+    {
+      "name": "ALLIANCE_RUSH_RECOVER_COST",
+      "itemVal": 1205,
+      "expVal": -1
+    },
+    {
+      "name": "ALLIANCE_RUSH_UPGRADE_POINT_REWARD",
+      "itemVal": 1206,
+      "expVal": -1
+    },
+    {
+      "name": "ALLIANCE_RUSH_WHEEL_DRAW_AWARD",
+      "itemVal": 1207,
+      "expVal": -1
+    },
+    {
+      "name": "ALLIANCE_RUSH_WHEEL_DRAW_COST",
+      "itemVal": 1208,
+      "expVal": -1
+    },
+    {
+      "name": "ANNY_PARTY_AGREE_INVITE",
+      "itemVal": 1209,
+      "expVal": -1
+    },
+    {
+      "name": "ANNY_PARTY_APPLY_JOIN",
+      "itemVal": 1210,
+      "expVal": -1
+    },
+    {
+      "name": "ANNY_PARTY_JOIN_QUEUE",
+      "itemVal": 1211,
+      "expVal": -1
+    },
+    {
+      "name": "ARMOUR_IMMORT_ACHIEVE_REWARD",
+      "itemVal": 1212,
+      "expVal": -1
+    },
+    {
+      "name": "ARMOUR_IMMORT_GAME_COST",
+      "itemVal": 1213,
+      "expVal": -1
+    },
+    {
+      "name": "ARMOUR_IMMORT_GAME_REWARD",
+      "itemVal": 1214,
+      "expVal": -1
+    },
+    {
+      "name": "ARMOUR_IMMORT_INFINITY_UP",
+      "itemVal": 1215,
+      "expVal": -1
+    },
+    {
+      "name": "ARMOUR_IMMORT_RAND_ATTR",
+      "itemVal": 1216,
+      "expVal": -1
+    },
+    {
+      "name": "ARMOUR_IMMORT_SHOP_BUY_COST",
+      "itemVal": 1217,
+      "expVal": -1
+    },
+    {
+      "name": "ARMOUR_IMMORT_SHOP_BUY_GET",
+      "itemVal": 1218,
+      "expVal": -1
+    },
+    {
+      "name": "DREAMY_CONSTRUCTION_ACHIEVE_REWARD",
+      "itemVal": 1219,
+      "expVal": -1
+    },
+    {
+      "name": "FIND_STORE_HOUSE_ACHIEVE_REWARD",
+      "itemVal": 1220,
+      "expVal": -1
+    },
+    {
+      "name": "FIND_STORE_HOUSE_CLEAR",
+      "itemVal": 1221,
+      "expVal": -1
+    },
+    {
+      "name": "FIND_STORE_HOUSE_REC_ITEM",
+      "itemVal": 1222,
+      "expVal": -1
+    },
+    {
+      "name": "FIND_STORE_HOUSE_SEARCH_COST",
+      "itemVal": 1223,
+      "expVal": -1
+    },
+    {
+      "name": "FIND_STORE_HOUSE_SEND_ITEM",
+      "itemVal": 1224,
+      "expVal": -1
+    },
+    {
+      "name": "FIND_STORE_RES_VIT_COST",
+      "itemVal": 1225,
+      "expVal": -1
+    },
+    {
+      "name": "FIND_STORE_SEND_AWARD",
+      "itemVal": 1226,
+      "expVal": -1
+    },
+    {
+      "name": "HERO_RISE_NODE_UNLOCK",
+      "itemVal": 1227,
+      "expVal": -1
+    },
+    {
+      "name": "HERO_RISE_TECH_UPGRADE",
+      "itemVal": 1228,
+      "expVal": -1
+    },
+    {
+      "name": "HOME_LAND_ACTIVE_NPC_AWARD",
+      "itemVal": 1229,
+      "expVal": -1
+    },
+    {
+      "name": "HOME_LAND_EXCHANGE_AWARD",
+      "itemVal": 1230,
+      "expVal": -1
+    },
+    {
+      "name": "HOME_LAND_EXCHANGE_COST",
+      "itemVal": 1231,
+      "expVal": -1
+    },
+    {
+      "name": "LUXURY_DRESS_COLLECT_ALL",
+      "itemVal": 1232,
+      "expVal": -1
+    },
+    {
+      "name": "LUXURY_DRESS_COLLECT_REWARD",
+      "itemVal": 1233,
+      "expVal": -1
+    },
+    {
+      "name": "LUXURY_DRESS_DRAW",
+      "itemVal": 1234,
+      "expVal": -1
+    },
+    {
+      "name": "LUXURY_DRESS_EXCHANGE",
+      "itemVal": 1235,
+      "expVal": -1
+    },
+    {
+      "name": "LUXURY_DRESS_FREE_AWARD",
+      "itemVal": 1236,
+      "expVal": -1
+    },
+    {
+      "name": "LUXURY_DRESS_SHOP_BUY",
+      "itemVal": 1237,
+      "expVal": -1
+    },
+    {
+      "name": "NEW_YEAR_STORE_BUY",
+      "itemVal": 1238,
+      "expVal": -1
+    },
+    {
+      "name": "ROOKIE_MILESTONE_REWARD",
+      "itemVal": 1239,
+      "expVal": -1
+    },
+    {
+      "name": "SOLDIER_EXCHANGE_389_ACHIEVE",
+      "itemVal": 1240,
+      "expVal": -1
+    }
+  ],
+  "LogInfoType": [
+    {
+      "name": "alliance_rush_achieve_reward",
+      "ordinal": 642
+    },
+    {
+      "name": "alliance_rush_draw_reward",
+      "ordinal": 643
+    },
+    {
+      "name": "ann7_party_join_room",
+      "ordinal": 644
+    },
+    {
+      "name": "ann7_party_kickout",
+      "ordinal": 645
+    },
+    {
+      "name": "ann7_party_open_room",
+      "ordinal": 646
+    },
+    {
+      "name": "ann7_party_room_diss",
+      "ordinal": 647
+    },
+    {
+      "name": "ann7_party_shop_buy",
+      "ordinal": 648
+    },
+    {
+      "name": "ann7_party_start",
+      "ordinal": 649
+    },
+    {
+      "name": "armour_immort_game_end",
+      "ordinal": 650
+    },
+    {
+      "name": "armour_immort_intensify",
+      "ordinal": 651
+    },
+    {
+      "name": "armour_immort_reshape",
+      "ordinal": 652
+    },
+    {
+      "name": "armour_immort_shop_buy",
+      "ordinal": 653
+    },
+    {
+      "name": "guild_science_up",
+      "ordinal": 654
+    },
+    {
+      "name": "hero_rise_skill",
+      "ordinal": 655
+    },
+    {
+      "name": "home_land_resolve",
+      "ordinal": 656
+    },
+    {
+      "name": "luxury_dress_change_reward",
+      "ordinal": 657
+    },
+    {
+      "name": "luxury_dress_exchange",
+      "ordinal": 658
+    },
+    {
+      "name": "luxury_dress_shop_buy",
+      "ordinal": 659
+    },
+    {
+      "name": "push_event",
+      "ordinal": 660
+    },
+    {
+      "name": "xqhx_season_final",
+      "ordinal": 661
+    },
+    {
+      "name": "xqhx_season_match",
+      "ordinal": 662
+    },
+    {
+      "name": "xqhx_season_qualifier",
+      "ordinal": 663
+    },
+    {
+      "name": "xqhx_season_result",
+      "ordinal": 664
+    }
+  ],
+  "TaskType": [
+    {
+      "name": "MILESTONE_MISSION",
+      "value": 4,
+      "ordinal": 3
+    }
+  ],
+  "PushEventType": [
+    {
+      "name": "CITY_SHIELD_BROKEN",
+      "value": 1,
+      "ordinal": 0
+    },
+    {
+      "name": "VIT_FULL",
+      "value": 2,
+      "ordinal": 1
+    },
+    {
+      "name": "PUSH_EVENT",
+      "value": 3,
+      "ordinal": 2
+    },
+    {
+      "name": "CITY_BE_ATTACKED",
+      "value": 4,
+      "ordinal": 3
+    },
+    {
+      "name": "SUPER_WEAPON",
+      "value": 5,
+      "ordinal": 4
+    },
+    {
+      "name": "YURI_EVENT",
+      "value": 6,
+      "ordinal": 5
+    },
+    {
+      "name": "PRESIDENT",
+      "value": 7,
+      "ordinal": 6
+    },
+    {
+      "name": "DUNGEON_XQHX",
+      "value": 8,
+      "ordinal": 7
+    },
+    {
+      "name": "DUNGEON_CYBOR",
+      "value": 9,
+      "ordinal": 8
+    },
+    {
+      "name": "DUNGEON_XHJZ",
+      "value": 10,
+      "ordinal": 9
+    },
+    {
+      "name": "DUNGEON_TIBERIUM",
+      "value": 11,
+      "ordinal": 10
+    },
+    {
+      "name": "STAR_WARS",
+      "value": 12,
+      "ordinal": 11
+    }
+  ],
+  "TimeUtil.getHourTime(long)": "Input epoch milliseconds -> start of its hour in actual HawkTime calendar timezone; retain overlap offset/Instant; throw ArithmeticException if result cannot fit long milliseconds.",
+  "recovered": {
+    "LogConst.PlatHarmonyParam.PLAT_ID": 12,
+    "LogConst.PlatHarmonyParam.CHANNEL_ID": "39000001",
+    "GameConst.MsgId.UPDATE_GUILD_ACTIVE_VALUE_RANK": 4543
+  }
+}

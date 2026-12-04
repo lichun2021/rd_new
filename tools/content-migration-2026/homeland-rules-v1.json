@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "scope": [
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049,
+    1050,
+    1052,
+    1053,
+    1054,
+    1055,
+    1056,
+    1057,
+    1058,
+    1059,
+    1060,
+    1061,
+    1062
+  ],
+  "sourceFactsSHA256": "7ec81e707a87d66834067f77ce535903a6fc002a5aaf561c44645d71836c53e5",
+  "sourceMaxima": {
+    "10101": 2400,
+    "10106": 1200,
+    "10114": 48000,
+    "10115": 48000,
+    "10116": 4200,
+    "10118": 2400,
+    "10119": 48000
+  },
+  "effects": {
+    "HOME_10101_DAMAGE_OUTNUMBER": 10101,
+    "HOME_10106_MECH_REDUCTION": 10106,
+    "HOME_10114_SHIELD_ATK": 10114,
+    "HOME_10115_SHIELD_DEF_HP": 10115,
+    "HOME_10116_SHIELD_TEAM_ATK": 10116,
+    "HOME_10118_NO_SHIELD_DAMAGE": 10118,
+    "HOME_10119_NO_SHIELD_ATK": 10119
+  },
+  "battle": {
+    "id": 1,
+    "damageCap": 20000,
+    "reductionCap": 9000,
+    "statCap": 100000
+  },
+  "authoredRules": [
+    "Only real soldier types1..8, nonempty real playerId, no ISSSSolomonPet or GuarderPlayer; surviving real count is getFreeCnt minus shadowCnt using long; must satisfy existing canBeAttack targetability, never ability to attack/stun",
+    "10101 strict greater unique currently living owner count each damage;10101 and10118 add to existing peripheral damage term",
+    "10106 own original BattleUnity EffectParams.getSuperSoliderId()>0 checked at tuple construction, independent multiplicative reduction; ally mecha never grants it",
+    "current own BattleTroop.forceField>0 gates10114 physical attack,10115 defense/single-soldierHP and10116 team physical attack; current enemy forceField<=0 gates10118 damage/10119 physical attack, including initial zero per10084",
+    "10116 maximum from currently living real valid effect carriers; duplicate stacks and multiple owners never sum; source death/shield zero removes immediately",
+    "HP affects current single-soldier settlement only, no heal/resurrection",
+    "caps exactly20000 outgoing/9000 reduction/100000 stats; all new sums in long/double; missing/invalid authored config disables only new effects"
+  ],
+  "sourceVsAuthoring": [
+    "34types/408levels and item/award IDs/costs/limits copied from recovered rows, no invented curve",
+    "1042 display name corrected by user to争锋圣殿; original source争锋殿堂 preserved in source facts",
+    "1039 source getItemId6001003 retains reward box identity; actual award6001003 deterministically yields source building item60010031"
+  ]
+}

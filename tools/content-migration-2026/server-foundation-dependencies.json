@@ -1,0 +1,700 @@
+{
+  "schema": "server-foundation-dependencies-v1",
+  "dependencies": [
+    {
+      "order": 0,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\org.aspectj\\aspectjrt\\1.8.9\\aspectjrt-1.8.9.jar",
+      "sha256": "403913aa06b8dfe3a847211350f164ef98ce7221d65442ce930c1ddd0d3ef2cd",
+      "classes": 130,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 1,
+      "path": "E:\\rd_new\\lib\\asm-5.0.4.jar",
+      "sha256": "896618ed8ae62702521a78bc7be42b7c491a08e6920a15f89a3ecdec31e9a220",
+      "classes": 25,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 2,
+      "path": "E:\\rd_new\\lib\\commonlib.jar",
+      "sha256": "ecb3aa945cf590cb46dbff0e125e548cf39799b6a4d7798c8d311c3b222989ec",
+      "classes": 18,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 3,
+      "path": "E:\\rd_new\\lib\\gamelog.jar",
+      "sha256": "b8be7624d32f795da39b1aeccf54f58d55399044394d9361df897f28cd9b6f46",
+      "classes": 5,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 4,
+      "path": "E:\\rd_new\\lib\\gexin-rp-sdk-base-4.0.0.7.jar",
+      "sha256": "619774266342a504bffe102574fa2cb5a8199884c3cbd735e188a7d19db93435",
+      "classes": 204,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 5,
+      "path": "E:\\rd_new\\lib\\gexin-rp-sdk-http-4.0.1.2.jar",
+      "sha256": "7993c8163a9bc7884ba8534feadc804f821d43611885b348db8a694827301b54",
+      "classes": 21,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 6,
+      "path": "E:\\rd_new\\lib\\gexin-rp-sdk-template-4.0.0.4.jar",
+      "sha256": "b75cc17a9ba6b1108eade94c462dfd408abbb4e26a64a8c44125b21bc86a9ba6",
+      "classes": 8,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 7,
+      "path": "E:\\rd_new\\lib\\hotfixagent.jar",
+      "sha256": "5614557ae875e9432472760c1404fc1ca167f1d7e8d650e2e7acd373ac51e219",
+      "classes": 2,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 8,
+      "path": "E:\\rd_new\\lib\\idiplib.jar",
+      "sha256": "022b88c2d4d53b8fa856ebefc58e5ae6e7ac216b94c9fa71f6491236b6fcc696",
+      "classes": 4,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 9,
+      "path": "E:\\rd_new\\lib\\l5sys.jar",
+      "sha256": "d0fe7192b7ae157adc72ad13ec5a5e3c01506db4f49d303fc5e40a8e3f18175c",
+      "classes": 2,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 10,
+      "path": "E:\\rd_new\\lib\\org.json-20130603.jar",
+      "sha256": "060db4d7b84a96d907a29a041d7aced9e295c6233684c40aa6725437200b7326",
+      "classes": 34,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 11,
+      "path": "E:\\rd_new\\lib\\reflectasm-1.11.3.jar",
+      "sha256": "a61b1919fc26262d1c95b0167f87e6985cdd90be3dab1a14479fb351d08c63d4",
+      "classes": 5,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 12,
+      "path": "E:\\rd_new\\lib\\sdklib.jar",
+      "sha256": "adea597116b0f9bf6f48a9c888fa82be6971bbbfb6d8e902614c3f25a1f48451",
+      "classes": 128,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 13,
+      "path": "E:\\rd_new\\lib\\XingeApp.jar",
+      "sha256": "b4b14aa635d7d3a4253518a8f86821643866a387606a96f7b05a2b224029655a",
+      "classes": 8,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 14,
+      "path": "E:\\rd_new\\lib\\zoninesdk.jar",
+      "sha256": "c7fbff38204fd708b82210518a50b1c90fbee35f6ad7767bfaae83a888f57554",
+      "classes": 29,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 15,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\aliyun-java-sdk-core-3.3.1.jar",
+      "sha256": "bc443da6608c7e45552004618d6d24266fbf6c7157462cee4db1153a64e87b26",
+      "classes": 68,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 16,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\aliyun-java-sdk-dysmsapi-1.0.0.jar",
+      "sha256": "d291af242ebced5748de0dbcc8cc7e9409911d2f739f6d1a2e7df12084383e49",
+      "classes": 17,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 17,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\antlr-2.7.6.jar",
+      "sha256": "df74f330d36526ff9e717731fd855152fcff51618f0b5785d0049022f89d568b",
+      "classes": 224,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 18,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\c3p0-0.9.1.jar",
+      "sha256": "50dc0daef567e0f45fbce0b5636a78193bfc45c7c868ad622432514ef3067790",
+      "classes": 382,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 19,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-codec-1.6.jar",
+      "sha256": "54b34e941b8e1414bd3e40d736efd3481772dc26db3296f6aa45cec9f6203d86",
+      "classes": 76,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 20,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-collections-3.1.jar",
+      "sha256": "c1547d185ba6880bcc2da261c5f7533512b6ffdbbc1898db5b793c0cb830fcf0",
+      "classes": 446,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 21,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-collections4-4.1.jar",
+      "sha256": "b1fe8b5968b57d8465425357ed2d9dc695504518bed2df5b565c4b8e68c1c8a5",
+      "classes": 518,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 22,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-compress-1.14.jar",
+      "sha256": "ad2c50c007e3384b7b46849d7f86a9ede873132256a78179f18b70e3adde7c99",
+      "classes": 290,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 23,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-configuration-1.9.jar",
+      "sha256": "9465c1df5de771f68009227e034d4a665573d6a5f45560ac96e23032bec719d9",
+      "classes": 192,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 24,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-csv-1.4.jar",
+      "sha256": "9d4924588d6280c7516db3a4b7298306db5b6f0d1cdf568ce738309b5660f008",
+      "classes": 15,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 25,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-email-1.4.jar",
+      "sha256": "685de61b5987602a7170b1c64969d966ab0616e5aff170b78c4c109638662151",
+      "classes": 20,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 26,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-exec-1.3.jar",
+      "sha256": "cb49812dc1bfb0ea4f20f398bcae1a88c6406e213e67f7524fb10d4f8ad9347b",
+      "classes": 37,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 27,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-httpclient-3.0.jar",
+      "sha256": "7afd18f30e98c92bf873b64bafeea43b4abdeaba62a4e50e1b6b2d00405ef7ef",
+      "classes": 148,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 28,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-io-2.5.jar",
+      "sha256": "8d218a0824333cbc7d3b51530a21fba467de8d39e5429ad08e20c0f450640b32",
+      "classes": 123,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 29,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-lang-2.6.jar",
+      "sha256": "50f11b09f877c294d56f24463f47d28f929cf5044f648661c0f0cfbae9a2f49c",
+      "classes": 133,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 30,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-logging-1.1.3.jar",
+      "sha256": "70903f6fc82e9908c8da9f20443f61d90f0870a312642991fe8462a0b9391784",
+      "classes": 28,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 31,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-pool2-2.4.2.jar",
+      "sha256": "21112aa673733dfcd045354ddf75b31e1d464b99c8e515974349b2532254cc53",
+      "classes": 68,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 32,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\disruptor-3.3.6.jar",
+      "sha256": "8c5df12a17f614464ccacc9b7c4935e5f16e694b7788e714cde4b7587d5dd266",
+      "classes": 79,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 33,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\dom4j-1.6.1.jar",
+      "sha256": "593552ffea3c5823c6602478b5002a7c525fd904a3c44f1abe4065c22edfac73",
+      "classes": 190,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 34,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\ecj-4.6.3.jar",
+      "sha256": "4374ee22ad38e04ee6bcaf781611f2be9d5ee01d7ba84ac55794baa732cce371",
+      "classes": 599,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 35,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\ezmorph-1.0.6.jar",
+      "sha256": "2be06a2380f8656426b5c610db694bbd75314caf3e9191affcd7942721398ed7",
+      "classes": 46,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 36,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\fastjson-1.2.83.jar",
+      "sha256": "641a4d65ab32fbfdccd9c718e3f83ebc4caabdb5e4fe5b3d51527c5fe692631d",
+      "classes": 274,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 37,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\geoip2-2.8.0.jar",
+      "sha256": "5be5e6428045f390f81ed2a44a460624dd302ff2f5762b60ca838bc666d25809",
+      "classes": 39,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 38,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\guava-18.0.jar",
+      "sha256": "d664fbfc03d2e5ce9cab2a44fb01f1d0bf9dfebeccc1a473b1f9ea31f79f6f99",
+      "classes": 1690,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 39,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\hawk.jar",
+      "sha256": "ec965f9fea5896d928d81c0d8da7c14414531e4021476f1bfefee8c452af1cb0",
+      "classes": 292,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 40,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\hibernate-jpa-2.0-api-1.0.1.Final.jar",
+      "sha256": "bacfb6460317d421aa2906d9e63c293b69dc1a5dac480d0f6416df50796a4bb3",
+      "classes": 176,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 41,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\hibernate3.jar",
+      "sha256": "4b561c72fdb3622d3b631556afd2010990e6cf2019c575d9f325c80916e63711",
+      "classes": 2727,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 42,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\httpclient-4.5.2.jar",
+      "sha256": "0dffc621400d6c632f55787d996b8aeca36b30746a716e079a985f24d8074057",
+      "classes": 463,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 43,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\javassist-3.12.0.GA.jar",
+      "sha256": "10028b631fc36fd7ac73b76db04688060b175a2046c23bf74f404b3923f49c81",
+      "classes": 360,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 44,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jedis-2.9.0.jar",
+      "sha256": "c057952e910e1499a881abb6eef103731e3409e4151a079415acccfe6fbb1b07",
+      "classes": 489,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 45,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jetty-client-9.2.15.v20160210.jar",
+      "sha256": "2aced166423f84d42a647f7775ab4f22dc6937f03b918e1badd21e91a89d0f9f",
+      "classes": 170,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 46,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jetty-deploy-9.2.15.v20160210.jar",
+      "sha256": "1bf03f3c38ba18329f552ea4e7c8f6dc3e9fa8d7b8bce1a084fd0b536a576c61",
+      "classes": 29,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 47,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jetty-http-9.2.15.v20160210.jar",
+      "sha256": "d4e5dc0adeb9b8489aa5e1871a0e6f03f2d24783004c8b899e902cfa930df955",
+      "classes": 61,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 48,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jetty-io-9.2.15.v20160210.jar",
+      "sha256": "6e97fbfeb5b90b37e9ed2094dfc34b92aa5c4039e47279e6094a011d7e1c5090",
+      "classes": 76,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 49,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jetty-jmx-9.2.15.v20160210.jar",
+      "sha256": "1dbdab7b9df47a73541c18a8cde534d99d006a163c4d1a1c79b235b546f3c3ab",
+      "classes": 4,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 50,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jetty-jsp-9.2.15.v20160210.jar",
+      "sha256": "a4c2a5e113698a9b30542eb0244811aebbe13ef32d21bd9c912e54133599acd9",
+      "classes": 1,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 51,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jetty-security-9.2.15.v20160210.jar",
+      "sha256": "b7b1ce1e28822504269d8163f43345223cf9a33afdb4fd6532c453e321cf8ac7",
+      "classes": 57,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 52,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jetty-server-9.2.15.v20160210.jar",
+      "sha256": "969d9061442647818121213859f66370beabef0fdb846b4c717fd9b2ab81bc81",
+      "classes": 196,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 53,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jetty-servlet-9.2.15.v20160210.jar",
+      "sha256": "3ff627116e8a712fdab28ff345aaafd75ab60d87364ee7be290791646e9715c3",
+      "classes": 45,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 54,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jetty-util-9.2.15.v20160210.jar",
+      "sha256": "be005b4553b86d104c563b2fb311797b8ce18da49987000fd3fb27a771f23f3d",
+      "classes": 210,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 55,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jetty-webapp-9.2.15.v20160210.jar",
+      "sha256": "04561bc8b3a328a4ce55818d78ed35fdf80d510bfbd35e1f4d3449f2c36210b7",
+      "classes": 41,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 56,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jetty-xml-9.2.15.v20160210.jar",
+      "sha256": "2ce1ac7a4ca35e02050a1f20e438c83f34f37d8a8ac6ea7b3e8510ee2cb3ba4e",
+      "classes": 12,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 57,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jline-0.9.94.jar",
+      "sha256": "d8df0ffb12d87ca876271cda4d59b3feb94123882c1be1763b7faf2e0a0b0cbb",
+      "classes": 35,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 58,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jna-5.12.1.jar",
+      "sha256": "91a814ac4f40d60dee91d842e1a8ad874c62197984403d0e3c30d39e55cf53b3",
+      "classes": 123,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 59,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jna-platform-5.12.1.jar",
+      "sha256": "8ce969116cac95bd61b07a8d5e07174b352e63301473caac72c395e3c08488d2",
+      "classes": 1279,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 60,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\jta-1.1.jar",
+      "sha256": "97ed09db08c1804fdcc93cb03cab495e206e231e924244c46399b365a7a4036d",
+      "classes": 18,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 61,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\kryo-4.0.1.jar",
+      "sha256": "7656a8865f3dc3871422d67f85c2142d9708ec614000c443f0f73020f9879ca5",
+      "classes": 214,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 62,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\log4j-api-2.17.2.jar",
+      "sha256": "09351b5a03828f369cdcff76f4ed39e6a6fc20f24f046935d0b28ef5152f8ce4",
+      "classes": 180,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 63,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\log4j-core-2.17.2.jar",
+      "sha256": "5adb34ff4197cd16a8d24f63035856a933cb59562a6888dde86e9450fcfef646",
+      "classes": 1138,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 64,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\log4j-iostreams-2.17.2.jar",
+      "sha256": "480ec37eb484cf0fd8ab67a9824fb0cec02bf5071cf7e7c0019a88fad84fdd5c",
+      "classes": 26,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 65,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\log4j-slf4j-impl-2.17.2.jar",
+      "sha256": "77912d47190a5d25d583728e048496a92a2cb32308b71d3439931d7719996637",
+      "classes": 10,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 66,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\log4j-web-2.17.2.jar",
+      "sha256": "1111bc12718a8ba40d6a7f40afb131188bbb998bb1f16ae827142509fa2f8598",
+      "classes": 13,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 67,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\mail.jar",
+      "sha256": "5fdccedb57ba7b89c10ddf908a0d759b857d6d1d08a5951fdf7fff83c7f187f5",
+      "classes": 250,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 68,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\maxmind-db-1.2.1.jar",
+      "sha256": "fa23075e7f45af2257cd7ba80a8ece26846b7b841236af3aa7e4ec57557f9151",
+      "classes": 16,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 69,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\microsoft-translator-java-api-0.6.2-jar-with-dependencies.jar",
+      "sha256": "c83fb2560e32389d70420c4c0256425b5ba05053d481f6a410de8226883ce5bf",
+      "classes": 22,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 70,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\minlog-1.3.0.jar",
+      "sha256": "f7b399d3a5478a4f3e0d98bd1c9f47766119c66414bc33aa0f6cde0066f24cc2",
+      "classes": 2,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 71,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\mysql-connector-java-5.1.29-bin.jar",
+      "sha256": "32ddcf6d2613c79595f4f3fda01efb8620ea2bf50df954215c175ebec4cc67b9",
+      "classes": 279,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 72,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\netty-all-4.0.34.Final.jar",
+      "sha256": "9cc6888b09711e60045fad180f13d134a6e300e38804c657a00824f578b67560",
+      "classes": 1354,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 73,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\objenesis-2.4.jar",
+      "sha256": "090416e160a7e398f79e0149a7b05ef328b1843898a34e08c1cc170128d326d0",
+      "classes": 41,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 74,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\oshi-core-6.2.2.jar",
+      "sha256": "efbca93df18f3eb16964a92d8342f0674dd5d90da575ef8e04ef2e4eabec6910",
+      "classes": 566,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 75,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\poi-3.17.jar",
+      "sha256": "30181821dd2e849727b638b9e329aeff4a64f3445c4142b13cf7a18bb3552edd",
+      "classes": 1715,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 76,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\poi-excelant-3.17.jar",
+      "sha256": "5966c649697db5b90abbafd9bb34d02f894c389268d8cda5ba92e7d220dc6317",
+      "classes": 14,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 77,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\poi-ooxml-3.17.jar",
+      "sha256": "ac915547ea3b775a810cc26149711682a23404e3d6d0b239915ac0c9305ee3c3",
+      "classes": 670,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 78,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\poi-ooxml-schemas-3.17.jar",
+      "sha256": "a2070fba24d38ba13f37fb391631c2bcabc65f576a911dffa83dca5ceb3aff1f",
+      "classes": 2579,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 79,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\poi-scratchpad-3.17.jar",
+      "sha256": "ed08661ffa557a69930bc6222334802dc76614f98ed9f7e16ab05b85005ad955",
+      "classes": 711,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 80,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\protobuf-java-2.5.0.jar",
+      "sha256": "9994763ead46a8f8f7dd7ad8eb4517f2bab257bee31dc6c4ebee242d2d21c402",
+      "classes": 246,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 81,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\protobuf-java-format-1.2.jar",
+      "sha256": "84076d47565e0c1ae891a3654b2cc6025b4ade1127d76eb94193ad9e14ca6986",
+      "classes": 28,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 82,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\quartz-2.3.0.jar",
+      "sha256": "b73efc1eee7f44b59ba1f020ecb11848c0a988b712220f41df0698974c3a3531",
+      "classes": 353,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 83,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\servlet-api-3.1.jar",
+      "sha256": "af456b2dd41c4e82cf54f3e743bc678973d9fe35bd4d3071fa05c7e5333b8482",
+      "classes": 79,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 84,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\sigar.jar",
+      "sha256": "de8725b3be2c25d44ba41a9450cd03842fac9466d92dc582cb37691eeea1f8db",
+      "classes": 280,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 85,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\slf4j-api-1.7.6.jar",
+      "sha256": "a4e1fbebc0f8ef188e444f4c62a1265e1ccacad5e0b826581a5f1e4fa5fe919c",
+      "classes": 24,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 86,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\svnkit-1.10.4.jar",
+      "sha256": "586c34b958dabea54b6a38747c5b1812df0d92d3fc38a347b49a3338fa71f221",
+      "classes": 1885,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 87,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\tomcat-dbcp.jar",
+      "sha256": "ece158d7a272d8dcf7556db5ab181e83a1d5e488f64af2b590300d9e7ab9043e",
+      "classes": 112,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 88,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\tomcat-embed-core.jar",
+      "sha256": "086eca661875e12aeb1a1c3145ea2fc16c3707e8dedb3f85a7833f2a2007b347",
+      "classes": 1461,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 89,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\tomcat-embed-el.jar",
+      "sha256": "1f57433d3384fc253d9eaa8e055e5d6da7c75ce1c8f7d144a5edc4dc49e1add7",
+      "classes": 160,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 90,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\tomcat-embed-jasper.jar",
+      "sha256": "b2efd737178589fbaf3e480f9f0dc688038945a3fdd423ea5b5768a97dc0e02a",
+      "classes": 293,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 91,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\tomcat-embed-websocket.jar",
+      "sha256": "32a300753ee84b8b1a32a8bc67a68868ecc3cd74472ea7ac621c6b662317ba6a",
+      "classes": 170,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 92,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\tools.jar",
+      "sha256": "3e70128f7ff986300e0c7a75de4ae817aa6c5b1ebb772e97b464bc58f0c740d4",
+      "classes": 4665,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    },
+    {
+      "order": 93,
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\zmq.jar",
+      "sha256": "5c709698b6473f59264f01aefd51f752e721ec6b6b998318affc0c7467764120",
+      "classes": 39,
+      "provenance": "Actual installed external library; explicit selection from current server/lib first, Publish/lib for remaining names."
+    }
+  ],
+  "aspectj_tools": {
+    "path": "E:\\rd_new-build-verify\\Publish\\lib\\org.aspectj\\aspectjtools\\1.8.9\\aspectjtools-1.8.9.jar",
+    "sha256": "18d3bfea45b4db6ac8819c2bbcf197d35c0a89b47389be786e3276687a29f2eb"
+  },
+  "protobuf_path": "E:\\rd_new-build-verify\\Publish\\lib\\protobuf-java-2.5.0.jar",
+  "omitted": [
+    {
+      "path": "E:\\LocalRed\\Temp\\AuthoredGlory20261107\\next-server-build-readonly\\full-protocol-build-1\\gameprotocol.jar",
+      "reason": "project artifact replaced only by this build successful output"
+    },
+    {
+      "path": "E:\\rd_new\\GameAcitivity\\GameActivity\\build\\libs\\gameactivity.jar",
+      "reason": "project artifact replaced only by this build successful output"
+    },
+    {
+      "path": "E:\\rd_new\\lib\\gamelib.jar",
+      "reason": "project artifact replaced only by this build successful output"
+    },
+    {
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\commons-csv-1.4-sources.jar",
+      "reason": "source/javadoc-only JAR; zero classes"
+    },
+    {
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\disruptor-3.3.6-javadoc.jar",
+      "reason": "source/javadoc-only JAR; zero classes"
+    },
+    {
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\disruptor-3.3.6-sources.jar",
+      "reason": "source/javadoc-only JAR; zero classes"
+    },
+    {
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\kryo-4.0.1-sources.jar",
+      "reason": "source/javadoc-only JAR; zero classes"
+    }
+  ],
+  "external_manifest_classpaths": [],
+  "selection": "Ordered fixed list from actual previous full-source compiler arguments; old project JARs replaced, zero-class documentation JARs omitted; never glob a classpath."
+}

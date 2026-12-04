@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <!-- 本次补充的主题开关。时间为Unix秒；未确认排期，默认关闭。 -->
+    <data id="1" enabled="0" startTime="0" endTime="0" loginThemeEnabled="1" cityThemeEnabled="0" cacheSeconds="21600" />
+</root>

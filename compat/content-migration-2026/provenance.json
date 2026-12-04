@@ -1,0 +1,57 @@
+{
+  "schema": "compat-gamelib-provenance-v1",
+  "original_library": {
+    "path": "E:\\rd_new\\lib\\gamelib.jar",
+    "sha256": "d3d68a9a49eec2480e88374f8ca291a224bc94dc7a7ffe42c5a0e4e48118e34f"
+  },
+  "recovered_sources": {
+    "com/hawk/log/Action.java": {
+      "path": "E:\\LocalRed\\Temp\\AuthoredGlory20261107\\next-server-build-readonly\\library-decompile-1\\source\\com\\hawk\\log\\Action.java",
+      "sha256": "36eeb7dc17fc02a6d57c5a560d764fe6ef9b9cb8812351071858d2d41fe08cb7"
+    },
+    "com/hawk/log/LogConst.java": {
+      "path": "E:\\LocalRed\\Temp\\AuthoredGlory20261107\\next-server-build-readonly\\library-decompile-1\\source\\com\\hawk\\log\\LogConst.java",
+      "sha256": "588db55ec789540c37249d943ed4a445e248cbfe24f4641436c91f009e52a3b7"
+    },
+    "com/hawk/util/TimeUtil.java": {
+      "path": "E:\\LocalRed\\Temp\\AuthoredGlory20261107\\next-server-build-readonly\\library-decompile-1\\source\\com\\hawk\\util\\TimeUtil.java",
+      "sha256": "d161e19bfd3f2826b1187f2f491dc974113c2bb0e6fff43be4104b02117c29c2"
+    },
+    "com/hawk/gamelib/GameConst.java": {
+      "path": "E:\\LocalRed\\Temp\\AuthoredGlory20261107\\next-server-build-readonly\\library-decompile-1\\source\\com\\hawk\\gamelib\\GameConst.java",
+      "sha256": "d5adadc49a38aa64754b2e3e0ac1c0e7fcef87f4115df88c96bb8cb8a51f53b8"
+    }
+  },
+  "decompiler": {
+    "name": "CFR",
+    "version": "0.152",
+    "tool_sha256": "f686e8f3ded377d7bc87d216a90e9e9512df4156e75b06c655a16648ae8765b2"
+  },
+  "decompiler_repair": "LogConst valueOfEnum: Optional<IntConst> to Optional<T>; remove redundant (T) cast. No existing logic intentionally changed.",
+  "evidence": {
+    "E:\\LocalRed\\Temp\\AuthoredGlory20261107\\next-server-build-readonly\\dependency-library-usage-1\\result.json": "73aef1c43a0cd8b371320d4d418ff96b1fcf5746e038032424e163ff38e55f92",
+    "E:\\LocalRed\\Temp\\AuthoredGlory20261107\\next-server-build-readonly\\library-values-2\\result.json": "f54bba5f84962eff7e4eb5523e0d2ed12f001fa4a8f3c305a257b9ee430c6e18",
+    "E:\\LocalRed\\Temp\\AuthoredGlory20261107\\next-server-build-readonly\\recovered-constants-1\\result.json": "1d7f2fdcdce6e73f2fbfe014430062b0771a110d79548a7ca626b25c8500bb89",
+    "E:\\LocalRed\\Temp\\AuthoredGlory20261107\\next-server-build-readonly\\library-recovered-compile-1\\result.json": "8bc6533b7ed361c66e4c7ff62be927204ac5818075691f69fee109fce8775fd9",
+    "E:\\LocalRed\\Temp\\AuthoredGlory20261107\\next-server-build-readonly\\library-decompile-1\\result.json": "e3eb8f383fae7266b8b32b86c88095ff45d053334ca5d27dd30d0437688ef8d8",
+    "E:\\LocalRed\\Temp\\ServerFoundation20261107\\task2-preparation\\activity-message-recovery-1\\result.json": "9cacb4c32b72cdac3969cd6ab4fa5607407c6dc5047243cb9974234c5e87c7e5"
+  },
+  "constant_recovery": "12/39000001 from LogUtil and 4543 from RankService actual old bytecode; old project classes are provenance only, forbidden on build classpath.",
+  "authored_mapping_sha256": "00eb74cc40248584419aa3c67ce45c6c51553777b06f38af2c91030074a0b7ae",
+  "scope": "Four class families recovered from actual original JAR. Missing log values and hour function authored per approved design; no gameplay, protocol, deployment or DB changes.",
+  "recovered_activity_messages": {
+    "manifest": "E:\\rd_new\\compat\\content-migration-2026\\recovered-activity-messages-v1.json",
+    "sha256": "6195159479f1e9e1302d951489cb8da003eda78ef40baaced50bb610860205fa",
+    "count": 7,
+    "classification": "recovered-existing-compiled-consumer",
+    "values": {
+      "ALLIANCE_RUSH_INIT": 4544,
+      "ANN7_PARTY_384_INIT": 3269,
+      "ARMOUR_IMMORT_INIT": 4546,
+      "DREAMY_CONSTRUCTION_INIT": 4542,
+      "FIND_STORE_HOUSE_INIT": 4545,
+      "LUXURY_DRESS_INIT": 3271,
+      "NEW_YEAR_STORE_INIT": 3270
+    }
+  }
+}

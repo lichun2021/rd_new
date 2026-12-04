@@ -1,0 +1,17 @@
+{
+  "schema": "compat-gamelib-dependencies-v1",
+  "dependencies": [
+    {
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\hawk.jar",
+      "sha256": "ec965f9fea5896d928d81c0d8da7c14414531e4021476f1bfefee8c452af1cb0"
+    },
+    {
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\slf4j-api-1.7.6.jar",
+      "sha256": "a4e1fbebc0f8ef188e444f4c62a1265e1ccacad5e0b826581a5f1e4fa5fe919c"
+    },
+    {
+      "path": "E:\\rd_new-build-verify\\Publish\\lib\\log4j-api-2.17.2.jar",
+      "sha256": "09351b5a03828f369cdcff76f4ed39e6a6fc20f24f046935d0b28ef5152f8ce4"
+    }
+  ]
+}

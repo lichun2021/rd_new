@@ -871,6 +871,7 @@ public class Player extends HawkAppObj {
 		registerModule(GsConst.ModuleType.MECHA_CORE, new PlayerMechacoreModule(this));
 		// 每日必买
 		registerModule(GsConst.ModuleType.DAILY_GIFT_BUY_MOUDLE, new PlayerDailyGiftBuyModule(this));
+        registerModule(GsConst.ModuleType.STARS_PLANE_LOCAL, new PlayerStarsPlaneModule(this));
 		registerModule(GsConst.ModuleType.FGYL, new FGYLPlayerModule(this));		
 		registerModule(GsConst.ModuleType.FGYL_WAR_MOUDLE, new PlayerFGYLWarModule(this));		
 		registerModule(GsConst.ModuleType.MTTRUCK, new PlayerMeterialModule(this));// 押镖
@@ -5278,6 +5279,12 @@ public class Player extends HawkAppObj {
 		}
 		return 0;
 	}
+    /** Independent General rank (0..5); legacy military rank encoding is preserved. */
+    public int getSoldierPlantGeneralRank(int armyId) {
+        BattleSoldierCfg cfg = HawkConfigManager.getInstance().getConfigByKey(BattleSoldierCfg.class, armyId);
+        if(cfg==null || !cfg.isPlantSoldier())return 0;
+        return getPlantSoldierSchool().getSoldierGeneralByType(cfg.getSoldierType()).getRank();
+    }
 	/**泰能兵军衔等级*/
 	public int getSoldierPlantMilitaryLevel(int armyId){
 		try {
@@ -5286,7 +5293,9 @@ public class Player extends HawkAppObj {
 			if (cfg.isPlantSoldier()) {
 				PlantSoldierMilitary military = getPlantSoldierSchool().getSoldierMilitaryByType(cfg.getSoldierType());
 				PlantSoldierMilitary military3 = getPlantSoldierSchool().getSoldierMilitary3ByType(cfg.getSoldierType());
-				return military.getMilitaryLevel() + military3.getMilitaryLevel();
+				int legacy = military.getMilitaryLevel() + military3.getMilitaryLevel();
+				int generalRank = getSoldierPlantGeneralRank(armyId);
+				return generalRank > 0 ? Math.max(legacy, 10 + generalRank) : legacy;
 			}
 		} catch (Exception e) {
 			HawkException.catchException(e, "getSoldierPlantMilitaryLevel armyId = " + armyId);
@@ -5295,16 +5304,7 @@ public class Player extends HawkAppObj {
 	}
 	/**任意泰能兵的最高等级*/
 	public int getMaxSoldierPlantMilitaryLevel(){
-		ConfigIterator<PlantSoldierMilitaryCfg> configIterator = HawkConfigManager.getInstance().getConfigIterator(PlantSoldierMilitaryCfg.class);
-		int maxLevel = 0;
-		while (configIterator.hasNext()){
-			PlantSoldierMilitaryCfg cfg = configIterator.next();
-			int soldierType = cfg.getSoldierType();
-			PlantSoldierMilitary military = getPlantSoldierSchool().getSoldierMilitaryByType(SoldierType.valueOf(soldierType));
-			PlantSoldierMilitary military3 = getPlantSoldierSchool().getSoldierMilitary3ByType(SoldierType.valueOf(soldierType));
-			maxLevel = Math.max(maxLevel, military.getMilitaryLevel() + military3.getMilitaryLevel());
-		}
-		return maxLevel;
+		return getPlantSoldierSchool().getMaxSoldierPlantMilitaryLevel();
 	}
 	/**获取玩家城点位置*/
 	public int getPlayerPos() {

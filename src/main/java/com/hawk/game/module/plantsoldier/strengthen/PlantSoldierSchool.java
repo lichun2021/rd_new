@@ -53,6 +53,7 @@ public class PlantSoldierSchool {
 	private ImmutableList<PlantSoldierMilitary> militaries;
 	private ImmutableList<PlantSoldierMilitary> militaries3;
 	private Map<Integer, Integer> switchMap;
+	private ImmutableList<com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral> generals;
 
 	public static PlantSoldierSchool create(PlantSoldierSchoolEntity entity) {
 		PlantSoldierSchool school = new PlantSoldierSchool(entity);
@@ -62,6 +63,7 @@ public class PlantSoldierSchool {
 		school.loadStrengthen();
 		school.loadMilitary();
 		school.loadMilitary3();
+		school.loadGenerals();
 		school.loadSwitch();
 		return school;
 	}
@@ -90,6 +92,7 @@ public class PlantSoldierSchool {
 		for (PlantSoldierMilitary military : militaries3) {
 			result += military.getEffVal(eff);
 		}
+		for (com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral general : generals) result += general.getEffVal(eff);
 		return result;
 	}
 
@@ -109,6 +112,7 @@ public class PlantSoldierSchool {
 		for (PlantSoldierMilitary military : militaries3) {
 			result += military.getPower();
 		}
+		for (com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral general : generals) result += general.getPower();
 		return result;
 	}
 
@@ -150,6 +154,10 @@ public class PlantSoldierSchool {
 		for(com.hawk.game.protocol.PlantSoldierSchool.PBPlantSwitchType type : com.hawk.game.protocol.PlantSoldierSchool.PBPlantSwitchType.values()){
 			builder.addSwitchItems(toSwitchPB(type));
 		}
+		generals.forEach(g -> builder.addGenerals(g.toPBobj()));
+		builder.setShowGeneral(generals.stream().anyMatch(g -> g.isUnlock() || g.canUnlock()));
+		builder.setGeneralAvailable(com.hawk.game.module.plantsoldier.strengthen.general.GeneralServiceCfg.gate().isAvailable());
+		builder.setGeneralStatus(com.hawk.game.module.plantsoldier.strengthen.general.GeneralServiceCfg.status());
 		return builder.build();
 	}
 
@@ -272,6 +280,30 @@ public class PlantSoldierSchool {
 		this.militaries3 = ImmutableList.copyOf(list);
 		this.militaries3.forEach(PlantSoldierMilitary::loadEffVal);
 	}
+
+
+    private void loadGenerals() {
+        Map<Integer,String> saved=new HashMap<>();
+        String json=dbEntity.getGeneralSerialized();
+        if(json!=null && !json.trim().isEmpty()) {
+            JSONArray arr=JSONArray.parseArray(json);
+            if(arr==null || arr.size()!=8)throw new IllegalArgumentException("General school state must contain 8 soldiers; refusing reset");
+            for(Object value:arr) {
+                com.alibaba.fastjson.JSONObject obj=com.alibaba.fastjson.JSONObject.parseObject(value.toString());
+                int soldier=com.hawk.game.module.plantsoldier.strengthen.general.GeneralState.parseSoldierType(obj.get("soldierType"));
+                if(soldier<1 || soldier>8 || saved.put(soldier,obj.toJSONString())!=null) throw new IllegalArgumentException("General soldier identity/duplicate");
+            }
+        }
+        List<com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral> list=new ArrayList<>();
+        for(int soldier=1;soldier<=8;soldier++)list.add(new com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral(this,soldier,saved.get(soldier)));
+        generals=ImmutableList.copyOf(list);
+    }
+    public String generalSerialize() {
+        JSONArray arr=new JSONArray();generals.forEach(g -> arr.add(com.alibaba.fastjson.JSONObject.parseObject(g.serializ())));return arr.toJSONString();
+    }
+    public com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral getSoldierGeneralByType(SoldierType type) {
+        return generals.stream().filter(g -> g.getSoldierType()==type).findFirst().orElse(null);
+    }
 
 	private void loadSwitch() {
 		this.switchMap = SerializeHelper.stringToMap(dbEntity.getSwitchInfo(), Integer.class, Integer.class);
@@ -397,6 +429,11 @@ public class PlantSoldierSchool {
 			PlantSoldierMilitary military = getSoldierMilitaryByType(SoldierType.valueOf(soldierType));
 			PlantSoldierMilitary military3 = getSoldierMilitary3ByType(SoldierType.valueOf(soldierType));
 			maxLevel = Math.max(maxLevel, military.getMilitaryLevel() + military3.getMilitaryLevel());
+            // Saved General progression is readable even while upgrade writes are gated.
+            com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral general = getSoldierGeneralByType(SoldierType.valueOf(soldierType));
+            if (general.isUnlock() && general.getRank() > 0) {
+                maxLevel = Math.max(maxLevel, 10 + general.getRank());
+            }
 		}
 		return maxLevel;
 	}

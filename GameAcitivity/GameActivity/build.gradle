@@ -1,0 +1,36 @@
+project.archivesBaseName = "gameactivity"
+
+ext {
+    aspectjVersion = '1.8.9'
+}
+
+apply plugin: 'aspectj'
+
+repositories {
+	ivy {
+		url "$ivypath";
+	}
+}
+	
+buildscript {
+	repositories {
+        ivy {
+			url "$ivypath";
+		}
+    }
+    dependencies {
+        classpath "nl.eveoh:gradle-aspectj:1.6"
+    }
+}
+
+compileAspect {
+	additionalAjcArgs = ['encoding':'UTF-8']
+}
+
+dependencies {
+	compile fileTree(dir: '../HawkEngine/lib', include: '*.jar');
+	compile fileTree(dir: '../GameServer/lib', include: '*.jar');
+	compile fileTree(dir: 'lib', include: '*.jar');	
+	compile project(':Protocol/Protobuf/Java');
+	compile project(':GameLib');
+}

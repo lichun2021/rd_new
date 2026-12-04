@@ -55,4 +55,9 @@
       <data id="11519" isglory="1" attrId="101" staffOfficer="1" unlockBuildingType="2010" unlockLevel="48" weight="51" attrOfficeEffect="100_0.15|102_0.15|136_0.15" threadUsed="7" />
       <data id="11520" isglory="1" attrId="101" staffOfficer="1" unlockBuildingType="2010" unlockLevel="50" weight="52" attrOfficeEffect="100_0.15|102_0.15|136_0.15" threadUsed="7" />
       <data id="11521" isglory="1" attrId="101" staffOfficer="1" unlockBuildingType="2010" unlockLevel="50" weight="53" attrOfficeEffect="100_0.15|102_0.15|136_0.15" threadUsed="7" />
+      <data id="11522" isglory="1" attrId="101" staffOfficer="1" unlockBuildingType="2010" unlockLevel="1" taiLevel="11" weight="54" attrOfficeEffect="100_0.15|102_0.15|136_0.15" threadUsed="7" />
+      <data id="11523" isglory="1" attrId="101" staffOfficer="1" unlockBuildingType="2010" unlockLevel="1" taiLevel="12" weight="55" attrOfficeEffect="100_0.15|102_0.15|136_0.15" threadUsed="7" />
+      <data id="11524" isglory="1" attrId="101" staffOfficer="1" unlockBuildingType="2010" unlockLevel="1" taiLevel="13" weight="56" attrOfficeEffect="100_0.15|102_0.15|136_0.15" threadUsed="7" />
+      <data id="11525" isglory="1" attrId="101" staffOfficer="1" unlockBuildingType="2010" unlockLevel="1" taiLevel="14" weight="57" attrOfficeEffect="100_0.15|102_0.15|136_0.15" threadUsed="7" />
+      <data id="11526" isglory="1" attrId="101" staffOfficer="1" unlockBuildingType="2010" unlockLevel="1" taiLevel="15" weight="58" attrOfficeEffect="100_0.15|102_0.15|136_0.15" threadUsed="7" />
 </root>

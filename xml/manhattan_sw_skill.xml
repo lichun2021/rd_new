@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <root>
       <data id="100101" swId="1001" level="1" unlockStage="10" unlockOmega="901" unlockOmegaStage="0" attr="11041_30000" />
       <data id="100102" swId="1001" level="2" unlockStage="15" unlockOmega="901" unlockOmegaStage="10" attr="11041_35000" />
@@ -90,4 +90,16 @@
       <data id="200704" swId="2007" level="4" unlockStage="25" unlockOmega="901" unlockOmegaStage="20" attr="12871_45000" />
       <data id="200705" swId="2007" level="5" unlockStage="30" unlockOmega="901" unlockOmegaStage="25" attr="12871_50000" />
       <data id="200706" swId="2007" level="6" unlockStage="-1" unlockOmega="901" unlockOmegaStage="30" attr="12871_60000" />
+      <data id="101101" swId="1011" level="1" unlockStage="10" unlockOmega="901" unlockOmegaStage="0" attr="13003_3000,13004_150" />
+      <data id="101102" swId="1011" level="2" unlockStage="15" unlockOmega="901" unlockOmegaStage="10" attr="13003_3500,13004_175" />
+      <data id="101103" swId="1011" level="3" unlockStage="20" unlockOmega="901" unlockOmegaStage="15" attr="13003_4000,13004_200" />
+      <data id="101104" swId="1011" level="4" unlockStage="25" unlockOmega="901" unlockOmegaStage="20" attr="13003_4500,13004_225" />
+      <data id="101105" swId="1011" level="5" unlockStage="30" unlockOmega="901" unlockOmegaStage="25" attr="13003_5000,13004_250" />
+      <data id="101106" swId="1011" level="6" unlockStage="-1" unlockOmega="901" unlockOmegaStage="30" attr="13003_6000,13004_300" />
+      <data id="201001" swId="2010" level="1" unlockStage="10" unlockOmega="901" unlockOmegaStage="0" attr="13012_300,13013_300" />
+      <data id="201002" swId="2010" level="2" unlockStage="15" unlockOmega="901" unlockOmegaStage="10" attr="13012_350,13013_350" />
+      <data id="201003" swId="2010" level="3" unlockStage="20" unlockOmega="901" unlockOmegaStage="15" attr="13012_400,13013_400" />
+      <data id="201004" swId="2010" level="4" unlockStage="25" unlockOmega="901" unlockOmegaStage="20" attr="13012_450,13013_450" />
+      <data id="201005" swId="2010" level="5" unlockStage="30" unlockOmega="901" unlockOmegaStage="25" attr="13012_500,13013_500" />
+      <data id="201006" swId="2010" level="6" unlockStage="-1" unlockOmega="901" unlockOmegaStage="30" attr="13012_600,13013_600" />
 </root>

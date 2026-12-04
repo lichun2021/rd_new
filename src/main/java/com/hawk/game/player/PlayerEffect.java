@@ -52,6 +52,7 @@ import com.hawk.game.crossactivity.CrossActivityService;
 import com.hawk.game.crossproxy.CrossService;
 import com.hawk.game.crossproxy.CrossSkillService;
 import com.hawk.game.dress.luxury.LuxuryDressService;
+import com.hawk.game.dress.luxury.LuxuryPassiveEffect;
 import com.hawk.game.entity.BuildingBaseEntity;
 import com.hawk.game.entity.CommanderEntity;
 import com.hawk.game.entity.CrossTechEntity;
@@ -1223,6 +1224,10 @@ public class PlayerEffect {
 		// 装扮
 		int effDress = getEffectDress(effId, effParams);
 		effDress += LuxuryDressService.getInstance().getEffect(playerId, effId);
+		// Owned luxury passive is separate from the equipped model and global casts.
+		if (effId == EffType.PLAYER_VIT_PER_VALUE) {
+			effDress += LuxuryPassiveEffect.getEffect(playerData.getDressEntity().getDressInfo(), effId, HawkTime.getMillisecond());
+		}
 		
 		// 建筑
 		int effBuilding = getEffectBuilding(effId);

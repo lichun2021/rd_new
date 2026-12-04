@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "provenance": "AI-authored local General v1; formulas and protocol are not official recovered rules.",
+  "sourceConfirmed": {"colonelRank": 5, "barracksHonor": 12, "groups": 5, "maxLevel": 100, "ordinaryEnd": 96, "materials": [21065001, 21065002]},
+  "ordinaryMultiplier": {"numerator": 3, "denominator": 2},
+  "baseMultiplierPerLevel": {"numerator": 5, "denominator": 16},
+  "goldPerBandPerGroup": 40,
+  "goldBandLevels": 24,
+  "crystalPerBaseLevelPerGroup": 10,
+  "power": {"fullNumerator": 3, "fullDenominator": 2, "ordinaryPercent": 60, "basePercent": 40},
+  "sourceFiles": ["xml/plant_soldier_military_chip.xml", "xml/plant_soldier_colonel.xml", "xml/build.xml"]
+}

@@ -91,6 +91,10 @@ public class PlayerSoldierExchangeModule extends PlayerModule {
 		if (fromType == toType) {
 			return;
 		}
+        if(!SoldierExchangeUtil.canExchangeGeneral(player,fromType,toType)) {
+            sendError(protocol.getType(),Status.SysError.PLANT_GENERAL_NOT_ENABLED_VALUE);
+            return;
+        }
 
 		WORPlayer target = (WORPlayer) WorldRobotService.getInstance().createRobotPlayer(player.getId(), 0);
 		WORPlayerDataCache cache = (WORPlayerDataCache) target.getData().getDataCache();
@@ -186,6 +190,12 @@ public class PlayerSoldierExchangeModule extends PlayerModule {
 	}
 
 	private boolean exchangeCheck(HawkProtocol protocol, List<Integer> errList,long coolTime) {
+        PBSEReq generalCheckReq=protocol.parseProtocol(PBSEReq.getDefaultInstance());
+        if(!SoldierExchangeUtil.canExchangeGeneral(player,generalCheckReq.getFromType(),generalCheckReq.getToType())) {
+            errList.add(Status.SysError.PLANT_GENERAL_NOT_ENABLED_VALUE);
+            return false;
+        }
+
 		if (coolTime > GsApp.getInstance().getCurrentTime()) {
 			errList.add(Status.Error.SE_exchangeCD_NOT_VALUE);
 		}
@@ -417,6 +427,10 @@ public class PlayerSoldierExchangeModule extends PlayerModule {
 		if (fromType == toType) {
 			return;
 		}
+        if(!SoldierExchangeUtil.canExchangeGeneral(player,fromType,toType)) {
+            sendError(protocol.getType(),Status.SysError.PLANT_GENERAL_NOT_ENABLED_VALUE);
+            return;
+        }
 
 		WORPlayer target = (WORPlayer) WorldRobotService.getInstance().createRobotPlayer(player.getId(), 0);
 		WORPlayerDataCache cache = (WORPlayerDataCache) target.getData().getDataCache();
@@ -683,6 +697,10 @@ public class PlayerSoldierExchangeModule extends PlayerModule {
 		if (fromType == toType) {
 			return;
 		}
+        if(!SoldierExchangeUtil.canExchangeGeneral(player,fromType,toType)) {
+            sendError(protocol.getType(),Status.SysError.PLANT_GENERAL_NOT_ENABLED_VALUE);
+            return;
+        }
 
 		WORPlayer target = (WORPlayer) WorldRobotService.getInstance().createRobotPlayer(player.getId(), 0);
 		WORPlayerDataCache cache = (WORPlayerDataCache) target.getData().getDataCache();

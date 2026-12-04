@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "heroId": 2002,
+  "name": "荣耀谭雅",
+  "authority": "用户明确授权补足缺失规则；本文件是本地作者裁决及继承值，不是找回的官方服务端算法",
+  "protectedHeroIds": [
+    1017,
+    1121,
+    1122,
+    1123,
+    1124,
+    1125
+  ],
+  "inheritedCurves": {
+    "200201": {
+      "attrId": 101,
+      "des": "@HeroSkillDes200201",
+      "desWithValue": "HeroSkillDesWithValue200201",
+      "effectList": "1980_0_0.9|12901_0_1.08|12902_0_1.8|12903_0_0.024|12904_0_0.01|12905_0_0.036|12906_0_2.16|12907_0_0.1",
+      "heroProficiencyGrow": "HeroProficiencyGrow200201",
+      "heroSkillGrow": "HeroSkillGrow200201",
+      "icon": "Hero_Talent_Skill_187.png",
+      "isGlory": 1,
+      "isTalentSkill": 1,
+      "marchType": "1_2_3_4",
+      "marchUsed": 1,
+      "name": "@HeroSkillName200201",
+      "powerCoeff": "50_50",
+      "proficiencyCdRaid": 720,
+      "proficiencyCdWorld": 720,
+      "proficiencyEffect": "12911_0.24_300",
+      "skillId": 200201,
+      "skillLvDes": "@SkillLvDesGlory_1",
+      "skillQuality": 1,
+      "skillType": 1
+    },
+    "200202": {
+      "attrId": 101,
+      "des": "@HeroSkillDes200202",
+      "desWithValue": "HeroSkillDesWithValue200202",
+      "effectList": "1980_0_0.925|12901_0_1.1|12902_0_1.85|12903_0_0.025|12904_0_0.0103|12905_0_0.037|12906_0_2.2|12907_0_0.103",
+      "heroProficiencyGrow": "HeroProficiencyGrow200202",
+      "heroSkillGrow": "HeroSkillGrow200202",
+      "icon": "Hero_Talent_Skill_187.png",
+      "isGlory": 1,
+      "isTalentSkill": 1,
+      "marchType": "1_2_3_4",
+      "marchUsed": 1,
+      "name": "@HeroSkillName200202",
+      "powerCoeff": "50_50",
+      "proficiencyCdRaid": 720,
+      "proficiencyCdWorld": 720,
+      "proficiencyEffect": "12911_0.2464_360",
+      "skillId": 200202,
+      "skillLvDes": "@SkillLvDesGlory_2",
+      "skillQuality": 1,
+      "skillType": 1
+    },
+    "200203": {
+      "attrId": 101,
+      "des": "@HeroSkillDes200203",
+      "desWithValue": "HeroSkillDesWithValue200203",
+      "effectList": "1980_0_0.95|12901_0_1.12|12902_0_1.9|12903_0_0.026|12904_0_0.0106|12905_0_0.038|12906_0_2.24|12907_0_0.106",
+      "heroProficiencyGrow": "HeroProficiencyGrow200203",
+      "heroSkillGrow": "HeroSkillGrow200203",
+      "icon": "Hero_Talent_Skill_187.png",
+      "isGlory": 1,
+      "isTalentSkill": 1,
+      "marchType": "1_2_3_4",
+      "marchUsed": 1,
+      "name": "@HeroSkillName200203",
+      "powerCoeff": "50_50",
+      "proficiencyCdRaid": 720,
+      "proficiencyCdWorld": 720,
+      "proficiencyEffect": "12911_0.2528_480",
+      "skillId": 200203,
+      "skillLvDes": "@SkillLvDesGlory_3",
+      "skillQuality": 1,
+      "skillType": 1
+    },
+    "200204": {
+      "attrId": 101,
+      "des": "@HeroSkillDes200204",
+      "desWithValue": "HeroSkillDesWithValue200204",
+      "effectList": "1980_0_0.975|12901_0_1.16|12902_0_1.95|12903_0_0.027|12904_0_0.0109|12905_0_0.039|12906_0_2.32|12907_0_0.11",
+      "heroProficiencyGrow": "HeroProficiencyGrow200204",
+      "heroSkillGrow": "HeroSkillGrow200204",
+      "icon": "Hero_Talent_Skill_187.png",
+      "isGlory": 1,
+      "isTalentSkill": 1,
+      "marchType": "1_2_3_4",
+      "marchUsed": 1,
+      "name": "@HeroSkillName200204",
+      "powerCoeff": "50_50",
+      "proficiencyCdRaid": 720,
+      "proficiencyCdWorld": 720,
+      "proficiencyEffect": "12911_0.2592_600",
+      "skillId": 200204,
+      "skillLvDes": "@SkillLvDesGlory_4",
+      "skillQuality": 1,
+      "skillType": 1
+    },
+    "200205": {
+      "attrId": 101,
+      "des": "@HeroSkillDes200205",
+      "desWithValue": "HeroSkillDesWithValue200205",
+      "effectList": "1980_0_1|12901_0_1.2|12902_0_2|12903_0_0.028|12904_0_0.01111|12905_0_0.04|12906_0_2.4|12907_0_0.1111",
+      "heroProficiencyGrow": "HeroProficiencyGrow200205",
+      "heroSkillGrow": "HeroSkillGrow200205",
+      "icon": "Hero_Talent_Skill_187.png",
+      "isGlory": 1,
+      "isTalentSkill": 1,
+      "marchType": "1_2_3_4",
+      "marchUsed": 1,
+      "name": "@HeroSkillName200205",
+      "powerCoeff": "50_50",
+      "proficiencyCdRaid": 720,
+      "proficiencyCdWorld": 720,
+      "proficiencyEffect": "12911_0.266664_720",
+      "skillId": 200205,
+      "skillLvDes": "@SkillLvDesGlory_5",
+      "skillQuality": 1,
+      "skillType": 1
+    }
+  },
+  "realUnits": {
+    "types": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "exclude": [
+      "emptyPlayer",
+      "guarder",
+      "SolomonPet",
+      "shadowOnly"
+    ],
+    "initial": "max(0,oriCnt-shadowCnt)",
+    "remaining": "max(0,freeCnt-max(0,shadowCnt-shadowDead))",
+    "sourceAlive": "remainingReal>0 && canBeAttack; ordinaryAttackInability irrelevant"
+  },
+  "carrier": {
+    "scope": "one initial queue per unique owner; no reselection after death",
+    "order": [
+      "initialRealCount desc",
+      "level desc",
+      "type asc",
+      "UUID asc"
+    ],
+    "sharedBy": [
+      "12901",
+      "12911"
+    ]
+  },
+  "hunt": {
+    "firstRound": 5,
+    "period": 5,
+    "sourceEffects": [
+      12901,
+      12921
+    ],
+    "phase": "after both sides roundStart1/2/3, after existing SW, before normal selection",
+    "oneHitPerCarrierRound": true,
+    "execution": "existing additionalAttack; unchanged casualty/report/kill bookkeeping",
+    "counterpicks": {
+      "2": 3,
+      "3": 6,
+      "5": 2,
+      "6": 5
+    },
+    "fallbackGroups": {
+      "2": "melee",
+      "3": "ranged",
+      "5": "melee",
+      "6": "ranged"
+    },
+    "fallback": "normal getTargetSoldier; retain canBeAttack and distance",
+    "massDoubleTypes": [
+      2,
+      3,
+      5,
+      6
+    ],
+    "ordinaryTargetSelection": "unchanged",
+    "ordinaryHurtPct12901": false
+  },
+  "support": {
+    "rounds": "hunt rounds only",
+    "maxOwnersPerType": 2,
+    "livingCarrierRequired": true,
+    "beneficiaries": "all matching real allied units including no2002",
+    "melee": [
+      1,
+      2,
+      3,
+      8
+    ],
+    "ranged": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "fixedSourceRates": {
+      "1": {
+        "allReduction": 500
+      },
+      "8": {
+        "meleeReduction": 1000
+      },
+      "4": {
+        "allDamage": 5000
+      },
+      "7": {
+        "rangedReduction": 1000
+      }
+    },
+    "withinSupportReduction": "add matching types then clamp10000"
+  },
+  "singleType": {
+    "effects": [
+      12902,
+      12922
+    ],
+    "gate": "deployed attacking owner, exactly one initial real type",
+    "scope": "own real queues; no repeated-queue multiplication"
+  },
+  "rally": {
+    "effects": [
+      12903,
+      12904
+    ],
+    "gate": "deployed attacking MASS, exactly one initial real owner type",
+    "maxOwnersPerType": 2,
+    "maxLayers": 16,
+    "selection": "strongest2 values independently per effect per type; unique owners",
+    "sameOwnerValue": "max initial real-queue captured effect (normal same-owner queues have same hero coefficient)",
+    "beneficiaries": "all real allied units incl no2002",
+    "ownerDeath": "remove after all real queues dead/untargetable",
+    "initialTypeSet": "frozen"
+  },
+  "merit": {
+    "effect": 12905,
+    "powerCap": 200000000,
+    "divisor": 1000000,
+    "power": "exact sum of actual finite positive IEEE754 binary float soldierCfg.power times integer initial real counts; cap exact total at200000000",
+    "formula": "floor(min(power,200000000)*max(coefficient,0)/1000000)",
+    "provenance": "inherited local200m cap; source HTML200k is inconsistent, deliberately not restored",
+    "numericPath": "each float widens exactly to double then new BigDecimal(double) preserves binary value; multiply integer counts and sum in exact BigDecimal; exact cap; integral capped power uses existing exact long path; fractional power multiplies coefficient exactly then divideToIntegralValue(1000000), final int saturation",
+    "invalidPower": "nonfinite/nonpositive float contributions contribute0; null/nonpositive BigDecimal aggregate or nonfinite/nonpositive direct double aggregate returns0"
+  },
+  "will": {
+    "effects": [
+      12906,
+      12907,
+      12923
+    ],
+    "gate": "owns2002, carried not required, own units only",
+    "read": "existing Player.getHeroEffectValue(2002,eff) / PlayerHero.getBattleEffect",
+    "snapshot": "BattleSoldier.init; immutable for battle; checker fallback same snapshot only",
+    "round0": 1,
+    "round1": 1,
+    "round10": 0.1,
+    "round11": 0,
+    "decay": "round1..10: (11-round)/10",
+    "statTypes": [
+      "physical attack",
+      "physical defense",
+      "HP"
+    ],
+    "soul12923": "add before reduction clamp",
+    "noHeal": true,
+    "noCarriedDuplicate": true,
+    "fullThroughRound": 1,
+    "lastRound": 10,
+    "zeroFromRound": 11
+  },
+  "active": {
+    "effects": [
+      12911,
+      12924
+    ],
+    "coefficient": "ceil(currentProficiencyCoefficient * max(0,attr101)); no skillLevel multiplier",
+    "duration": "(currentDurationSeconds+max(0,ownSoul12924))*1000 long, clamp int",
+    "gate": "real owned ISSS effect window / deployed2002 / shared initial carrier only; valid on attack or defense, no ATK gate",
+    "storage": "existing ISSSHeroSkill cdMap/cast/march persistence, unchanged"
+  },
+  "limits": {
+    "integer": 2147483647,
+    "reduction": 10000,
+    "sums": "widen before sum; saturate to nonnegative representable int",
+    "statAggregation": "12902+12905+decayed owned12906 widen and saturate before actual stat hook"
+  },
+  "inheritedEngine": {
+    "independentBuckets": [
+      "hunt support",
+      "rally",
+      "will",
+      "active"
+    ],
+    "damage": "each independent inherited bucket multiplies; matching support types add internally",
+    "finalMinimumDamage": 1,
+    "additionalAttack": "existing minimum1 kill when hurt>0; no invulnerability added"
+  },
+  "sourceFacts": "task1/source-facts.json",
+  "sourceDetermined": [
+    "period5",
+    "2layersPerType",
+    "16rallyLayers",
+    "support5%/10%/50%",
+    "effect IDs and source config rows"
+  ],
+  "authoredDecisions": [
+    "initial queue adaptation",
+    "deterministic ties",
+    "unique owner and per-effect strongest2",
+    "liveness/death handling",
+    "phase placement",
+    "owned snapshot dynamic decay and representability clamps"
+  ],
+  "optionalPolicy": "No new policyXML. Existing hero2002 behavior corrected in place; earlier optional-policy boundaries untouched."
+}

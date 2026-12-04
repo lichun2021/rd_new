@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Authored General adapter uses the existing Colonel/Hawk inventory and School persistence.
+     Apply 20261204_general_school_storage.sql before installing the matching server JARs.
+     This switch does not enable the experimental standalone JDBC store. -->
+<root>
+  <data id="1" writeEnabled="1" />
+</root>

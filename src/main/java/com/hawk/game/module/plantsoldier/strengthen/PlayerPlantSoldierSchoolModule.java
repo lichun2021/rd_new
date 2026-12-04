@@ -398,6 +398,9 @@ public class PlayerPlantSoldierSchoolModule extends PlayerModule {
 	@ProtocolHandler(code = HP.code2.PLANT_SOLDIER_MILITARY_UNLOCK_VALUE)
 	private void onSoldierMilitaryUnlock(HawkProtocol protocol) {
 		PBPlantMilitaryReq req = protocol.parseProtocol(PBPlantMilitaryReq.getDefaultInstance());
+        if(req.getType()==PlantSoldierSchool.PBPlantMilitaryType.PLANT_SOLDIER_MILITARY_4) {
+            com.hawk.game.module.plantsoldier.strengthen.general.GeneralRequestHandler.handle(player,protocol,req,true);return;
+        }
 		SoldierType soldierType = req.getSoldierType();
 		if (soldierType == null) {
 			return;
@@ -430,6 +433,9 @@ public class PlayerPlantSoldierSchoolModule extends PlayerModule {
 	@ProtocolHandler(code = HP.code2.PLANT_SOLDIER_MILITARY_UPGRADE_VALUE)
 	private void onSoldierMilitaryUpgreade(HawkProtocol protocol) {
 		PBPlantMilitaryReq req = protocol.parseProtocol(PBPlantMilitaryReq.getDefaultInstance());
+        if(req.getType()==PlantSoldierSchool.PBPlantMilitaryType.PLANT_SOLDIER_MILITARY_4) {
+            com.hawk.game.module.plantsoldier.strengthen.general.GeneralRequestHandler.handle(player,protocol,req,false);return;
+        }
 		SoldierType soldierType = req.getSoldierType();
 		if (soldierType == null) {
 			return;

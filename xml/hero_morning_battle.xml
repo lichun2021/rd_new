@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <!-- Generated from Dev_Tools/ContentMigration2026/morning-rules-v1.json; AI-authored local balance v1. -->
+  <data id="1" planFirstRound="3" planPeriod="3" probabilityCap="10000" impactBonusCap="50000" planReductionCap="8000" tankDuelBonusCap="20000" activeReductionCap="9000" activeBonusCap="20000" soulReductionCap="9000" soulBonusCap="20000" prismReductionCap="9000" />
+</root>
