@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<root>
+      <data id="1" drawGoldCost="10000_1000_60" drawTicketCost="30000_24201000_6" />
+      <data id="2" drawGoldCost="10000_1000_80" drawTicketCost="30000_24201000_8" />
+      <data id="3" drawGoldCost="10000_1000_100" drawTicketCost="30000_24201000_10" />
+      <data id="4" drawGoldCost="10000_1000_120" drawTicketCost="30000_24201000_12" />
+      <data id="5" drawGoldCost="10000_1000_180" drawTicketCost="30000_24201000_18" />
+      <data id="6" drawGoldCost="10000_1000_300" drawTicketCost="30000_24201000_30" />
+      <data id="7" drawGoldCost="10000_1000_580" drawTicketCost="30000_24201000_58" />
+      <data id="8" drawGoldCost="10000_1000_880" drawTicketCost="30000_24201000_88" />
+      <data id="9" drawGoldCost="10000_1000_1280" drawTicketCost="30000_24201000_128" />
+</root>

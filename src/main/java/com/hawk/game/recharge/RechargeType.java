@@ -274,4 +274,12 @@ public class RechargeType {
 	 * 天奢装扮投放活动礼包
 	 */
 	public static final int LUXURY_DRESS_ACTIVITY = 71;
+	/**
+	 * 409币享周年军火战令付费解锁直购礼包
+	 */
+	public static final int COIN_FESTIVAL_PASS = 72;
+	/**
+	 * 409币享周年限时商城直购礼包
+	 */
+	public static final int COIN_FESTIVAL_SHOP = 73;
 }

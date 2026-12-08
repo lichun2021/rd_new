@@ -327,4 +327,7 @@
       <data activityId="388" activityName="不朽神迹" activityType="388" timeType="1" isOpen="1" entranceType="2" hasBillBoard="0" />
       <data activityId="390" activityName="春节满减" activityType="390" timeType="1" isOpen="1" entranceType="17" entranceType372="1001" hasBillBoard="0" />
       <data activityId="391" activityName="天奢秘宝" activityType="391" timeType="1" isOpen="1" entranceType="2" hasBillBoard="0" />
+      <data activityId="408" activityName="星轨溯源" activityType="408" timeType="1" isOpen="1" entranceType="2" hasBillBoard="0" />
+      <data activityId="409" activityName="币享周年" activityType="409" timeType="1" isOpen="1" entranceType="2" hasBillBoard="0" />
+      <data activityId="410" activityName="赛季移民" activityType="410" timeType="1" isOpen="1" entranceType="1" hasBillBoard="0" />
 </root>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<root>
+	<!-- 来源：client activity_409.txt act409_achieve -->
+	<data achieveId="40910001" type="1" conditionType="409001" conditionValue="30" rewards="10000_1000_300" />
+	<data achieveId="40910002" type="1" conditionType="409001" conditionValue="128" rewards="10000_1000_500,30000_6105901_1" />
+	<data achieveId="40910003" type="1" conditionType="409001" conditionValue="328" rewards="10000_1000_888,30000_6105901_1" />
+	<data achieveId="40910004" type="1" conditionType="409001" conditionValue="888" rewards="10000_1000_1188,30000_6105901_1" />
+	<data achieveId="40910005" type="1" conditionType="409001" conditionValue="1288" rewards="10000_1000_1388,30000_6105901_2" />
+	<data achieveId="40910006" type="1" conditionType="409001" conditionValue="1888" rewards="10000_1000_1888,30000_6105901_2" />
+	<data achieveId="40910007" type="1" conditionType="409001" conditionValue="2580" rewards="10000_1000_2088,30000_6105901_2" />
+	<data achieveId="40910008" type="1" conditionType="409001" conditionValue="3400" rewards="10000_1000_2488,30000_6105901_2" />
+	<data achieveId="40910009" type="1" conditionType="409001" conditionValue="4500" rewards="10000_1000_2888,30000_6105901_3" />
+	<data achieveId="40910010" type="1" conditionType="409001" conditionValue="6000" rewards="10000_1000_3288,30000_6105901_3" />
+	<data achieveId="40910011" type="1" conditionType="409001" conditionValue="7800" rewards="10000_1000_3688,30000_6105901_3" />
+	<data achieveId="40910012" type="1" conditionType="409001" conditionValue="10000" rewards="10000_1000_4188,30000_6105901_4" />
+	<data achieveId="40910013" type="1" conditionType="409001" conditionValue="12800" rewards="10000_1000_4688,30000_6105901_4" />
+	<data achieveId="40910014" type="1" conditionType="409001" conditionValue="16000" rewards="10000_1000_5188,30000_6105901_5" />
+	<data achieveId="40910015" type="1" conditionType="409001" conditionValue="20000" rewards="10000_1000_5688,30000_6105901_5" />
+	<data achieveId="40910016" type="1" conditionType="409001" conditionValue="25000" rewards="10000_1000_6288,30000_6105901_6" />
+	<data achieveId="40910017" type="1" conditionType="409001" conditionValue="30000" rewards="10000_1000_6888,30000_6105901_8" />
+	<data achieveId="40920001" type="2" conditionType="409002" conditionValue="30" rewards="10000_1001_1000" />
+	<data achieveId="40920002" type="2" conditionType="409002" conditionValue="128" rewards="30000_6105901_1,10000_1001_3000" />
+	<data achieveId="40920003" type="2" conditionType="409002" conditionValue="328" rewards="30000_6105901_1,10000_1001_5000" />
+	<data achieveId="40920004" type="2" conditionType="409002" conditionValue="888" rewards="30000_6105901_1,10000_1001_7000" />
+	<data achieveId="40920005" type="2" conditionType="409002" conditionValue="1288" rewards="30000_6105901_1,10000_1001_10000" />
+	<data achieveId="40920006" type="2" conditionType="409002" conditionValue="1888" rewards="30000_6105901_1,10000_1001_12000" />
+	<data achieveId="40920007" type="2" conditionType="409002" conditionValue="2580" rewards="30000_6105901_1,10000_1001_14000" />
+	<data achieveId="40920008" type="2" conditionType="409002" conditionValue="3400" rewards="30000_6105901_1,10000_1001_15000" />
+	<data achieveId="40920009" type="2" conditionType="409002" conditionValue="4500" rewards="30000_6105901_1,10000_1001_17000" />
+	<data achieveId="40920010" type="2" conditionType="409002" conditionValue="6000" rewards="30000_6105901_1,10000_1001_20000" />
+	<data achieveId="40920011" type="2" conditionType="409002" conditionValue="7800" rewards="30000_6105901_1,10000_1001_23000" />
+	<data achieveId="40920012" type="2" conditionType="409002" conditionValue="10000" rewards="30000_6105901_1,10000_1001_26000" />
+	<data achieveId="40920013" type="2" conditionType="409002" conditionValue="12800" rewards="30000_6105901_1,10000_1001_30000" />
+	<data achieveId="40920014" type="2" conditionType="409002" conditionValue="16000" rewards="30000_6105901_1,10000_1001_34000" />
+	<data achieveId="40920015" type="2" conditionType="409002" conditionValue="20000" rewards="30000_6105901_2,10000_1001_38000" />
+	<data achieveId="40920016" type="2" conditionType="409002" conditionValue="25000" rewards="30000_6105901_2,10000_1001_42000" />
+	<data achieveId="40920017" type="2" conditionType="409002" conditionValue="30000" rewards="30000_6105901_4,10000_1001_45888" />
+</root>

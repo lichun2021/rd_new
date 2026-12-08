@@ -1,0 +1,32 @@
+# 服务器开服延时开启活动时间（单位：秒）
+serverDelay = 0
+
+# 充值1红警币获得的充值积分（来自 activity_409.txt 规则1）
+rechargeScoreRate = 2
+
+# 消耗1红警币获得的消耗积分（来自 activity_409.txt 规则2）
+consumeScoreRate = 1
+
+# 充值1红警币获得的战令基础经验倍率（来自 activity_409.txt prop.baseTransRate）
+baseTransRate = 1
+
+# 战令高级经验转化倍率（来自 activity_409.txt prop.highTransRate）
+highTransRate = 1
+
+# 榜单展示与发奖上限人数（来自 act409_rank rankLower=100）
+rankSize = 100
+
+# 榜单缓存刷新间隔（单位：秒）
+rankCacheSeconds = 5
+
+# 充值排行榜前3名上榜积分门槛（来自 activity_409.txt prop.rankAwardLimitPoints1）
+rankAwardLimitPoints1 = 60000_40000_20000
+
+# 消耗排行榜前3名上榜积分门槛（来自 activity_409.txt prop.rankAwardLimitPoints2）
+rankAwardLimitPoints2 = 30000_20000_10000
+
+# 总排行榜前3名上榜积分门槛（来自 activity_409.txt prop.rankAwardLimitPoints3）
+rankAwardLimitPoints3 = 100000_60000_30000
+
+# 榜单上榜兜底最低积分阈值（来自 activity_409.txt prop.rank_top_threshold）
+rankTopThreshold = 0

@@ -40,6 +40,7 @@ import com.hawk.game.crossproxy.CrossProxy;
 import com.hawk.game.global.GlobalData;
 import com.hawk.game.global.RedisKey;
 import com.hawk.game.global.RedisProxy;
+import com.hawk.game.item.AwardItems;
 import com.hawk.game.item.ConsumeItems;
 import com.hawk.game.module.ann7party384.Ann7Party384Service;
 import com.hawk.game.player.Player;
@@ -47,6 +48,7 @@ import com.hawk.game.player.PlayerModule;
 import com.hawk.game.player.cache.PlayerDataSerializer;
 import com.hawk.game.protocol.Activity.ActivityType;
 import com.hawk.game.protocol.Const.BuildingType;
+import com.hawk.game.protocol.Const.ItemType;
 import com.hawk.game.protocol.Const.QueueType;
 import com.hawk.game.protocol.HP;
 import com.hawk.game.protocol.Immgration.ImmgrationActivityInfo;
@@ -64,6 +66,7 @@ import com.hawk.game.protocol.Status;
 import com.hawk.game.service.ImmgrationService;
 import com.hawk.game.service.RelationService;
 import com.hawk.game.world.WorldMarchService;
+import com.hawk.gamelib.GameConst;
 import com.hawk.log.Action;
 
 /**
@@ -88,6 +91,7 @@ public class PlayerImmgrationModule extends PlayerModule {
 
 	@Override
 	public boolean onTick() {
+		ImmgrationService.getInstance().checkTimeoutTransactions();
 		return true;
 	}
 	
@@ -289,6 +293,7 @@ public class PlayerImmgrationModule extends PlayerModule {
 		
 		ImmgrationServerReq req = protocol.parseProtocol(ImmgrationServerReq.getDefaultInstance());
 		String tarServerId = req.getTarServerId();
+		int immgrationType = req.hasType() && req.getType() > 0 ? req.getType() : ImmgrationService.IMMGRATION_TYPE_NORMAL;
 		
 		// 回流检查
 		if (!checkOpenBackFlow()) {
@@ -321,6 +326,7 @@ public class PlayerImmgrationModule extends PlayerModule {
 			immgrationLog.put("playerId", player.getId());
 			immgrationLog.put("fromServer", GsConfig.getInstance().getServerId());
 			immgrationLog.put("tarServer", tarServerId);
+			immgrationLog.put("type", immgrationType);
 			immgrationLog.put("time", HawkTime.formatNowTime());
 			immgrationLog.put("puid", player.getPuid());
 			RedisProxy.getInstance().updateImmgrationRecord(termId, player.getId(), immgrationLog.toJSONString());
@@ -328,10 +334,13 @@ public class PlayerImmgrationModule extends PlayerModule {
 			HawkException.catchException(e);
 		}
 		
-		//把数据刷到redis里面
+		// 把数据刷到redis里面，失败自动原路退还道具并解除封禁
 		try {
 			boolean flushToRedis = PlayerDataSerializer.flushToRedis(player.getData().getDataCache(), null, false);
 			if (!flushToRedis) {
+				logger.error("player immgration, flushToRedis failed, refund item, playerId:{}", player.getId());
+				refundNormalImmgrationItem(constCfg.getItem(), immgrationCost);
+				ImmgrationService.getInstance().clearImmgrationBanLogin(player.getOpenId());
 				return;
 			}
 			
@@ -345,15 +354,39 @@ public class PlayerImmgrationModule extends PlayerModule {
 			}
 		} catch (Exception e) {
 			HawkException.catchException(e);
+			refundNormalImmgrationItem(constCfg.getItem(), immgrationCost);
+			ImmgrationService.getInstance().clearImmgrationBanLogin(player.getOpenId());
 			return;
 		}
 		
 		logger.info("player immgration, onImmgration, flush to redis end, playerId:{}", player.getId());
 		
-		// 通知目标服
-		CrossProxy.getInstance().sendNotify(protocol, tarServerId, player.getId(), null);
+		// 通知目标服（透传 type 并校验投递结果，投递失败立刻退还道具）
+		ImmgrationServerReq.Builder forwardBuilder = req.toBuilder().setType(immgrationType);
+		HawkProtocol forwardProto = HawkProtocol.valueOf(HP.code2.IMMGRATION_SERVER_REQ_VALUE, forwardBuilder);
+		boolean sent = CrossProxy.getInstance().sendNotify(forwardProto, tarServerId, player.getId(), null);
+		if (!sent) {
+			logger.error("player immgration, sendNotify failed, refund item, playerId:{}, tarServerId:{}", player.getId(), tarServerId);
+			refundNormalImmgrationItem(constCfg.getItem(), immgrationCost);
+			ImmgrationService.getInstance().clearImmgrationBanLogin(player.getOpenId());
+			sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Immgration.BACK_IMMGRATION_IN_ACTION_LIMIT_VALUE);
+			return;
+		}
 		
-		logger.info("player immgration, onImmgration, send notify, playerId:{}, tarServerId:{}", player.getId(), tarServerId);
+		logger.info("player immgration, onImmgration, send notify, playerId:{}, tarServerId:{}, type:{}", player.getId(), tarServerId, immgrationType);
+	}
+
+	private void refundNormalImmgrationItem(int itemId, int itemCount) {
+		if (itemId <= 0 || itemCount <= 0) {
+			return;
+		}
+		try {
+			AwardItems awardItems = AwardItems.valueOf();
+			awardItems.addItem(ItemType.TOOL_VALUE * GameConst.ITEM_TYPE_BASE, itemId, itemCount);
+			awardItems.rewardTakeAffectAndPush(player, Action.IMMGRATION);
+		} catch (Exception e) {
+			HawkException.catchException(e);
+		}
 	}
 	
 	public boolean flushActivityToRedis(String playerId, int activityId) {
@@ -396,77 +429,119 @@ public class PlayerImmgrationModule extends PlayerModule {
 	}
 	
 	/**
-	 * 迁服之前检查
+	 * 迁服之前检查（默认错误协议号 IMMGRATION_SERVER_REQ_VALUE）
 	 */
 	public boolean checkBeforeImmgration(String tarServerId) {
+		return checkBeforeImmgration(tarServerId, HP.code2.IMMGRATION_SERVER_REQ_VALUE);
+	}
+
+	/**
+	 * 迁服之前完整前置检查（含 6 项新增队列与副本校验）
+	 */
+	public boolean checkBeforeImmgration(String tarServerId, int errorProtoCode) {
+		// 正在执行移民事务中，禁止重复发起
+		if (ImmgrationService.getInstance().isPlayerInTransaction(player.getId())) {
+			sendError(errorProtoCode, Status.Immgration.BACK_IMMGRATION_IN_ACTION_LIMIT_VALUE);
+			return false;
+		}
 		// 有联盟不能移民
 		if (player.hasGuild()) {
-			sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Immgration.IMMGRATION_HAS_GUILD_VALUE);
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_GUILD_VALUE);
 			return false;
 		}
 		// 有军事学院不能移民
 		if (player.hasCollege()) {
-			sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Immgration.IMMGRATION_HAS_COLLEGE_VALUE);
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_COLLEGE_VALUE);
 			return false;
 		}
 		// 有行军不能移民
 		if (WorldMarchService.getInstance().getPlayerMarchCount(player.getId()) > 0) {
-			sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Immgration.IMMGRATION_HAS_MARCH_VALUE);
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_MARCH_VALUE);
 			return false;
 		}
 		
 		// 有建造中的建筑队列，不能移民
 		if (player.getData().getQueueEntitiesByType(QueueType.BUILDING_QUEUE_VALUE).size() > 0) {
-			sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Immgration.IMMGRATION_HAS_BUILD_QUEUE_VALUE);
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_BUILD_QUEUE_VALUE);
 			return false;
 		}
 		// 有研究中的科技，不能移民
 		if (player.getData().getQueueEntitiesByType(QueueType.SCIENCE_QUEUE_VALUE).size() > 0) {
-			sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Immgration.IMMGRATION_HAS_SCIENCE_QUEUE_VALUE);
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_SCIENCE_QUEUE_VALUE);
+			return false;
+		}
+		// 有研究中的远征/跨服科技队列，不能移民（补齐校验 1/6）
+		if (player.getData().getQueueEntitiesByType(QueueType.CROSS_TECH_QUEUE_VALUE).size() > 0) {
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_SCIENCE_QUEUE_VALUE);
+			return false;
+		}
+		// 有研究中的泰能科技队列，不能移民（补齐校验 2/6）
+		if (player.getData().getQueueEntitiesByType(QueueType.PLANT_SCIENCE_QUEUE_VALUE).size() > 0) {
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_SCIENCE_QUEUE_VALUE);
 			return false;
 		}
 		// 正在造兵，不能移民
 		if (player.getData().getQueueEntitiesByType(QueueType.SOILDER_QUEUE_VALUE).size() > 0) {
-			sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Immgration.IMMGRATION_HAS_SOLIDER_QUEUE_VALUE);
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_SOLIDER_QUEUE_VALUE);
+			return false;
+		}
+		// 正在制造陷阱，不能移民（补齐校验 3/6）
+		if (player.getData().getQueueEntitiesByType(QueueType.TRAP_QUEUE_VALUE).size() > 0) {
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_SOLIDER_QUEUE_VALUE);
+			return false;
+		}
+		// 正在士兵进阶，不能移民（补齐校验 4/6）
+		if (player.getData().getQueueEntitiesByType(QueueType.SOLDIER_ADVANCE_QUEUE_VALUE).size() > 0) {
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_SOLIDER_QUEUE_VALUE);
 			return false;
 		}
 		// 有治疗中的兵，不能移民
 		if (player.getData().getQueueEntitiesByType(QueueType.CURE_QUEUE_VALUE).size() > 0) {
-			sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Immgration.IMMGRATION_HAS_CURE_QUEUE_VALUE);
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_CURE_QUEUE_VALUE);
+			return false;
+		}
+		// 有治疗中的泰能兵，不能移民（补齐校验 5/6）
+		if (player.getData().getQueueEntitiesByType(QueueType.CURE_PLANT_QUEUE_VALUE).size() > 0) {
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_CURE_QUEUE_VALUE);
 			return false;
 		}
 		// 装备科技研究中，不能移民
 		if (player.getData().getQueueEntitiesByType(QueueType.EQUIP_RESEARCH_QUEUE_VALUE).size() > 0) {
-			sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Immgration.IMMGRATION_HAS_EQUIP_RECHARGE_QUEUE_VALUE);
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_EQUIP_RECHARGE_QUEUE_VALUE);
+			return false;
+		}
+		// 玩家处于副本中，不能移民（补齐校验 6/6）
+		if (player.isInDungeonMap()) {
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_CROSS_VALUE);
 			return false;
 		}
 		// 有守护关系，不能移民
 		if (RelationService.getInstance().hasGuarder(player.getId())) {
-			sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Immgration.IMMGRATION_HAS_GUARDER_VALUE);
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_HAS_GUARDER_VALUE);
 			return false;
 		}
 		// 玩家处于跨服状态中，不能移民
 		if (player.isCsPlayer()) {
-			sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Immgration.IMMGRATION_CROSS_VALUE);
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_CROSS_VALUE);
 			return false;
 		}
 		// 我在目标服有账号
 		Map<String, AccountRoleInfo> accountRoleInfos = GlobalData.getInstance().getPlayerAccountInfos(player.getOpenId());
 		for (AccountRoleInfo accountRole : accountRoleInfos.values()) {
 			if (accountRole.getServerId().equals(tarServerId)) {
-				sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Immgration.IMMGRATION_TARGET_HAS_ACCOUNT_VALUE);
+				sendError(errorProtoCode, Status.Immgration.IMMGRATION_TARGET_HAS_ACCOUNT_VALUE);
 				return false;
 			}
 		}
-		//有未处理的活动数据
+		// 有未处理的活动数据
 		boolean lotteryTicketLimit = this.checkLotteryTicketActivityDataLimit(player.getId());
 		if(lotteryTicketLimit){
-			sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Immgration.IMMGRATION_LOTTERY_TICKET_APPLY_NEED_DEAL_VALUE);
+			sendError(errorProtoCode, Status.Immgration.IMMGRATION_LOTTERY_TICKET_APPLY_NEED_DEAL_VALUE);
 			return false;
 		}
 		// 已加入周年聚会房间，不能迁服
 		if (Ann7Party384Service.getInstance().playerInRoom(player.getId())) {
-			sendError(HP.code2.IMMGRATION_SERVER_REQ_VALUE, Status.Error.ANN7_PARTY_CANNOT_IMMGRATE_VALUE);
+			sendError(errorProtoCode, Status.Error.ANN7_PARTY_CANNOT_IMMGRATE_VALUE);
 			return false;
 		}
 		return true;
@@ -678,15 +753,23 @@ public class PlayerImmgrationModule extends PlayerModule {
 		
 		logger.info("player immgration, onImmgration, flush to redis end, playerId:{}", player.getId());
 		
-		// 通知目标服
+		// 通知目标服（显式区分回流移民 type = 2）
 		ImmgrationServerReq.Builder builder = ImmgrationServerReq.newBuilder();
 		builder.setTarServerId(tarServerId);
 		builder.setPlayerId(playerId);
+		builder.setType(ImmgrationService.IMMGRATION_TYPE_BACK);
 		HawkProtocol crossPro = HawkProtocol.valueOf(HP.code2.IMMGRATION_SERVER_REQ_VALUE, builder);
 		
-		CrossProxy.getInstance().sendNotify(crossPro, tarServerId, player.getId(), null);
+		boolean sent = CrossProxy.getInstance().sendNotify(crossPro, tarServerId, player.getId(), null);
+		if (!sent) {
+			logger.error("player back immgration, sendNotify failed, playerId:{}, tarServerId:{}", player.getId(), tarServerId);
+			ImmgrationService.getInstance().clearImmgrationBanLogin(player.getOpenId());
+			sendError(HP.code2.BACK_IMMGRATION_ACTION_REQ_VALUE, Status.Immgration.BACK_IMMGRATION_IN_ACTION_LIMIT_VALUE);
+			return;
+		}
 		
-		logger.info("player immgration, onImmgration, send notify, playerId:{}, tarServerId:{}", player.getId(), tarServerId);
+		logger.info("player immgration, onImmgration, send notify, playerId:{}, tarServerId:{}, type:{}",
+				player.getId(), tarServerId, ImmgrationService.IMMGRATION_TYPE_BACK);
 	
 	}
 	

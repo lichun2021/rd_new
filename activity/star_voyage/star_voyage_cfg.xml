@@ -1,0 +1,23 @@
+# 服务器开服延时开启活动时间；单位：秒
+serverDelay = 0
+
+# 关联星轨战机ID（凤凰战机 1003，来源 ab:19 activity_408.txt prop.starsPlane）
+starsPlane = 1003
+
+# 最大完成轮次上限（来源 ab:19 activity_408.txt prop.drawLimit）
+drawLimit = 999
+
+# 单次抽取防连点冷却时间（毫秒）
+drawCooldownMs = 200
+
+# 抽中溯源目标(jackpot=1)时直接获得当轮剩余全部奖励并开启新一轮（来源 ab:19 tips 规则2）
+jackpotGrantRemaining = true
+
+# 跨服状态是否允许抽取（默认安全关闭）
+crossOpen = false
+
+# 抽取奖励是否弹窗提示
+rewardPopup = true
+
+# 是否启用充值与每日登录任务（4080001~4080015）
+achieveEnabled = true

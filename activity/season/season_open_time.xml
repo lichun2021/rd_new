@@ -6,4 +6,5 @@
       <data termId="4" showTime="2025-1-9 00:00:00" startTime="2025-1-9 00:00:00" endTime="2025-7-9 23:59:59" hiddenTime="2025-7-14 23:59:59" matchSeason="5,10;3,6;7,6;9,108;10,1" seperateTime="预计25年8月" mergerTime="预计25年8月" showServerLevel="16" />
       <data termId="5" showTime="2025-8-22 00:00:00" startTime="2025-8-22 00:00:00" endTime="2026-2-9 23:59:59" hiddenTime="2026-2-13 23:59:59" matchSeason="5,11;3,7;11,1;9,111;12,1" seperateTime="预计26年3月" mergerTime="预计26年3月" showServerLevel="16" />
       <data termId="6" showTime="2026-3-19 00:00:00" startTime="2026-3-19 00:00:00" endTime="2026-9-6 23:59:59" hiddenTime="2026-9-10 23:59:59" matchSeason="5,12;3,8;11,2;9,114" seperateTime="预计26年9月" mergerTime="预计26年9月" showServerLevel="16" />
+      <data termId="7" showTime="2026-10-1 00:00:00" startTime="2026-10-1 00:00:00" endTime="2027-4-1 23:59:59" hiddenTime="2027-4-6 23:59:59" matchSeason="5,13;3,9;7,7;9,113;12,2" seperateTime="??27?4?" mergerTime="??27?4?" showServerLevel="16" />
 </root>

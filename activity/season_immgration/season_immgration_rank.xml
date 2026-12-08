@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<root>
+      <data id="1" rankUpper="1" rankLower="1" cost="30000_21065003_100" />
+      <data id="2" rankUpper="2" rankLower="5" cost="30000_21065003_80" />
+      <data id="3" rankUpper="6" rankLower="10" cost="30000_21065003_70" />
+      <data id="4" rankUpper="11" rankLower="20" cost="30000_21065003_60" />
+      <data id="5" rankUpper="21" rankLower="30" cost="30000_21065003_50" />
+      <data id="6" rankUpper="31" rankLower="40" cost="30000_21065003_45" />
+      <data id="7" rankUpper="41" rankLower="50" cost="30000_21065003_40" />
+      <data id="8" rankUpper="51" rankLower="60" cost="30000_21065003_35" />
+      <data id="9" rankUpper="61" rankLower="70" cost="30000_21065003_30" />
+      <data id="10" rankUpper="71" rankLower="80" cost="30000_21065003_25" />
+      <data id="11" rankUpper="81" rankLower="90" cost="30000_21065003_20" />
+      <data id="12" rankUpper="91" rankLower="100" cost="30000_21065003_15" />
+      <data id="13" rankUpper="101" rankLower="999" cost="30000_21065003_10" />
+</root>

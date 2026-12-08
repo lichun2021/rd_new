@@ -35,6 +35,7 @@ import com.hawk.game.config.ConstProperty;
 import com.hawk.game.config.ControlProperty;
 import com.hawk.game.config.GameConstCfg;
 import com.hawk.game.config.PayCfg;
+import com.hawk.game.config.PayCoinCfg;
 import com.hawk.game.config.PayGiftCfg;
 import com.hawk.game.config.ServerAwardCfg;
 import com.hawk.game.controler.SystemControler;
@@ -64,6 +65,8 @@ import com.hawk.game.protocol.Recharge.RechargeSuccResponse;
 import com.hawk.game.protocol.Status;
 import com.hawk.game.recharge.CouponManager;
 import com.hawk.game.recharge.RechargeManager;
+import com.hawk.game.recharge.RedCoinService;
+import com.hawk.game.recharge.RedCoinService.RechargeOrderCreateResult;
 import com.hawk.game.util.GameUtil;
 import com.hawk.game.util.GsConst;
 import com.hawk.game.util.GsConst.ControlerModule;
@@ -345,6 +348,69 @@ public class PlayerRechargeModule extends PlayerModule {
 		player.responseSuccess(protocol.getType());
 		return true;
 	}
+
+	/**
+	 * 722 红警币充值下单请求（与钻石买金条隔离，不经过 MidasService.rechargeSuccess）
+	 */
+	@ProtocolHandler(code = HP.code2.RECHARGE_COIN_C_VALUE)
+	private boolean onRechargeCoinRequest(HawkProtocol protocol) {
+		if (SystemControler.getInstance().isModuleClosed(ControlerModule.RECHARGE_PAY)) {
+			sendError(protocol.getType(), Status.SysError.MODULE_CLOSED);
+			return false;
+		}
+		if (!PayCoinCfg.isCoinDisplayEnabled()) {
+			sendError(protocol.getType(), Status.SysError.MODULE_CLOSED);
+			logger.info("red coin recharge closed by pay_coin config, playerId: {}", player.getId());
+			return false;
+		}
+
+		RechargeReq req = protocol.parseProtocol(RechargeReq.getDefaultInstance());
+		final String goodsId = req.getGoodsId();
+		PayCoinCfg coinCfg = HawkConfigManager.getInstance().getConfigByKey(PayCoinCfg.class, goodsId);
+		if (coinCfg == null) {
+			sendError(protocol.getType(), Status.Error.PAY_GOODS_NOT_EXIST_VALUE);
+			logger.error("red coin recharge miss pay_coin config, playerId: {}, goodsId: {}", player.getId(), goodsId);
+			return false;
+		}
+		if (coinCfg.getPayOrNot() <= 0) {
+			sendError(protocol.getType(), Status.Error.PAY_GOODS_CANNOT_SALE_VALUE);
+			logger.error("red coin goods cannot sale, playerId: {}, goodsId: {}", player.getId(), goodsId);
+			return false;
+		}
+
+		RechargeOrderCreateResult createResult = RedCoinService.getInstance().createRechargeOrder(player, coinCfg);
+		if (!createResult.success) {
+			sendError(protocol.getType(), createResult.errorCode > 0 ? createResult.errorCode : Status.Error.RECHARGE_ORDER_GEN_FAILED_VALUE);
+			return false;
+		}
+
+		RechargeResp.Builder builder = RechargeResp.newBuilder();
+		builder.setRechargeId(createResult.billno);
+		builder.setGoodsId(createResult.goodsId);
+		builder.setRedCoinToken(createResult.redCoinToken);
+		builder.setRedCoinTokenUrl(createResult.redCoinTokenUrl);
+		player.sendProtocol(HawkProtocol.valueOf(HP.code2.RECHARGE_COIN_S_VALUE, builder));
+		return true;
+	}
+
+	/**
+	 * 724 红警币充值完成确认请求（严格依赖服务端可信支付状态，绝不凭客户端通知直接发币）
+	 */
+	@ProtocolHandler(code = HP.code2.RECHARGE_COIN_SUCC_C_VALUE)
+	private boolean onRechargeCoinSuccRequest(HawkProtocol protocol) {
+		RechargeSuccRequest request = protocol.parseProtocol(RechargeSuccRequest.getDefaultInstance());
+		String rechargeId = request.getRechargeId();
+		String goodsId = request.getGoodsId();
+		String rechargeInfo = request.hasRechargeInfo() ? request.getRechargeInfo() : "";
+
+		int dealResult = RedCoinService.getInstance().onClientRechargeCoinSucc(player, rechargeId, goodsId, rechargeInfo);
+		RechargeSuccResponse.Builder builder = RechargeSuccResponse.newBuilder();
+		builder.setResult(dealResult);
+		builder.setRechargeId(rechargeId);
+		builder.setGoodsId(goodsId);
+		player.sendProtocol(HawkProtocol.valueOf(HP.code2.RECHARGE_COIN_SUCC_S_VALUE, builder));
+		return dealResult == RechargeSuccRespCode.RECHARGE_DEAL_SUCCESS_VALUE;
+	}
 	
 	/**
 	 * win32充值
@@ -435,39 +501,28 @@ public class PlayerRechargeModule extends PlayerModule {
 	}
 	
 	/**
-	 * 道具直购特殊处理（win32环境走模拟路径，方便测试）
+	 * 道具直购特殊处理（优先按配置与余额走红警币直购通道，未满足则走原米大师支付流程）
 	 * 
 	 * @param payGiftCfg
 	 * @param protocol
 	 * @return
 	 */
 	private boolean buyItem(PayGiftCfg payGiftCfg, int protocol) {
-		// win32平台直接发货已关闭，防止客户端绕过支付直接到账
-		/*
-		if (!GameUtil.isWin32Platform(player)) {
-			return buyItemRequest(payGiftCfg, protocol);
-		}
-
-		String currency = GameUtil.getPriceType(player.getChannel()).name();
-		String billno = HawkOSOperator.randomUUID();
-		boolean succ = RechargeManager.getInstance().createRechargeRecord(player, billno, "token" + billno, payGiftCfg.getId(), 
-				payGiftCfg.getPayRMB() / 10, payGiftCfg.getPayRMB(), currency, RechargeType.GIFT, HawkTime.getSeconds(), payGiftCfg.getGainDia());
-		
-		if (!succ) {
-			sendError(protocol, Status.Error.PAY_GIFT_BUY_FAILED);
+		// 开启红警币直购开关 + 符合直购礼包资格 + 背包红警币余额充足 -> 切入红警币直购消费通道
+		if (PayCoinCfg.isCoinUseEnabled()
+				&& RedCoinService.getInstance().isGiftEligibleForRedCoin(payGiftCfg)
+				&& RedCoinService.getInstance().hasEnoughBalanceForGift(player, payGiftCfg)) {
+			boolean coinPaid = RedCoinService.getInstance().buyGiftWithRedCoin(player, payGiftCfg, protocol);
+			if (coinPaid) {
+				// resultInfo 置空字符串，防止客户端误唤起米大师支付页面
+				RechargeBuyItemResp.Builder resp = RechargeBuyItemResp.newBuilder();
+				resp.setResultInfo("");
+				resp.setGoodsId(payGiftCfg.getId());
+				sendProtocol(HawkProtocol.valueOf(HP.code.GIFT_SUCCESS_RESP, resp));
+				return true;
+			}
 			return false;
 		}
-		
-		// 发货通知
-		HawkApp.getInstance().postMsg(player.getXid(), PlayerRechargeGrantItemMsg.valueOf(payGiftCfg, billno, payGiftCfg.getPayRMB()));
-		
-		RechargeBuyItemResp.Builder resp = RechargeBuyItemResp.newBuilder();
-		resp.setResultInfo("");
-		resp.setGoodsId(payGiftCfg.getId());
-		sendProtocol(HawkProtocol.valueOf(HP.code.GIFT_SUCCESS_RESP, resp));
-		
-		return true;
-		*/
 		// 所有渠道均走正常支付流程
 		return buyItemRequest(payGiftCfg, protocol);
 	}

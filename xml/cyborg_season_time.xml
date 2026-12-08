@@ -8,4 +8,5 @@
       <data season="6" showTime="2025-1-9 00:00:00" openTime="2025-1-11 00:00:00" endShowTime="2025-6-30 23:15:00" endTime="2025-7-5 23:59:59" beginTerm="215" endTerm="227" />
       <data season="7" showTime="2025-8-22 00:00:00" openTime="2025-8-23 00:00:00" endShowTime="2026-1-26 23:15:00" endTime="2026-1-31 23:59:59" beginTerm="231" endTerm="242" />
       <data season="8" showTime="2026-3-20 00:00:00" openTime="2026-3-21 00:00:00" endShowTime="2026-8-24 23:15:00" endTime="2026-8-29 23:59:59" beginTerm="246" endTerm="257" />
+      <data season="9" showTime="2026-10-2 00:00:00" openTime="2026-10-3 00:00:00" endShowTime="2027-2-22 23:15:00" endTime="2027-3-5 23:59:59" beginTerm="260" endTerm="270" />
 </root>

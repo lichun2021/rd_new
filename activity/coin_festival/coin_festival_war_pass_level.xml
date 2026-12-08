@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<root>
+	<!-- 来源：client activity_409.txt act409_war_pass_level -->
+	<data level="1" normalReward="30000_24200077_40,30000_1000005_3" advReward="30000_6105901_1,10000_1000_120,30000_24200077_60" needExp="0" coreLevel="0" />
+	<data level="2" normalReward="30000_24200077_40,30000_1000005_3" advReward="30000_24200077_60,30000_21063076_6" needExp="6" coreLevel="0" />
+	<data level="3" normalReward="30000_24200077_40,30000_1000005_3" advReward="30000_24200077_60,30000_21063076_6" needExp="6" coreLevel="0" />
+	<data level="4" normalReward="30000_24200077_40,30000_1000005_3" advReward="30000_24200077_60,30000_21063076_6" needExp="6" coreLevel="0" />
+	<data level="5" normalReward="10000_1000_120,30000_1000005_3" advReward="10000_1000_120,30000_24200077_90,30000_21063076_8" needExp="12" coreLevel="0" />
+	<data level="6" normalReward="30000_24200077_60,30000_1000005_3" advReward="30000_24200077_90,30000_21063076_8" needExp="12" coreLevel="0" />
+	<data level="7" normalReward="30000_24200077_60,30000_1000005_3" advReward="30000_24200077_90,30000_21063076_8" needExp="12" coreLevel="0" />
+	<data level="8" normalReward="30000_24200077_60,30000_1000005_3" advReward="30000_24200077_90,30000_21063076_8" needExp="12" coreLevel="0" />
+	<data level="9" normalReward="30000_24200077_60,30000_1000005_3" advReward="30000_24200077_90,30000_21063076_8" needExp="12" coreLevel="0" />
+	<data level="10" normalReward="30000_6105901_1,10000_1000_360" advReward="10000_1000_360,30000_24200077_180,30000_21063076_10" needExp="30" coreLevel="0" />
+	<data level="11" normalReward="30000_24200077_120,30000_1000005_3" advReward="30000_24200077_180,30000_21063076_10" needExp="30" coreLevel="0" />
+	<data level="12" normalReward="30000_24200077_120,30000_1000005_3" advReward="30000_24200077_180,30000_21063076_10" needExp="30" coreLevel="0" />
+	<data level="13" normalReward="30000_24200077_120,30000_1000005_3" advReward="30000_24200077_180,30000_21063076_10" needExp="30" coreLevel="0" />
+	<data level="14" normalReward="30000_24200077_120,30000_1000005_3" advReward="30000_24200077_180,30000_21063076_10" needExp="30" coreLevel="0" />
+	<data level="15" normalReward="10000_1000_900,30000_1000005_3" advReward="30000_6105901_1,10000_1000_900,30000_24200077_420" needExp="60" coreLevel="0" />
+	<data level="16" normalReward="30000_24200077_280,30000_1000005_3" advReward="30000_24200077_420,30000_21063076_12" needExp="60" coreLevel="0" />
+	<data level="17" normalReward="30000_24200077_280,30000_1000005_3" advReward="30000_24200077_420,30000_21063076_12" needExp="60" coreLevel="0" />
+	<data level="18" normalReward="30000_24200077_280,30000_1000005_3" advReward="30000_24200077_420,30000_21063076_12" needExp="60" coreLevel="0" />
+	<data level="19" normalReward="30000_24200077_280,30000_1000005_3" advReward="30000_24200077_420,30000_21063076_12" needExp="60" coreLevel="0" />
+	<data level="20" normalReward="30000_6105901_1,10000_1000_1800" advReward="30000_6105901_1,10000_1000_1800,30000_24200077_800,30000_21063076_18" needExp="120" coreLevel="1" />
+</root>

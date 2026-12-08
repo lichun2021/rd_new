@@ -1,5 +1,5 @@
 # 服务器开服延时开启活动时间；单位：秒
-serverDelay = 259200
+serverDelay = 0
 
 # 开房道具（不删除）
 openPartyRoomItem = 30000_21070124_1
@@ -20,7 +20,7 @@ partyRoomGiveupLimit = 3
 partyRoomMaxValue = 6
 
 # 成功聚会后每多一个玩家给房主的奖励
-homeownerGetAward = 30000_802006_12,30000_24200051_240,30000_820002_50,30000_810001_150
+homeownerGetAward = 30000_7000001_6,30000_21065002_15,30000_24200076_240,30000_820002_50,30000_810001_150
 
 # 房间开启x分钟后提示 邀请弹窗
 roomTips1Times = 1
@@ -77,7 +77,7 @@ homeownerDaliyGetLimit = 522
 lodgerDaliyGetLimit = 30
 
 # 活动开启时间
-actOpenTimeperiod = 11:00-14:00;19:00-22:00
+actOpenTimeperiod = 00:00-23:59
 
 # 活动结束前x分钟 不可开启房间，购买道具，可购买房客的券
 buyItemLimit = 30

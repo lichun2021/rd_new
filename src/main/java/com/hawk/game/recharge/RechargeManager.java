@@ -18,6 +18,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import com.hawk.game.GsConfig;
 import com.hawk.game.config.PayCfg;
+import com.hawk.game.config.PayCoinCfg;
 import com.hawk.game.config.PayGiftCfg;
 import com.hawk.game.data.RechargeInfo;
 import com.hawk.game.entity.RechargeDailyEntity;
@@ -238,6 +239,23 @@ public class RechargeManager extends HawkAppObj {
 			
 			GoodsItem.Builder builder = payCfg.toGoodsItem();
 			rechargeInfo.addItems(builder);
+		}
+		
+		// 红警币充值档位与开关（默认均安全关闭）
+		int coinDisplay = PayCoinCfg.getCoinDisplayFlag();
+		int coinUse = PayCoinCfg.getCoinUseFlag();
+		rechargeInfo.setCoinMoneyDisplay(coinDisplay);
+		rechargeInfo.setCoinMoneyUse(coinUse);
+		if (coinDisplay > 0) {
+			ConfigIterator<PayCoinCfg> payCoinCfgs = HawkConfigManager.getInstance().getConfigIterator(PayCoinCfg.class);
+			if (payCoinCfgs != null) {
+				for (PayCoinCfg coinCfg : payCoinCfgs) {
+					if (coinCfg.getPayOrNot() <= 0) {
+						continue;
+					}
+					rechargeInfo.addCoinMoneyItems(coinCfg.toGoodsItem());
+				}
+			}
 		}
 		
 		HawkProtocol protocol = HawkProtocol.valueOf(HP.code.RECHARGE_INFO_SYNC_VALUE, rechargeInfo);

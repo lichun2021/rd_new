@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<root>
+      <data id="1" weight="4000" reward="30000_810001_5" jackpot="0" heroSkin="0" />
+      <data id="2" weight="2500" reward="30000_810001_10" jackpot="0" heroSkin="0" />
+      <data id="3" weight="1600" reward="30000_810001_20" jackpot="0" heroSkin="0" />
+      <data id="4" weight="800" reward="30000_810001_40" jackpot="0" heroSkin="0" />
+      <data id="5" weight="500" reward="30000_820002_10" jackpot="0" heroSkin="0" />
+      <data id="6" weight="290" reward="30000_7000002_5" jackpot="0" heroSkin="0" />
+      <data id="7" weight="150" reward="30000_7000002_10" jackpot="0" heroSkin="0" />
+      <data id="8" weight="150" reward="30000_7000002_10" jackpot="0" heroSkin="0" />
+      <data id="9" weight="10" reward="30000_7100003_100" jackpot="1" heroSkin="0" />
+</root>

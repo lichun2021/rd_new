@@ -2,7 +2,7 @@
 activityId = 308
 
 # 服务器开服延时开启活动时间；单位：秒
-serverDelay = 259200
+serverDelay = 0
 
 # A道具的道具ID
 itemA = 1400007

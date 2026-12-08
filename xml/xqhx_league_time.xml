@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <root>
       <data termId="1" seasonStartTime="2025-10-16 08:00:00" qualifierEndTime="2025-12-12 23:59:59" rankingEndTime="2026-2-6 23:59:59" seasonEndTime="2026-2-8 23:59:59" qualifierTermId="21" rankingTermId="29" endTermId="36" />
+      <data termId="2" seasonStartTime="2026-10-1 08:00:00" qualifierEndTime="2026-12-4 23:59:59" rankingEndTime="2027-2-26 23:59:59" seasonEndTime="2027-3-5 23:59:59" qualifierTermId="70" rankingTermId="78" endTermId="90" />
 </root>

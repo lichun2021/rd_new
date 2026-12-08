@@ -151,20 +151,18 @@ public class TimeLimitBuyActivity extends ActivityBase {
 		builder.setTurnId(turnId);
 		builder.setCloseRemind(entity.getCloseRemind() != 0);
 
-		List<TimeLimitBuyGoodsCfg> goodsCfgs = getGoodsCfgs(turnId);
+		List<TimeLimitBuyGoodsCfg> goodsCfgs = getGoodsCfgsForArea(turnId);
+		if (goodsCfgs.isEmpty()) {
+			logger.warn("activity timeLimitBuy pushPageInfo empty goods, playerId:{}, turnId:{}, areaId:{}",
+					playerId, turnId, getDataGeter().getAreaId());
+		}
 		for (TimeLimitBuyGoodsCfg goodsCfg : goodsCfgs) {
-			// 不是当前大区的物品
-			if (!getDataGeter().getAreaId().equals(goodsCfg.getAreaId())) {
-				continue;
-			}
-			
 			TimeLimitBuyInfo.Builder goodsInfo = TimeLimitBuyInfo.newBuilder();
 			int goodsId = goodsCfg.getGoodsId();
 			goodsInfo.setGoodsId(goodsId);
 			goodsInfo.setOwnBuyCount(entity.getBuyTimes(goodsId));
 
-			TimeLimitBuyGoodsCfg cfg = HawkConfigManager.getInstance().getConfigByKey(TimeLimitBuyGoodsCfg.class, goodsId);
-			int allBuyCount = Math.min(cfg.getAwardBuyLimit(), getGoodsBuyCount(goodsId));
+			int allBuyCount = Math.min(goodsCfg.getAwardBuyLimit(), getGoodsBuyCount(goodsId));
 			goodsInfo.setAllBuyCount(allBuyCount);
 
 			builder.addGoodsInfo(goodsInfo);
@@ -194,7 +192,11 @@ public class TimeLimitBuyActivity extends ActivityBase {
 
 		// 不是当前轮次
 		TimeLimitBuyGoodsCfg cfg = HawkConfigManager.getInstance().getConfigByKey(TimeLimitBuyGoodsCfg.class, goodsId);
-		if (getCurrentTurnId() != cfg.getTurn()) {
+		if (cfg == null) {
+			sendErrorAndBreak(playerId, HP.code.ACTIVITY_TIME_LIMIT_BUY_VALUE, Status.SysError.PARAMS_INVALID_VALUE);
+			return;
+		}
+		if (normalizeTurnId(getCurrentTurnId()) != cfg.getTurn()) {
 			sendErrorAndBreak(playerId, HP.code.ACTIVITY_TIME_LIMIT_BUY_VALUE, Status.Error.TIME_LIMIT_BUY_NOT_CURRENT_TURN_VALUE);
 			return;
 		}
@@ -208,8 +210,8 @@ public class TimeLimitBuyActivity extends ActivityBase {
 			return;
 		}
 		
-		// 不是当前大区的物品
-		if (!getDataGeter().getAreaId().equals(cfg.getAreaId())) {
+		// 不是当前大区的物品（仅当该场次配置了当前大区专属商品时才按大区拦截）
+		if (!isGoodsAllowedForCurrentArea(cfg)) {
 			sendErrorAndBreak(playerId, HP.code.ACTIVITY_TIME_LIMIT_BUY_VALUE, Status.Error.TIME_LIMIT_BUY_AREAID_ERROR_VALUE);
 			return;
 		}
@@ -295,6 +297,76 @@ public class TimeLimitBuyActivity extends ActivityBase {
 			cfgs.add(cfg);
 		}
 		return cfgs;
+	}
+
+	/**
+	 * 获取配置的最大场次号
+	 */
+	private int getMaxConfiguredTurn() {
+		int maxTurn = 0;
+		ConfigIterator<TimeLimitBuyGoodsCfg> cfgIter = HawkConfigManager.getInstance()
+				.getConfigIterator(TimeLimitBuyGoodsCfg.class);
+		while (cfgIter.hasNext()) {
+			TimeLimitBuyGoodsCfg cfg = cfgIter.next();
+			if (cfg.getTurn() > maxTurn) {
+				maxTurn = cfg.getTurn();
+			}
+		}
+		return maxTurn;
+	}
+
+	/**
+	 * 场次归一化：超过配置最大场次时按 1..maxTurn 循环映射，防止配置拉长后出现 0 或越界场次
+	 */
+	private int normalizeTurnId(int turnId) {
+		if (turnId <= 0) {
+			return turnId;
+		}
+		int maxTurn = getMaxConfiguredTurn();
+		if (maxTurn <= 0 || turnId <= maxTurn) {
+			return turnId;
+		}
+		return ((turnId - 1) % maxTurn) + 1;
+	}
+
+	/**
+	 * 获取当前大区可用的场次商品列表：
+	 * 若该场次存在匹配当前大区 areaId 的商品则按大区返回；
+	 * 若配置本身不区分大区（未配置当前 areaId 专属条目）则返回该场次全部商品。
+	 */
+	private List<TimeLimitBuyGoodsCfg> getGoodsCfgsForArea(int turnId) {
+		int effectiveTurn = normalizeTurnId(turnId);
+		List<TimeLimitBuyGoodsCfg> allCfgs = getGoodsCfgs(effectiveTurn);
+		if (allCfgs.isEmpty()) {
+			return allCfgs;
+		}
+		String areaId = getDataGeter().getAreaId();
+		if (HawkOSOperator.isEmptyString(areaId)) {
+			return allCfgs;
+		}
+		List<TimeLimitBuyGoodsCfg> matched = new ArrayList<>();
+		for (TimeLimitBuyGoodsCfg cfg : allCfgs) {
+			if (areaId.equals(cfg.getAreaId())) {
+				matched.add(cfg);
+			}
+		}
+		return matched.isEmpty() ? allCfgs : matched;
+	}
+
+	/**
+	 * 检查商品是否允许当前大区购买
+	 */
+	private boolean isGoodsAllowedForCurrentArea(TimeLimitBuyGoodsCfg goodsCfg) {
+		String areaId = getDataGeter().getAreaId();
+		if (HawkOSOperator.isEmptyString(areaId) || areaId.equals(goodsCfg.getAreaId())) {
+			return true;
+		}
+		for (TimeLimitBuyGoodsCfg cfg : getGoodsCfgs(goodsCfg.getTurn())) {
+			if (areaId.equals(cfg.getAreaId())) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**
@@ -508,14 +580,8 @@ public class TimeLimitBuyActivity extends ActivityBase {
 		long turnAlreadyOpenTime = turnAlreadyOpenTime(HawkTime.getMillisecond());
 		
 		int turnId = getCurrentTurnId();
-		List<TimeLimitBuyGoodsCfg> goodsCfgs = getGoodsCfgs(turnId);
+		List<TimeLimitBuyGoodsCfg> goodsCfgs = getGoodsCfgsForArea(turnId);
 		for (TimeLimitBuyGoodsCfg cfg : goodsCfgs) {
-			
-			// 不是当前大区的物品
-			if (!getDataGeter().getAreaId().equals(cfg.getAreaId())) {
-				continue;
-			}
-			
 			int goodsId = cfg.getGoodsId();
 			
 			// 当前数量

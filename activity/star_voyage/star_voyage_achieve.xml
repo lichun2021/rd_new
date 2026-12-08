@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<root>
+      <data achieveId="4080001" refreshType="2" conditionType="160200" conditionValue="60" rewards="30000_24201000_10" achievePage="1" />
+      <data achieveId="4080002" refreshType="2" conditionType="160200" conditionValue="300" rewards="30000_24201000_40" achievePage="1" />
+      <data achieveId="4080003" refreshType="2" conditionType="160200" conditionValue="600" rewards="30000_24201000_40" achievePage="1" />
+      <data achieveId="4080004" refreshType="2" conditionType="160200" conditionValue="980" rewards="30000_24201000_40" achievePage="1" />
+      <data achieveId="4080005" refreshType="2" conditionType="160200" conditionValue="1980" rewards="30000_24201000_106" achievePage="1" />
+      <data achieveId="4080006" refreshType="2" conditionType="160200" conditionValue="3280" rewards="30000_24201000_136" achievePage="1" />
+      <data achieveId="4080007" refreshType="2" conditionType="160200" conditionValue="6480" rewards="30000_24201000_350" achievePage="1" />
+      <data achieveId="4080008" refreshType="2" conditionType="160200" conditionValue="10000" rewards="30000_24201000_380" achievePage="1" />
+      <data achieveId="4080009" refreshType="2" conditionType="160200" conditionValue="16000" rewards="30000_24201000_670" achievePage="1" />
+      <data achieveId="4080010" refreshType="2" conditionType="160200" conditionValue="24000" rewards="30000_24201000_800" achievePage="1" />
+      <data achieveId="4080011" refreshType="2" conditionType="160200" conditionValue="32000" rewards="30000_24201000_800" achievePage="1" />
+      <data achieveId="4080012" refreshType="2" conditionType="160200" conditionValue="40000" rewards="30000_24201000_800" achievePage="1" />
+      <data achieveId="4080013" refreshType="2" conditionType="160200" conditionValue="50000" rewards="30000_24201000_1000" achievePage="1" />
+      <data achieveId="4080014" refreshType="2" conditionType="160200" conditionValue="70000" rewards="30000_24201000_1970" achievePage="1" />
+      <data achieveId="4080015" refreshType="1" conditionType="170204" conditionValue="408_1" rewards="30000_24201000_6" achievePage="2" />
+</root>

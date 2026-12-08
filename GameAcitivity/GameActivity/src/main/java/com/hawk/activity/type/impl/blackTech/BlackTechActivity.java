@@ -75,6 +75,12 @@ public class BlackTechActivity extends ActivityBase {
 			pair.setVal(entry.getValue());
 			builder.addGoods(pair);
 		}
+		if (builder.getDeadline() > 0) {
+			// 同步服务器时间，避免客户端时钟偏移导致误判黑科技倒计时已过期
+			HPHeartBeat.Builder hbBuilder = HPHeartBeat.newBuilder();
+			hbBuilder.setTimeStamp(HawkTime.getMillisecond());
+			this.getDataGeter().sendProtocol(playerId, HawkProtocol.valueOf(HP.sys.HEART_BEAT, hbBuilder));
+		}
 		PlayerPushHelper.getInstance().pushToPlayer(playerId,
 				HawkProtocol.valueOf(HP.code.HP_BLACK_TECH_INFO_SYNC_S, builder));
 	}
@@ -327,6 +333,8 @@ public class BlackTechActivity extends ActivityBase {
 			entity.notifyUpdate();
 			// 加buff
 			this.getDataGeter().addBuff(playerId, entity.getBuffId(), entity.getDeadline());
+			logger.info("blackTech active buff, playerId:{}, buffId:{}, deadline:{}, activeTimes:{}",
+					playerId, entity.getBuffId(), entity.getDeadline(), entity.getActiveTimes());
 			// 操作成功
 			PlayerPushHelper.getInstance().responseSuccess(playerId, protocolType);
 			this.syncActivityInfo(playerId, entity);

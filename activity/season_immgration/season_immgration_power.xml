@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<root>
+      <data id="1" powerLower="9999999999" powerUpper="1000000" cost="30000_21065003_1500" />
+      <data id="2" powerLower="999999" powerUpper="900000" cost="30000_21065003_1200" />
+      <data id="3" powerLower="899999" powerUpper="800000" cost="30000_21065003_1000" />
+      <data id="4" powerLower="799999" powerUpper="700000" cost="30000_21065003_800" />
+      <data id="5" powerLower="699999" powerUpper="600000" cost="30000_21065003_600" />
+      <data id="6" powerLower="599999" powerUpper="500000" cost="30000_21065003_500" />
+      <data id="7" powerLower="499999" powerUpper="400000" cost="30000_21065003_400" />
+      <data id="8" powerLower="399999" powerUpper="300000" cost="30000_21065003_300" />
+      <data id="9" powerLower="299999" powerUpper="250000" cost="30000_21065003_200" />
+      <data id="10" powerLower="249999" powerUpper="200000" cost="30000_21065003_100" />
+      <data id="11" powerLower="199999" powerUpper="150000" cost="30000_21065003_50" />
+      <data id="12" powerLower="149999" powerUpper="100000" cost="30000_21065003_20" />
+      <data id="13" powerLower="99999" powerUpper="0" cost="30000_21065003_0" />
+</root>

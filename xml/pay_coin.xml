@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<root>
+	<!-- 红警币充值档位与开关配置（默认 coinMoneyDisplay="1"、coinMoneyUse="1" 安全关闭，待运营确认正式计费商品ID与开放开关） -->
+	<data id="910001" saleId="com.tencent.tmgp.hjol.redcoin_6" payOrNot="1" hot="0" payRMB="600" payDollar="99" gainCoin="6" present="0" show="RACoin_Icon_01.png" group="1" coinMoneyDisplay="1" coinMoneyUse="1" rmbFenPerCoin="100" singleOrderMaxCoin="10000" dailyRechargeLimitCoin="50000" dailyConsumeLimitCoin="50000" />
+	<data id="910002" saleId="com.tencent.tmgp.hjol.redcoin_30" payOrNot="1" hot="0" payRMB="3000" payDollar="499" gainCoin="30" present="0" show="RACoin_Icon_02.png" group="1" coinMoneyDisplay="1" coinMoneyUse="1" rmbFenPerCoin="100" singleOrderMaxCoin="10000" dailyRechargeLimitCoin="50000" dailyConsumeLimitCoin="50000" />
+	<data id="910003" saleId="com.tencent.tmgp.hjol.redcoin_68" payOrNot="1" hot="0" payRMB="6800" payDollar="999" gainCoin="68" present="0" show="RACoin_Icon_03.png" group="1" coinMoneyDisplay="1" coinMoneyUse="1" rmbFenPerCoin="100" singleOrderMaxCoin="10000" dailyRechargeLimitCoin="50000" dailyConsumeLimitCoin="50000" />
+	<data id="910004" saleId="com.tencent.tmgp.hjol.redcoin_128" payOrNot="1" hot="0" payRMB="12800" payDollar="1999" gainCoin="128" present="0" show="RACoin_Icon_04.png" group="1" coinMoneyDisplay="1" coinMoneyUse="1" rmbFenPerCoin="100" singleOrderMaxCoin="10000" dailyRechargeLimitCoin="50000" dailyConsumeLimitCoin="50000" />
+	<data id="910005" saleId="com.tencent.tmgp.hjol.redcoin_328" payOrNot="1" hot="1" payRMB="32800" payDollar="4999" gainCoin="328" present="0" show="RACoin_Icon_05.png" group="1" coinMoneyDisplay="1" coinMoneyUse="1" rmbFenPerCoin="100" singleOrderMaxCoin="10000" dailyRechargeLimitCoin="50000" dailyConsumeLimitCoin="50000" />
+	<data id="910006" saleId="com.tencent.tmgp.hjol.redcoin_648" payOrNot="1" hot="1" payRMB="64800" payDollar="9999" gainCoin="648" present="0" show="RACoin_Icon_06.png" group="1" coinMoneyDisplay="1" coinMoneyUse="1" rmbFenPerCoin="100" singleOrderMaxCoin="10000" dailyRechargeLimitCoin="50000" dailyConsumeLimitCoin="50000" />
+</root>

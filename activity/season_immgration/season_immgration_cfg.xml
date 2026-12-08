@@ -1,0 +1,49 @@
+# 活动410 赛季移民服务端热更核心配置（activity_410.txt 规则对齐）
+# 开服延时开启时间（单位：秒），0表示不额外限制
+serverDelay = 0
+
+# 功能总开关（1开启，0关闭；可用于灰度/紧急熔断，默认安全关闭待运营确认后开启）
+featureEnabled = 1
+
+# 单玩家每期最大同时申请数量（待审批 + 已通过），来源 activity_410.txt applyCntLimit=3
+applyCntLimit = 3
+
+# 赛季移民令道具类型与ID（GameServer/xml/item.xml 21065003）
+costItemType = 30000
+costItemId = 21065003
+
+# 移民阶段开始前锁定执行官的提前秒数（1小时 = 3600秒）
+leaderLockBeforeImmgrationSeconds = 3600
+
+# 迁出返还本服可迁入实力额度的本服实力排名上限（前50名及以内返还，50名以外不变）
+exportQuotaTopRank = 50
+
+# 目标服实力排行榜最大拉取条数
+rankListMaxSize = 100
+
+# 目标服待审批申请列表最大未处理条数（对应错误码 SEASON_IMMGRATION_APP_NO_DEAL_CNT_LIMIT=93323）
+pendingAppNoDealLimit = 100
+
+# 目标服默认转入最低实力强度门槛
+defaultStrengthLimit = 0
+
+# 执行官可设置的转入最低实力强度上限
+strengthLimitMax = 9999999999
+
+# 参与区服白名单校验开关（1校验 season_immgration_server.xml，0允许任意普通主服用于测试）
+requireServerWhitelist = 0
+
+# 参与活动所需最低合服次数（ab:19 未明确具体次数，默认0以白名单为准，支持服务端热更）
+mergeCountLimit = 0
+
+# 两阶段预占分布式锁 TTL（秒）防死锁
+reserveLockTtlSeconds = 120
+
+# 移民跨服事务超时回滚阈值（秒）
+txTimeoutSeconds = 90
+
+# 单服移民记录最大保留条数
+recordMaxCount = 200
+
+# 实力强度榜采样人数（计算区服初始实力强度时累加本服实力榜 Top N 玩家）
+serverStrengthTopN = 100

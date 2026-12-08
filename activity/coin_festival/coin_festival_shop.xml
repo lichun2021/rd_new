@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<root>
+	<!-- 来源：client activity_409.txt act409_boost_goods -->
+	<!-- 待确认：awardId=4090001~4090012 在服务端 award.xml 中尚未提供，reward 字段默认留空安全关闭，待运营补齐真实掉落，绝不伪造！ -->
+	<data id="1" needItem="10000_1000_0" awardId="4090001" reward="" androidPayId="" iosPayId="" buyLimit="1" showItem="10000_1001_10" title="@Act409Goods101" boxLevel="1" />
+	<data id="2" needItem="" awardId="4090002" reward="" androidPayId="4091001" iosPayId="4091101" buyLimit="3" showItem="30000_21065002_128" title="@Act409Goods102" boxLevel="3" />
+	<data id="3" needItem="" awardId="4090003" reward="" androidPayId="4091002" iosPayId="4091102" buyLimit="3" showItem="30000_9990043_188" title="@Act409Goods103" boxLevel="3" />
+	<data id="4" needItem="" awardId="4090004" reward="" androidPayId="4091003" iosPayId="4091103" buyLimit="3" showItem="30000_802006_188" title="@Act409Goods104" boxLevel="3" />
+	<data id="5" needItem="" awardId="4090005" reward="" androidPayId="4091004" iosPayId="4091104" buyLimit="3" showItem="30000_21063076_98" title="@Act409Goods105" boxLevel="3" />
+	<data id="6" needItem="" awardId="4090006" reward="" androidPayId="4091005" iosPayId="4091105" buyLimit="3" showItem="30000_21063077_508" title="@Act409Goods106" boxLevel="3" />
+	<data id="7" needItem="" awardId="4090007" reward="" androidPayId="4091006" iosPayId="4091106" buyLimit="3" showItem="30000_1300037_268" title="@Act409Goods107" boxLevel="3" />
+	<data id="8" needItem="" awardId="4090008" reward="" androidPayId="4091007" iosPayId="4091107" buyLimit="3" showItem="30000_21070056_1188" title="@Act409Goods108" boxLevel="3" />
+	<data id="9" needItem="" awardId="4090009" reward="" androidPayId="4091008" iosPayId="4091108" buyLimit="3" showItem="30000_21065001_508" title="@Act409Goods109" boxLevel="3" />
+	<data id="10" needItem="" awardId="4090010" reward="" androidPayId="4091009" iosPayId="4091109" buyLimit="3" showItem="30000_1782121_478" title="@Act409Goods110" boxLevel="3" />
+	<data id="11" needItem="" awardId="4090011" reward="" androidPayId="4091010" iosPayId="4091110" buyLimit="3" showItem="30000_1782122_1358" title="@Act409Goods111" boxLevel="3" />
+	<data id="12" needItem="" awardId="4090012" reward="" androidPayId="4091011" iosPayId="4091111" buyLimit="3" showItem="30000_1000005_28" title="@Act409Goods112" boxLevel="3" />
+</root>

@@ -2999,6 +2999,33 @@ public class CrossService extends HawkAppObj {
 	private void onImmgrationResp(HawkProtocol protocol) {
 		ImmgrationService.getInstance().onImmgrationResp(protocol);
 	}
+
+	/**
+	 * 活动410赛季移民跨服申请列表变更通知(207050)
+	 */
+	@ProtocolHandler(code = HP.code2.SEASON_IMMGRATION_CROSS_MEMBER_APP_UPATE_REQ_VALUE)
+	private void onSeasonImmgrationCrossAppUpdate(HawkProtocol protocol) {
+		java.util.Optional<com.hawk.activity.ActivityBase> op = ActivityManager.getInstance()
+				.getGameActivityByType(Activity.ActivityType.SEASON_IMMGRATION_VALUE);
+		if (op.isPresent() && op.get() instanceof com.hawk.activity.type.impl.seasonImmgration.SeasonImmgrationActivity) {
+			((com.hawk.activity.type.impl.seasonImmgration.SeasonImmgrationActivity) op.get()).onCrossMemberAppUpdate();
+		}
+	}
+
+	/**
+	 * 活动410赛季移民跨服审批结果通知(207051)
+	 */
+	@ProtocolHandler(code = HP.code2.SEASON_IMMGRATION_CROSS_MEMBER_APP_DEAL_REQ_VALUE)
+	private void onSeasonImmgrationCrossAppDeal(HawkProtocol protocol) {
+		Activity.PBSeasonImmgrationDealApplyCrossReq req = protocol
+				.parseProtocol(Activity.PBSeasonImmgrationDealApplyCrossReq.getDefaultInstance());
+		java.util.Optional<com.hawk.activity.ActivityBase> op = ActivityManager.getInstance()
+				.getGameActivityByType(Activity.ActivityType.SEASON_IMMGRATION_VALUE);
+		if (op.isPresent() && op.get() instanceof com.hawk.activity.type.impl.seasonImmgration.SeasonImmgrationActivity) {
+			((com.hawk.activity.type.impl.seasonImmgration.SeasonImmgrationActivity) op.get())
+					.onCrossMemberAppDeal(req.getServerId(), req.getPalyerId(), req.getType());
+		}
+	}
 	
 	/**
 	 * 迁服服务器信息获取

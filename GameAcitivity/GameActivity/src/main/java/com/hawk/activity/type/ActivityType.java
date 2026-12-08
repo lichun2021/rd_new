@@ -1183,6 +1183,18 @@ import com.hawk.activity.type.impl.yuriAchieveTwo.YuriAchieveTwoTimeController;
 import com.hawk.activity.type.impl.yuriAchieveTwo.entity.YuriAchieveTwoEntity;
 import com.hawk.activity.type.impl.yurirevenge.YuriRevengeActivity;
 import com.hawk.activity.type.impl.yurirevenge.YuriRevengeTimeController;
+import com.hawk.activity.type.impl.coinFestival.CoinFestivalActivity;
+import com.hawk.activity.type.impl.coinFestival.CoinFestivalHandler;
+import com.hawk.activity.type.impl.coinFestival.CoinFestivalTimeController;
+import com.hawk.activity.type.impl.coinFestival.entity.CoinFestivalEntity;
+import com.hawk.activity.type.impl.seasonImmgration.SeasonImmgrationActivity;
+import com.hawk.activity.type.impl.seasonImmgration.SeasonImmgrationHandler;
+import com.hawk.activity.type.impl.seasonImmgration.SeasonImmgrationTimeController;
+import com.hawk.activity.type.impl.seasonImmgration.entity.SeasonImmgrationEntity;
+import com.hawk.activity.type.impl.starVoyage.StarVoyageActivity;
+import com.hawk.activity.type.impl.starVoyage.StarVoyageHandler;
+import com.hawk.activity.type.impl.starVoyage.StarVoyageTimeController;
+import com.hawk.activity.type.impl.starVoyage.entity.StarVoyageEntity;
 import com.hawk.game.protocol.Activity;
 
 /**
@@ -2397,6 +2409,33 @@ public enum ActivityType {
             new LuxuryDressActivity(0, null),
             new LuxuryDressHandler(),
             new LuxuryDressTimeController()),
+
+    /**
+     * 408 星轨溯源
+     */
+    STAR_VOYAGE_408(Activity.ActivityType.STAR_VOYAGE_408_VALUE,
+            StarVoyageEntity.class,
+            new StarVoyageActivity(0, null),
+            new StarVoyageHandler(),
+            new StarVoyageTimeController()),
+
+    /**
+     * 409 币享周年（红警币庆典）
+     */
+    COIN_FESTIVAL_409(Activity.ActivityType.COIN_FESTIVAL_409_VALUE,
+            CoinFestivalEntity.class,
+            new CoinFestivalActivity(0, null),
+            new CoinFestivalHandler(),
+            new CoinFestivalTimeController()),
+
+    /**
+     * 410 赛季移民
+     */
+    SEASON_IMMGRATION(Activity.ActivityType.SEASON_IMMGRATION_VALUE,
+            SeasonImmgrationEntity.class,
+            new SeasonImmgrationActivity(0, null),
+            new SeasonImmgrationHandler(),
+            new SeasonImmgrationTimeController()),
     ;
 
     /**
