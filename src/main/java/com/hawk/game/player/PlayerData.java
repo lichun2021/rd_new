@@ -2661,6 +2661,7 @@ public class PlayerData {
 			entity.setVal(val);
 			entity.setStartTime(startTime);
 			entity.setEndTime(endTime);
+			entity.resetPushed(false);
 		} else {
 			entity = new StatusDataEntity();
 			entity.setPlayerId(playerId);

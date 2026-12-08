@@ -2020,6 +2020,15 @@ public class Player extends HawkAppObj {
 		case EffType.RES_ALLOY_COLLECT_BOOST_VALUE:
 			WorldMarchService.getInstance().changeResourceSpeed(this, PlayerAttr.TOMBARTHITE_UNSAFE_VALUE);
 			break;
+		case EffType.EFF_519_VALUE:
+			getPush().syncPlayerEffect(EffType.EFF_1466);
+			break;
+		case EffType.EFF_521_VALUE:
+			getPush().syncPlayerEffect(EffType.EFF_1472);
+			break;
+		case EffType.EFF_522_VALUE:
+			getPush().syncPlayerEffect(EffType.EFF_1478);
+			break;
 		default:
 			break;
 		}
@@ -4539,7 +4548,7 @@ public class Player extends HawkAppObj {
 	public StatusDataEntity addStatusBuff(int buffId, long endTime) {
 		StatusDataEntity entity = getData().addStatusBuff(buffId, null, endTime);
 		// buff处理
-		if (isActiveOnline()) {
+		if (entity != null && isActiveOnline()) {
 			onBufChange(entity.getStatusId(), entity.getEndTime());
 		}
 
@@ -4564,7 +4573,7 @@ public class Player extends HawkAppObj {
 	public StatusDataEntity addStatusBuff(int buffId, String targetId) {
 		StatusDataEntity entity = getData().addStatusBuff(buffId, targetId);
 		// buff处理
-		if (isActiveOnline()) {
+		if (entity != null && isActiveOnline()) {
 			onBufChange(entity.getStatusId(), entity.getEndTime());
 		}
 

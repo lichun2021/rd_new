@@ -852,13 +852,18 @@ public class GameActivityDataProxy implements ActivityDataProxy {
 	public void addBuff(String playerId, int buffId, long endTime) {
 		Player player =  this.getPlayer(playerId);
 		if (player == null) {
-			HawkLog.errPrintln("activity add buff failed, player null, playerId: {}", playerId);
+			HawkLog.errPrintln("activity add buff failed, player null, playerId: {}, buffId: {}", playerId, buffId);
 			return;
 		}
 		
 		StatusDataEntity entity = player.addStatusBuff(buffId, endTime);
 		if (entity != null) {
 			player.getPush().syncPlayerStatusInfo(false, entity);
+			HawkLog.logPrintln("activity add buff success, playerId: {}, buffId: {}, statusId: {}, val: {}, endTime: {}, activeOnline: {}",
+					playerId, buffId, entity.getStatusId(), entity.getVal(), entity.getEndTime(), player.isActiveOnline());
+		} else {
+			HawkLog.errPrintln("activity add buff failed, entity null (check buff.xml), playerId: {}, buffId: {}, endTime: {}",
+					playerId, buffId, endTime);
 		}
 	}
 

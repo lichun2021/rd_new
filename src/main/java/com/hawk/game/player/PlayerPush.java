@@ -370,7 +370,7 @@ public class PlayerPush {
 
 			List<StatusDataEntity> entityList = player.getData().getStatusListById(effType.getNumber());
 			if (entityList.isEmpty()) {
-				int effVal = player.getData().getEffVal(effType);
+				int effVal = getClientSyncEffVal(effType, null);
 				EffectPB.Builder effPB = EffectPB.newBuilder();
 				effPB.setEffId(effType.getNumber());
 				effPB.setEffVal(effVal);
@@ -379,7 +379,7 @@ public class PlayerPush {
 			}
 
 			for (StatusDataEntity entity : entityList) {
-				int effVal = player.getData().getEffVal(effType, entity.getTargetId());
+				int effVal = getClientSyncEffVal(effType, entity.getTargetId());
 				EffectPB.Builder effPB = EffectPB.newBuilder();
 				effPB.setEffId(effType.getNumber());
 				effPB.setEffVal(effVal);
@@ -399,6 +399,34 @@ public class PlayerPush {
 		if (effTypes != null && !effTypes.isEmpty()) {
 			player.getData().getPlayerEffect().syncResOutputBuff(player, effTypes);
 		}
+	}
+
+	/**
+	 * 获取同步给客户端的作用号值：
+	 * 客户端建筑/科技/训练减时计算仅读取黑科技作用号(1466/1472/1478)，未累加全服科技(519/521/522)；
+	 * 仅在同步给客户端时合并，避免服务端计算重复叠加。
+	 */
+	private int getClientSyncEffVal(EffType effType, String targetId) {
+		int effVal = HawkOSOperator.isEmptyString(targetId)
+				? player.getData().getEffVal(effType)
+				: player.getData().getEffVal(effType, targetId);
+		if (!HawkOSOperator.isEmptyString(targetId)) {
+			return effVal;
+		}
+		switch (effType) {
+		case EFF_1466:
+			effVal += player.getData().getEffVal(EffType.EFF_519);
+			break;
+		case EFF_1472:
+			effVal += player.getData().getEffVal(EffType.EFF_521);
+			break;
+		case EFF_1478:
+			effVal += player.getData().getEffVal(EffType.EFF_522);
+			break;
+		default:
+			break;
+		}
+		return effVal;
 	}
 
 	/**
