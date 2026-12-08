@@ -493,6 +493,18 @@ public class PlayerData {
 		return getDataCache().makesureDate(PlayerDataKey.MechaCoreModuleEntities);
 	}
 
+	/**
+	 * 星轨战机数据（兼容 NPCPlayerData / TBLYNPCPlayerData 等无 dataCache 的子类安全返回 null）
+	 */
+	@SerializeField
+	public StarsPlaneEntity getStarsPlaneEntity() {
+		PlayerDataCache cache = getDataCache();
+		if (cache == null) {
+			return null;
+		}
+		return cache.makesureDate(PlayerDataKey.StarsPlaneEntity);
+	}
+
 	/** 联盟礼物 */
 	@SerializeField
 	public List<PlayerGuildGiftEntity> getGuildGiftEntity() {

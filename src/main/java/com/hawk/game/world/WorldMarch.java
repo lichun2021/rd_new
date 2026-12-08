@@ -55,12 +55,14 @@ import com.hawk.game.module.spacemecha.worldmarch.SpaceMechaStrongHoldMassMarch;
 import com.hawk.game.module.spacemecha.worldmarch.SpaceMechaStrongHoldSingleMarch;
 import com.hawk.game.module.spacemecha.worldmarch.SpaceMehaSlaveSingleMarch;
 import com.hawk.game.module.spacemecha.worldpoint.SpaceWorldPoint;
+import com.hawk.game.module.starsplane.StarsPlaneSnapshotService;
 import com.hawk.game.player.Player;
 import com.hawk.game.player.hero.PlayerHero;
 import com.hawk.game.player.supersoldier.SuperSoldier;
 import com.hawk.game.protocol.Armour.ArmourSuitType;
 import com.hawk.game.protocol.Dress.DressType;
 import com.hawk.game.protocol.MechaCore.MechaCoreSuitType;
+import com.hawk.game.protocol.StarsPlaneLocalV1;
 import com.hawk.game.protocol.World;
 import com.hawk.game.protocol.World.WorldMarchPB;
 import com.hawk.game.protocol.World.WorldMarchRelation;
@@ -1188,6 +1190,10 @@ public class WorldMarch extends HawkDBEntity implements Comparable<WorldMarch> {
 			builder.setDeployedSwInfo(player.getDeployedSwInfo());
 			builder.setMechacoreShowInfo(player.getMechacoreShowInfo());
 		}
+		StarsPlaneLocalV1.MemberSnapshot starsPlaneSnap = StarsPlaneSnapshotService.readMarchSnapshot(this);
+		if (starsPlaneSnap != null) {
+			builder.setStarsPlane(starsPlaneSnap);
+		}
 		
 		for (int i = 0; i < armys.size(); i++) {
 			ArmyInfo info = armys.get(i);
@@ -1719,6 +1725,8 @@ public class WorldMarch extends HawkDBEntity implements Comparable<WorldMarch> {
 		effParams.setMarch(this);
 		effParams.setManhattanAdkSwId(manhattanAtkSwId);
 		effParams.setManhattanDefSwId(manhattanDefSwId);
+		effParams.setStarsPlaneSnapshot(StarsPlaneSnapshotService.readMarchSnapshot(this));
+		effParams.setStarsPlaneExplicitlyCleared(StarsPlaneSnapshotService.isMarchExplicitlyCleared(this));
 		this.effParams = effParams;
 		
 		return this.effParams;
@@ -1736,6 +1744,8 @@ public class WorldMarch extends HawkDBEntity implements Comparable<WorldMarch> {
 		effParams.setDressList(getDressList());
 		effParams.setManhattanAdkSwId(manhattanAtkSwId);
 		effParams.setManhattanDefSwId(manhattanDefSwId);
+		effParams.setStarsPlaneSnapshot(StarsPlaneSnapshotService.readMarchSnapshot(this));
+		effParams.setStarsPlaneExplicitlyCleared(StarsPlaneSnapshotService.isMarchExplicitlyCleared(this));
 		this.effParams = effParams;
 	}
 

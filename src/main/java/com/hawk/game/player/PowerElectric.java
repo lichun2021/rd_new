@@ -64,9 +64,68 @@ public class PowerElectric {
 	 */
 	private BattlePointChangeEvent changeEvent = null;
 	
+	/**
+	 * 兼容 GameLib 不可变 PowerData 的星轨战机战力扩展，自动纳入 getTotalPoint()。
+	 */
+	private static final class StarsPlanePowerData extends PowerData {
+		private int starsplaneAirportPower;
+		private int starsplaneFightPower;
+
+		public int getStarsplaneAirportPower() {
+			return starsplaneAirportPower;
+		}
+
+		public void setStarsplaneAirportPower(int starsplaneAirportPower) {
+			this.starsplaneAirportPower = starsplaneAirportPower;
+		}
+
+		public int getStarsplaneFightPower() {
+			return starsplaneFightPower;
+		}
+
+		public void setStarsplaneFightPower(int starsplaneFightPower) {
+			this.starsplaneFightPower = starsplaneFightPower;
+		}
+
+		@Override
+		public long getTotalPoint() {
+			return super.getTotalPoint() + starsplaneAirportPower + starsplaneFightPower;
+		}
+
+		@Override
+		public PowerData getCopy() {
+			StarsPlanePowerData copy = new StarsPlanePowerData();
+			copy.setInited(isInited());
+			copy.setBattlePoint(getBattlePoint());
+			copy.setArmyBattlePoint(getArmyBattlePoint());
+			copy.setBuildBattlePoint(getBuildBattlePoint());
+			copy.setHeroBattlePoint(getHeroBattlePoint());
+			copy.setMonthCardBattlePoint(getMonthCardBattlePoint());
+			copy.setPlayerBattlePoint(getPlayerBattlePoint());
+			copy.setTechBattlePoint(getTechBattlePoint());
+			copy.setTrapBattlePoint(getTrapBattlePoint());
+			copy.setSuperSoldierBattlePoint(getSuperSoldierBattlePoint());
+			copy.setArmourBattlePoint(getArmourBattlePoint());
+			copy.setCrossTechBattlePoint(getCrossTechBattlePoint());
+			copy.setEquipResearchPoint(getEquipResearchPoint());
+			copy.setPlantTechBattlePoint(getPlantTechBattlePoint());
+			copy.setPlantSchoolBattlePoint(getPlantSchoolBattlePoint());
+			copy.setPlantScienceBattlePoint(getPlantScienceBattlePoint());
+			copy.setStarExploreBattlePoint(getStarExploreBattlePoint());
+			copy.setManhattanBaseBattlePoint(getManhattanBaseBattlePoint());
+			copy.setManhattanSWBattlePoint(getManhattanSWBattlePoint());
+			copy.setMechaCoreTechPower(getMechaCoreTechPower());
+			copy.setMechaCoreModulePower(getMechaCoreModulePower());
+			copy.setHomeLandModulePower(getHomeLandModulePower());
+			copy.setStarsplaneAirportPower(starsplaneAirportPower);
+			copy.setStarsplaneFightPower(starsplaneFightPower);
+			return copy;
+		}
+	}
+
 	public PowerElectric(PlayerData playerData) {
 		this.playerData = playerData;
-		powerData = new PowerData();
+		powerData = new StarsPlanePowerData();
 		
 		PlayerEntity playerEntity = playerData.getPlayerEntity();
 		if (playerEntity != null) {
@@ -225,6 +284,7 @@ public class PowerElectric {
 			refreshManhattanSWPower();
 			refreshMechaCorePower();
 			refreshHomeLandPower();
+			refreshStarsPlanePower();
 		} catch (Exception e) {
 			HawkException.catchException(e);
 		}
@@ -336,6 +396,20 @@ public class PowerElectric {
 	}
 	public int getHomeLandPower() {
 		return powerData.getHomeLandModulePower();
+	}
+
+	public int getStarsplaneAirportPower() {
+		if (powerData instanceof StarsPlanePowerData) {
+			return ((StarsPlanePowerData) powerData).getStarsplaneAirportPower();
+		}
+		return 0;
+	}
+
+	public int getStarsplaneFightPower() {
+		if (powerData instanceof StarsPlanePowerData) {
+			return ((StarsPlanePowerData) powerData).getStarsplaneFightPower();
+		}
+		return 0;
 	}
 
 	/**
@@ -568,6 +642,25 @@ public class PowerElectric {
 			powerData.setMechaCoreTechPower(techPower);
 			int modulePower = playerData.getMechaCoreEntity().getMechaCoreObj().getModulePower();
 			powerData.setMechaCoreModulePower(modulePower);
+		} catch (Exception e) {
+			HawkException.catchException(e);
+		}
+	}
+
+	private void refreshStarsPlanePower() {
+		try {
+			if (!(powerData instanceof StarsPlanePowerData)) {
+				return;
+			}
+			StarsPlanePowerData spData = (StarsPlanePowerData) powerData;
+			StarsPlaneEntity entity = playerData.getStarsPlaneEntity();
+			if (entity == null) {
+				spData.setStarsplaneAirportPower(0);
+				spData.setStarsplaneFightPower(0);
+				return;
+			}
+			spData.setStarsplaneAirportPower(entity.getStarsPlaneObj().getAirportPower());
+			spData.setStarsplaneFightPower(entity.getStarsPlaneObj().getFightPower());
 		} catch (Exception e) {
 			HawkException.catchException(e);
 		}

@@ -64,6 +64,8 @@ import com.hawk.game.battle.effect.impl.hero1125.Hero1125Runtime;
 import com.hawk.game.battle.effect.impl.homeland.authored.HomelandAuthoredRuntime;
 import com.hawk.game.battle.effect.impl.manhattan.authored.ManhattanAuthoredRuntime;
 import com.hawk.game.battle.effect.impl.hero2002.Hero2002Runtime;
+import com.hawk.game.battle.effect.impl.starsplane.StarsPlaneBattleRuntime;
+import com.hawk.game.protocol.StarsPlaneLocalV1;
 import com.hawk.game.battle.guarder.GuarderPlayer;
 import com.hawk.game.battle.sssSolomon.ISSSSolomonPet;
 import com.hawk.game.config.BattleSoldierCfg;
@@ -1423,6 +1425,7 @@ public abstract class BattleSoldier implements IBattleSoldier {
 		hurtVal = Hero2002Runtime.outgoingDamage(this, hurtVal);
 		hurtVal = Hero1125Runtime.outgoingDamage(this, defSoldier, hurtVal);
 		hurtVal = ManhattanAuthoredRuntime.outgoingDamage(this, hurtVal);
+		hurtVal = StarsPlaneBattleRuntime.outgoingDamage(this, defSoldier, hurtVal);
 		hurtVal = hurtVal * (1 - skill12362DebuffVal() * GsConst.EFF_PER);
 		if (debuff12517Val > 0) {
 			hurtVal = hurtVal
@@ -1450,6 +1453,7 @@ public abstract class BattleSoldier implements IBattleSoldier {
 		hurtVal = Hero1125Runtime.incomingDamage(this, hurtVal);
 		hurtVal = ManhattanAuthoredRuntime.incomingDamage(this, atkSoldier, hurtVal);
 		hurtVal = HomelandAuthoredRuntime.incomingDamage(this, atkSoldier, hurtVal);
+		hurtVal = StarsPlaneBattleRuntime.incomingDamage(this, atkSoldier, hurtVal);
 		hurtVal *= (1 - getBuff1652(getTroop().getBattle().getBattleRound()) * GsConst.EFF_PER);
 		hurtVal *= (1 - getEffVal(EffType.EFF_12103) * GsConst.EFF_PER - getEffVal(EffType.EFF_12104) * GsConst.EFF_PER);
 
@@ -2058,6 +2062,7 @@ public abstract class BattleSoldier implements IBattleSoldier {
 			debuff2208.put(nexround, defSoldier.buff2208.value);
 			addDebugLog("【2208】 则减少{} , {}的下次参与攻击的部队数量", defSoldier.getUUID(), debuff2208.get(nexround));
 		}
+		StarsPlaneBattleRuntime.onAttackOver(this, defSoldier, killCnt, hurtVal);
 	}
 
 	public double soulLink(BattleSoldier atkSoldier, double hurtVal) {
@@ -2378,6 +2383,16 @@ public abstract class BattleSoldier implements IBattleSoldier {
 		this.roundKill.merge(getBattleRound(), kill, (v1, v2) -> v1 + v2);
 		this.killTypeCntMap.merge(soldier.getType(), kill, (v1, v2) -> v1 + v2);
 		this.killPower += kill * soldier.getSoldierCfg().getPower();
+	}
+
+	private StarsPlaneLocalV1.MemberSnapshot starsPlaneSnapshot;
+
+	public StarsPlaneLocalV1.MemberSnapshot getStarsPlaneSnapshot() {
+		return starsPlaneSnapshot;
+	}
+
+	public void setStarsPlaneSnapshot(StarsPlaneLocalV1.MemberSnapshot starsPlaneSnapshot) {
+		this.starsPlaneSnapshot = starsPlaneSnapshot;
 	}
 
 	public String getPlayerId() {

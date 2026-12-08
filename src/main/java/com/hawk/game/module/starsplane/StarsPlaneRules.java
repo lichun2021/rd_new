@@ -38,6 +38,42 @@ public final class StarsPlaneRules {
             this.icon=icon;this.spine=spine;
         }
     }
+    private static final class Snapshot {
+        final StarsPlaneConstCfg constRef;
+        final StarsPlaneAirportLevelCfg airport0;
+        final StarsPlaneFighterCfg fighter0;
+        final StarsPlaneFighterLevelCfg level0;
+        final StarsPlaneFighterStarCfg star0;
+        final StarsPlaneFighterSkillCfg skill0;
+        final StarsPlaneRules rules;
+        Snapshot(StarsPlaneConstCfg c, StarsPlaneAirportLevelCfg a, StarsPlaneFighterCfg f,
+                 StarsPlaneFighterLevelCfg l, StarsPlaneFighterStarCfg s, StarsPlaneFighterSkillCfg k, StarsPlaneRules r) {
+            this.constRef=c;this.airport0=a;this.fighter0=f;this.level0=l;this.star0=s;this.skill0=k;this.rules=r;
+        }
+    }
+    private static volatile Snapshot cached;
+
+    /** 热更感知的缓存快照，避免高频属性/战斗读取重复全表扫描。 */
+    public static StarsPlaneRules current() {
+        HawkConfigManager cm = HawkConfigManager.getInstance();
+        StarsPlaneConstCfg c = cm.getKVInstance(StarsPlaneConstCfg.class);
+        StarsPlaneAirportLevelCfg a = cm.getConfigByIndex(StarsPlaneAirportLevelCfg.class, 0);
+        StarsPlaneFighterCfg f = cm.getConfigByIndex(StarsPlaneFighterCfg.class, 0);
+        StarsPlaneFighterLevelCfg l = cm.getConfigByIndex(StarsPlaneFighterLevelCfg.class, 0);
+        StarsPlaneFighterStarCfg s = cm.getConfigByIndex(StarsPlaneFighterStarCfg.class, 0);
+        StarsPlaneFighterSkillCfg k = cm.getConfigByIndex(StarsPlaneFighterSkillCfg.class, 0);
+        Snapshot snap = cached;
+        if (snap != null && snap.constRef == c && snap.airport0 == a && snap.fighter0 == f
+                && snap.level0 == l && snap.star0 == s && snap.skill0 == k) {
+            return snap.rules;
+        }
+        StarsPlaneRules loaded = load(cm);
+        cached = new Snapshot(c, a, f, l, s, k, loaded);
+        return loaded;
+    }
+
+    public static void clearCache() { cached = null; }
+
     /** Capture one validated config generation; callers replace this object on reload. */
     public static StarsPlaneRules load(HawkConfigManager cm) { return new StarsPlaneRules(cm); }
     private StarsPlaneRules(HawkConfigManager cm) {
@@ -99,13 +135,30 @@ public final class StarsPlaneRules {
         return Collections.unmodifiableList(result);
     }
     public int planCount(){return constants.getPlanNum();}
+    public int unlockBaseLevel(){return constants.getUnlockBaseLevel();}
     public boolean baseUnlocked(int level){return level>=constants.getUnlockBaseLevel();}
+    public boolean hasAirport(int level){return airports.containsKey(level);}
+    public int maxAirportLevel(){return airports.size();}
     public StarsPlaneAirportLevelCfg airport(int level){StarsPlaneAirportLevelCfg c=airports.get(level);require(c!=null,"invalid airport");return c;}
     public Map<Integer,Double> airportAttributes(int level){Map<Integer,Double> r=new TreeMap<>();add(r,airport(level).getAttrs(),1);return Collections.unmodifiableMap(r);}
     public boolean slotUnlocked(int level,int slot) {
         airport(level);require(slot>=1&&slot<=SLOT_COUNT,"invalid slot");
         return level>=(slot==1?constants.getUnlockSlot1():slot==2?constants.getUnlockSlot2():constants.getUnlockSlot3());
     }
+    public int unlockedSlotCount(int level) {
+        int count = 0;
+        for (int s = 1; s <= SLOT_COUNT; s++) {
+            if (slotUnlocked(level, s)) {
+                count++;
+            }
+        }
+        return count;
+    }
+    public boolean hasFighter(int id){return fighters.containsKey(id);}
+    public Set<Integer> allFighterIds(){return Collections.unmodifiableSet(fighters.keySet());}
+    public StarsPlaneFighterCfg fighterCfg(int id){return config(id);}
+    public int maxFighterLevel(int id){return levels.get(config(id).getLevelPlanId()).lastKey();}
+    public StarsPlaneFighterStarCfg maxStarCfg(int id){SortedMap<Integer,StarsPlaneFighterStarCfg> sg=stars.get(config(id).getStarPlanId());return sg.get(sg.lastKey());}
     private StarsPlaneFighterCfg config(int id){StarsPlaneFighterCfg c=fighters.get(id);require(c!=null,"invalid fighter");return c;}
     public Stats fighter(Fighter f) {
         require(f!=null&&f.level>0&&f.star>=0&&f.star<100&&f.stage>=0&&f.stage<100,"invalid fighter state");

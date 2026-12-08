@@ -44,6 +44,7 @@ import com.hawk.game.log.BehaviorLogger.Params;
 import com.hawk.game.march.ArmyInfo;
 import com.hawk.game.module.GuildFormationModule;
 import com.hawk.game.module.spacemecha.worldpoint.SpaceWorldPoint;
+import com.hawk.game.module.starsplane.StarsPlaneSnapshotService;
 import com.hawk.game.msg.AtkAfterPveMsg;
 import com.hawk.game.msg.AtkPlayerAfterWarMsg;
 import com.hawk.game.msg.DefPlayerAfterWarMsg;
@@ -1180,6 +1181,7 @@ public interface BasedMarch extends IWorldMarch {
 			}
 		}
 		
+		StarsPlaneSnapshotService.enrichGuildWarTeam(builder);
 		return builder;
 	}
 
@@ -1231,6 +1233,7 @@ public interface BasedMarch extends IWorldMarch {
 		}
 		builder.setCityLevel(leader.getCityLv());
 		builder.setReachArmyCount(reachArmyCount);
+		StarsPlaneSnapshotService.enrichGuildWarTeam(builder);
 		return builder;
 	}
 
@@ -1281,6 +1284,7 @@ public interface BasedMarch extends IWorldMarch {
 		if (formation != null && !formation.fight(player.getId())) {
 			builder.setNotFormation(true);
 		}
+		StarsPlaneSnapshotService.enrichGuildWarSingle(builder, worldMarch);
 		return builder;
 	}
 	

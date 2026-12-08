@@ -234,6 +234,11 @@ public class PlayerOperationModule extends PlayerModule {
 			sendError(protocol.getType(), Status.Error.PLAYER_ICON_NOT_EXIST);
 			return false;
 		}
+		if (cfg.getType() == PlayerShowCfg.AI_ASSISTANT) {
+			logger.error("player change icon failed, hidden ai assistant show not allowed, playerId: {}, iconId: {}, cfgId: {}", player.getId(), iconId, cfgId);
+			sendError(protocol.getType(), Status.Error.PLAYER_ICON_NOT_EXIST);
+			return false;
+		}
 		
 		if (cfg.getType() == PlayerShowCfg.LUXURY) {
 			if (!checkDressCond(cfg, protocol.getType())) {
@@ -661,6 +666,8 @@ public class PlayerOperationModule extends PlayerModule {
 		builder.setMechacoreTechPower(powerElectic.getMechacoreTechPower());
 		builder.setMechacoreModulePower(powerElectic.getMechacoreModulePower());
 		builder.setHomeLandPower(powerElectic.getHomeLandPower());
+		builder.setStarsplaneAirportPower(powerElectic.getStarsplaneAirportPower());
+		builder.setStarsplaneFightPower(powerElectic.getStarsplaneFightPower());
 
 		// 战斗状态
 		builder.setStatistic(BuilderUtil.genStatisticBuilder(entity));

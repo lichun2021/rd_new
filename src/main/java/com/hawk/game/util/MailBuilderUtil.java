@@ -24,8 +24,10 @@ import org.hawk.os.HawkTime;
 import com.hawk.game.battle.Battle;
 import com.hawk.game.battle.BattleOutcome;
 import com.hawk.game.battle.BattleService;
+import com.hawk.game.battle.BattleTroop;
 import com.hawk.game.battle.BattleUnity;
 import com.hawk.game.battle.battleIncome.IBattleIncome;
+import com.hawk.game.battle.effect.impl.starsplane.StarsPlaneBattleRuntime;
 import com.hawk.game.battle.guarder.GuarderPlayer;
 import com.hawk.game.city.CityManager;
 import com.hawk.game.config.BattleSoldierCfg;
@@ -36,6 +38,7 @@ import com.hawk.game.config.WorldMapConstProperty;
 import com.hawk.game.config.WorldMarchConstProperty;
 import com.hawk.game.entity.ArmyEntity;
 import com.hawk.game.entity.BuildingBaseEntity;
+import com.hawk.game.entity.StarsPlaneEntity;
 import com.hawk.game.entity.TalentEntity;
 import com.hawk.game.global.GlobalData;
 import com.hawk.game.item.AwardItems;
@@ -45,6 +48,7 @@ import com.hawk.game.manager.AssembleDataManager;
 import com.hawk.game.march.ArmyInfo;
 import com.hawk.game.module.staffofficer.StaffOfficerSkill;
 import com.hawk.game.module.staffofficer.StaffOfficerType;
+import com.hawk.game.module.starsplane.StarsPlaneSnapshotService;
 import com.hawk.game.player.Player;
 import com.hawk.game.player.hero.PlayerHero;
 import com.hawk.game.player.hero.rise.RiseSkillPage;
@@ -52,6 +56,7 @@ import com.hawk.game.player.supersoldier.SuperSoldier;
 import com.hawk.game.protocol.Armour.ArmourBriefInfo;
 import com.hawk.game.protocol.Armour.ArmourSuitType;
 import com.hawk.game.protocol.Const;
+import com.hawk.game.protocol.StarsPlaneLocalV1;
 import com.hawk.game.protocol.Const.BuildingType;
 import com.hawk.game.protocol.Const.EffType;
 import com.hawk.game.protocol.Const.FightResult;
@@ -963,6 +968,19 @@ public class MailBuilderUtil {
 					MechaCoreSuitType suit = isAtk ? battleIncome.getAtkPlayerMechacoreSuit(player.getId()) : battleIncome.getDefPlayerMechacoreSuit(player.getId());
 					mailArmyBuilder.setMechacore(player.buildMechacoreInfo(suit));
 				}
+				//星轨战机冻结战斗成员快照（持久化至历史战报，回看不依赖当前玩家状态）
+				BattleTroop spSideTroop = isAtk ? battle.getAttacker() : battle.getDefencer();
+				StarsPlaneLocalV1.MemberSnapshot spSnap = StarsPlaneBattleRuntime.getMemberSnapshot(spSideTroop, player.getId());
+				if (spSnap == null) {
+					EffectParams spParams = isAtk ? battleIncome.getAtkPlayerEffectParams(player.getId())
+							: battleIncome.getDefPlayerEffectParams(player.getId());
+					if (spParams != null) {
+						spSnap = spParams.getStarsPlaneSnapshot();
+					}
+				}
+				if (spSnap != null && spSnap.isInitialized()) {
+					mailArmyBuilder.setStarsPlane(spSnap);
+				}
 				
 				List<ArmyInfo> playerArmy = battleArmyMap.get(player.getId());
 				if (playerArmy != null) {
@@ -1048,6 +1066,9 @@ public class MailBuilderUtil {
 		if(nationMilitary>0){
 			fighteInfo.setNationMilitary(nationMilitary);
 		}
+		BattleTroop starsSideTroop = isAtk ? battle.getAttacker() : battle.getDefencer();
+		fighteInfo.setStarsPlaneVal(StarsPlaneBattleRuntime.getSideControlValue(starsSideTroop));
+		fighteInfo.setStarsPlaneTrigger(StarsPlaneBattleRuntime.getSideTriggerValue(starsSideTroop));
 		HawkLog.logPrintln("MailBuilderUtil fighteInfo, playerId: {}, isAtk: {}, DisBattlePoint: {}, TotalSoldier: {}, DeadSoldier: {}, HurtSoldier: {}, SurvivalSoldier: {}, KillSoldier: {}, DefBuildLose: {}", 
 				playerInfo.getPlayerId(), isAtk, playerInfo.getDisBattlePoint(), fighteInfo.getTotalSoldier(), fighteInfo.getDeadSoldier(),
 				fighteInfo.getHurtSoldier(), fighteInfo.getSurvivalSoldier(), fighteInfo.getKillSoldier(), fighteInfo.getDefBuildLose());
@@ -1097,6 +1118,11 @@ public class MailBuilderUtil {
 		builder.setSelfFight(fighteInfo);
 		builder.addAllSelfArmy(mailArmyList);
 		builder.setBattleRound(battleIncome.getBattle().getBattleRound());
+		BattleTroop oppStarsSideTroop = isAtk ? battle.getDefencer() : battle.getAttacker();
+		StarsPlaneLocalV1.CombatReport spReport = StarsPlaneSnapshotService.buildCombatReport(starsSideTroop, oppStarsSideTroop);
+		if (spReport != null && spReport.isInitialized()) {
+			builder.setStarsPlane(spReport);
+		}
 		return builder;
 	}
 	

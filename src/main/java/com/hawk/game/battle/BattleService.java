@@ -114,6 +114,8 @@ import com.hawk.game.service.guildtask.event.KillEnemyTaskEvent;
 import com.hawk.game.service.mail.DungeonMailType;
 import com.hawk.game.service.mssion.MissionManager;
 import com.hawk.game.service.mssion.event.EventPvpBattle;
+import com.hawk.game.config.StarsPlaneBattleConstCfg;
+import com.hawk.game.module.starsplane.StarsPlaneSnapshotService;
 import com.hawk.game.util.EffectParams;
 import com.hawk.game.util.GameUtil;
 import com.hawk.game.util.GsConst;
@@ -2141,6 +2143,8 @@ public class BattleService extends HawkAppObj {
 		effParams.setMechacoreSuit(MechaCoreSuitType.valueOf(mechaSuit));
 		effParams.setBattlePoint(battlePoint);
 		effParams.setTroopEffType(defTroopEffType);
+		effParams.setStarsPlaneSnapshot(StarsPlaneSnapshotService.buildPlayerDefaultSnapshot(
+				defPlayer, effParams, false, StarsPlaneBattleConstCfg.getInstance()));
 		return effParams;
 	}
 	

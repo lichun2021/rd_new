@@ -29,6 +29,7 @@ import com.hawk.game.battle.effect.BattleConst;
 import com.hawk.game.battle.effect.CheckerKVResult;
 import com.hawk.game.battle.effect.impl.manhattan.authored.ManhattanAuthoredRuntime;
 import com.hawk.game.battle.effect.impl.hero2002.Hero2002Runtime;
+import com.hawk.game.battle.effect.impl.starsplane.StarsPlaneBattleRuntime;
 import com.hawk.game.config.BattleProtectCancelCfg;
 import com.hawk.game.config.BattleProtectLevelCfg;
 import com.hawk.game.config.BattleSoldierSkillCfg;
@@ -193,6 +194,7 @@ public class Battle {
 
 		Hero2002Runtime.prepare(attackerTroop);
 		Hero2002Runtime.prepare(defencerTroop);
+		StarsPlaneBattleRuntime.prepare(attackerTroop, defencerTroop);
 		attackerTroop.calForceField();
 		defencerTroop.calForceField();
 
@@ -220,6 +222,7 @@ public class Battle {
 			beforeRoundStart3();
 			manhattanAuthoredRoundStart();
 			gloryAuthoredRoundStart();
+			StarsPlaneBattleRuntime.roundStart(attackerTroop, defencerTroop);
 			// 取攻防双方的进攻战斗单元
 			BattleSoldier atkAtkSoldier = attackerTroop.nextAtkSoldier();
 			BattleSoldier defAtkSoldier = defencerTroop.nextAtkSoldier();

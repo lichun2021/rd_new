@@ -55,6 +55,9 @@ public class BattleUnity {
 			BattleSoldierCfg cfg = HawkConfigManager.getInstance().getConfigByKey(BattleSoldierCfg.class, armyId);
 			BattleSoldier solider = BattleSoldier.valueOf(this.getPlayer(), cfg, armyInfo.getTotalCount(), armyInfo.getShadowCnt());
 			solider.setHeros(this.getEffectParams().getHeroIds());
+			if (this.getEffectParams() != null && this.getEffectParams().getStarsPlaneSnapshot() != null) {
+				solider.setStarsPlaneSnapshot(this.getEffectParams().getStarsPlaneSnapshot());
+			}
 			this.setSolider(solider);
 		}
 	}

@@ -43,6 +43,7 @@ import com.hawk.game.module.plantsoldier.advance.PlantSoldierAdvanceEntity;
 import com.hawk.game.module.plantsoldier.science.PlantScienceEntity;
 import com.hawk.game.module.plantsoldier.strengthen.PlantSoldierSchoolEntity;
 import com.hawk.game.module.rookieMilestone.entity.RookieMilestoneEntity;
+import com.hawk.game.module.starsplane.PlayerStarsPlane;
 import com.hawk.game.module.toucai.entity.MedalEntity;
 import com.hawk.game.player.equip.CommanderObject;
 import com.hawk.game.protocol.Const.PlayerState;
@@ -2257,6 +2258,38 @@ public enum PlayerDataKey {
 		@Override
 		Class<? extends HawkDBEntity> entityType() {
 			return RookieMilestoneEntity.class;
+		}
+
+		@Override
+		public boolean listMode() {
+			return false;
+		}
+	},
+	StarsPlaneEntity {
+		@Override
+		public Object load(String playerId, boolean newly) {
+			StarsPlaneEntity entity = null;
+			List<StarsPlaneEntity> entities = HawkDBManager.getInstance()
+					.query("from StarsPlaneEntity where playerId = ? and invalid = 0 ORDER BY createTime", playerId);
+			if (entities != null && !entities.isEmpty()) {
+				entity = entities.get(0);
+			} else {
+				entity = new StarsPlaneEntity();
+				entity.setPlayerId(playerId);
+				entity.setAirportLevel(1);
+				entity.setCurrSuit(1);
+				PlayerStarsPlane.create(entity);
+				entity.beforeWrite();
+				if (!HawkDBManager.getInstance().create(entity)) {
+					return null;
+				}
+			}
+			return entity;
+		}
+
+		@Override
+		Class<? extends HawkDBEntity> entityType() {
+			return StarsPlaneEntity.class;
 		}
 
 		@Override

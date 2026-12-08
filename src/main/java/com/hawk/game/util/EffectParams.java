@@ -16,6 +16,7 @@ import com.hawk.game.protocol.Armour.ArmourSuitType;
 import com.hawk.game.protocol.Const.EffType;
 import com.hawk.game.protocol.Mail.PBHeroRiseShow;
 import com.hawk.game.protocol.MechaCore.MechaCoreSuitType;
+import com.hawk.game.protocol.StarsPlaneLocalV1;
 import com.hawk.game.protocol.Talent.TalentType;
 import com.hawk.game.protocol.World.WorldMarchReq;
 import com.hawk.game.world.WorldMarch;
@@ -142,6 +143,13 @@ public class EffectParams {
 	private int manhattanAtkSwId;
 	private int manhattanDefSwId;
 	/**
+	 * 星轨战机出征携带列表、编队方案与冻结快照
+	 */
+	private List<Integer> starsFighterIds = Collections.emptyList();
+	private int starsplaneSuit;
+	private StarsPlaneLocalV1.MemberSnapshot starsPlaneSnapshot;
+	private boolean starsPlaneExplicitlyCleared;
+	/**
 	 * 构造
 	 */
 	public EffectParams() {
@@ -172,6 +180,10 @@ public class EffectParams {
 		result.isActivateDressGroup = tar.isActivateDressGroup;
 		result.manhattanAtkSwId = tar.manhattanAtkSwId;
 		result.manhattanDefSwId = tar.manhattanDefSwId;
+		result.starsFighterIds = tar.starsFighterIds;
+		result.starsplaneSuit = tar.starsplaneSuit;
+		result.starsPlaneSnapshot = tar.starsPlaneSnapshot;
+		result.starsPlaneExplicitlyCleared = tar.starsPlaneExplicitlyCleared;
 		result.risePage = tar.risePage;
 		return result;
 	}
@@ -199,6 +211,9 @@ public class EffectParams {
 		this.superSoliderId = marchReq.getSuperSoldierId();
 		this.manhattanAtkSwId = marchReq.getManhattan().getManhattanAtkSwId();
 		this.manhattanDefSwId = marchReq.getManhattan().getManhattanDefSwId();
+		this.starsFighterIds = marchReq.getStarsFighterIdCount() > 0
+				? new ArrayList<>(marchReq.getStarsFighterIdList())
+				: Collections.emptyList();
 		this.armourSuit = marchReq.getArmourSuit();
 		this.mechacoreSuit = marchReq.getMechacoreSuit();
 		TalentType talentType = marchReq.getTalentType();
@@ -251,6 +266,38 @@ public class EffectParams {
 
 	public void setManhattanDefSwId(int manhattanDefSwId) {
 		this.manhattanDefSwId = manhattanDefSwId;
+	}
+
+	public List<Integer> getStarsFighterIds() {
+		return starsFighterIds;
+	}
+
+	public void setStarsFighterIds(List<Integer> starsFighterIds) {
+		this.starsFighterIds = starsFighterIds == null ? Collections.emptyList() : new ArrayList<>(starsFighterIds);
+	}
+
+	public int getStarsplaneSuit() {
+		return starsplaneSuit;
+	}
+
+	public void setStarsplaneSuit(int starsplaneSuit) {
+		this.starsplaneSuit = starsplaneSuit;
+	}
+
+	public StarsPlaneLocalV1.MemberSnapshot getStarsPlaneSnapshot() {
+		return starsPlaneSnapshot;
+	}
+
+	public void setStarsPlaneSnapshot(StarsPlaneLocalV1.MemberSnapshot starsPlaneSnapshot) {
+		this.starsPlaneSnapshot = starsPlaneSnapshot;
+	}
+
+	public boolean isStarsPlaneExplicitlyCleared() {
+		return starsPlaneExplicitlyCleared;
+	}
+
+	public void setStarsPlaneExplicitlyCleared(boolean starsPlaneExplicitlyCleared) {
+		this.starsPlaneExplicitlyCleared = starsPlaneExplicitlyCleared;
 	}
 
 	public ArmourSuitType getArmourSuit() {

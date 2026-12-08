@@ -11,6 +11,8 @@ import java.util.StringJoiner;
 
 import com.hawk.game.invoker.guildTeam.GuildTeamQuitGuildInvoker;
 import com.hawk.game.invoker.xhjz.XHJZWarQuitGuildInvoker;
+import com.hawk.game.module.starsplane.StarsPlaneSnapshotService;
+import com.hawk.game.protocol.GuildWar.GuildWarTeamInfo;
 import com.hawk.game.service.guildTeam.GuildTeamService;
 import com.hawk.game.service.xhjzWar.XHJZWarService;
 import org.hawk.annotation.MessageHandler;
@@ -3234,9 +3236,13 @@ public class PlayerGuildModule extends PlayerModule {
 			// 行军状态
 			showPb.setMarchStatus(marchStatus);
 			// 攻击方行军数据
-			showPb.setInitiative(guildMarch.getGuildWarInitiativeInfo());
+			GuildWarTeamInfo.Builder initiativeInfo = guildMarch.getGuildWarInitiativeInfo();
+			StarsPlaneSnapshotService.enrichGuildWarTeam(initiativeInfo);
+			showPb.setInitiative(initiativeInfo);
 			// 防守方行军数据
-			showPb.setPassivity(guildMarch.getGuildWarPassivityInfo());
+			GuildWarTeamInfo.Builder passivityInfo = guildMarch.getGuildWarPassivityInfo();
+			StarsPlaneSnapshotService.enrichGuildWarTeam(passivityInfo);
+			showPb.setPassivity(passivityInfo);
 			// 行军结束时间(集结状态的行军为集结结束时间)
 			if (marchStatus.equals(WorldMarchStatus.MARCH_STATUS_WAITING)) {
 				showPb.setEndTime(guildMarch.getMarchEntity().getStartTime());
@@ -3320,9 +3326,13 @@ public class PlayerGuildModule extends PlayerModule {
 		// 行军状态
 		showPb.setMarchStatus(marchStatus);
 		// 攻击方行军数据
-		showPb.setInitiative(guildMarch.getGuildWarInitiativeInfo());
+		GuildWarTeamInfo.Builder initiativeInfo = guildMarch.getGuildWarInitiativeInfo();
+		StarsPlaneSnapshotService.enrichGuildWarTeam(initiativeInfo);
+		showPb.setInitiative(initiativeInfo);
 		// 防守方行军数据
-		showPb.setPassivity(guildMarch.getGuildWarPassivityInfo());
+		GuildWarTeamInfo.Builder passivityInfo = guildMarch.getGuildWarPassivityInfo();
+		StarsPlaneSnapshotService.enrichGuildWarTeam(passivityInfo);
+		showPb.setPassivity(passivityInfo);
 		// 行军结束时间(集结状态的行军为集结结束时间)
 		if (marchStatus.equals(WorldMarchStatus.MARCH_STATUS_WAITING)) {
 			showPb.setEndTime(guildMarch.getMarchEntity().getStartTime());
@@ -3388,6 +3398,7 @@ public class PlayerGuildModule extends PlayerModule {
 		}
 		builder.setStartTime(worldMarch.getStartTime());
 		builder.setJourneyTime(worldMarch.getMarchJourneyTime());
+		StarsPlaneSnapshotService.enrichGuildWarSingle(builder, worldMarch);
 		
 		player.sendProtocol(HawkProtocol.valueOf(HP.code.GET_GUILD_WAR_SINGLE_INFO_S_VALUE, builder));
 	}

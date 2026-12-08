@@ -2049,5 +2049,19 @@ public class PlayerPush {
 		}
 		player.sendProtocol(HawkProtocol.valueOf(HP.code2.MONSTER_KILL_DATA_RESP_S_VALUE, builder));
 	}
+
+	/**
+	 * 推送星轨战机全量信息（STARSPLANE_INFO_SYNC_S = 202100）
+	 */
+	public void syncStarsPlaneInfo() {
+		try {
+			com.hawk.game.entity.StarsPlaneEntity entity = player.getData().getStarsPlaneEntity();
+			if (entity != null) {
+				entity.getStarsPlaneObj().syncToPlayer(player);
+			}
+		} catch (Exception e) {
+			HawkException.catchException(e);
+		}
+	}
 	
 }

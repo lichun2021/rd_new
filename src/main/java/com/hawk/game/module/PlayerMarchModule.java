@@ -14,7 +14,11 @@ import java.util.Set;
 import java.util.concurrent.BlockingDeque;
 import java.util.concurrent.BlockingQueue;
 
+import com.hawk.game.entity.StarsPlaneEntity;
+import com.hawk.game.module.starsplane.PlayerStarsPlane;
+import com.hawk.game.module.starsplane.StarsPlaneSnapshotService;
 import com.hawk.game.player.manhattan.PlayerManhattanModule;
+import com.hawk.game.protocol.StarsPlaneLocalV1;
 import org.hawk.annotation.MessageHandler;
 import org.hawk.annotation.ProtocolHandler;
 import org.hawk.app.HawkApp;
@@ -2729,6 +2733,21 @@ public class PlayerMarchModule extends PlayerModule {
 			// 检测超武信息,判断是否解锁，
 			PlayerManhattanModule manhattanModule = player.getModule(GsConst.ModuleType.MANHATTAN);
 			if (!manhattanModule.checkMarchReq(req.getManhattan())) {
+				return false;
+			}
+		}
+		if (req.hasStarsPlaneSelection()) {
+			int reqMarchType = req.hasType() ? req.getType().getNumber() : 0;
+			StarsPlaneSnapshotService.SelectionCheckResult spCheck =
+					StarsPlaneSnapshotService.validateAndBuildMarchSnapshot(player, reqMarchType, req.getStarsPlaneSelection());
+			if (!spCheck.ok) {
+				if (spCheck.revisionConflict) {
+					StarsPlaneEntity spEntity = player.getData().getStarsPlaneEntity();
+					if (spEntity != null) {
+						spEntity.getStarsPlaneObj().syncLocalToPlayer(player, StarsPlaneLocalV1.Result.REVISION_CONFLICT, null);
+					}
+				}
+				sendError(hpCode, spCheck.errorCode);
 				return false;
 			}
 		}

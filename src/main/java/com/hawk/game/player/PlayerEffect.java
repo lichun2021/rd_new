@@ -63,6 +63,7 @@ import com.hawk.game.entity.LifetimeCardEntity;
 import com.hawk.game.entity.ManhattanEntity;
 import com.hawk.game.entity.PlantTechEntity;
 import com.hawk.game.entity.PlayerXQHXTalentEntity;
+import com.hawk.game.entity.StarsPlaneEntity;
 import com.hawk.game.entity.StatusDataEntity;
 import com.hawk.game.entity.SuperSoldierEntity;
 import com.hawk.game.entity.TalentEntity;
@@ -269,6 +270,7 @@ public class PlayerEffect {
 		initLifeTimeCard();
 		initEffectManhattan();
 		initEffectMechaCore();
+		initEffectStarsPlane();
 		initXqhxTalent();
 	}
 	public void initLifeTimeCard(){
@@ -794,10 +796,20 @@ public class PlayerEffect {
 	}
 	
 	/**
-	 * 超武作用号初始化
+	 * 超武作用号初始化（先底座后超武，确保欧米伽满级 6 阶技能一次性加载到位）
 	 */
 	public void initEffectManhattan() {
-		playerData.getManhattanEntityList().stream().map(e -> e.getManhattanObj()).forEach(e -> e.loadEffVal());
+		List<ManhattanEntity> list = playerData.getManhattanEntityList();
+		for (ManhattanEntity e : list) {
+			if (e.getManhattanObj() != null && e.getManhattanObj().isBase()) {
+				e.getManhattanObj().loadEffVal();
+			}
+		}
+		for (ManhattanEntity e : list) {
+			if (e.getManhattanObj() != null && !e.getManhattanObj().isBase()) {
+				e.getManhattanObj().loadEffVal();
+			}
+		}
 	}
 	
 	/**
@@ -806,6 +818,20 @@ public class PlayerEffect {
 	public void initEffectMechaCore() {
 		try {
 			playerData.getMechaCoreEntity().getMechaCoreObj().loadEffVal();
+		} catch (Exception e) {
+			HawkException.catchException(e);
+		}
+	}
+
+	/**
+	 * 星轨战机作用号初始化
+	 */
+	public void initEffectStarsPlane() {
+		try {
+			StarsPlaneEntity entity = playerData.getStarsPlaneEntity();
+			if (entity != null) {
+				entity.getStarsPlaneObj().loadEffVal();
+			}
 		} catch (Exception e) {
 			HawkException.catchException(e);
 		}
@@ -1316,6 +1342,8 @@ public class PlayerEffect {
 		int manhattanEff = getManhattanEff(effId, effParams);
 		//机甲核心
 		int mechaCoreEff = getMechaCoreEff(effId, effParams);
+		//星轨战机
+		int starsPlaneEff = getStarsPlaneEff(effId, effParams);
 		//活动作用号
 		int activityEff = getActivityBuff(effId);
 		//先驱回响作用号
@@ -1331,9 +1359,25 @@ public class PlayerEffect {
 				+ starWarsEffect + effHeroCol + crossSkillEft + equipResearch + planttech + xzqEffValue + plantSchool 
 				+ plantScience + nationTechEff + nationalHopitalEffVal + crossScoreRankBuff + crossPylonBuff + crossTowerBuff
 				+ heroArchiveEff + spaceMechaBuff + staffoffice + lifeTimeCardBuff + medalfVal + starExploreBuff + manhattanEff
-				+ mechaCoreEff + activityEff + homeLandEff;
+				+ mechaCoreEff + starsPlaneEff + activityEff + homeLandEff;
 
 		return effVal;
+	}
+
+	/**
+	 * 星轨战机作用号（静态属性 + 出征战机技能效果）
+	 */
+	private int getStarsPlaneEff(int effId, EffectParams effParams) {
+		try {
+			StarsPlaneEntity entity = playerData.getStarsPlaneEntity();
+			if (entity == null) {
+				return 0;
+			}
+			return entity.getStarsPlaneObj().getEffVal(effId, effParams);
+		} catch (Exception e) {
+			HawkException.catchException(e);
+		}
+		return 0;
 	}
 	
 	/**

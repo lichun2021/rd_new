@@ -49,7 +49,9 @@ import com.hawk.game.config.DressCfg;
 import com.hawk.game.config.DressGroupCfg;
 import com.hawk.game.config.GameConstCfg;
 import com.hawk.game.config.NationTechCfg;
+import com.hawk.game.config.StarsPlaneBattleConstCfg;
 import com.hawk.game.config.TreasureHuntConstProperty;
+import com.hawk.game.module.starsplane.StarsPlaneSnapshotService;
 import com.hawk.game.config.WarFeverCfg;
 import com.hawk.game.config.WorldEnemyCfg;
 import com.hawk.game.config.WorldMapConstProperty;
@@ -1509,6 +1511,32 @@ public class WorldMarchService extends HawkAppObj {
 		int defId = effParams.getManhattanDefSwId();
 		if (defId > 0) {
 			march.setManhattanDefSwId(defId);
+		}
+		// 星轨战机：冻结出征方案快照并持久化至 extraInfo
+		if (player != null) {
+			if (effParams.getWorldmarchReq() != null && effParams.getWorldmarchReq().hasStarsPlaneSelection()) {
+				StarsPlaneSnapshotService.SelectionCheckResult spCheck =
+						StarsPlaneSnapshotService.validateAndBuildMarchSnapshot(
+								player, marchType, effParams.getWorldmarchReq().getStarsPlaneSelection());
+				if (spCheck.ok && spCheck.snapshot != null) {
+					effParams.setStarsPlaneSnapshot(spCheck.snapshot);
+					effParams.setStarsPlaneExplicitlyCleared(false);
+					StarsPlaneSnapshotService.writeMarchStarsPlane(march, spCheck.snapshot, false);
+				} else {
+					effParams.setStarsPlaneSnapshot(null);
+					effParams.setStarsPlaneExplicitlyCleared(true);
+					StarsPlaneSnapshotService.writeMarchStarsPlane(march, null, true);
+				}
+			} else if (effParams.getStarsPlaneSnapshot() != null) {
+				StarsPlaneSnapshotService.writeMarchStarsPlane(march, effParams.getStarsPlaneSnapshot(), false);
+			} else if (effParams.getWorldmarchReq() != null
+					&& effParams.getStarsFighterIds().isEmpty()
+					&& StarsPlaneBattleConstCfg.getInstance().isMarchTypeAllowed(marchType)) {
+				// 允许携带星轨战机的行军类型，客户端未附带 starsPlaneSelection 表示玩家明确选择不携带
+				effParams.setStarsPlaneSnapshot(null);
+				effParams.setStarsPlaneExplicitlyCleared(true);
+				StarsPlaneSnapshotService.writeMarchStarsPlane(march, null, true);
+			}
 		}
 		// 援助
 		if (!HawkOSOperator.isEmptyString(assistantStr)) {
