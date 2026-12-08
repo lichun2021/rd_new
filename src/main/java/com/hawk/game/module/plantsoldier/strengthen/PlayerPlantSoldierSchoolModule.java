@@ -14,6 +14,7 @@ import org.hawk.config.HawkConfigManager;
 import org.hawk.log.HawkLog;
 import org.hawk.net.protocol.HawkProtocol;
 
+import com.hawk.game.config.BuildingCfg;
 import com.hawk.game.config.StoryMissionChaptCfg;
 import com.hawk.game.entity.BuildingBaseEntity;
 import com.hawk.game.entity.PushGiftEntity;
@@ -82,6 +83,7 @@ public class PlayerPlantSoldierSchoolModule extends PlayerModule {
 			if (worldPoint != null) {
 				worldPoint.setPlantMilitaryLevel(player.getMaxSoldierPlantMilitaryLevel());
 				worldPoint.setPlantMilitaryShow(player.getPlantSoldierSchool().getOutShowSwitchState());
+				WorldPointService.getInstance().notifyPointUpdate(worldPoint.getX(), worldPoint.getY());
 				worldPoint.notifyUpdate();
 			} else {
 				HawkLog.logPrintln(
@@ -103,9 +105,17 @@ public class PlayerPlantSoldierSchoolModule extends PlayerModule {
 
 	@MessageHandler
 	private void onBuildingLevelUpMsg(BuildingLevelUpMsg msg) {
-		player.getPlantSoldierSchool().checkUnlock();
-
-		player.getPlantSoldierSchool().notifyChange(null);
+		com.hawk.game.module.plantsoldier.strengthen.PlantSoldierSchool school = player.getPlantSoldierSchool();
+		school.checkUnlock();
+		boolean alreadySynced = school.isChanged();
+		school.notifyChange(null);
+		if (!alreadySynced && msg != null && msg.getBuildingCfg() != null && msg.getBuildingCfg().getHonor() >= 12) {
+			boolean anyGeneralCanUnlock = school.getGenerals().stream()
+					.anyMatch(g -> g != null && !g.isUnlock() && g.canUnlock());
+			if (anyGeneralCanUnlock) {
+				player.sendProtocol(HawkProtocol.valueOf(HP.code2.PLANT_SOLDIER_SYNC, school.toPBobj().toBuilder()));
+			}
+		}
 	}
 
 	/***
@@ -511,23 +521,84 @@ public class PlayerPlantSoldierSchoolModule extends PlayerModule {
 	private void onSwitch(HawkProtocol protocol) {
 		PlantSoldierSchool.PBPlantSwitchReq req = protocol
 				.parseProtocol(PlantSoldierSchool.PBPlantSwitchReq.getDefaultInstance());
-		player.getPlantSoldierSchool().getSwitchMap().put(req.getType().getNumber(), req.getState());
-		player.getPlantSoldierSchool().notifyChange(null);
+		if (!req.hasType() || !req.hasState()) {
+			player.sendError(protocol.getType(), Status.SysError.PARAMS_INVALID, 0);
+			return;
+		}
+		com.hawk.game.module.plantsoldier.strengthen.PlantSoldierSchool school = player.getPlantSoldierSchool();
+		int state = req.getState();
+		switch (req.getType()) {
+			case PLANT_SOLDIER_MILITARY_IN_SHOW: {
+				// 0 允许关闭/清空城内展示，1..8 必须为已达到校官5阶或将官5阶的对应兵种
+				if (state < 0 || state > 8) {
+					player.sendError(protocol.getType(), Status.SysError.PARAMS_INVALID, 0);
+					return;
+				}
+				if (state > 0) {
+					SoldierType soldierType = SoldierType.valueOf(state);
+					if (soldierType == null || !isSoldierEligibleForShow(school, soldierType)) {
+						player.sendError(protocol.getType(), Status.Error.CODITION_NOT_MATCH, 0);
+						return;
+					}
+				}
+				break;
+			}
+			case PLANT_SOLDIER_MILITARY_OUT_SHOW: {
+				if (state != 0 && state != 1) {
+					player.sendError(protocol.getType(), Status.SysError.PARAMS_INVALID, 0);
+					return;
+				}
+				if (state == 1 && !hasAnySoldierEligibleForShow(school)) {
+					player.sendError(protocol.getType(), Status.Error.CODITION_NOT_MATCH, 0);
+					return;
+				}
+				break;
+			}
+			default:
+				player.sendError(protocol.getType(), Status.SysError.PARAMS_INVALID, 0);
+				return;
+		}
+		school.getSwitchMap().put(req.getType().getNumber(), state);
+		school.setChanged(true);
+		school.notifyChange(null);
 		PlantSoldierSchool.PBPlantSwitchResp.Builder resp = PlantSoldierSchool.PBPlantSwitchResp.newBuilder();
 		resp.setType(req.getType());
-		resp.setState(req.getState());
+		resp.setState(state);
 		player.sendProtocol(HawkProtocol.valueOf(HP.code2.PLANT_SOLDIER_SWITCH_RESP_VALUE, resp));
-		switch (req.getType()) {
-			case PLANT_SOLDIER_MILITARY_OUT_SHOW: {
-				WorldPoint point = WorldPlayerService.getInstance().getPlayerWorldPoint(player.getId());
-				if (point != null) {
-					point.setPlantMilitaryShow(req.getState());
-					WorldPointService.getInstance().notifyPointUpdate(point.getX(), point.getY());
-					point.notifyUpdate();
-				}
-
+		if (req.getType() == PlantSoldierSchool.PBPlantSwitchType.PLANT_SOLDIER_MILITARY_OUT_SHOW) {
+			WorldPoint point = WorldPlayerService.getInstance().getPlayerWorldPoint(player.getId());
+			if (point != null) {
+				point.setPlantMilitaryShow(state);
+				WorldPointService.getInstance().notifyPointUpdate(point.getX(), point.getY());
+				point.notifyUpdate();
 			}
 		}
+	}
+
+	private boolean isSoldierEligibleForShow(
+			com.hawk.game.module.plantsoldier.strengthen.PlantSoldierSchool school, SoldierType soldierType) {
+		if (school == null || soldierType == null) {
+			return false;
+		}
+		PlantSoldierMilitary military3 = school.getSoldierMilitary3ByType(soldierType);
+		if (military3 != null && military3.isUnlock() && military3.getMilitaryLevel() >= MAX_MILITARY_LEVEL) {
+			return true;
+		}
+		return false;
+	}
+
+	private boolean hasAnySoldierEligibleForShow(
+			com.hawk.game.module.plantsoldier.strengthen.PlantSoldierSchool school) {
+		if (school == null) {
+			return false;
+		}
+		for (int i = 1; i <= 8; i++) {
+			SoldierType soldierType = SoldierType.valueOf(i);
+			if (isSoldierEligibleForShow(school, soldierType)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public void reduceByEffect367819(List<ItemInfo> itemInfos) {

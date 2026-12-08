@@ -100,6 +100,17 @@ public class XQHXPlayer extends IXQHXPlayer {
 		this.checkEquipResearchUnlock();
 		this.setDeployedSwInfo(source.getData().getDeployedSwInfo());
 		this.setMechacoreShowInfo(source.getMechacoreShowInfo());
+		try {
+			if (source.getData().getPlantSoldierSchoolEntity() != null) {
+				com.hawk.game.module.plantsoldier.strengthen.PlantSoldierSchool plantSchoolObj = source.getData().getPlantSoldierSchoolEntity().getPlantSchoolObj();
+				if (plantSchoolObj != null) {
+					this.setPlantMilitaryLevel(plantSchoolObj.getMaxSoldierPlantMilitaryLevel());
+					this.setPlantMilitaryShow(plantSchoolObj.getOutShowSwitchState());
+				}
+			}
+		} catch (Exception e) {
+			HawkException.catchException(e);
+		}
 		inited = true;
 
 	}

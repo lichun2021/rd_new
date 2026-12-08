@@ -101,7 +101,10 @@ public class FGYLPlayer extends IFGYLPlayer {
 		this.checkEquipResearchUnlock();
 		try {
 			PlantSoldierSchool plantSchoolObj = getData().getPlantSoldierSchoolEntity().getPlantSchoolObj();
-			this.setPlantMilitaryLevel(plantSchoolObj.getMaxSoldierPlantMilitaryLevel());	
+			if (plantSchoolObj != null) {
+				this.setPlantMilitaryLevel(plantSchoolObj.getMaxSoldierPlantMilitaryLevel());
+				this.setPlantMilitaryShow(plantSchoolObj.getOutShowSwitchState());
+			}
 		} catch (Exception e) {
 			HawkException.catchException(e);
 		}

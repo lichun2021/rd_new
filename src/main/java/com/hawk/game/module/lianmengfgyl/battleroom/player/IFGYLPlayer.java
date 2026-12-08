@@ -51,6 +51,7 @@ public abstract class IFGYLPlayer extends Player implements IFGYLWorldPoint {
 	private int maxCityDef;
 	private long cityDefNextRepairTime;
 	private int plantMilitaryLevel;
+	private int plantMilitaryShow;
 	/** 最近一次功击者 */
 	private IFGYLPlayer lastAttacker;
 	private MarchSet inviewMarchs = new MarchSet();
@@ -202,6 +203,7 @@ public abstract class IFGYLPlayer extends Player implements IFGYLWorldPoint {
 		builder.setDeployedSwInfo(getDeployedSwInfo());
 		builder.setMechacoreShowInfo(getMechacoreShowInfo());
 		builder.setPlantMilitaryLevel(plantMilitaryLevel);
+		builder.setPlantMilitaryShow(plantMilitaryShow);
 		return builder;
 	}
 
@@ -251,6 +253,7 @@ public abstract class IFGYLPlayer extends Player implements IFGYLWorldPoint {
 		builder.setDeployedSwInfo(getDeployedSwInfo());
 		builder.setMechacoreShowInfo(getMechacoreShowInfo());
 		builder.setPlantMilitaryLevel(plantMilitaryLevel);
+		builder.setPlantMilitaryShow(plantMilitaryShow);
 		return builder;
 	}
 
@@ -700,6 +703,14 @@ public abstract class IFGYLPlayer extends Player implements IFGYLWorldPoint {
 
 	public void setPlantMilitaryLevel(int plantMilitaryLevel) {
 		this.plantMilitaryLevel = plantMilitaryLevel;
+	}
+
+	public int getPlantMilitaryShow() {
+		return plantMilitaryShow;
+	}
+
+	public void setPlantMilitaryShow(int plantMilitaryShow) {
+		this.plantMilitaryShow = plantMilitaryShow;
 	}
 
 	@Override

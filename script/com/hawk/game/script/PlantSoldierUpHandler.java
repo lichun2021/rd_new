@@ -14,6 +14,8 @@ import com.hawk.game.module.plantsoldier.strengthen.PlantSoldierSchool;
 import com.hawk.game.module.plantsoldier.strengthen.crystalAnalysis.CrystalAnalysisChip;
 import com.hawk.game.module.plantsoldier.strengthen.crystalAnalysis.PlantCrystalAnalysis;
 import com.hawk.game.module.plantsoldier.strengthen.crystalAnalysis.cfg.PlantCrystalAnalysisChipCfg;
+import com.hawk.game.module.plantsoldier.strengthen.general.GeneralRankService;
+import com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral;
 import com.hawk.game.module.plantsoldier.strengthen.instrumentUpgrade.InstrumentChip;
 import com.hawk.game.module.plantsoldier.strengthen.instrumentUpgrade.PlantInstrument;
 import com.hawk.game.module.plantsoldier.strengthen.instrumentUpgrade.cfg.PlantInstrumentUpgradeChipCfg;
@@ -50,13 +52,17 @@ public class PlantSoldierUpHandler extends HawkScript {
 			}
 
 			PlantSoldierSchool school = player.getPlantSoldierSchool();
+			int term = Integer.parseInt(params.getOrDefault("term", "0"));
 
 			upInstrument(school);
 			onSoldierCrackUpgrade(school);
 			onUpgradeCrystalAnalysisChip(school);
 			onSoldierStrengthenTechLevelUp(school);
-			onSoldierMilitaryUpgreade(school, Integer.parseInt(params.getOrDefault("term", "0")));
+			onSoldierMilitaryUpgreade(school, term);
 			school.notifyChange(null);
+			if (term >= 3) {
+				GeneralRankService.refreshWorldPoint(player);
+			}
 			return HawkScript.successResponse("SUCC");
 
 		} catch (Exception e) {
@@ -182,6 +188,21 @@ public class PlantSoldierUpHandler extends HawkScript {
 				}
 				military.notifyChange();
 			}
+		}
+		if (term >= 4) {
+			int[] maxLevels = new int[] { 100, 100, 100, 100, 100 };
+			for (SoldierType soldierType : SoldierType.values()) {
+				PlantSoldierGeneral general = school.getSoldierGeneralByType(soldierType);
+				if (general == null) {
+					continue;
+				}
+				int beforeRank = general.getRank();
+				general.resetState(true, maxLevels);
+				GeneralRankService.defaultAppearance(school, soldierType, general.getRank());
+				general.notifyChange();
+				GeneralRankService.onRankChanged(school.getParent(), soldierType, beforeRank, general.getRank());
+			}
+			GeneralRankService.refreshWorldPoint(school.getParent());
 		}
 	}
 }

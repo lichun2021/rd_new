@@ -97,27 +97,72 @@ public class PlayerSoldierExchangeModule extends PlayerModule {
         }
 
 		WORPlayer target = (WORPlayer) WorldRobotService.getInstance().createRobotPlayer(player.getId(), 0);
-		WORPlayerDataCache cache = (WORPlayerDataCache) target.getData().getDataCache();
-		cache.getDataLoader().setRealArmy(true);
+		try {
+			WORPlayerDataCache cache = (WORPlayerDataCache) target.getData().getDataCache();
+			cache.getDataLoader().setRealArmy(true);
 
-		SoldierExchangeUtil util = SoldierExchangeUtil.create(target, fromType, toType);
-		util.zhuanArmy(true);
-		util.zhuanBuild(true);
-		util.zhuanPlantSchool(true);
-		util.zhuanSuperSoldier();
-		util.zhuanArmour();
-		util.zhuanMechaCore(player);
-		util.zhuanPlantTech();
-		util.zhuanBuild(false);
-		util.zhuanPlantSchool(false);
-		util.zhuanArmy(false);
-		PBSEResp.Builder resp = util.getResp();
-		List<Integer> errset = new ArrayList<>();
-		exchangeCheck(protocol, errset,this.coolTime);
-		resp.addAllCheckErr(errset);
-		player.sendProtocol(HawkProtocol.valueOf(HP.code2.SOLDIER_EXCHANGE_PRE_VIEW_S, resp));
-		WorldRobotService.getInstance().invalidate(target);
+			SoldierExchangeUtil util = SoldierExchangeUtil.create(target, fromType, toType);
+			util.zhuanArmy(true);
+			util.zhuanBuild(true);
+			util.zhuanPlantSchool(true);
+			util.zhuanSuperSoldier();
+			util.zhuanArmour();
+			util.zhuanMechaCore(player);
+			util.zhuanPlantTech();
+			util.zhuanBuild(false);
+			util.zhuanPlantSchool(false);
+			util.zhuanArmy(false);
+			PBSEResp.Builder resp = util.getResp();
+			List<Integer> errset = new ArrayList<>();
+			exchangeCheck(protocol, errset,this.coolTime);
+			resp.addAllCheckErr(errset);
+			player.sendProtocol(HawkProtocol.valueOf(HP.code2.SOLDIER_EXCHANGE_PRE_VIEW_S, resp));
+		} finally {
+			WorldRobotService.getInstance().invalidate(target);
+		}
 
+	}
+
+	private SoldierExchangeUtil executeExchangeWithRollback(HawkProtocol protocol, SoldierType fromType,
+			SoldierType toType, List<ItemInfo> costItems) {
+		ConsumeItems consume = ConsumeItems.valueOf();
+		consume.addConsumeInfo(costItems);
+		if (!consume.checkConsume(player, protocol.getType())) {
+			return null;
+		}
+		SoldierExchangeUtil util = SoldierExchangeUtil.create(player, fromType, toType);
+		SoldierExchangeUtil.ExchangeSnapshot snapshot = util.captureSnapshot();
+		consume.consumeAndPush(player, Action.BINZHONGZHUANHUAN);
+		try {
+			util.zhuanArmy(true);
+			util.zhuanBuild(true);
+			util.zhuanPlantSchool(true);
+			util.zhuanSuperSoldier();
+			util.zhuanArmour();
+			util.zhuanMechaCore(player);
+			util.zhuanPlantTech();
+			util.zhuanBuild(false);
+			util.zhuanPlantSchool(false);
+			util.zhuanArmy(false);
+			util.refreshAfterExchange();
+			return util;
+		} catch (Exception e) {
+			HawkException.catchException(e, "SoldierExchange failed, rolling back, playerId=" + player.getId()
+					+ ", from=" + fromType + ", to=" + toType);
+			util.rollback(snapshot);
+			if (costItems != null && !costItems.isEmpty()) {
+				try {
+					AwardItems refund = AwardItems.valueOf();
+					refund.addItemInfos(costItems);
+					refund.rewardTakeAffectAndPush(player, Action.BINZHONGZHUANHUAN);
+				} catch (Exception refundEx) {
+					HawkException.catchException(refundEx,
+							"SoldierExchange rollback refund failed, playerId=" + player.getId());
+				}
+			}
+			sendError(protocol.getType(), Status.SysError.EXCEPTION_VALUE);
+			return null;
+		}
 	}
 
 	@ProtocolHandler(code = HP.code2.SOLDIER_EXCHANGE_C_VALUE)
@@ -154,25 +199,11 @@ public class PlayerSoldierExchangeModule extends PlayerModule {
 			return;
 		}
 
-		// 扣费
-		ConsumeItems consume = ConsumeItems.valueOf();
-		consume.addConsumeInfo(ItemInfo.valueListOf(kvcfg.getExchangeCost()));
-		if (!consume.checkConsume(player, protocol.getType())) {
+		List<ItemInfo> costItems = ItemInfo.valueListOf(kvcfg.getExchangeCost());
+		SoldierExchangeUtil util = executeExchangeWithRollback(protocol, fromType, toType, costItems);
+		if (util == null) {
 			return;
 		}
-		consume.consumeAndPush(player, Action.BINZHONGZHUANHUAN);
-
-		SoldierExchangeUtil util = SoldierExchangeUtil.create(player, fromType, toType);
-		util.zhuanArmy(true);
-		util.zhuanBuild(true);
-		util.zhuanPlantSchool(true);
-		util.zhuanSuperSoldier();
-		util.zhuanArmour();
-		util.zhuanMechaCore(player);
-		util.zhuanPlantTech();
-		util.zhuanBuild(false);
-		util.zhuanPlantSchool(false);
-		util.zhuanArmy(false);
 
 		String uuid = HawkUUIDGenerator.genUUID();
 		RedisProxy.getInstance().getRedisSession().setBytes(uuid, util.getResp().build().toByteArray());
@@ -433,26 +464,29 @@ public class PlayerSoldierExchangeModule extends PlayerModule {
         }
 
 		WORPlayer target = (WORPlayer) WorldRobotService.getInstance().createRobotPlayer(player.getId(), 0);
-		WORPlayerDataCache cache = (WORPlayerDataCache) target.getData().getDataCache();
-		cache.getDataLoader().setRealArmy(true);
+		try {
+			WORPlayerDataCache cache = (WORPlayerDataCache) target.getData().getDataCache();
+			cache.getDataLoader().setRealArmy(true);
 
-		SoldierExchangeUtil util = SoldierExchangeUtil.create(target, fromType, toType);
-		util.zhuanArmy(true);
-		util.zhuanBuild(true);
-		util.zhuanPlantSchool(true);
-		util.zhuanSuperSoldier();
-		util.zhuanArmour();
-		util.zhuanMechaCore(player);
-		util.zhuanPlantTech();
-		util.zhuanBuild(false);
-		util.zhuanPlantSchool(false);
-		util.zhuanArmy(false);
-		PBSEResp.Builder resp = util.getResp();
-		List<Integer> errset = new ArrayList<>();
-		exchangeCheck(protocol, errset,this.coolTime356);
-		resp.addAllCheckErr(errset);
-		player.sendProtocol(HawkProtocol.valueOf(HP.code2.BACK_SOLDIER_EXCHANGE_PRE_VIEW_S, resp));
-		WorldRobotService.getInstance().invalidate(target);
+			SoldierExchangeUtil util = SoldierExchangeUtil.create(target, fromType, toType);
+			util.zhuanArmy(true);
+			util.zhuanBuild(true);
+			util.zhuanPlantSchool(true);
+			util.zhuanSuperSoldier();
+			util.zhuanArmour();
+			util.zhuanMechaCore(player);
+			util.zhuanPlantTech();
+			util.zhuanBuild(false);
+			util.zhuanPlantSchool(false);
+			util.zhuanArmy(false);
+			PBSEResp.Builder resp = util.getResp();
+			List<Integer> errset = new ArrayList<>();
+			exchangeCheck(protocol, errset,this.coolTime356);
+			resp.addAllCheckErr(errset);
+			player.sendProtocol(HawkProtocol.valueOf(HP.code2.BACK_SOLDIER_EXCHANGE_PRE_VIEW_S, resp));
+		} finally {
+			WorldRobotService.getInstance().invalidate(target);
+		}
 
 	}
 
@@ -497,25 +531,11 @@ public class PlayerSoldierExchangeModule extends PlayerModule {
 			return;
 		}
 
-		// 扣费
-		ConsumeItems consume = ConsumeItems.valueOf();
-		consume.addConsumeInfo(ItemInfo.valueListOf(kvcfg.getExchangeCost()));
-		if (!consume.checkConsume(player, protocol.getType())) {
+		List<ItemInfo> costItems = ItemInfo.valueListOf(kvcfg.getExchangeCost());
+		SoldierExchangeUtil util = executeExchangeWithRollback(protocol, fromType, toType, costItems);
+		if (util == null) {
 			return;
 		}
-		consume.consumeAndPush(player, Action.BINZHONGZHUANHUAN);
-
-		SoldierExchangeUtil util = SoldierExchangeUtil.create(player, fromType, toType);
-		util.zhuanArmy(true);
-		util.zhuanBuild(true);
-		util.zhuanPlantSchool(true);
-		util.zhuanSuperSoldier();
-		util.zhuanArmour();
-		util.zhuanMechaCore(player);
-		util.zhuanPlantTech();
-		util.zhuanBuild(false);
-		util.zhuanPlantSchool(false);
-		util.zhuanArmy(false);
 
 		String uuid = HawkUUIDGenerator.genUUID();
 		RedisProxy.getInstance().getRedisSession().setBytes(uuid, util.getResp().build().toByteArray());
@@ -703,26 +723,29 @@ public class PlayerSoldierExchangeModule extends PlayerModule {
         }
 
 		WORPlayer target = (WORPlayer) WorldRobotService.getInstance().createRobotPlayer(player.getId(), 0);
-		WORPlayerDataCache cache = (WORPlayerDataCache) target.getData().getDataCache();
-		cache.getDataLoader().setRealArmy(true);
+		try {
+			WORPlayerDataCache cache = (WORPlayerDataCache) target.getData().getDataCache();
+			cache.getDataLoader().setRealArmy(true);
 
-		SoldierExchangeUtil util = SoldierExchangeUtil.create(target, fromType, toType);
-		util.zhuanArmy(true);
-		util.zhuanBuild(true);
-		util.zhuanPlantSchool(true);
-		util.zhuanSuperSoldier();
-		util.zhuanArmour();
-		util.zhuanMechaCore(player);
-		util.zhuanPlantTech();
-		util.zhuanBuild(false);
-		util.zhuanPlantSchool(false);
-		util.zhuanArmy(false);
-		PBSEResp.Builder resp = util.getResp();
-		List<Integer> errset = new ArrayList<>();
-		exchangeCheck(protocol, errset,this.coolTime356);
-		resp.addAllCheckErr(errset);
-		player.sendProtocol(HawkProtocol.valueOf(HP.code2.SOLDIER_EXCHANGE_389_PRE_VIEW_S, resp));
-		WorldRobotService.getInstance().invalidate(target);
+			SoldierExchangeUtil util = SoldierExchangeUtil.create(target, fromType, toType);
+			util.zhuanArmy(true);
+			util.zhuanBuild(true);
+			util.zhuanPlantSchool(true);
+			util.zhuanSuperSoldier();
+			util.zhuanArmour();
+			util.zhuanMechaCore(player);
+			util.zhuanPlantTech();
+			util.zhuanBuild(false);
+			util.zhuanPlantSchool(false);
+			util.zhuanArmy(false);
+			PBSEResp.Builder resp = util.getResp();
+			List<Integer> errset = new ArrayList<>();
+			exchangeCheck(protocol, errset,this.coolTime389);
+			resp.addAllCheckErr(errset);
+			player.sendProtocol(HawkProtocol.valueOf(HP.code2.SOLDIER_EXCHANGE_389_PRE_VIEW_S, resp));
+		} finally {
+			WorldRobotService.getInstance().invalidate(target);
+		}
 
 	}
 
@@ -768,25 +791,11 @@ public class PlayerSoldierExchangeModule extends PlayerModule {
 		}
 		int exchangeTime = entity.getHistorList().size();
 		String exchangeCost = kvcfg.getExchangeCost(exchangeTime);
-		// 扣费
-		ConsumeItems consume = ConsumeItems.valueOf();
-		consume.addConsumeInfo(ItemInfo.valueListOf(exchangeCost));
-		if (!consume.checkConsume(player, protocol.getType())) {
+		List<ItemInfo> costItems = ItemInfo.valueListOf(exchangeCost);
+		SoldierExchangeUtil util = executeExchangeWithRollback(protocol, fromType, toType, costItems);
+		if (util == null) {
 			return;
 		}
-		consume.consumeAndPush(player, Action.BINZHONGZHUANHUAN);
-
-		SoldierExchangeUtil util = SoldierExchangeUtil.create(player, fromType, toType);
-		util.zhuanArmy(true);
-		util.zhuanBuild(true);
-		util.zhuanPlantSchool(true);
-		util.zhuanSuperSoldier();
-		util.zhuanArmour();
-		util.zhuanMechaCore(player);
-		util.zhuanPlantTech();
-		util.zhuanBuild(false);
-		util.zhuanPlantSchool(false);
-		util.zhuanArmy(false);
 
 		String uuid = HawkUUIDGenerator.genUUID();
 		RedisProxy.getInstance().getRedisSession().setBytes(uuid, util.getResp().build().toByteArray());

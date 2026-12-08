@@ -305,6 +305,35 @@ public class PlantSoldierSchool {
         return generals.stream().filter(g -> g.getSoldierType()==type).findFirst().orElse(null);
     }
 
+    public ImmutableList<com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral> getGenerals() {
+        return generals;
+    }
+
+    /** 兵种转换异常回滚快照恢复（含将官/校官/尉官/强化/破译/开关） */
+    public void restoreSnapshot(String cracksSerialized, String strengthenSerialized,
+            String militarySerialized, String militarySerialized3,
+            String generalSerialized, String switchInfo) {
+        dbEntity.setCracksSerialized(cracksSerialized);
+        dbEntity.setStrengthenSerialized(strengthenSerialized);
+        dbEntity.setMilitarySerialized(militarySerialized);
+        dbEntity.setMilitarySerialized3(militarySerialized3);
+        dbEntity.setGeneralSerialized(generalSerialized);
+        dbEntity.setSwitchInfo(switchInfo);
+        loadCracks();
+        loadStrengthen();
+        loadMilitary();
+        loadMilitary3();
+        loadGenerals();
+        loadSwitch();
+        this.cracks.forEach(PlantSoldierCrack::notifyChange);
+        this.strengthens.forEach(SoldierStrengthen::notifyChange);
+        this.militaries.forEach(PlantSoldierMilitary::notifyChange);
+        this.militaries3.forEach(PlantSoldierMilitary::notifyChange);
+        this.generals.forEach(com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral::notifyChange);
+        this.changed = true;
+        notifyChange(null);
+    }
+
 	private void loadSwitch() {
 		this.switchMap = SerializeHelper.stringToMap(dbEntity.getSwitchInfo(), Integer.class, Integer.class);
 	}
@@ -425,15 +454,21 @@ public class PlantSoldierSchool {
 		int maxLevel = 0;
 		while (configIterator.hasNext()){
 			PlantSoldierMilitaryCfg cfg = configIterator.next();
-			int soldierType = cfg.getSoldierType();
-			PlantSoldierMilitary military = getSoldierMilitaryByType(SoldierType.valueOf(soldierType));
-			PlantSoldierMilitary military3 = getSoldierMilitary3ByType(SoldierType.valueOf(soldierType));
-			maxLevel = Math.max(maxLevel, military.getMilitaryLevel() + military3.getMilitaryLevel());
-            // Saved General progression is readable even while upgrade writes are gated.
-            com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral general = getSoldierGeneralByType(SoldierType.valueOf(soldierType));
-            if (general.isUnlock() && general.getRank() > 0) {
-                maxLevel = Math.max(maxLevel, 10 + general.getRank());
-            }
+			SoldierType sType = SoldierType.valueOf(cfg.getSoldierType());
+			if (sType == null) {
+				continue;
+			}
+			PlantSoldierMilitary military = getSoldierMilitaryByType(sType);
+			PlantSoldierMilitary military3 = getSoldierMilitary3ByType(sType);
+			int m2Level = military == null ? 0 : military.getMilitaryLevel();
+			int m3Level = military3 == null ? 0 : military3.getMilitaryLevel();
+			maxLevel = Math.max(maxLevel, m2Level + m3Level);
+			// 校验该兵种校官达到5阶才计入将官11~15阶，防止异常数据跳级解锁官职
+			com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral general = getSoldierGeneralByType(sType);
+			if (military3 != null && military3.isUnlock() && m3Level >= 5
+					&& general != null && general.isUnlock() && general.getRank() > 0) {
+				maxLevel = Math.max(maxLevel, 10 + general.getRank());
+			}
 		}
 		return maxLevel;
 	}

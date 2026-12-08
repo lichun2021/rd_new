@@ -113,6 +113,8 @@ public abstract class IYQZZPlayer extends Player implements IYQZZWorldPoint {
 	private List<EquipTechLevel> builderList = new ArrayList<>();
 	private PBDeployedSwInfo.Builder deployedSwInfo;
 	private String mechacoreShowInfo;
+	private int plantMilitaryLevel;
+	private int plantMilitaryShow;
 	
 	private YQZZ_CAMP camp;
 	// 野怪击杀记录
@@ -241,6 +243,8 @@ public abstract class IYQZZPlayer extends Player implements IYQZZWorldPoint {
 		this.battleStatics = player.battleStatics;
 		this.giveupBuildCd = player.giveupBuildCd;
 		this.pylonHonorMap = player.pylonHonorMap;
+		this.plantMilitaryLevel = player.plantMilitaryLevel;
+		this.plantMilitaryShow = player.plantMilitaryShow;
 	}
 
 	public void addFavorite(WorldFavoritePB.Builder favorite) {
@@ -459,6 +463,10 @@ public abstract class IYQZZPlayer extends Player implements IYQZZWorldPoint {
 		builder.addAllEquipTechLevel(equipTechLevelToBuilder());
 		builder.setDeployedSwInfo(getDeployedSwInfo());
 		builder.setMechacoreShowInfo(getMechacoreShowInfo());
+		if (plantMilitaryLevel > 0) {
+			builder.setPlantMilitaryLevel(plantMilitaryLevel);
+			builder.setPlantMilitaryShow(plantMilitaryShow);
+		}
 		return builder;
 	}
 
@@ -523,6 +531,10 @@ public abstract class IYQZZPlayer extends Player implements IYQZZWorldPoint {
 		builder.addAllEquipTechLevel(equipTechLevelToBuilder());
 		builder.setDeployedSwInfo(getDeployedSwInfo());
 		builder.setMechacoreShowInfo(getMechacoreShowInfo());
+		if (plantMilitaryLevel > 0) {
+			builder.setPlantMilitaryLevel(plantMilitaryLevel);
+			builder.setPlantMilitaryShow(plantMilitaryShow);
+		}
 		return builder;
 	}
 
@@ -547,6 +559,22 @@ public abstract class IYQZZPlayer extends Player implements IYQZZWorldPoint {
 
 	public void setMechacoreShowInfo(String mechacoreShowInfo) {
 		this.mechacoreShowInfo = mechacoreShowInfo;
+	}
+
+	public int getPlantMilitaryLevel() {
+		return plantMilitaryLevel;
+	}
+
+	public void setPlantMilitaryLevel(int plantMilitaryLevel) {
+		this.plantMilitaryLevel = plantMilitaryLevel;
+	}
+
+	public int getPlantMilitaryShow() {
+		return plantMilitaryShow;
+	}
+
+	public void setPlantMilitaryShow(int plantMilitaryShow) {
+		this.plantMilitaryShow = plantMilitaryShow;
 	}
 
 	public YQZZBase getBase(){

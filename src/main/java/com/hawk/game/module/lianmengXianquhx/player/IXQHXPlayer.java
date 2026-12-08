@@ -93,6 +93,8 @@ public abstract class IXQHXPlayer extends Player implements IXQHXWorldPoint {
 	private List<EquipTechLevel> builderList = new ArrayList<>();
 	private PBDeployedSwInfo.Builder deployedSwInfo;
 	private String mechacoreShowInfo;
+	private int plantMilitaryLevel;
+	private int plantMilitaryShow;
 	
 	private int[] worldMovePos;
 	
@@ -219,6 +221,10 @@ public abstract class IXQHXPlayer extends Player implements IXQHXWorldPoint {
 		builder.addAllEquipTechLevel(equipTechLevelToBuilder());
 		builder.setDeployedSwInfo(getDeployedSwInfo());
 		builder.setMechacoreShowInfo(getMechacoreShowInfo());
+		if (plantMilitaryLevel > 0) {
+			builder.setPlantMilitaryLevel(plantMilitaryLevel);
+			builder.setPlantMilitaryShow(plantMilitaryShow);
+		}
 		return builder;
 	}
 
@@ -271,6 +277,10 @@ public abstract class IXQHXPlayer extends Player implements IXQHXWorldPoint {
 		builder.addAllEquipTechLevel(equipTechLevelToBuilder());
 		builder.setDeployedSwInfo(getDeployedSwInfo());
 		builder.setMechacoreShowInfo(getMechacoreShowInfo());
+		if (plantMilitaryLevel > 0) {
+			builder.setPlantMilitaryLevel(plantMilitaryLevel);
+			builder.setPlantMilitaryShow(plantMilitaryShow);
+		}
 		return builder;
 	}
 	
@@ -288,6 +298,22 @@ public abstract class IXQHXPlayer extends Player implements IXQHXWorldPoint {
 
 	public void setMechacoreShowInfo(String mechacoreShowInfo) {
 		this.mechacoreShowInfo = mechacoreShowInfo;
+	}
+
+	public int getPlantMilitaryLevel() {
+		return plantMilitaryLevel;
+	}
+
+	public void setPlantMilitaryLevel(int plantMilitaryLevel) {
+		this.plantMilitaryLevel = plantMilitaryLevel;
+	}
+
+	public int getPlantMilitaryShow() {
+		return plantMilitaryShow;
+	}
+
+	public void setPlantMilitaryShow(int plantMilitaryShow) {
+		this.plantMilitaryShow = plantMilitaryShow;
 	}
 	
 	public List<WorldShowDress> getShowDress() {

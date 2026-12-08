@@ -21,7 +21,11 @@ import com.hawk.game.module.mechacore.entity.MechaCoreModuleEffObject;
 import com.hawk.game.module.mechacore.entity.MechaCoreModuleEntity;
 import com.hawk.game.module.plantfactory.tech.PlantTech;
 import com.hawk.game.module.plantfactory.tech.TechChip;
+import com.hawk.game.module.PlayerHeroModule;
 import com.hawk.game.module.plantsoldier.strengthen.PlantSoldierSchool;
+import com.hawk.game.module.plantsoldier.strengthen.general.GeneralRankService;
+import com.hawk.game.module.plantsoldier.strengthen.general.GeneralServiceCfg;
+import com.hawk.game.module.plantsoldier.strengthen.general.PlantSoldierGeneral;
 import com.hawk.game.module.plantsoldier.strengthen.plantMilitary.PlantSoldierMilitary;
 import com.hawk.game.module.plantsoldier.strengthen.plantMilitary.PlantSoldierMilitaryChip;
 import com.hawk.game.module.plantsoldier.strengthen.soldierCrack.CrackChip;
@@ -30,6 +34,7 @@ import com.hawk.game.module.plantsoldier.strengthen.soldierStrengthen.SoldierStr
 import com.hawk.game.module.plantsoldier.strengthen.soldierStrengthen.SoldierStrengthenTech;
 import com.hawk.game.module.plantsoldier.strengthen.soldierStrengthen.cfg.PlantSoldierStrengthenCfg;
 import com.hawk.game.player.Player;
+import com.hawk.game.player.strength.PlayerStrengthFactory;
 import com.hawk.game.player.supersoldier.SuperSoldier;
 import com.hawk.game.player.supersoldier.SuperSoldierSkillSlot;
 import com.hawk.game.player.supersoldier.energy.ISuperSoldierEnergy;
@@ -52,6 +57,7 @@ import com.hawk.log.LogConst.ArmySection;
 import org.hawk.config.HawkConfigManager;
 import org.hawk.config.iterator.ConfigIterator;
 import org.hawk.log.HawkLog;
+import org.hawk.os.HawkException;
 import org.hawk.os.HawkTime;
 import org.hawk.tuple.HawkTuple3;
 
@@ -206,6 +212,7 @@ public class SoldierExchangeUtil {
 		armyInfo.setTotalCount(army.getFree());
 		armyInfo.setStar(player.getSoldierStar(army.getArmyId()));
 		armyInfo.setPlantStep(player.getSoldierStep(army.getArmyId()));
+		armyInfo.setPlantMilitaryLevel(player.getSoldierPlantMilitaryLevel(army.getArmyId()));
 		return MailBuilderUtil.buildMailSoldierPB(armyInfo).build();
 	}
 
@@ -332,20 +339,32 @@ public class SoldierExchangeUtil {
 		PlantSoldierMilitary tomilitary = plantSoldierSchool.getSoldierMilitaryByType(toType);
 		PlantSoldierMilitary tomilitary3 = plantSoldierSchool.getSoldierMilitary3ByType(toType);
 		
-		doZhuanPlantca(fromfactory, fromType, toType);
-		doZhuanPlantca(toctory, toType, fromType);
+		if (fromfactory != null && toctory != null) {
+			doZhuanPlantca(fromfactory, fromType, toType);
+			doZhuanPlantca(toctory, toType, fromType);
+		}
 
-		doZhuanStrengh(fromsthen, fromType, toType);
-		doZhuanStrengh(tosthen, toType, fromType);
+		if (fromsthen != null && tosthen != null) {
+			doZhuanStrengh(fromsthen, fromType, toType);
+			doZhuanStrengh(tosthen, toType, fromType);
+		}
 
-		doZhuanMilitary(frommilitary, fromType, toType);
-		doZhuanMilitary(tomilitary, toType, fromType);
+		if (frommilitary != null && tomilitary != null) {
+			doZhuanMilitary(frommilitary, fromType, toType);
+			doZhuanMilitary(tomilitary, toType, fromType);
+		}
 
-		doZhuanMilitary3(frommilitary3, fromType, toType);
-		doZhuanMilitary3(tomilitary3, toType, fromType);
+		if (frommilitary3 != null && tomilitary3 != null) {
+			doZhuanMilitary3(frommilitary3, fromType, toType);
+			doZhuanMilitary3(tomilitary3, toType, fromType);
+		}
 
-		if (com.hawk.game.module.plantsoldier.strengthen.general.GeneralServiceCfg.gate().isAvailable()) {
-			plantSoldierSchool.getSoldierGeneralByType(fromType).exchangeProgress(plantSoldierSchool.getSoldierGeneralByType(toType));
+		if (GeneralServiceCfg.gate().isAvailable()) {
+			PlantSoldierGeneral fromGeneral = plantSoldierSchool.getSoldierGeneralByType(fromType);
+			PlantSoldierGeneral toGeneral = plantSoldierSchool.getSoldierGeneralByType(toType);
+			if (fromGeneral != null && toGeneral != null) {
+				fromGeneral.exchangeProgress(toGeneral);
+			}
 		}
 		doZhuanSchoolSwitch(plantSoldierSchool, fromType, toType);
 
@@ -751,46 +770,55 @@ public class SoldierExchangeUtil {
 		}
 		
 		int oldSuit = mechaCore.getWorkSuit();
-		if (suitId >= 0 && suitId != oldSuit) {
-			mechaCore.suitSwitch(suitId);
-		}
-		boolean funcUnlocked = sourcePlayer.checkMechacoreFuncUnlock();
-		funcUnlocked = funcUnlocked && MechaCoreConstCfg.getInstance().isMechaCoreOpen();
-		MechaCoreInfoSync.Builder fromBuilder = MechaCoreInfoSync.newBuilder();
-		fromBuilder.setFuncUnlocked(funcUnlocked ? 1 : 0);
-		if (funcUnlocked) {
-			mechaCore.genMechaCoreBuilder(fromBuilder, suitId);
-		}
-
+		boolean switchedSuit = false;
+		boolean isPreview = !player.getId().equals(sourcePlayer.getId());
 		List<MechaCoreModuleEntity> moduleList = new ArrayList<>();
 		Map<String, MechaCoreModuleEntity> copyModuleMap = new HashMap<>();
-		for(int slotType : MechaCoreModuleSlotCfg.getSlotTypes()) {
-			MechaCoreModuleEntity module = mechaCore.getLoadedModule(suitId, slotType);
-			if (module != null) {
-				copyModuleMap.put(module.getId(), module.copy());
-				changeModule(module, suitId, slotType, fromType.getNumber(), toType.getNumber());
-				moduleList.add(module);
+		try {
+			if (suitId >= 0 && suitId != oldSuit) {
+				mechaCore.suitSwitch(suitId);
+				switchedSuit = true;
+			}
+			boolean funcUnlocked = sourcePlayer.checkMechacoreFuncUnlock();
+			funcUnlocked = funcUnlocked && MechaCoreConstCfg.getInstance().isMechaCoreOpen();
+			MechaCoreInfoSync.Builder fromBuilder = MechaCoreInfoSync.newBuilder();
+			fromBuilder.setFuncUnlocked(funcUnlocked ? 1 : 0);
+			if (funcUnlocked) {
+				mechaCore.genMechaCoreBuilder(fromBuilder, suitId);
+			}
+
+			for (int slotType : MechaCoreModuleSlotCfg.getSlotTypes()) {
+				MechaCoreModuleEntity module = mechaCore.getLoadedModule(suitId, slotType);
+				if (module != null) {
+					copyModuleMap.put(module.getId(), module.copy());
+					moduleList.add(module);
+					changeModule(module, suitId, slotType, fromType.getNumber(), toType.getNumber());
+				}
+			}
+
+			MechaCoreInfoSync.Builder toBuilder = MechaCoreInfoSync.newBuilder();
+			toBuilder.setFuncUnlocked(funcUnlocked ? 1 : 0);
+			if (funcUnlocked) {
+				mechaCore.genMechaCoreBuilder(toBuilder, suitId);
+			}
+
+			fromInfo.setMechaCore(fromBuilder);
+			toInfo.setMechaCore(toBuilder);
+		} finally {
+			if (switchedSuit) {
+				mechaCore.suitSwitch(oldSuit);
+			}
+			if (isPreview) {
+				for (MechaCoreModuleEntity entity : moduleList) {
+					MechaCoreModuleEntity copyModule = copyModuleMap.get(entity.getId());
+					if (copyModule != null) {
+						entity.refresh(copyModule);
+					}
+				}
 			}
 		}
-		
-		MechaCoreInfoSync.Builder toBuilder = MechaCoreInfoSync.newBuilder();
-		toBuilder.setFuncUnlocked(funcUnlocked ? 1 : 0);
-		if (funcUnlocked) {
-			mechaCore.genMechaCoreBuilder(toBuilder, suitId);
-		}
-		
-		fromInfo.setMechaCore(fromBuilder);
-		toInfo.setMechaCore(toBuilder);
-		if (suitId >= 0 && suitId != oldSuit) {
-			mechaCore.suitSwitch(oldSuit);
-		}
-		
-		if(!player.getId().equals(sourcePlayer.getId())) {
-			for (MechaCoreModuleEntity entity : moduleList) {
-				MechaCoreModuleEntity copyModule = copyModuleMap.get(entity.getId());
-				entity.refresh(copyModule);
-			}
-		} else {
+
+		if (!isPreview) {
 			mechaCore.syncModuleInfo(moduleList);
 			//mechaCore.notifyChange(PowerChangeReason.MECHA_CORE_MODULE);
 		}
@@ -904,6 +932,224 @@ public class SoldierExchangeUtil {
 
 	public PBSEInfo.Builder getToInfo() {
 		return toInfo;
+	}
+
+	/** 兵种转换事务快照（含 PlantSoldierSchool 完整序列化与核心实体） */
+	public static final class ExchangeSnapshot {
+		final String cracksSerialized;
+		final String strengthenSerialized;
+		final String militarySerialized;
+		final String militarySerialized3;
+		final String generalSerialized;
+		final String switchInfo;
+		final Map<ArmyEntity, Integer> armyIdMap = new LinkedHashMap<>();
+		final List<BuildingSnapshot> buildings = new ArrayList<>();
+		final List<PlantTechSnapshot> plantTechs = new ArrayList<>();
+		final int mechaCoreWorkSuit;
+		final Map<MechaCoreModuleEntity, MechaCoreModuleEntity> mechaModules = new LinkedHashMap<>();
+
+		ExchangeSnapshot(String cracksSerialized, String strengthenSerialized, String militarySerialized,
+				String militarySerialized3, String generalSerialized, String switchInfo, int mechaCoreWorkSuit) {
+			this.cracksSerialized = cracksSerialized;
+			this.strengthenSerialized = strengthenSerialized;
+			this.militarySerialized = militarySerialized;
+			this.militarySerialized3 = militarySerialized3;
+			this.generalSerialized = generalSerialized;
+			this.switchInfo = switchInfo;
+			this.mechaCoreWorkSuit = mechaCoreWorkSuit;
+		}
+	}
+
+	private static final class BuildingSnapshot {
+		final BuildingBaseEntity entity;
+		final int buildingCfgId;
+		final int type;
+
+		BuildingSnapshot(BuildingBaseEntity entity) {
+			this.entity = entity;
+			this.buildingCfgId = entity.getBuildingCfgId();
+			this.type = entity.getType();
+		}
+	}
+
+	private static final class PlantTechSnapshot {
+		final PlantTech tech;
+		final int cfgId;
+		final int buildType;
+		final List<Integer> chipCfgIds = new ArrayList<>();
+
+		PlantTechSnapshot(PlantTech tech) {
+			this.tech = tech;
+			this.cfgId = tech.getTechEntity().getCfgId();
+			this.buildType = tech.getTechEntity().getBuildType();
+			for (TechChip chip : tech.getChips()) {
+				this.chipCfgIds.add(chip.getCfgId());
+			}
+		}
+	}
+
+	public ExchangeSnapshot captureSnapshot() {
+		PlantSoldierSchool school = player.getPlantSoldierSchool();
+		int workSuit = player.getPlayerMechaCore() == null ? 0 : player.getPlayerMechaCore().getWorkSuit();
+		ExchangeSnapshot snapshot = new ExchangeSnapshot(
+				school.cracksSerialize(),
+				school.strengthenSerialize(),
+				school.militarySerialize(),
+				school.militarySerialize3(),
+				school.generalSerialize(),
+				school.switchSerialize(),
+				workSuit);
+
+		for (ArmyEntity army : player.getData().getArmyEntities()) {
+			BattleSoldierCfg cfg = HawkConfigManager.getInstance().getConfigByKey(BattleSoldierCfg.class, army.getArmyId());
+			if (cfg != null && (cfg.getSoldierType() == fromType || cfg.getSoldierType() == toType)) {
+				snapshot.armyIdMap.put(army, army.getArmyId());
+			}
+		}
+
+		BuildingType fromBuildType = getSoldierBuilding(fromType);
+		BuildingType toBuildType = getSoldierBuilding(toType);
+		if (fromBuildType != null) {
+			BuildingBaseEntity fb = player.getData().getBuildingEntityByType(fromBuildType);
+			if (fb != null) {
+				snapshot.buildings.add(new BuildingSnapshot(fb));
+			}
+			PlantTech ft = getTechObjByType(fromBuildType);
+			if (ft != null) {
+				snapshot.plantTechs.add(new PlantTechSnapshot(ft));
+			}
+		}
+		if (toBuildType != null && toBuildType != fromBuildType) {
+			BuildingBaseEntity tb = player.getData().getBuildingEntityByType(toBuildType);
+			if (tb != null) {
+				snapshot.buildings.add(new BuildingSnapshot(tb));
+			}
+			PlantTech tt = getTechObjByType(toBuildType);
+			if (tt != null) {
+				snapshot.plantTechs.add(new PlantTechSnapshot(tt));
+			}
+		}
+
+		List<MechaCoreModuleEntity> modules = player.getData().getMechaCoreModuleEntityList();
+		if (modules != null) {
+			for (MechaCoreModuleEntity module : modules) {
+				if (module != null) {
+					snapshot.mechaModules.put(module, module.copy());
+				}
+			}
+		}
+		return snapshot;
+	}
+
+	public void rollback(ExchangeSnapshot snapshot) {
+		if (snapshot == null) {
+			return;
+		}
+		// 1. 恢复泰能战士学校（含将官 generalSerialized 与校官/尉官/开关）
+		try {
+			PlantSoldierSchool school = player.getPlantSoldierSchool();
+			if (school != null) {
+				school.restoreSnapshot(
+						snapshot.cracksSerialized,
+						snapshot.strengthenSerialized,
+						snapshot.militarySerialized,
+						snapshot.militarySerialized3,
+						snapshot.generalSerialized,
+						snapshot.switchInfo);
+			}
+		} catch (Exception e) {
+			HawkException.catchException(e, "SoldierExchange rollback school failed, playerId=" + player.getId());
+		}
+
+		// 2. 恢复部队兵种ID
+		try {
+			if (!snapshot.armyIdMap.isEmpty()) {
+				for (Map.Entry<ArmyEntity, Integer> entry : snapshot.armyIdMap.entrySet()) {
+					entry.getKey().setArmyId(entry.getValue());
+				}
+				player.getPush().syncArmyInfo(ArmyChangeCause.DEFAULT);
+			}
+		} catch (Exception e) {
+			HawkException.catchException(e, "SoldierExchange rollback army failed, playerId=" + player.getId());
+		}
+
+		// 3. 恢复兵营建筑
+		try {
+			if (!snapshot.buildings.isEmpty()) {
+				for (BuildingSnapshot bs : snapshot.buildings) {
+					BuildingCfg curCfg = HawkConfigManager.getInstance().getConfigByKey(BuildingCfg.class, bs.entity.getBuildingCfgId());
+					bs.entity.setBuildingCfgId(bs.buildingCfgId);
+					bs.entity.setType(bs.type);
+					BuildingCfg oldCfg = HawkConfigManager.getInstance().getConfigByKey(BuildingCfg.class, bs.buildingCfgId);
+					if (oldCfg != null) {
+						BuildingService.getInstance().refreshBuildEffect(player, oldCfg, false);
+					}
+					if (curCfg != null && curCfg != oldCfg) {
+						BuildingService.getInstance().refreshBuildEffect(player, curCfg, false);
+					}
+				}
+				player.getPush().syncBuildingEntityInfo();
+			}
+		} catch (Exception e) {
+			HawkException.catchException(e, "SoldierExchange rollback buildings failed, playerId=" + player.getId());
+		}
+
+		// 4. 恢复泰能工厂科技
+		try {
+			for (PlantTechSnapshot pts : snapshot.plantTechs) {
+				pts.tech.getTechEntity().setCfgId(pts.cfgId);
+				pts.tech.getTechEntity().setBuildType(pts.buildType);
+				List<TechChip> chips = pts.tech.getChips();
+				for (int i = 0; i < chips.size() && i < pts.chipCfgIds.size(); i++) {
+					chips.get(i).setCfgId(pts.chipCfgIds.get(i));
+				}
+				pts.tech.notifyChange();
+			}
+		} catch (Exception e) {
+			HawkException.catchException(e, "SoldierExchange rollback plantTech failed, playerId=" + player.getId());
+		}
+
+		// 5. 恢复机甲核心模块与当前套装
+		try {
+			PlayerMechaCore mechaCore = player.getPlayerMechaCore();
+			if (mechaCore != null) {
+				if (mechaCore.getWorkSuit() != snapshot.mechaCoreWorkSuit) {
+					mechaCore.suitSwitch(snapshot.mechaCoreWorkSuit);
+				}
+				if (!snapshot.mechaModules.isEmpty()) {
+					List<MechaCoreModuleEntity> restored = new ArrayList<>();
+					for (Map.Entry<MechaCoreModuleEntity, MechaCoreModuleEntity> entry : snapshot.mechaModules.entrySet()) {
+						entry.getKey().refresh(entry.getValue());
+						restored.add(entry.getKey());
+					}
+					mechaCore.syncModuleInfo(restored);
+				}
+			}
+		} catch (Exception e) {
+			HawkException.catchException(e, "SoldierExchange rollback mechaCore failed, playerId=" + player.getId());
+		}
+
+		refreshAfterExchange();
+	}
+
+	/** 转换完成或回滚后统一刷新 WorldPoint、英雄官职资格与实力评估 */
+	public void refreshAfterExchange() {
+		try {
+			GeneralRankService.refreshWorldPoint(player);
+		} catch (Exception e) {
+			HawkException.catchException(e);
+		}
+		try {
+			PlayerHeroModule.recheckPlantMilitaryHeroOffices(player);
+		} catch (Exception e) {
+			HawkException.catchException(e);
+		}
+		try {
+			long strengthPower = PlayerStrengthFactory.getInstance().calcStrength(player);
+			player.updateStength(strengthPower);
+		} catch (Exception e) {
+			HawkException.catchException(e);
+		}
 	}
 
 }
