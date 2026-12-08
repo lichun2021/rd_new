@@ -33,11 +33,15 @@ public class PlayerShowCfg extends HawkConfigBase implements WeightAble {
 	 * 需要解锁天奢装扮
 	 */
 	public static final int LUXURY = 2;
+	/**
+	 * AI助手形象（隐藏类型，不可手动切换）
+	 */
+	public static final int AI_ASSISTANT = 3;
 	 
 	@Id
 	protected final int id;
 	/**
-	 * 类型type，0免费，1需要购买，2要求天奢装扮
+	 * 类型type，0免费，1需要购买，2要求天奢装扮，3AI助手（隐藏不可手动切换）
 	 */
 	private final int type;
 	/**

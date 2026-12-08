@@ -117,9 +117,10 @@ public class PlayerManhattanModule extends PlayerModule {
 			return true;
 		}
 		WorldPoint point = WorldPlayerService.getInstance().getPlayerWorldPoint(player.getId());
-		if (point != null && (point.getAtkSwSkillId() <= 0 || point.getDefSwSkillId() <= 0)) {
+		if (point != null) {
 			PBDeployedSwInfo.Builder deployedInfo = player.getDeployedSwInfo();
-			if (deployedInfo.getAtkSwSkillId() > 0 || deployedInfo.getDefSwSkillId() > 0) {
+			if (point.getAtkSwSkillId() != deployedInfo.getAtkSwSkillId()
+					|| point.getDefSwSkillId() != deployedInfo.getDefSwSkillId()) {
 				point.setAtkSwSkillId(deployedInfo.getAtkSwSkillId());
 				point.setDefSwSkillId(deployedInfo.getDefSwSkillId());
 				WorldPointService.getInstance().notifyPointUpdate(point.getX(), point.getY());

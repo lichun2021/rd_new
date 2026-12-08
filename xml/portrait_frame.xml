@@ -471,4 +471,33 @@
       <data id="253090" define="0" name="@portraintFrameName253090" tabType="2" headBg="V5Avatar_u_Frame_Tiberium_S11.png" unlockType="3" unlockParam="234090" />
       <data id="253180" define="0" name="@portraintFrameName253180" tabType="2" headBg="V5Avatar_u_Frame_Tiberium_S11.png" unlockType="3" unlockParam="234180" />
       <data id="254180" define="0" name="@portraintFrameName254180" tabType="2" headBg="V5Avatar_u_Frame_GlorySeason_S5.png" unlockType="3" unlockParam="233180" />
+      <data id="263000" define="0" name="@portraintFrameName263000" tabType="2" headBg="V5Avatar_u_Frame_2010370.png" unlockType="3" unlockParam="263000" />
+      <data id="263001" define="0" name="@portraintFrameName263001" tabType="2" headBg="V5Avatar_u_Frame_2010370.png" unlockType="3" unlockParam="263001" />
+      <data id="263003" define="0" name="@portraintFrameName263003" tabType="2" headBg="V5Avatar_u_Frame_2010370.png" unlockType="3" unlockParam="263003" />
+      <data id="263007" define="0" name="@portraintFrameName263007" tabType="2" headBg="V5Avatar_u_Frame_2010370.png" unlockType="3" unlockParam="263007" />
+      <data id="263014" define="0" name="@portraintFrameName263014" tabType="2" headBg="V5Avatar_u_Frame_2010370.png" unlockType="3" unlockParam="263014" />
+      <data id="263030" define="0" name="@portraintFrameName263030" tabType="2" headBg="V5Avatar_u_Frame_2010370.png" unlockType="3" unlockParam="263030" />
+      <data id="263060" define="0" name="@portraintFrameName263060" tabType="2" headBg="V5Avatar_u_Frame_2010370.png" unlockType="3" unlockParam="263060" />
+      <data id="263090" define="0" name="@portraintFrameName263090" tabType="2" headBg="V5Avatar_u_Frame_2010370.png" unlockType="3" unlockParam="263090" />
+      <data id="263180" define="0" name="@portraintFrameName263180" tabType="2" headBg="V5Avatar_u_Frame_2010370.png" unlockType="3" unlockParam="263180" />
+      <data id="264000" define="0" name="@portraintFrameName264000" tabType="2" headBg="V5Avatar_u_Frame_2010371.png" headBgAniRes="AvatarFrame_Spine_20006" exchangeItem="30000_21070134_15" unlockType="3" unlockParam="264000" />
+      <data id="265000" define="0" name="@portraintFrameName265000" tabType="2" headBg="V5Avatar_u_Frame_2010374.png" unlockType="3" unlockParam="265000" />
+      <data id="265001" define="0" name="@portraintFrameName265001" tabType="2" headBg="V5Avatar_u_Frame_2010374.png" unlockType="3" unlockParam="265001" />
+      <data id="265003" define="0" name="@portraintFrameName265003" tabType="2" headBg="V5Avatar_u_Frame_2010374.png" unlockType="3" unlockParam="265003" />
+      <data id="265007" define="0" name="@portraintFrameName265007" tabType="2" headBg="V5Avatar_u_Frame_2010374.png" unlockType="3" unlockParam="265007" />
+      <data id="265014" define="0" name="@portraintFrameName265014" tabType="2" headBg="V5Avatar_u_Frame_2010374.png" unlockType="3" unlockParam="265014" />
+      <data id="265030" define="0" name="@portraintFrameName265030" tabType="2" headBg="V5Avatar_u_Frame_2010374.png" unlockType="3" unlockParam="265030" />
+      <data id="265060" define="0" name="@portraintFrameName265060" tabType="2" headBg="V5Avatar_u_Frame_2010374.png" unlockType="3" unlockParam="265060" />
+      <data id="265090" define="0" name="@portraintFrameName265090" tabType="2" headBg="V5Avatar_u_Frame_2010374.png" unlockType="3" unlockParam="265090" />
+      <data id="265180" define="0" name="@portraintFrameName265180" tabType="2" headBg="V5Avatar_u_Frame_2010374.png" unlockType="3" unlockParam="265180" />
+      <data id="266000" define="0" name="@portraintFrameName266000" tabType="2" headBg="V5Avatar_u_Frame_2010373.png" unlockType="3" unlockParam="266000" />
+      <data id="267000" define="0" name="@portraintFrameName267000" tabType="2" headBg="V5Avatar_u_Frame_2010375.png" unlockType="3" unlockParam="267000" />
+      <data id="267001" define="0" name="@portraintFrameName267001" tabType="2" headBg="V5Avatar_u_Frame_2010375.png" unlockType="3" unlockParam="267001" />
+      <data id="267003" define="0" name="@portraintFrameName267003" tabType="2" headBg="V5Avatar_u_Frame_2010375.png" unlockType="3" unlockParam="267003" />
+      <data id="267007" define="0" name="@portraintFrameName267007" tabType="2" headBg="V5Avatar_u_Frame_2010375.png" unlockType="3" unlockParam="267007" />
+      <data id="267014" define="0" name="@portraintFrameName267014" tabType="2" headBg="V5Avatar_u_Frame_2010375.png" unlockType="3" unlockParam="267014" />
+      <data id="267030" define="0" name="@portraintFrameName267030" tabType="2" headBg="V5Avatar_u_Frame_2010375.png" unlockType="3" unlockParam="267030" />
+      <data id="267060" define="0" name="@portraintFrameName267060" tabType="2" headBg="V5Avatar_u_Frame_2010375.png" unlockType="3" unlockParam="267060" />
+      <data id="267090" define="0" name="@portraintFrameName267090" tabType="2" headBg="V5Avatar_u_Frame_2010375.png" unlockType="3" unlockParam="267090" />
+      <data id="267180" define="0" name="@portraintFrameName267180" tabType="2" headBg="V5Avatar_u_Frame_2010375.png" unlockType="3" unlockParam="267180" />
 </root>

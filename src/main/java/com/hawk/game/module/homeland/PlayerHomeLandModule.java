@@ -383,6 +383,7 @@ public class PlayerHomeLandModule extends PlayerModule {
         }
         map.removeViewPoint(build);
         if (!map.canMove(posX, posY, build)) {
+            map.addViewPoint(build);
             logger.info("HomeLand moveBuild:{},pox:{},poy:{}", uuid, posX, posY);
             sendError(protocolType, Status.HOMELANDError.HOME_LAND_INVALID_POS);
             return;
@@ -823,7 +824,7 @@ public class PlayerHomeLandModule extends PlayerModule {
         //判断解锁条件
         PlayerHomeLandEntity entity = player.getData().getHomeLandEntity();
         HomeLandComponent component = entity.getComponent();
-        if (!component.getLikeComp().getDailyLikeList().containsKey(theme)) {
+        if (!component.getThemeComp().getThemeList().contains(theme)) {
             sendError(protocol.getType(), Status.HOMELANDError.HOME_LAND_THEME_UNLOCK);
             return false;
         }

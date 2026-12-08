@@ -253,9 +253,15 @@ public class HomeLandComponent {
 
     public void syncEffectHomeLand() {
         try {
+            Set<Const.EffType> changeSet = new LinkedHashSet<>(effectMap.keySet());
             loadEffectVal();
-            List<Const.EffType> changeList = new ArrayList<>(effectMap.keySet());
-            getParent().getEffect().syncEffect(getParent(), changeList.toArray(new Const.EffType[0]));
+            changeSet.addAll(effectMap.keySet());
+            if (!changeSet.isEmpty()) {
+                Player player = getParent();
+                if (player != null) {
+                    player.getEffect().syncEffect(player, changeSet.toArray(new Const.EffType[0]));
+                }
+            }
         } catch (Exception e) {
             HawkException.catchException(e);
         }

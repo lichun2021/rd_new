@@ -29,6 +29,10 @@ public final class ManhattanAuthoredRuntime {
         return s != null && s.getType().getNumber() >= 1 && s.getType().getNumber() <= 8
             && !(s instanceof ISSSSolomonPet) && !GuarderPlayer.isGuarderPlayer(s.getPlayerId()) && initialCount(s) > 0;
     }
+    public static boolean hasAliveRealTroop(BattleSoldier target) {
+        return target != null
+            && (long) target.getFreeCnt() - Math.max(0L, (long) target.getShadowCnt() - target.getShadowDead()) > 0;
+    }
     private static final class Source {
         BattleSoldier carrier;
         long total, helicopters;
@@ -67,7 +71,7 @@ public final class ManhattanAuthoredRuntime {
         if (enemy == null) return;
         Map<String, List<BattleSoldier>> targets = new TreeMap<>();
         for (BattleSoldier target : enemy.getSoldierList()) {
-            if (realTroop(target) && target.isAlive() && target.canBeAttack())
+            if (realTroop(target) && target.isAlive() && target.canBeAttack() && hasAliveRealTroop(target))
                 targets.computeIfAbsent(target.getPlayerId(), ignored -> new ArrayList<>()).add(target);
         }
         if (targets.isEmpty()) return;
@@ -76,7 +80,7 @@ public final class ManhattanAuthoredRuntime {
         List<BattleSoldier> stacks = targets.get(commander);
         stacks.sort(Comparator.comparing(BattleSoldier::getUUID));
         for (BattleSoldier target : stacks) {
-            if (!target.isAlive() || !target.canBeAttack()) continue;
+            if (!target.isAlive() || !target.canBeAttack() || !hasAliveRealTroop(target)) continue;
             if (rate > 0) s.additionalAttack(target, rate, true, true, "### SW1011 13003");
             if (reduction > 0) applyDebuff(target, s.getPlayerId(), round, reduction);
         }

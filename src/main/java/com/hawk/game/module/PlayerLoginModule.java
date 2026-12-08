@@ -1971,24 +1971,7 @@ public class PlayerLoginModule extends PlayerModule {
 	 */
 	@SuppressWarnings("deprecation")
 	protected void checkNameAfterMergeArea() {
-		try {
-			int iconId = player.getEntity().getIcon();
-			int cfgId = iconId + PlayerShowCfg.ID_BASE;
-			PlayerShowCfg showCfg = HawkConfigManager.getInstance().getConfigByKey(PlayerShowCfg.class, cfgId);
-			//开启了天奢形象
-			if (showCfg.getType() == PlayerShowCfg.LUXURY) {
-				DressToolCfg dressToolCfg = HawkConfigManager.getInstance().getConfigByKey(DressToolCfg.class, showCfg.getLuxuryDressID());
-				DressCfg dressCfg = HawkConfigManager.getInstance().getConfigByKey(DressCfg.class, dressToolCfg.getDressId());
-				DressEntity dressEntity = player.getData().getDressEntity();
-				//还未拥有对应装扮
-				if (!dressEntity.hasDress(dressCfg.getDressType(), dressCfg.getModelType())) {
-					player.getEntity().setIcon(10);
-					HawkLog.logPrintln("playerlogin reset player show, playerId: {}", player.getId());
-				}
-			}
-		} catch (Exception e) {
-			HawkException.catchException(e);
-		}
+		checkPlayerShowOnLogin();
 		
 		try {
 			String serverId = player.getServerId();
@@ -2036,6 +2019,40 @@ public class PlayerLoginModule extends PlayerModule {
 						.setAwardStatus(MailRewardStatus.NOT_GET)
 						.setRewards(ConstProperty.getInstance().getLoginandRename())
 						.build());
+			}
+		} catch (Exception e) {
+			HawkException.catchException(e);
+		}
+	}
+	
+	/**
+	 * 登录校验指挥官形象，防止异常老存档NPE或未拥有天奢装扮时残留天奢形象
+	 */
+	@SuppressWarnings("deprecation")
+	private void checkPlayerShowOnLogin() {
+		try {
+			int iconId = player.getEntity().getIcon();
+			int cfgId = iconId + PlayerShowCfg.ID_BASE;
+			PlayerShowCfg showCfg = HawkConfigManager.getInstance().getConfigByKey(PlayerShowCfg.class, cfgId);
+			if (showCfg == null) {
+				return;
+			}
+			//开启了天奢形象
+			if (showCfg.getType() == PlayerShowCfg.LUXURY) {
+				DressToolCfg dressToolCfg = HawkConfigManager.getInstance().getConfigByKey(DressToolCfg.class, showCfg.getLuxuryDressID());
+				if (dressToolCfg == null) {
+					return;
+				}
+				DressCfg dressCfg = HawkConfigManager.getInstance().getConfigByKey(DressCfg.class, dressToolCfg.getDressId());
+				if (dressCfg == null) {
+					return;
+				}
+				DressEntity dressEntity = player.getData().getDressEntity();
+				//还未拥有对应装扮
+				if (!dressEntity.hasDress(dressCfg.getDressType(), dressCfg.getModelType())) {
+					player.getEntity().setIcon(10);
+					HawkLog.logPrintln("playerlogin reset player show, playerId: {}", player.getId());
+				}
 			}
 		} catch (Exception e) {
 			HawkException.catchException(e);

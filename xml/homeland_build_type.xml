@@ -54,12 +54,12 @@
       <data buildType="1052" cover="2,2" quality="4" maxNumber="1" maxSetNumber="10" atkAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" hpAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" shdAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" />
       <data buildType="1053" cover="4,4" quality="5" maxNumber="1" maxSetNumber="10" atkAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" hpAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" shdAttr="2_200,1_200,4_200,3_200,6_200,5_200,8_200,7_200" />
       <data buildType="1054" cover="2,2" quality="4" maxNumber="1" maxSetNumber="10" atkAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" hpAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" shdAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" />
-      <data buildType="1055" cover="2,2" maxNumber="1" maxSetNumber="10" quality="5" />
-      <data buildType="1056" cover="2,2" maxNumber="1" maxSetNumber="10" quality="5" />
-      <data buildType="1057" cover="2,2" maxNumber="1" maxSetNumber="10" quality="5" />
-      <data buildType="1058" cover="2,2" maxNumber="1" maxSetNumber="10" quality="5" />
-      <data buildType="1059" cover="2,2" maxNumber="1" maxSetNumber="10" quality="5" />
-      <data buildType="1060" cover="2,2" maxNumber="1" maxSetNumber="10" quality="4" />
-      <data buildType="1061" cover="2,2" maxNumber="1" maxSetNumber="10" quality="4" />
-      <data buildType="1062" cover="2,2" maxNumber="1" maxSetNumber="10" quality="4" />
+      <data buildType="1055" cover="2,2" quality="5" maxNumber="1" maxSetNumber="10" atkAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" hpAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" shdAttr="2_200,1_200,4_200,3_200,6_200,5_200,8_200,7_200" />
+      <data buildType="1056" cover="2,2" quality="5" maxNumber="1" maxSetNumber="10" atkAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" hpAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" shdAttr="2_200,1_200,4_200,3_200,6_200,5_200,8_200,7_200" />
+      <data buildType="1057" cover="2,2" quality="5" maxNumber="1" maxSetNumber="10" atkAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" hpAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" shdAttr="2_200,1_200,4_200,3_200,6_200,5_200,8_200,7_200" />
+      <data buildType="1058" cover="2,2" quality="5" maxNumber="1" maxSetNumber="10" atkAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" hpAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" shdAttr="2_200,1_200,4_200,3_200,6_200,5_200,8_200,7_200" />
+      <data buildType="1059" cover="2,2" quality="5" maxNumber="1" maxSetNumber="10" atkAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" hpAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" shdAttr="2_200,1_200,4_200,3_200,6_200,5_200,8_200,7_200" />
+      <data buildType="1060" cover="2,2" quality="4" maxNumber="1" maxSetNumber="10" atkAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" hpAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" shdAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" />
+      <data buildType="1061" cover="2,2" quality="4" maxNumber="1" maxSetNumber="10" atkAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" hpAttr="2_100,1_100,4_100,3_100,6_100,5_100,8_100,7_100" shdAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" />
+      <data buildType="1062" cover="2,2" quality="4" maxNumber="1" maxSetNumber="10" atkAttr="2_100,1_100,4_100,3_100,6_100,5_100,8_100,7_100" hpAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" shdAttr="2_0,1_0,4_0,3_0,6_0,5_0,8_0,7_0" />
 </root>

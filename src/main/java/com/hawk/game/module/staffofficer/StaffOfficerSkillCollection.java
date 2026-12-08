@@ -108,14 +108,28 @@ public class StaffOfficerSkillCollection {
 	}
 
 	private int staffVal(PlayerData playerData) {
-		if (GameUtil.isNpcPlayer(playerId)) {
+		if (GameUtil.isNpcPlayer(playerId) || playerData == null) {
 			return 0;
 		}
 		int staffVal = 0;
 		try {
+			int maxPlantMilitaryLevel = -1;
+			if (playerData.getPlantSoldierSchoolEntity() != null
+					&& playerData.getPlantSoldierSchoolEntity().getPlantSchoolObj() != null) {
+				maxPlantMilitaryLevel = playerData.getPlantSoldierSchoolEntity().getPlantSchoolObj()
+						.getMaxSoldierPlantMilitaryLevel();
+			}
 			for (HeroEntity entity : playerData.getHeroEntityList()) {
 				PlayerHero hero = entity.getHeroObj();
 				if (hero != null) {
+					if (hero.getOffice() > 0 && maxPlantMilitaryLevel >= 0) {
+						HeroOfficeCfg officeCfg = HawkConfigManager.getInstance().getConfigByKey(HeroOfficeCfg.class,
+								hero.getOffice());
+						if (officeCfg != null && officeCfg.getTaiLevel() > 0
+								&& officeCfg.getTaiLevel() > maxPlantMilitaryLevel) {
+							continue;
+						}
+					}
 					staffVal += hero.staffVal();
 				}
 			}

@@ -4251,4 +4251,10 @@
       <data id="1204060" dressId="1204" continueTime="5184000" item="10204060" />
       <data id="1204090" dressId="1204" continueTime="7776000" item="10204090" />
       <data id="1204180" dressId="1204" continueTime="15552000" item="10204180" />
+      <data id="362000" dressId="362" continueTime="0" item="9362000" exchangeItem="30000_840399_120" />
+      <data id="362001" dressId="362" continueTime="86400" item="9362001" exchangeItem="30000_840399_1" />
+      <data id="362003" dressId="362" continueTime="259200" item="9362003" exchangeItem="30000_840399_3" />
+      <data id="362007" dressId="362" continueTime="604800" item="9362007" exchangeItem="30000_840399_7" />
+      <data id="362014" dressId="362" continueTime="1209600" item="9362014" exchangeItem="30000_840399_14" />
+      <data id="362030" dressId="362" continueTime="2592000" item="9362030" exchangeItem="30000_840399_30" />
 </root>

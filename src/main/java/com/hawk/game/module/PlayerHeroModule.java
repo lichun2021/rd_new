@@ -502,6 +502,7 @@ public class PlayerHeroModule extends PlayerModule {
 				HawkApp.getInstance().postMsg(player.getXid(), HeroItemChangedMsg.valueOf(itemAdd.clone(), itemCfg));
 			}
 		}
+		recheckPlantMilitaryHeroOffices(player);
 		player.getPush().pushHeroList();
 		player.getPush().syncGachaInfo();
 
@@ -1535,6 +1536,59 @@ public class PlayerHeroModule extends PlayerModule {
 	}
 
 	/**
+	 * 复验玩家当前已委任英雄的泰能军衔官职资格（如 11522~11526）。
+	 * 若最高泰能军衔低于官职 taiLevel，自动卸任并刷新参谋技能、英雄属性与推送。
+	 */
+	public static int recheckPlantMilitaryHeroOffices(Player player) {
+		if (player == null || player.getData() == null) {
+			return 0;
+		}
+		if (player.getData().getPlantSoldierSchoolEntity() == null || player.getPlantSoldierSchool() == null) {
+			return 0;
+		}
+		int maxPlantMilitaryLevel = player.getMaxSoldierPlantMilitaryLevel();
+		int unappointed = 0;
+		boolean staffChanged = false;
+		List<PlayerHero> heroes = player.getAllHero();
+		if (heroes != null) {
+			for (PlayerHero hero : heroes) {
+				if (hero == null || hero.getOffice() <= 0) {
+					continue;
+				}
+				int oldOffice = hero.getOffice();
+				HeroOfficeCfg officeCfg = HawkConfigManager.getInstance().getConfigByKey(HeroOfficeCfg.class, oldOffice);
+				if (officeCfg == null || officeCfg.getTaiLevel() <= 0) {
+					continue;
+				}
+				if (officeCfg.getTaiLevel() > maxPlantMilitaryLevel) {
+					hero.officeAppoint(0);
+					unappointed++;
+					if (officeCfg.getStaffOfficer() == 1 || hero.getConfig().getStaffOfficer() == 1) {
+						staffChanged = true;
+					}
+					HawkLog.logPrintln(
+							"recheckPlantMilitaryHeroOffices unappoint hero, playerId:{}, heroId:{}, officeId:{}, requireTaiLevel:{}, curMaxLevel:{}",
+							player.getId(), hero.getCfgId(), oldOffice, officeCfg.getTaiLevel(), maxPlantMilitaryLevel);
+				}
+			}
+		}
+		if (unappointed > 0) {
+			if (player.getStaffOffic() != null) {
+				player.getStaffOffic().refresh(player.getData());
+				if (staffChanged) {
+					player.sendProtocol(HawkProtocol.valueOf(
+							HP.code2.STAFFOFFICE_SYNC_VALUE,
+							player.getStaffOffic().buildSyncPB().toBuilder()));
+				}
+			}
+			if (player.getPush() != null) {
+				player.getPush().pushHeroList();
+			}
+		}
+		return unappointed;
+	}
+
+	/**
 	 * 委任官员
 	 * 
 	 * @param protocol
@@ -1542,6 +1596,8 @@ public class PlayerHeroModule extends PlayerModule {
 	@ProtocolHandler(code = HP.code.HERO_OFFICE_APPOINT_C_VALUE)
 	private void onHeroOfficeAppoint(HawkProtocol protocol) {
 		PBHeroOfficeAppointRequest req = protocol.parseProtocol(PBHeroOfficeAppointRequest.getDefaultInstance());
+		int appointedCount = 0;
+		boolean taiLevelBlocked = false;
 
 		for (PBHeroOffice officePB : req.getOfficeList()) {
 			int officeId = officePB.getOffice();
@@ -1552,6 +1608,7 @@ public class PlayerHeroModule extends PlayerModule {
 			}
 			if (Objects.nonNull(officeCfg) && officeCfg.getTaiLevel() > 0){
 				if (officeCfg.getTaiLevel() > player.getMaxSoldierPlantMilitaryLevel()){
+					taiLevelBlocked = true;
 					continue;
 				}
 			}
@@ -1587,6 +1644,7 @@ public class PlayerHeroModule extends PlayerModule {
 			}
 
 			hero.officeAppoint(officeId); // 只能委任非守城
+			appointedCount++;
 			if (Objects.nonNull(officeCfg)) {
 				MissionManager.getInstance().postMsg(player, new EventHeroAppoint(officeCfg.getUnlockBuildingType()));
 			}
@@ -1598,6 +1656,10 @@ public class PlayerHeroModule extends PlayerModule {
 
 		}
 
+		if (appointedCount == 0 && taiLevelBlocked) {
+			sendError(protocol.getType(), Status.Error.CODITION_NOT_MATCH);
+			return;
+		}
 		player.responseSuccess(protocol.getType());
 	}
 

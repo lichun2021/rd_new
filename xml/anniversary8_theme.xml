@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<root>
-    <!-- 本次补充的主题开关。时间为Unix秒；未确认排期，默认关闭。 -->
-    <data id="1" enabled="0" startTime="0" endTime="0" loginThemeEnabled="1" cityThemeEnabled="0" cacheSeconds="21600" />
-</root>
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <!-- 八周年主题开关已开启（2026-12-08 00:00:00 ~ 2026-12-22 23:59:59 UTC+8；关回 enabled="0" 再 xmlreload 即可回退） -->
+    <data id="1" enabled="1" startTime="1796659200" endTime="1797955199" loginThemeEnabled="1" cityThemeEnabled="1" cacheSeconds="21600" />
+</root>

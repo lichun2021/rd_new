@@ -36,7 +36,7 @@ public final class HomelandAuthoredRuntime {
     public static boolean livingReal(BattleSoldier s) {
         return s != null && s.getType() != null && s.getType().getNumber() >= 1 && s.getType().getNumber() <= 8
             && owner(s.getPlayerId()) && !(s instanceof ISSSSolomonPet)
-            && (long) s.getFreeCnt() - s.getShadowCnt() > 0 && s.canBeAttack();
+            && (long) s.getFreeCnt() - Math.max(0L, (long) s.getShadowCnt() - s.getShadowDead()) > 0 && s.canBeAttack();
     }
     private static int livingOwners(BattleTroop troop) {
         Set<String> owners = new HashSet<>();

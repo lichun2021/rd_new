@@ -105,9 +105,25 @@ public class PlayerHero {
 		proSkill.ifPresent(skill -> skill.tick());
 	}
 	
+	public boolean isOfficeEffective(HeroOfficeCfg officeCfg) {
+		if (officeCfg == null) {
+			return false;
+		}
+		if (officeCfg.getTaiLevel() <= 0) {
+			return true;
+		}
+		Player parent = getParent();
+		if (parent == null || parent.getData() == null
+				|| parent.getData().getPlantSoldierSchoolEntity() == null
+				|| parent.getPlantSoldierSchool() == null) {
+			return false;
+		}
+		return officeCfg.getTaiLevel() <= parent.getMaxSoldierPlantMilitaryLevel();
+	}
+
 	public int staffVal(){
 		HeroOfficeCfg heroofficeCfg = HawkConfigManager.getInstance().getConfigByKey(HeroOfficeCfg.class, getOffice());
-		if (heroofficeCfg == null) {
+		if (!isOfficeEffective(heroofficeCfg)) {
 			return 0;
 		}
 		HeroCfg herocfg = getConfig();
@@ -187,6 +203,9 @@ public class PlayerHero {
 		}
 		efvalLoad = true;
 		HeroOfficeCfg officeCfg = HawkConfigManager.getInstance().getConfigByKey(HeroOfficeCfg.class, getOffice());
+		if (!isOfficeEffective(officeCfg)) {
+			officeCfg = null;
+		}
 		Map<EffType, Integer> __officeEffVal = new HashMap<>(10);
 		Map<EffType, Integer> __battleEffVal = new HashMap<>(10);
 		List<SkillSlot> allSkillSlots = new ArrayList<>();

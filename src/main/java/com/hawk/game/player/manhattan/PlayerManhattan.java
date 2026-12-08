@@ -36,7 +36,7 @@ public abstract class PlayerManhattan {
 	/** 
 	 * 作用号 
 	 */
-	private ImmutableMap<Integer, Integer> effValMap;
+	private ImmutableMap<Integer, Integer> effValMap = ImmutableMap.of();
 
 	/**
 	 * 初始化
@@ -119,21 +119,43 @@ public abstract class PlayerManhattan {
 	 * 变化通知
 	 */
 	public void notifyChange() {
-		Set<EffType> allEff = new HashSet<>();
+		Set<Integer> allEffs = new HashSet<>();
+		if (effValMap != null) {
+			allEffs.addAll(effValMap.keySet());
+		}
+		ImmutableMap<Integer, Integer> oldEffVals = getEffValMap();
+		if (oldEffVals != null) {
+			allEffs.addAll(oldEffVals.keySet());
+		}
 		loadEffVal();
-		effValMap.keySet().forEach(e -> allEff.add(EffType.valueOf(e)));
-		getParent().getEffect().syncEffect(getParent(), allEff.toArray(new EffType[allEff.size()]));
+		ImmutableMap<Integer, Integer> newEffVals = getEffValMap();
+		if (newEffVals != null) {
+			allEffs.addAll(newEffVals.keySet());
+		}
+		Set<EffType> allEff = new HashSet<>();
+		for (Integer effId : allEffs) {
+			EffType effType = EffType.valueOf(effId);
+			if (effType != null) {
+				allEff.add(effType);
+			}
+		}
+		if (!allEff.isEmpty()) {
+			getParent().getEffect().syncEffect(getParent(), allEff.toArray(new EffType[allEff.size()]));
+		}
 		refreshPower();
 	}
 	
 	public int getEffVal(int effId, EffectParams effParams) {
-		boolean isAtk = WarEff.ATK.check(effParams.getTroopEffType());
-		int manhattanSwId = isAtk ? effParams.getManhattanAtkSwId() : effParams.getManhattanDefSwId();
-		if (manhattanSwId > 0) {
-			Map<Integer, Integer> effVals = loadEffValMap(manhattanSwId == this.getSWCfgId());
-			return effVals.getOrDefault(effId, 0);
+		if (effParams != null) {
+			boolean isAtk = WarEff.ATK.check(effParams.getTroopEffType());
+			int manhattanSwId = isAtk ? effParams.getManhattanAtkSwId() : effParams.getManhattanDefSwId();
+			if (manhattanSwId > 0) {
+				getEffValMap();
+				Map<Integer, Integer> effVals = loadEffValMap(manhattanSwId == this.getSWCfgId());
+				return effVals.getOrDefault(effId, 0);
+			}
 		}
-		return effValMap.getOrDefault(effId, 0);
+		return getEffValMap().getOrDefault(effId, 0);
 	}
 	
 	/**
