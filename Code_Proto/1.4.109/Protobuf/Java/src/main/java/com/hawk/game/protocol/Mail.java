@@ -43521,6 +43521,42 @@ public final class Mail {
      * </pre>
      */
     long getForceField();
+
+    // optional int64 starsPlaneVal = 17;
+    /**
+     * <code>optional int64 starsPlaneVal = 17;</code>
+     *
+     * <pre>
+     * 星轨控制值
+     * </pre>
+     */
+    boolean hasStarsPlaneVal();
+    /**
+     * <code>optional int64 starsPlaneVal = 17;</code>
+     *
+     * <pre>
+     * 星轨控制值
+     * </pre>
+     */
+    long getStarsPlaneVal();
+
+    // optional int32 starsPlaneTrigger = 18;
+    /**
+     * <code>optional int32 starsPlaneTrigger = 18;</code>
+     *
+     * <pre>
+     * 是否触发星轨掌控
+     * </pre>
+     */
+    boolean hasStarsPlaneTrigger();
+    /**
+     * <code>optional int32 starsPlaneTrigger = 18;</code>
+     *
+     * <pre>
+     * 是否触发星轨掌控
+     * </pre>
+     */
+    int getStarsPlaneTrigger();
   }
   /**
    * Protobuf type {@code FighteInfo}
@@ -43661,6 +43697,16 @@ public final class Mail {
             case 128: {
               bitField0_ |= 0x00002000;
               forceField_ = input.readInt64();
+              break;
+            }
+            case 136: {
+              bitField0_ |= 0x00004000;
+              starsPlaneVal_ = input.readInt64();
+              break;
+            }
+            case 144: {
+              bitField0_ |= 0x00008000;
+              starsPlaneTrigger_ = input.readInt32();
               break;
             }
           }
@@ -44157,6 +44203,54 @@ public final class Mail {
       return forceField_;
     }
 
+    // optional int64 starsPlaneVal = 17;
+    public static final int STARSPLANEVAL_FIELD_NUMBER = 17;
+    private long starsPlaneVal_;
+    /**
+     * <code>optional int64 starsPlaneVal = 17;</code>
+     *
+     * <pre>
+     * 星轨控制值
+     * </pre>
+     */
+    public boolean hasStarsPlaneVal() {
+      return ((bitField0_ & 0x00004000) == 0x00004000);
+    }
+    /**
+     * <code>optional int64 starsPlaneVal = 17;</code>
+     *
+     * <pre>
+     * 星轨控制值
+     * </pre>
+     */
+    public long getStarsPlaneVal() {
+      return starsPlaneVal_;
+    }
+
+    // optional int32 starsPlaneTrigger = 18;
+    public static final int STARSPLANETRIGGER_FIELD_NUMBER = 18;
+    private int starsPlaneTrigger_;
+    /**
+     * <code>optional int32 starsPlaneTrigger = 18;</code>
+     *
+     * <pre>
+     * 是否触发星轨掌控
+     * </pre>
+     */
+    public boolean hasStarsPlaneTrigger() {
+      return ((bitField0_ & 0x00008000) == 0x00008000);
+    }
+    /**
+     * <code>optional int32 starsPlaneTrigger = 18;</code>
+     *
+     * <pre>
+     * 是否触发星轨掌控
+     * </pre>
+     */
+    public int getStarsPlaneTrigger() {
+      return starsPlaneTrigger_;
+    }
+
     private void initFields() {
       totalSoldier_ = 0;
       deadSoldier_ = 0;
@@ -44174,6 +44268,8 @@ public final class Mail {
       eff12111Cnt_ = 0;
       forceFieldMax_ = 0L;
       forceField_ = 0L;
+      starsPlaneVal_ = 0L;
+      starsPlaneTrigger_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -44234,6 +44330,12 @@ public final class Mail {
       }
       if (((bitField0_ & 0x00002000) == 0x00002000)) {
         output.writeInt64(16, forceField_);
+      }
+      if (((bitField0_ & 0x00004000) == 0x00004000)) {
+        output.writeInt64(17, starsPlaneVal_);
+      }
+      if (((bitField0_ & 0x00008000) == 0x00008000)) {
+        output.writeInt32(18, starsPlaneTrigger_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -44307,6 +44409,14 @@ public final class Mail {
       if (((bitField0_ & 0x00002000) == 0x00002000)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(16, forceField_);
+      }
+      if (((bitField0_ & 0x00004000) == 0x00004000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(17, starsPlaneVal_);
+      }
+      if (((bitField0_ & 0x00008000) == 0x00008000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(18, starsPlaneTrigger_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -44470,6 +44580,10 @@ public final class Mail {
         bitField0_ = (bitField0_ & ~0x00004000);
         forceField_ = 0L;
         bitField0_ = (bitField0_ & ~0x00008000);
+        starsPlaneVal_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00010000);
+        starsPlaneTrigger_ = 0;
+        bitField0_ = (bitField0_ & ~0x00020000);
         return this;
       }
 
@@ -44572,6 +44686,14 @@ public final class Mail {
           to_bitField0_ |= 0x00002000;
         }
         result.forceField_ = forceField_;
+        if (((from_bitField0_ & 0x00010000) == 0x00010000)) {
+          to_bitField0_ |= 0x00004000;
+        }
+        result.starsPlaneVal_ = starsPlaneVal_;
+        if (((from_bitField0_ & 0x00020000) == 0x00020000)) {
+          to_bitField0_ |= 0x00008000;
+        }
+        result.starsPlaneTrigger_ = starsPlaneTrigger_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -44681,6 +44803,12 @@ public final class Mail {
         }
         if (other.hasForceField()) {
           setForceField(other.getForceField());
+        }
+        if (other.hasStarsPlaneVal()) {
+          setStarsPlaneVal(other.getStarsPlaneVal());
+        }
+        if (other.hasStarsPlaneTrigger()) {
+          setStarsPlaneTrigger(other.getStarsPlaneTrigger());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -46015,6 +46143,104 @@ public final class Mail {
       public Builder clearForceField() {
         bitField0_ = (bitField0_ & ~0x00008000);
         forceField_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // optional int64 starsPlaneVal = 17;
+      private long starsPlaneVal_ ;
+      /**
+       * <code>optional int64 starsPlaneVal = 17;</code>
+       *
+       * <pre>
+       * 星轨控制值
+       * </pre>
+       */
+      public boolean hasStarsPlaneVal() {
+        return ((bitField0_ & 0x00010000) == 0x00010000);
+      }
+      /**
+       * <code>optional int64 starsPlaneVal = 17;</code>
+       *
+       * <pre>
+       * 星轨控制值
+       * </pre>
+       */
+      public long getStarsPlaneVal() {
+        return starsPlaneVal_;
+      }
+      /**
+       * <code>optional int64 starsPlaneVal = 17;</code>
+       *
+       * <pre>
+       * 星轨控制值
+       * </pre>
+       */
+      public Builder setStarsPlaneVal(long value) {
+        bitField0_ |= 0x00010000;
+        starsPlaneVal_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 starsPlaneVal = 17;</code>
+       *
+       * <pre>
+       * 星轨控制值
+       * </pre>
+       */
+      public Builder clearStarsPlaneVal() {
+        bitField0_ = (bitField0_ & ~0x00010000);
+        starsPlaneVal_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // optional int32 starsPlaneTrigger = 18;
+      private int starsPlaneTrigger_ ;
+      /**
+       * <code>optional int32 starsPlaneTrigger = 18;</code>
+       *
+       * <pre>
+       * 是否触发星轨掌控
+       * </pre>
+       */
+      public boolean hasStarsPlaneTrigger() {
+        return ((bitField0_ & 0x00020000) == 0x00020000);
+      }
+      /**
+       * <code>optional int32 starsPlaneTrigger = 18;</code>
+       *
+       * <pre>
+       * 是否触发星轨掌控
+       * </pre>
+       */
+      public int getStarsPlaneTrigger() {
+        return starsPlaneTrigger_;
+      }
+      /**
+       * <code>optional int32 starsPlaneTrigger = 18;</code>
+       *
+       * <pre>
+       * 是否触发星轨掌控
+       * </pre>
+       */
+      public Builder setStarsPlaneTrigger(int value) {
+        bitField0_ |= 0x00020000;
+        starsPlaneTrigger_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 starsPlaneTrigger = 18;</code>
+       *
+       * <pre>
+       * 是否触发星轨掌控
+       * </pre>
+       */
+      public Builder clearStarsPlaneTrigger() {
+        bitField0_ = (bitField0_ & ~0x00020000);
+        starsPlaneTrigger_ = 0;
         onChanged();
         return this;
       }
@@ -51861,6 +52087,32 @@ public final class Mail {
      * </pre>
      */
     com.hawk.game.protocol.Mail.PBHeroRiseShowOrBuilder getRiseOrBuilder();
+
+    // optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+     *
+     * <pre>
+     * 星轨战机成员快照
+     * </pre>
+     */
+    boolean hasStarsPlane();
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+     *
+     * <pre>
+     * 星轨战机成员快照
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot getStarsPlane();
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+     *
+     * <pre>
+     * 星轨战机成员快照
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder getStarsPlaneOrBuilder();
   }
   /**
    * Protobuf type {@code MailArmyInfo}
@@ -52131,6 +52383,19 @@ public final class Mail {
                 rise_ = subBuilder.buildPartial();
               }
               bitField0_ |= 0x00400000;
+              break;
+            }
+            case 258: {
+              com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder subBuilder = null;
+              if (((bitField0_ & 0x00800000) == 0x00800000)) {
+                subBuilder = starsPlane_.toBuilder();
+              }
+              starsPlane_ = input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(starsPlane_);
+                starsPlane_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00800000;
               break;
             }
           }
@@ -53166,6 +53431,40 @@ public final class Mail {
       return rise_;
     }
 
+    // optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;
+    public static final int STARSPLANE_FIELD_NUMBER = 32;
+    private com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot starsPlane_;
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+     *
+     * <pre>
+     * 星轨战机成员快照
+     * </pre>
+     */
+    public boolean hasStarsPlane() {
+      return ((bitField0_ & 0x00800000) == 0x00800000);
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+     *
+     * <pre>
+     * 星轨战机成员快照
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot getStarsPlane() {
+      return starsPlane_;
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+     *
+     * <pre>
+     * 星轨战机成员快照
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder getStarsPlaneOrBuilder() {
+      return starsPlane_;
+    }
+
     private void initFields() {
       playerName_ = "";
       level_ = 0;
@@ -53195,6 +53494,7 @@ public final class Mail {
       manhattan12541_ = com.hawk.game.protocol.Mail.PB12541Detail.getDefaultInstance();
       mechacore_ = com.hawk.game.protocol.MechaCore.PBMechaCoreInfo.getDefaultInstance();
       rise_ = com.hawk.game.protocol.Mail.PBHeroRiseShow.getDefaultInstance();
+      starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -53233,6 +53533,12 @@ public final class Mail {
       }
       if (hasMechacore()) {
         if (!getMechacore().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      if (hasStarsPlane()) {
+        if (!getStarsPlane().isInitialized()) {
           memoizedIsInitialized = 0;
           return false;
         }
@@ -53327,6 +53633,9 @@ public final class Mail {
       }
       if (((bitField0_ & 0x00400000) == 0x00400000)) {
         output.writeMessage(31, rise_);
+      }
+      if (((bitField0_ & 0x00800000) == 0x00800000)) {
+        output.writeMessage(32, starsPlane_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -53454,6 +53763,10 @@ public final class Mail {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(31, rise_);
       }
+      if (((bitField0_ & 0x00800000) == 0x00800000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(32, starsPlane_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
       return size;
@@ -53576,6 +53889,7 @@ public final class Mail {
           getManhattan12541FieldBuilder();
           getMechacoreFieldBuilder();
           getRiseFieldBuilder();
+          getStarsPlaneFieldBuilder();
         }
       }
       private static Builder create() {
@@ -53680,6 +53994,12 @@ public final class Mail {
           riseBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x08000000);
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance();
+        } else {
+          starsPlaneBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x10000000);
         return this;
       }
 
@@ -53864,6 +54184,14 @@ public final class Mail {
           result.rise_ = rise_;
         } else {
           result.rise_ = riseBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x10000000) == 0x10000000)) {
+          to_bitField0_ |= 0x00800000;
+        }
+        if (starsPlaneBuilder_ == null) {
+          result.starsPlane_ = starsPlane_;
+        } else {
+          result.starsPlane_ = starsPlaneBuilder_.build();
         }
         result.bitField0_ = to_bitField0_;
         onBuilt();
@@ -54074,6 +54402,9 @@ public final class Mail {
         if (other.hasRise()) {
           mergeRise(other.getRise());
         }
+        if (other.hasStarsPlane()) {
+          mergeStarsPlane(other.getStarsPlane());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -54111,6 +54442,12 @@ public final class Mail {
         }
         if (hasMechacore()) {
           if (!getMechacore().isInitialized()) {
+            
+            return false;
+          }
+        }
+        if (hasStarsPlane()) {
+          if (!getStarsPlane().isInitialized()) {
             
             return false;
           }
@@ -57367,6 +57704,159 @@ public final class Mail {
         return riseBuilder_;
       }
 
+      // optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;
+      private com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder> starsPlaneBuilder_;
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public boolean hasStarsPlane() {
+        return ((bitField0_ & 0x10000000) == 0x10000000);
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot getStarsPlane() {
+        if (starsPlaneBuilder_ == null) {
+          return starsPlane_;
+        } else {
+          return starsPlaneBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public Builder setStarsPlane(com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot value) {
+        if (starsPlaneBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          starsPlane_ = value;
+          onChanged();
+        } else {
+          starsPlaneBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x10000000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public Builder setStarsPlane(
+          com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder builderForValue) {
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = builderForValue.build();
+          onChanged();
+        } else {
+          starsPlaneBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x10000000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public Builder mergeStarsPlane(com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot value) {
+        if (starsPlaneBuilder_ == null) {
+          if (((bitField0_ & 0x10000000) == 0x10000000) &&
+              starsPlane_ != com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance()) {
+            starsPlane_ =
+              com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.newBuilder(starsPlane_).mergeFrom(value).buildPartial();
+          } else {
+            starsPlane_ = value;
+          }
+          onChanged();
+        } else {
+          starsPlaneBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x10000000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public Builder clearStarsPlane() {
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance();
+          onChanged();
+        } else {
+          starsPlaneBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x10000000);
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder getStarsPlaneBuilder() {
+        bitField0_ |= 0x10000000;
+        onChanged();
+        return getStarsPlaneFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder getStarsPlaneOrBuilder() {
+        if (starsPlaneBuilder_ != null) {
+          return starsPlaneBuilder_.getMessageOrBuilder();
+        } else {
+          return starsPlane_;
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 32;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder> 
+          getStarsPlaneFieldBuilder() {
+        if (starsPlaneBuilder_ == null) {
+          starsPlaneBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder>(
+                  starsPlane_,
+                  getParentForChildren(),
+                  isClean());
+          starsPlane_ = null;
+        }
+        return starsPlaneBuilder_;
+      }
+
       // @@protoc_insertion_point(builder_scope:MailArmyInfo)
     }
 
@@ -60155,6 +60645,32 @@ public final class Mail {
      * </pre>
      */
     int getDuntype();
+
+    // optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;
+    /**
+     * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+     *
+     * <pre>
+     * 星轨战机战斗快照
+     * </pre>
+     */
+    boolean hasStarsPlane();
+    /**
+     * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+     *
+     * <pre>
+     * 星轨战机战斗快照
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport getStarsPlane();
+    /**
+     * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+     *
+     * <pre>
+     * 星轨战机战斗快照
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.CombatReportOrBuilder getStarsPlaneOrBuilder();
   }
   /**
    * Protobuf type {@code FightMail}
@@ -60382,6 +60898,19 @@ public final class Mail {
             case 208: {
               bitField0_ |= 0x00040000;
               duntype_ = input.readInt32();
+              break;
+            }
+            case 218: {
+              com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.Builder subBuilder = null;
+              if (((bitField0_ & 0x00080000) == 0x00080000)) {
+                subBuilder = starsPlane_.toBuilder();
+              }
+              starsPlane_ = input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(starsPlane_);
+                starsPlane_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00080000;
               break;
             }
           }
@@ -61215,6 +61744,40 @@ public final class Mail {
       return duntype_;
     }
 
+    // optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;
+    public static final int STARSPLANE_FIELD_NUMBER = 27;
+    private com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport starsPlane_;
+    /**
+     * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+     *
+     * <pre>
+     * 星轨战机战斗快照
+     * </pre>
+     */
+    public boolean hasStarsPlane() {
+      return ((bitField0_ & 0x00080000) == 0x00080000);
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+     *
+     * <pre>
+     * 星轨战机战斗快照
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport getStarsPlane() {
+      return starsPlane_;
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+     *
+     * <pre>
+     * 星轨战机战斗快照
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.CombatReportOrBuilder getStarsPlaneOrBuilder() {
+      return starsPlane_;
+    }
+
     private void initFields() {
       result_ = com.hawk.game.protocol.Const.FightResult.ATTACK_SUCC;
       selfPlayer_ = com.hawk.game.protocol.Mail.MailPlayerInfo.getDefaultInstance();
@@ -61240,6 +61803,7 @@ public final class Mail {
       isTBLY_ = false;
       isSW_ = false;
       duntype_ = 0;
+      starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -61296,6 +61860,12 @@ public final class Mail {
       }
       for (int i = 0; i < getOppfEffsCount(); i++) {
         if (!getOppfEffs(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      if (hasStarsPlane()) {
+        if (!getStarsPlane().isInitialized()) {
           memoizedIsInitialized = 0;
           return false;
         }
@@ -61378,6 +61948,9 @@ public final class Mail {
       }
       if (((bitField0_ & 0x00040000) == 0x00040000)) {
         output.writeInt32(26, duntype_);
+      }
+      if (((bitField0_ & 0x00080000) == 0x00080000)) {
+        output.writeMessage(27, starsPlane_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -61483,6 +62056,10 @@ public final class Mail {
       if (((bitField0_ & 0x00040000) == 0x00040000)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(26, duntype_);
+      }
+      if (((bitField0_ & 0x00080000) == 0x00080000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(27, starsPlane_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -61605,6 +62182,7 @@ public final class Mail {
           getOppArmyFieldBuilder();
           getSelfEffsFieldBuilder();
           getOppfEffsFieldBuilder();
+          getStarsPlaneFieldBuilder();
         }
       }
       private static Builder create() {
@@ -61697,6 +62275,12 @@ public final class Mail {
         bitField0_ = (bitField0_ & ~0x00400000);
         duntype_ = 0;
         bitField0_ = (bitField0_ & ~0x00800000);
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.getDefaultInstance();
+        } else {
+          starsPlaneBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x01000000);
         return this;
       }
 
@@ -61862,6 +62446,14 @@ public final class Mail {
           to_bitField0_ |= 0x00040000;
         }
         result.duntype_ = duntype_;
+        if (((from_bitField0_ & 0x01000000) == 0x01000000)) {
+          to_bitField0_ |= 0x00080000;
+        }
+        if (starsPlaneBuilder_ == null) {
+          result.starsPlane_ = starsPlane_;
+        } else {
+          result.starsPlane_ = starsPlaneBuilder_.build();
+        }
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -62065,6 +62657,9 @@ public final class Mail {
         if (other.hasDuntype()) {
           setDuntype(other.getDuntype());
         }
+        if (other.hasStarsPlane()) {
+          mergeStarsPlane(other.getStarsPlane());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -62120,6 +62715,12 @@ public final class Mail {
         }
         for (int i = 0; i < getOppfEffsCount(); i++) {
           if (!getOppfEffs(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        if (hasStarsPlane()) {
+          if (!getStarsPlane().isInitialized()) {
             
             return false;
           }
@@ -65054,6 +65655,159 @@ public final class Mail {
         duntype_ = 0;
         onChanged();
         return this;
+      }
+
+      // optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;
+      private com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport, com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.CombatReportOrBuilder> starsPlaneBuilder_;
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+       *
+       * <pre>
+       * 星轨战机战斗快照
+       * </pre>
+       */
+      public boolean hasStarsPlane() {
+        return ((bitField0_ & 0x01000000) == 0x01000000);
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+       *
+       * <pre>
+       * 星轨战机战斗快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport getStarsPlane() {
+        if (starsPlaneBuilder_ == null) {
+          return starsPlane_;
+        } else {
+          return starsPlaneBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+       *
+       * <pre>
+       * 星轨战机战斗快照
+       * </pre>
+       */
+      public Builder setStarsPlane(com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport value) {
+        if (starsPlaneBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          starsPlane_ = value;
+          onChanged();
+        } else {
+          starsPlaneBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x01000000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+       *
+       * <pre>
+       * 星轨战机战斗快照
+       * </pre>
+       */
+      public Builder setStarsPlane(
+          com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.Builder builderForValue) {
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = builderForValue.build();
+          onChanged();
+        } else {
+          starsPlaneBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x01000000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+       *
+       * <pre>
+       * 星轨战机战斗快照
+       * </pre>
+       */
+      public Builder mergeStarsPlane(com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport value) {
+        if (starsPlaneBuilder_ == null) {
+          if (((bitField0_ & 0x01000000) == 0x01000000) &&
+              starsPlane_ != com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.getDefaultInstance()) {
+            starsPlane_ =
+              com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.newBuilder(starsPlane_).mergeFrom(value).buildPartial();
+          } else {
+            starsPlane_ = value;
+          }
+          onChanged();
+        } else {
+          starsPlaneBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x01000000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+       *
+       * <pre>
+       * 星轨战机战斗快照
+       * </pre>
+       */
+      public Builder clearStarsPlane() {
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.getDefaultInstance();
+          onChanged();
+        } else {
+          starsPlaneBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x01000000);
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+       *
+       * <pre>
+       * 星轨战机战斗快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.Builder getStarsPlaneBuilder() {
+        bitField0_ |= 0x01000000;
+        onChanged();
+        return getStarsPlaneFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+       *
+       * <pre>
+       * 星轨战机战斗快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.CombatReportOrBuilder getStarsPlaneOrBuilder() {
+        if (starsPlaneBuilder_ != null) {
+          return starsPlaneBuilder_.getMessageOrBuilder();
+        } else {
+          return starsPlane_;
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatReport starsPlane = 27;</code>
+       *
+       * <pre>
+       * 星轨战机战斗快照
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport, com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.CombatReportOrBuilder> 
+          getStarsPlaneFieldBuilder() {
+        if (starsPlaneBuilder_ == null) {
+          starsPlaneBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport, com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.CombatReportOrBuilder>(
+                  starsPlane_,
+                  getParentForChildren(),
+                  isClean());
+          starsPlane_ = null;
+        }
+        return starsPlaneBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:FightMail)
@@ -151060,429 +151814,434 @@ public final class Mail {
       "\014Player.proto\032\nArmy.proto\032\nHero.proto\032\022G" +
       "uildManager.proto\032\022SuperSoldier.proto\032\014A" +
       "rmour.proto\032\017Manhattan.proto\032\017MechaCore." +
-      "proto\"&\n\024MailCreateChatRoomCD\022\016\n\006cdTime\030" +
-      "\001 \001(\003\"\350\003\n\014MailLiteInfo\022\n\n\002id\030\001 \002(\t\022\016\n\006ma" +
-      "ilId\030\002 \002(\005\022\014\n\004type\030\003 \002(\021\022\r\n\005title\030\004 \001(\t\022" +
-      "\020\n\010subTitle\030\005 \001(\t\022\r\n\005ctime\030\006 \002(\003\022\016\n\006stat" +
-      "us\030\007 \001(\005\022\021\n\thasReward\030\010 \001(\010\022\014\n\004icon\030\t \003(" +
-      "\005\022\014\n\004lock\030\n \001(\005\022\034\n\003mem\030\013 \003(\0132\017.ChatRoomM",
-      "ember\022\016\n\006pfIcon\030\014 \001(\t\022\020\n\010chatType\030\r \001(\005\022" +
-      "\014\n\004tips\030\016 \003(\t\022\021\n\tcreaterId\030\017 \001(\t\022\020\n\010play" +
-      "erId\030\020 \001(\t\022\023\n\013oppPlayerId\030\021 \001(\t\022\024\n\014globa" +
-      "lMailId\030\022 \001(\t\022\016\n\006reward\030\023 \001(\t\022\027\n\017additio" +
-      "nalParam\030\024 \001(\t\022\021\n\tlastShare\030\025 \001(\003\022\016\n\006isL" +
-      "mjy\030\026 \001(\010\022\024\n\014sendServerId\030\027 \001(\t\022\016\n\006isTBL" +
-      "Y\030\030 \001(\010\022\014\n\004isSW\030\031 \001(\010\022\017\n\007duntype\030\032 \001(\005\022\020" +
-      "\n\010midTitle\030\033 \001(\t\"*\n\rHPListMailReq\022\031\n\004lis" +
-      "t\030\001 \003(\0132\013.HPListMail\"=\n\nHPListMail\022\014\n\004ty" +
-      "pe\030\001 \001(\005\022\022\n\nlastMailId\030\002 \001(\t\022\r\n\005count\030\003 ",
-      "\001(\005\"+\n\016HPListMailResp\022\031\n\004list\030\001 \003(\0132\013.HP" +
-      "TypeMail\"H\n\nHPTypeMail\022\033\n\004mail\030\001 \003(\0132\r.M" +
-      "ailLiteInfo\022\017\n\007hasNext\030\002 \001(\010\022\014\n\004type\030\003 \001" +
-      "(\005\"\037\n\017HPMailUnreadReq\022\014\n\004type\030\001 \003(\005\"/\n\020H" +
-      "PMailUnreadResp\022\033\n\006unread\030\001 \003(\0132\013.MailUn" +
-      "read\")\n\nMailUnread\022\014\n\004type\030\001 \001(\005\022\r\n\005coun" +
-      "t\030\002 \001(\005\"-\n\016HPMailListSync\022\033\n\004mail\030\001 \003(\0132" +
-      "\r.MailLiteInfo\"-\n\021HPMarkReadMailReq\022\n\n\002i" +
-      "d\030\001 \003(\t\022\014\n\004type\030\002 \002(\005\")\n\rHPSaveMailReq\022\n" +
-      "\n\002id\030\001 \003(\t\022\014\n\004type\030\002 \002(\005\"/\n\023HPCancelSave",
-      "MailReq\022\n\n\002id\030\001 \003(\t\022\014\n\004type\030\002 \002(\005\",\n\020HPD" +
-      "elMailByIdReq\022\n\n\002id\030\001 \003(\t\022\014\n\004type\030\002 \002(\005\"" +
-      "-\n\021HPDelMailByIdResp\022\n\n\002id\030\001 \003(\t\022\014\n\004type" +
-      "\030\002 \002(\005\"\"\n\022HPDelMailByTypeReq\022\014\n\004type\030\001 \002" +
-      "(\021\"4\n\023HPCreateChatRoomReq\022\020\n\010toPlayer\030\001 " +
-      "\003(\t\022\013\n\003msg\030\002 \002(\t\"+\n\014HPNewMailRes\022\033\n\004mail" +
-      "\030\001 \003(\0132\r.MailLiteInfo\"S\n\024HPSendChatRoomM" +
-      "sgReq\022\n\n\002id\030\001 \002(\t\022\013\n\003msg\030\002 \002(\t\022\r\n\005voice\030" +
-      "\003 \001(\014\022\023\n\013voiceLength\030\004 \001(\005\"\312\001\n\024HPPushCha" +
-      "tRoomMsgRes\022\n\n\002id\030\001 \002(\t\022\013\n\003msg\030\002 \002(\t\022\022\n\n",
-      "playerName\030\003 \001(\t\022\017\n\007voiceId\030\004 \001(\t\022\023\n\013voi" +
-      "ceLength\030\005 \001(\005\022\020\n\010guildTag\030\006 \001(\t\022\017\n\007msgT" +
-      "ime\030\007 \001(\003\022\020\n\010officeId\030\010 \001(\005\022\022\n\ndressTitl" +
-      "e\030\t \001(\005\022\026\n\016dressTitleType\030\n \001(\005\"?\n\nCommo" +
-      "nMail\022\023\n\013mailMessage\030\001 \001(\t\022\034\n\007rewards\030\002 " +
-      "\003(\0132\013.RewardItem\"\263\001\n\013ChatRoomMsg\022\020\n\010play" +
-      "erId\030\001 \001(\t\022\013\n\003msg\030\002 \002(\t\022\017\n\007voiceId\030\003 \001(\t" +
-      "\022\023\n\013voiceLength\030\004 \001(\005\022\020\n\010guildTag\030\006 \001(\t\022" +
-      "\017\n\007msgTime\030\007 \001(\003\022\020\n\010officeId\030\010 \001(\005\022\022\n\ndr" +
-      "essTitle\030\n \001(\005\022\026\n\016dressTitleType\030\013 \001(\005\"\342",
-      "\001\n\016ChatRoomMember\022\020\n\010playerId\030\001 \002(\t\022\014\n\004n" +
+      "proto\032\020Starsplane.proto\032\027StarsPlaneLocal" +
+      "V1.proto\"&\n\024MailCreateChatRoomCD\022\016\n\006cdTi" +
+      "me\030\001 \001(\003\"\350\003\n\014MailLiteInfo\022\n\n\002id\030\001 \002(\t\022\016\n" +
+      "\006mailId\030\002 \002(\005\022\014\n\004type\030\003 \002(\021\022\r\n\005title\030\004 \001" +
+      "(\t\022\020\n\010subTitle\030\005 \001(\t\022\r\n\005ctime\030\006 \002(\003\022\016\n\006s" +
+      "tatus\030\007 \001(\005\022\021\n\thasReward\030\010 \001(\010\022\014\n\004icon\030\t",
+      " \003(\005\022\014\n\004lock\030\n \001(\005\022\034\n\003mem\030\013 \003(\0132\017.ChatRo" +
+      "omMember\022\016\n\006pfIcon\030\014 \001(\t\022\020\n\010chatType\030\r \001" +
+      "(\005\022\014\n\004tips\030\016 \003(\t\022\021\n\tcreaterId\030\017 \001(\t\022\020\n\010p" +
+      "layerId\030\020 \001(\t\022\023\n\013oppPlayerId\030\021 \001(\t\022\024\n\014gl" +
+      "obalMailId\030\022 \001(\t\022\016\n\006reward\030\023 \001(\t\022\027\n\017addi" +
+      "tionalParam\030\024 \001(\t\022\021\n\tlastShare\030\025 \001(\003\022\016\n\006" +
+      "isLmjy\030\026 \001(\010\022\024\n\014sendServerId\030\027 \001(\t\022\016\n\006is" +
+      "TBLY\030\030 \001(\010\022\014\n\004isSW\030\031 \001(\010\022\017\n\007duntype\030\032 \001(" +
+      "\005\022\020\n\010midTitle\030\033 \001(\t\"*\n\rHPListMailReq\022\031\n\004" +
+      "list\030\001 \003(\0132\013.HPListMail\"=\n\nHPListMail\022\014\n",
+      "\004type\030\001 \001(\005\022\022\n\nlastMailId\030\002 \001(\t\022\r\n\005count" +
+      "\030\003 \001(\005\"+\n\016HPListMailResp\022\031\n\004list\030\001 \003(\0132\013" +
+      ".HPTypeMail\"H\n\nHPTypeMail\022\033\n\004mail\030\001 \003(\0132" +
+      "\r.MailLiteInfo\022\017\n\007hasNext\030\002 \001(\010\022\014\n\004type\030" +
+      "\003 \001(\005\"\037\n\017HPMailUnreadReq\022\014\n\004type\030\001 \003(\005\"/" +
+      "\n\020HPMailUnreadResp\022\033\n\006unread\030\001 \003(\0132\013.Mai" +
+      "lUnread\")\n\nMailUnread\022\014\n\004type\030\001 \001(\005\022\r\n\005c" +
+      "ount\030\002 \001(\005\"-\n\016HPMailListSync\022\033\n\004mail\030\001 \003" +
+      "(\0132\r.MailLiteInfo\"-\n\021HPMarkReadMailReq\022\n" +
+      "\n\002id\030\001 \003(\t\022\014\n\004type\030\002 \002(\005\")\n\rHPSaveMailRe",
+      "q\022\n\n\002id\030\001 \003(\t\022\014\n\004type\030\002 \002(\005\"/\n\023HPCancelS" +
+      "aveMailReq\022\n\n\002id\030\001 \003(\t\022\014\n\004type\030\002 \002(\005\",\n\020" +
+      "HPDelMailByIdReq\022\n\n\002id\030\001 \003(\t\022\014\n\004type\030\002 \002" +
+      "(\005\"-\n\021HPDelMailByIdResp\022\n\n\002id\030\001 \003(\t\022\014\n\004t" +
+      "ype\030\002 \002(\005\"\"\n\022HPDelMailByTypeReq\022\014\n\004type\030" +
+      "\001 \002(\021\"4\n\023HPCreateChatRoomReq\022\020\n\010toPlayer" +
+      "\030\001 \003(\t\022\013\n\003msg\030\002 \002(\t\"+\n\014HPNewMailRes\022\033\n\004m" +
+      "ail\030\001 \003(\0132\r.MailLiteInfo\"S\n\024HPSendChatRo" +
+      "omMsgReq\022\n\n\002id\030\001 \002(\t\022\013\n\003msg\030\002 \002(\t\022\r\n\005voi" +
+      "ce\030\003 \001(\014\022\023\n\013voiceLength\030\004 \001(\005\"\312\001\n\024HPPush",
+      "ChatRoomMsgRes\022\n\n\002id\030\001 \002(\t\022\013\n\003msg\030\002 \002(\t\022" +
+      "\022\n\nplayerName\030\003 \001(\t\022\017\n\007voiceId\030\004 \001(\t\022\023\n\013" +
+      "voiceLength\030\005 \001(\005\022\020\n\010guildTag\030\006 \001(\t\022\017\n\007m" +
+      "sgTime\030\007 \001(\003\022\020\n\010officeId\030\010 \001(\005\022\022\n\ndressT" +
+      "itle\030\t \001(\005\022\026\n\016dressTitleType\030\n \001(\005\"?\n\nCo" +
+      "mmonMail\022\023\n\013mailMessage\030\001 \001(\t\022\034\n\007rewards" +
+      "\030\002 \003(\0132\013.RewardItem\"\263\001\n\013ChatRoomMsg\022\020\n\010p" +
+      "layerId\030\001 \001(\t\022\013\n\003msg\030\002 \002(\t\022\017\n\007voiceId\030\003 " +
+      "\001(\t\022\023\n\013voiceLength\030\004 \001(\005\022\020\n\010guildTag\030\006 \001" +
+      "(\t\022\017\n\007msgTime\030\007 \001(\003\022\020\n\010officeId\030\010 \001(\005\022\022\n",
+      "\ndressTitle\030\n \001(\005\022\026\n\016dressTitleType\030\013 \001(" +
+      "\005\"\342\001\n\016ChatRoomMember\022\020\n\010playerId\030\001 \002(\t\022\014" +
+      "\n\004name\030\002 \002(\t\022\014\n\004icon\030\003 \002(\021\022\016\n\006pfIcon\030\004 \001" +
+      "(\t\022\023\n\013offlineTime\030\005 \001(\003\022\016\n\006online\030\006 \001(\010\022" +
+      "\020\n\010guildTag\030\007 \001(\t\022\020\n\010vipLevel\030\010 \001(\005\022\035\n\006c" +
+      "ommon\030\t \001(\0132\r.PlayerCommon\022\022\n\ndressTitle" +
+      "\030\n \001(\005\022\026\n\016dressTitleType\030\013 \001(\005\"a\n\014ChatRo" +
+      "omMail\022\031\n\003msg\030\001 \003(\0132\014.ChatRoomMsg\022\021\n\tcre" +
+      "aterId\030\002 \001(\t\022#\n\nroomMember\030\003 \003(\0132\017.ChatR" +
+      "oomMember\"\335\003\n\013MonsterMail\022\021\n\tmonsterId\030\001",
+      " \002(\005\022\034\n\006result\030\002 \002(\0162\014.FightResult\022\021\n\tfi" +
+      "rstKill\030\003 \001(\010\022\034\n\007rewards\030\004 \003(\0132\013.RewardI" +
+      "tem\022$\n\017firstKillReward\030\005 \003(\0132\013.RewardIte" +
+      "m\022\t\n\001x\030\006 \001(\005\022\t\n\001y\030\007 \001(\005\022\035\n\010atkFight\030\010 \002(" +
+      "\0132\013.FighteInfo\022\017\n\007heroExp\030\t \001(\005\022\023\n\013remai" +
+      "nBlood\030\n \001(\002\022\020\n\010atkValue\030\013 \001(\002\022\022\n\nwoundC" +
+      "ount\030\014 \001(\005\022\017\n\007atkBuff\030\r \001(\002\022\020\n\010atkTimes\030" +
+      "\016 \001(\005\022\020\n\010atkCount\030\017 \001(\005\022\022\n\nvalidCount\030\020 " +
+      "\001(\005\022\037\n\nkillReward\030\021 \003(\0132\013.RewardItem\022\020\n\010" +
+      "isAtkMax\030\022 \001(\010\022\020\n\010maxBlood\030\023 \001(\005\022\r\n\005fixe",
+      "d\030\024 \001(\010\022\022\n\ntotalTimes\030\025 \001(\005\022\024\n\014killCntLi" +
+      "mit\030\026 \001(\010\"\234\002\n\024YuriRevengeFightMail\022\014\n\004tu" +
+      "rn\030\001 \002(\005\022\014\n\004posX\030\002 \002(\005\022\014\n\004posY\030\003 \002(\005\022\020\n\010" +
+      "enemyCnt\030\004 \002(\005\022\024\n\014enemyDeadCnt\030\005 \002(\005\022\023\n\013" +
+      "failedTimes\030\006 \002(\005\022\020\n\010killRate\030\007 \002(\005\022\020\n\010d" +
+      "isPoint\030\010 \002(\005\022\020\n\010totalCnt\030\t \002(\005\022\020\n\010wound" +
+      "Cnt\030\n \002(\005\022\r\n\005score\030\013 \002(\005\022!\n\010selfInfo\030\014 \001" +
+      "(\0132\017.MailPlayerInfo\022#\n\ntargetInfo\030\r \001(\0132" +
+      "\017.MailPlayerInfo\"\301\004\n\014PveFightMail\022\034\n\006res" +
+      "ult\030\001 \001(\0162\014.FightResult\022#\n\nselfPlayer\030\002 ",
+      "\002(\0132\017.MailPlayerInfo\022\021\n\tmonsterId\030\003 \002(\005\022" +
+      "\032\n\005items\030\004 \003(\0132\013.RewardItem\022\036\n\tselfFight" +
+      "\030\005 \002(\0132\013.FighteInfo\022\035\n\010oppFight\030\006 \002(\0132\013." +
+      "FighteInfo\022\037\n\010selfArmy\030\007 \003(\0132\r.MailArmyI" +
+      "nfo\022\036\n\007oppArmy\030\010 \003(\0132\r.MailArmyInfo\022\033\n\010s" +
+      "elfEffs\030\t \003(\0132\t.EffectPB\022\017\n\007battleX\030\n \002(" +
+      "\005\022\017\n\007battleY\030\013 \002(\005\022\026\n\016battleAnalysis\030\014 \002" +
+      "(\005\022\024\n\014battlePrompt\030\r \002(\005\022\023\n\013battleGreat\030" +
+      "\016 \001(\005\022\033\n\010oppfEffs\030\020 \003(\0132\t.EffectPB\022\"\n\top" +
+      "pPlayer\030\021 \001(\0132\017.MailPlayerInfo\022\017\n\007duntyp",
+      "e\030\022 \001(\005\022\022\n\nextraParam\030\023 \003(\t\022\024\n\014fgylMaxBl" +
+      "ood\030\024 \001(\005\022\027\n\017fgylRemainBlood\030\025 \001(\005\022\025\n\rfg" +
+      "ylKillBlood\030\026 \001(\005\022\021\n\tfgylEnemy\030\027 \001(\005\"W\n\017" +
+      "CollectResource\022\017\n\007resType\030\001 \002(\005\022\r\n\005resI" +
+      "d\030\002 \002(\005\022\020\n\010resCount\030\003 \002(\005\022\022\n\nworldResId\030" +
+      "\004 \001(\005\"\265\002\n\013CollectMail\022\016\n\006mailId\030\001 \002(\005\022\035\n" +
+      "\003res\030\002 \003(\0132\020.CollectResource\022\t\n\001x\030\003 \002(\021\022" +
+      "\t\n\001y\030\004 \002(\021\022\032\n\004type\030\005 \001(\0162\014.CollectType\022\023" +
+      "\n\013collectTime\030\006 \001(\005\022\021\n\tbeginTime\030\007 \001(\003\022\017" +
+      "\n\007endTime\030\010 \001(\003\022\r\n\005cfgId\030\t \001(\005\022\"\n\010firstR",
+      "es\030\n \003(\0132\020.CollectResource\022\017\n\007isLimit\030\013 " +
+      "\001(\010\022\020\n\010guildTag\030\014 \001(\t\022\025\n\rresTreasureId\030\r" +
+      " \001(\005\022\013\n\003tax\030\016 \001(\005\022\022\n\nisCrossTax\030\017 \001(\005\"\310\001" +
+      "\n\016MailPlayerInfo\022\020\n\010playerId\030\001 \001(\t\022\014\n\004na" +
+      "me\030\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\014\n\004icon\030\004 \001(\021" +
+      "\022\t\n\001x\030\005 \001(\021\022\t\n\001y\030\006 \001(\021\022\026\n\016commanderState" +
+      "\030\007 \001(\005\022\026\n\016disBattlePoint\030\010 \001(\005\022\021\n\tguildN" +
+      "ame\030\t \001(\t\022\016\n\006pfIcon\030\n \001(\t\022\r\n\005power\030\013 \001(\003" +
+      "\"\304\003\n\nFighteInfo\022\024\n\014totalSoldier\030\001 \001(\021\022\023\n" +
+      "\013deadSoldier\030\002 \001(\021\022\023\n\013hurtSoldier\030\003 \001(\021\022",
+      "\027\n\017survivalSoldier\030\004 \001(\021\022\023\n\013killSoldier\030" +
+      "\005 \001(\021\022\027\n\017battlefieldCure\030\006 \001(\021\022\024\n\014defBui" +
+      "ldLose\030\007 \001(\021\022\026\n\016disBattlePoint\030\010 \001(\021\022\026\n\016" +
+      "nationMilitary\030\t \001(\005\022\030\n\020nationalHospital" +
+      "\030\n \001(\005\022\022\n\nstaffPoint\030\013 \001(\005\022(\n\013staffSkill" +
+      "s\030\014 \003(\0132\023.PBStaffOfficeSkill\022\037\n\nstaffHer" +
+      "os\030\r \003(\0132\013.PBHeroInfo\022\023\n\013eff12111Cnt\030\016 \001" +
+      "(\005\022\025\n\rforceFieldMax\030\017 \001(\003\022\022\n\nforceField\030" +
+      "\020 \001(\003\022\025\n\rstarsPlaneVal\030\021 \001(\003\022\031\n\021starsPla" +
+      "neTrigger\030\022 \001(\005\"\272\006\n\rMailSoldierPB\022\021\n\tsol",
+      "dierId\030\001 \002(\005\022\023\n\013survivedCnt\030\002 \001(\005\022\022\n\nwou" +
+      "ndedCnt\030\003 \001(\005\022\017\n\007deadCnt\030\004 \001(\005\022\017\n\007killCn" +
+      "t\030\005 \001(\005\022\025\n\rdefencedCount\030\006 \001(\005\022\024\n\014enchan" +
+      "tLevel\030\007 \001(\005\022\014\n\004star\030\010 \001(\005\022\023\n\013realLoseCn" +
+      "t\030\t \001(\005\022\027\n\017shadowVanishCnt\030\n \001(\005\022\025\n\rshad" +
+      "owLoseCnt\030\013 \001(\005\022\021\n\tplantStep\030\014 \001(\005\022\020\n\010sa" +
+      "ve1634\030\r \001(\005\022\030\n\020help1635TarCount\030\016 \001(\005\022\025" +
+      "\n\rhelp1635Count\030\017 \001(\005\022\020\n\010dodgeCnt\030\020 \001(\005\022" +
+      "\024\n\014extrAtktimes\030\021 \001(\005\022\027\n\017plantSkillLevel" +
+      "\030\022 \001(\005\022\023\n\013liao1645Cnt\030\023 \001(\005\022\024\n\014liao1645K",
+      "ill\030\024 \001(\005\022\030\n\020nationalHospital\030\025 \001(\005\022\025\n\rk" +
+      "unNa1652Help\030\026 \001(\005\022\025\n\rkunNa1653Kill\030\027 \001(" +
+      "\005\022\027\n\017sssKaiEn1656Cnt\030\030 \001(\005\022\026\n\016sssSLM1667" +
+      "Kill\030\031 \001(\005\022\025\n\rsurvivedPower\030  \001(\005\022\024\n\014wou" +
+      "ndedPower\030! \001(\005\022\021\n\tdeadPower\030\" \001(\005\022\021\n\tki" +
+      "llPower\030# \001(\005\022\025\n\rrealLosePower\030$ \001(\005\022\027\n\017" +
+      "shadowLosePower\030% \001(\005\022\025\n\reff12086Zhuan\030&" +
+      " \001(\005\022\030\n\020eff12086ZhuanAll\030\' \001(\005\022\032\n\022plantM" +
+      "ilitaryLevel\030( \001(\005\022\023\n\013eff12339Cnt\030) \001(\005\022" +
+      "\025\n\reff12339Power\030* \001(\005\022\024\n\014eff11044Kill\030+",
+      " \001(\005\"K\n\021MailDefBuildingPB\022\022\n\nbuildingId\030" +
+      "\001 \002(\005\022\017\n\007killCnt\030\002 \002(\005\022\021\n\tkillPower\030\003 \001(" +
+      "\005\"\221\006\n\014MailArmyInfo\022\022\n\nplayerName\030\001 \001(\t\022\r" +
+      "\n\005level\030\002 \001(\021\022\014\n\004icon\030\003 \001(\021\022\016\n\006pfIcon\030\004 " +
+      "\001(\t\022\037\n\007soldier\030\005 \003(\0132\016.MailSoldierPB\022\020\n\010" +
+      "totalNum\030\006 \001(\005\022\024\n\014isAboutValue\030\007 \001(\010\022\031\n\004" +
+      "hero\030\010 \003(\0132\013.PBHeroInfo\022\'\n\013defBuilding\030\t" +
+      " \003(\0132\022.MailDefBuildingPB\022\023\n\013battlePoint\030" +
+      "\n \001(\005\022\026\n\016disBattlePoint\030\013 \001(\005\022\021\n\tguildNa" +
+      "me\030\014 \001(\t\022\020\n\010guildTag\030\r \001(\t\022\025\n\rsuperWepon",
+      "Eff\030\016 \003(\005\022\020\n\010playerId\030\017 \001(\t\022%\n\010ssoldier\030" +
+      "\020 \001(\0132\023.PBSuperSoldierInfo\022%\n\013armourBrie" +
+      "f\030\021 \001(\0132\020.ArmourBriefInfo\022\030\n\020blackHoleDe" +
+      "adCnt\030\022 \001(\005\022\021\n\tplantStep\030\023 \001(\005\022\026\n\016nation" +
+      "Military\030\024 \001(\005\022\033\n\006effVal\030\025 \003(\0132\013.MailEff" +
+      "Val\022\030\n\020nationalHospital\030\026 \001(\005\022\023\n\013swDeadC" +
+      "ount\030\027 \001(\005\022#\n\tmanhattan\030\030 \001(\0132\020.PBManhat" +
+      "tanInfo\022\021\n\tfgylSkill\030\034 \001(\005\022&\n\016manhattan1" +
+      "2541\030\035 \001(\0132\016.PB12541Detail\022#\n\tmechacore\030" +
+      "\036 \001(\0132\020.PBMechaCoreInfo\022\035\n\004rise\030\037 \001(\0132\017.",
+      "PBHeroRiseShow\0225\n\nstarsPlane\030  \001(\0132!.Sta" +
+      "rsPlaneLocalV1.MemberSnapshot\"\220\001\n\016PBHero" +
+      "RiseShow\022\014\n\004type\030\001 \001(\005\022\021\n\tleftSkill\030\002 \001(" +
+      "\005\022\022\n\nrightSkill\030\003 \001(\005\022\020\n\010leftHero\030\004 \001(\005\022" +
+      "\021\n\trightHero\030\005 \001(\005\022\023\n\013soldierType\030\006 \001(\005\022" +
+      "\017\n\007lmLevel\030\007 \001(\005\"D\n\rPB12541Detail\022\022\n\npla" +
+      "yerName\030\001 \001(\t\022\021\n\tsoldierId\030\002 \001(\005\022\014\n\004kill" +
+      "\030\003 \001(\005\"+\n\nMailEffVal\022\r\n\005effId\030\001 \002(\005\022\016\n\006e" +
+      "ffVal\030\002 \002(\005\"\246\005\n\tFightMail\022\034\n\006result\030\001 \001(" +
+      "\0162\014.FightResult\022#\n\nselfPlayer\030\002 \001(\0132\017.Ma",
+      "ilPlayerInfo\022\"\n\toppPlayer\030\003 \001(\0132\017.MailPl" +
+      "ayerInfo\022\032\n\005items\030\004 \003(\0132\013.RewardItem\022\036\n\t" +
+      "selfFight\030\005 \002(\0132\013.FighteInfo\022\035\n\010oppFight" +
+      "\030\006 \002(\0132\013.FighteInfo\022\037\n\010selfArmy\030\007 \003(\0132\r." +
+      "MailArmyInfo\022\036\n\007oppArmy\030\010 \003(\0132\r.MailArmy" +
+      "Info\022\033\n\010selfEffs\030\t \003(\0132\t.EffectPB\022\033\n\010opp" +
+      "fEffs\030\n \003(\0132\t.EffectPB\022\017\n\007battleX\030\013 \002(\005\022" +
+      "\017\n\007battleY\030\014 \002(\005\022\023\n\013battleRound\030\r \001(\005\022\026\n" +
+      "\016battleAnalysis\030\016 \002(\005\022\024\n\014battlePrompt\030\017 " +
+      "\002(\005\022\023\n\013battleGreat\030\020 \001(\005\022\032\n\022plunderupLim",
+      "it1007\030\021 \001(\010\022\032\n\022plunderupLimit1008\030\022 \001(\010" +
+      "\022\032\n\022plunderupLimit1009\030\023 \001(\010\022\032\n\022plunderu" +
+      "pLimit1010\030\024 \001(\010\022\016\n\006isLmjy\030\025 \001(\010\022\016\n\006isTB" +
+      "LY\030\026 \001(\010\022\014\n\004isSW\030\031 \001(\010\022\017\n\007duntype\030\032 \001(\005\022" +
+      "3\n\nstarsPlane\030\033 \001(\0132\037.StarsPlaneLocalV1." +
+      "CombatReport\"}\n\017DefenceBuilding\022\n\n\002id\030\001 " +
+      "\001(\021\022\013\n\003num\030\002 \001(\021\022\014\n\004type\030\003 \001(\005\022\r\n\005level\030" +
+      "\004 \001(\005\022\022\n\ncityDefVal\030\005 \001(\005\022\021\n\tfireSpeed\030\006" +
+      " \001(\005\022\r\n\005honor\030\007 \001(\005\"\204\005\n\nDetectMail\022!\n\nde" +
+      "tectData\030\001 \001(\0132\r.PBDetectData\022#\n\013detectM",
+      "anor\030\002 \001(\0132\016.PBDetectManor\022\021\n\tselfPower\030" +
+      "\003 \001(\003\022\'\n\rdetectCapital\030\004 \001(\0132\020.PBDetectC" +
+      "apital\022)\n\013strongpoint\030\005 \001(\0132\024.PBDetectSt" +
+      "rongpoint\022#\n\013detectFoggy\030\006 \001(\0132\016.PBDetec" +
+      "tFoggy\022#\n\013detectTHRes\030\007 \001(\0132\016.PBDetectTH" +
+      "Res\022\'\n\rdetectWarFlag\030\010 \001(\0132\020.PBDetectWar" +
+      "Flag\022(\n\ttblyBuild\030\t \001(\0132\025.PBDetectTBLYBu" +
+      "ilding\022*\n\rstarwarsBuild\030\n \001(\0132\023.PBDetect" +
+      "SWBuilding\022,\n\013cyborgBuild\030\013 \001(\0132\027.PBDete" +
+      "ctCYBORGBuilding\022(\n\txlzjBuild\030\014 \001(\0132\025.PB",
+      "DetectXLZJBuilding\022(\n\tdyzzBuild\030\r \001(\0132\025." +
+      "PBDetectDYZZBuilding\022(\n\tyqzzBuild\030\016 \001(\0132" +
+      "\025.PBDetectYQZZBuilding\022(\n\txqhxBuild\030\017 \001(" +
+      "\0132\025.PBDetectXQHXBuilding\022(\n\thxctBuild\030\020 " +
+      "\001(\0132\025.PBDetectHXCTBuilding\"\307\001\n\024PBDetectH" +
+      "XCTBuilding\022\017\n\007buildId\030\001 \001(\005\022\r\n\005index\030\002 " +
+      "\001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006pointY\030\004 \001(\005\022\"\n\013d" +
+      "efenceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n\023defen" +
+      "ceArmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(\005\022\037\n\006p" +
+      "layer\030\010 \001(\0132\017.MailPlayerInfo\"\307\001\n\024PBDetec",
+      "tXQHXBuilding\022\017\n\007buildId\030\001 \001(\005\022\r\n\005index\030" +
+      "\002 \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006pointY\030\004 \001(\005\022\"\n" +
+      "\013defenceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n\023def" +
+      "enceArmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(\005\022\037\n" +
+      "\006player\030\010 \001(\0132\017.MailPlayerInfo\"\307\001\n\024PBDet" +
+      "ectYQZZBuilding\022\017\n\007buildId\030\001 \001(\005\022\r\n\005inde" +
+      "x\030\002 \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006pointY\030\004 \001(\005\022" +
+      "\"\n\013defenceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n\023d" +
+      "efenceArmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(\005\022" +
+      "\037\n\006player\030\010 \001(\0132\017.MailPlayerInfo\"\307\001\n\024PBD",
+      "etectXLZJBuilding\022\017\n\007buildId\030\001 \001(\005\022\r\n\005in" +
+      "dex\030\002 \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006pointY\030\004 \001(" +
+      "\005\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n" +
+      "\023defenceArmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(" +
+      "\005\022\037\n\006player\030\010 \001(\0132\017.MailPlayerInfo\"\305\001\n\022P" +
+      "BDetectSWBuilding\022\017\n\007buildId\030\001 \001(\005\022\r\n\005in" +
+      "dex\030\002 \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006pointY\030\004 \001(" +
+      "\005\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n" +
+      "\023defenceArmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(" +
+      "\005\022\037\n\006player\030\010 \001(\0132\017.MailPlayerInfo\"\311\001\n\026P",
+      "BDetectCYBORGBuilding\022\017\n\007buildId\030\001 \001(\005\022\r" +
+      "\n\005index\030\002 \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006pointY\030" +
+      "\004 \001(\005\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailArmyInf" +
+      "o\022\033\n\023defenceArmyAboutNum\030\006 \001(\005\022\r\n\005level\030" +
+      "\007 \001(\005\022\037\n\006player\030\010 \001(\0132\017.MailPlayerInfo\"\307" +
+      "\001\n\024PBDetectTBLYBuilding\022\017\n\007buildId\030\001 \001(\005" +
+      "\022\r\n\005index\030\002 \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006point" +
+      "Y\030\004 \001(\005\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailArmyI" +
+      "nfo\022\033\n\023defenceArmyAboutNum\030\006 \001(\005\022\r\n\005leve" +
+      "l\030\007 \001(\005\022\037\n\006player\030\010 \001(\0132\017.MailPlayerInfo",
+      "\"\307\001\n\024PBDetectDYZZBuilding\022\017\n\007buildId\030\001 \001" +
+      "(\005\022\r\n\005index\030\002 \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006poi" +
+      "ntY\030\004 \001(\005\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailArm" +
+      "yInfo\022\033\n\023defenceArmyAboutNum\030\006 \001(\005\022\r\n\005le" +
+      "vel\030\007 \001(\005\022\037\n\006player\030\010 \001(\0132\017.MailPlayerIn" +
+      "fo\"\223\001\n\rPBDetectTHRes\022\022\n\nresourceId\030\001 \001(\005" +
+      "\022\016\n\006pointX\030\002 \001(\005\022\016\n\006pointY\030\003 \001(\005\022\"\n\013defe" +
+      "nceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n\023defenceA" +
+      "rmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(\005\"\220\001\n\rPBD" +
+      "etectFoggy\022\017\n\007foggyId\030\001 \001(\005\022\016\n\006pointX\030\002 ",
+      "\001(\005\022\016\n\006pointY\030\003 \001(\005\022\"\n\013defenceArmy\030\005 \003(\013" +
+      "2\r.MailArmyInfo\022\033\n\023defenceArmyAboutNum\030\006" +
+      " \001(\005\022\r\n\005level\030\007 \001(\005\"\224\001\n\023PBDetectStrongpo" +
+      "int\022\016\n\006pointX\030\002 \001(\005\022\016\n\006pointY\030\003 \001(\005\022\"\n\013d" +
+      "efenceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n\023defen" +
+      "ceArmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(\005\022\r\n\005c" +
+      "fgId\030\010 \001(\005\"\270\001\n\rPBDetectManor\022\021\n\tmanorNam" +
+      "e\030\001 \001(\t\022\016\n\006manorX\030\002 \001(\005\022\016\n\006manorY\030\003 \001(\005\022" +
+      "\022\n\nmanorState\030\004 \001(\005\022\"\n\013defenceArmy\030\005 \003(\013" +
+      "2\r.MailArmyInfo\022\033\n\023defenceArmyAboutNum\030\006",
+      " \001(\005\022\r\n\005level\030\007 \001(\005\022\020\n\010guildTag\030\010 \001(\t\"\307\001" +
+      "\n\017PBDetectWarFlag\022\016\n\006pointX\030\002 \001(\005\022\016\n\006poi" +
+      "ntY\030\003 \001(\005\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailArm" +
+      "yInfo\022\033\n\023defenceArmyAboutNum\030\006 \001(\005\022\r\n\005le" +
+      "vel\030\007 \001(\005\022\037\n\006player\030\010 \001(\0132\017.MailPlayerIn" +
+      "fo\022\020\n\010guildTag\030\t \001(\t\022\021\n\tguildName\030\n \001(\t\"" +
+      "\201\001\n\017PBDetectCapital\022\016\n\006pointX\030\002 \001(\005\022\016\n\006p" +
+      "ointY\030\003 \001(\005\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailA" +
+      "rmyInfo\022\033\n\023defenceArmyAboutNum\030\006 \001(\005\022\r\n\005" +
+      "level\030\007 \001(\005\"\317\004\n\014PBDetectData\022\037\n\006player\030\001",
+      " \001(\0132\017.MailPlayerInfo\022#\n\016canPlunderItem\030" +
+      "\002 \003(\0132\013.RewardItem\022\033\n\023defenceArmyAboutNu" +
+      "m\030\003 \001(\005\022\030\n\020helpArmyAboutNum\030\004 \001(\005\022\"\n\013def" +
+      "enceArmy\030\005 \001(\0132\r.MailArmyInfo\022\037\n\010helpArm" +
+      "y\030\006 \003(\0132\r.MailArmyInfo\022\022\n\ndefenceNum\030\007 \001" +
+      "(\005\022*\n\020defenceBuildings\030\010 \003(\0132\020.DefenceBu" +
+      "ilding\022\r\n\005level\030\t \001(\005\022(\n\023canPlunderItemS" +
+      "tore\030\n \003(\0132\013.RewardItem\022\014\n\004tech\030\014 \003(\005\022\035\n" +
+      "\006talent\030\r \003(\0132\r.SpyTaltentPB\022\017\n\007massNum\030" +
+      "\016 \001(\005\022\037\n\010massArmy\030\017 \003(\0132\r.MailArmyInfo\022\024",
+      "\n\014massNumReach\030\020 \001(\005\022$\n\rmassArmyReach\030\021 " +
+      "\003(\0132\r.MailArmyInfo\022!\n\nhiddenArmy\030\022 \003(\0132\r" +
+      ".MailArmyInfo\022\032\n\022hiddenArmyAboutNum\030\023 \001(" +
+      "\005\022\023\n\013myCityLevel\030\024 \001(\005\022\025\n\rleaderMarchId\030" +
+      "\025 \001(\t\"/\n\014SpyTaltentPB\022\020\n\010talentId\030\001 \001(\005\022" +
+      "\r\n\005level\030\002 \001(\005\"B\n\021DetectMailSoldier\022\n\n\002i" +
+      "d\030\001 \002(\005\022\013\n\003num\030\002 \001(\005\022\024\n\014isAboutValue\030\003 \001" +
+      "(\010\"`\n\010CureMail\022\023\n\013hospitalCap\030\001 \002(\021\022\021\n\tt" +
+      "otalHurt\030\002 \002(\021\022\014\n\004dead\030\003 \002(\021\022\036\n\006detail\030\004" +
+      " \003(\0132\016.MailSoldierPB\"?\n\022ResourceAssistan",
+      "ce\022\016\n\006itemId\030\001 \002(\005\022\014\n\004type\030\002 \002(\005\022\013\n\003num\030" +
+      "\003 \002(\005\"\305\001\n\021ResAssistanceMail\022\022\n\nplayerIco" +
+      "n\030\001 \002(\005\022\n\n\002id\030\002 \002(\t\022\014\n\004name\030\003 \002(\t\022\r\n\005ati" +
+      "me\030\004 \002(\003\022\t\n\001x\030\005 \002(\021\022\t\n\001y\030\006 \002(\021\022\024\n\014tradeT" +
+      "axRate\030\007 \002(\005\022%\n\010resource\030\010 \003(\0132\023.Resourc" +
+      "eAssistance\022\016\n\006pfIcon\030\t \001(\t\022\020\n\010guildTag\030" +
+      "\n \001(\t\"\226\002\n\025SoilderAssistanceMail\022\022\n\nplaye" +
+      "rIcon\030\001 \002(\005\022\n\n\002id\030\002 \002(\t\022\014\n\004name\030\003 \002(\t\022\r\n" +
+      "\005atime\030\004 \002(\003\022\t\n\001x\030\005 \002(\021\022\t\n\001y\030\006 \002(\021\022\037\n\007so" +
+      "ldier\030\007 \003(\0132\016.ArmySoldierPB\022\016\n\006pfIcon\030\010 ",
+      "\001(\t\022\031\n\004hero\030\t \003(\0132\013.PBHeroInfo\022\020\n\010guildT" +
+      "ag\030\n \001(\t\022%\n\010ssoldier\030\013 \001(\0132\023.PBSuperSold" +
+      "ierInfo\022%\n\013armourBrief\030\014 \001(\0132\020.ArmourBri" +
+      "efInfo\"*\n\016HPCheckMailReq\022\n\n\002id\030\001 \002(\t\022\014\n\004" +
+      "type\030\002 \002(\005\"\203\t\n\016HPCheckMailRes\022\n\n\002id\030\001 \002(" +
+      "\t\022\022\n\ncreateTime\030\002 \001(\003\022\037\n\ncommonMail\030\003 \001(" +
+      "\0132\013.CommonMail\022#\n\014chatRoomMail\030\004 \001(\0132\r.C" +
+      "hatRoomMail\022!\n\013monsterMail\030\005 \001(\0132\014.Monst" +
+      "erMail\022!\n\013collectMail\030\006 \001(\0132\014.CollectMai" +
+      "l\022\037\n\ndetectMail\030\007 \001(\0132\013.DetectMail\022\035\n\tfi",
+      "ghtMail\030\010 \001(\0132\n.FightMail\022\033\n\010cureMail\030\t " +
+      "\001(\0132\t.CureMail\022-\n\021resAssistanceMail\030\n \001(" +
+      "\0132\022.ResAssistanceMail\022.\n\016assistanceMail\030" +
+      "\013 \001(\0132\026.SoilderAssistanceMail\022.\n\017yuriRev" +
+      "engeMail\030\014 \001(\0132\025.YuriRevengeFightMail\022/\n" +
+      "\022moveCityInviteMail\030\r \001(\0132\023.MoveCityInvi" +
+      "teMail\022)\n\017guildInviteMail\030\016 \001(\0132\020.GuildI" +
+      "nviteMail\022#\n\014pveFightMail\030\017 \001(\0132\r.PveFig" +
+      "htMail\022-\n\020guildHospiceMail\030\020 \001(\0132\023.PBGui" +
+      "ldHospiceMail\022.\n\021guildRankTop3Mail\030\021 \001(\013",
+      "2\023.PBGuildRankContent\022\'\n\rgundamStartup\030\022" +
+      " \001(\0132\020.PBGundamStartUp\022\016\n\006isLmjy\030\023 \001(\010\022/" +
+      "\n\tdressSend\030\024 \001(\0132\034.PBPlayerDressAskMail" +
+      "Content\022\016\n\006isTBLY\030\025 \001(\010\022\014\n\004isSW\030\031 \001(\010\022-\n" +
+      "\013tblyNuclear\030\026 \001(\0132\030.PBTBLYNuclearHitCon" +
+      "tent\0222\n\nguardDress\030\027 \001(\0132\036.PBPlayerGuard" +
+      "DressMailContent\0221\n\rcyborgNuclear\030\033 \001(\0132" +
+      "\032.PBCYBORGNuclearHitContent\022\017\n\007duntype\030\034" +
+      " \001(\005\022-\n\013xlzjNuclear\030\035 \001(\0132\030.PBXLZJNuclea" +
+      "rHitContent\0225\n\022cyborgContribution\030\036 \001(\0132",
+      "\031.PBCyborgContributionMail\022-\n\013yqzzNuclea" +
+      "r\030\037 \001(\0132\030.PBYQZZNuclearHitContent\0225\n\rdra" +
+      "gonAtkMail\030  \001(\0132\036.PBGuildDragonAttackDa" +
+      "mageMail\"&\n\024HPCheckMailByTypeReq\022\016\n\006mail" +
+      "Id\030\001 \003(\t\"6\n\024HPCheckMailByTypeRes\022\036\n\005mail" +
+      "s\030\001 \003(\0132\017.HPCheckMailRes\"T\n\023HPCheckInteg" +
+      "ralMail\022\033\n\004lite\030\001 \002(\0132\r.MailLiteInfo\022 \n\007" +
+      "content\030\002 \002(\0132\017.HPCheckMailRes\".\n\022HPGetM" +
+      "ailRewardReq\022\n\n\002id\030\001 \002(\t\022\014\n\004type\030\002 \002(\005\"[" +
+      "\n\016HPMailShareReq\022\016\n\006mailId\030\001 \002(\t\022\014\n\004type",
+      "\030\002 \002(\005\022\017\n\007parames\030\003 \003(\t\022\032\n\007channal\030\004 \001(\016" +
+      "2\t.ChatType\"K\n\031HPCheckOtherPlayerMailReq" +
+      "\022\020\n\010playerId\030\001 \002(\t\022\016\n\006mailId\030\002 \002(\t\022\014\n\004ty" +
+      "pe\030\003 \002(\005\"4\n\021HistoryPlayersRes\022\037\n\006member\030" +
+      "\001 \003(\0132\017.ChatRoomMember\"6\n\020ChangeMembersR" +
+      "eq\022\020\n\010mailUuid\030\001 \002(\t\022\020\n\010playerId\030\002 \003(\t\"J" +
+      "\n\022ChangeChatRoomName\022\020\n\010mailUuid\030\001 \002(\t\022\014" +
+      "\n\004name\030\002 \002(\t\022\024\n\014operatorName\030\003 \001(\t\"\033\n\013Pu" +
+      "shDelMail\022\014\n\004uuid\030\001 \003(\t\":\n\024BeDelFromChat" +
+      "RoomRes\022\014\n\004uuid\030\001 \002(\t\022\024\n\014operatorName\030\002 ",
+      "\001(\t\" \n\020LeaveChatRoomReq\022\014\n\004uuid\030\001 \002(\t\"#\n" +
+      "\021UpdateChatRoomReq\022\016\n\006roomId\030\001 \002(\t\"v\n\016Up" +
+      "dateChatRoom\022\014\n\004uuid\030\001 \002(\t\022\021\n\tcreaterId\030" +
+      "\002 \001(\t\022\014\n\004name\030\003 \001(\t\022\024\n\014operatorType\030\004 \001(" +
+      "\005\022\037\n\006member\030\005 \003(\0132\017.ChatRoomMember\"\236\001\n\022M" +
+      "oveCityInviteMail\022\020\n\010playerId\030\001 \002(\t\022\014\n\004n" +
       "ame\030\002 \002(\t\022\014\n\004icon\030\003 \002(\021\022\016\n\006pfIcon\030\004 \001(\t\022" +
-      "\023\n\013offlineTime\030\005 \001(\003\022\016\n\006online\030\006 \001(\010\022\020\n\010" +
-      "guildTag\030\007 \001(\t\022\020\n\010vipLevel\030\010 \001(\005\022\035\n\006comm" +
-      "on\030\t \001(\0132\r.PlayerCommon\022\022\n\ndressTitle\030\n " +
-      "\001(\005\022\026\n\016dressTitleType\030\013 \001(\005\"a\n\014ChatRoomM" +
-      "ail\022\031\n\003msg\030\001 \003(\0132\014.ChatRoomMsg\022\021\n\tcreate" +
-      "rId\030\002 \001(\t\022#\n\nroomMember\030\003 \003(\0132\017.ChatRoom" +
-      "Member\"\335\003\n\013MonsterMail\022\021\n\tmonsterId\030\001 \002(" +
-      "\005\022\034\n\006result\030\002 \002(\0162\014.FightResult\022\021\n\tfirst",
-      "Kill\030\003 \001(\010\022\034\n\007rewards\030\004 \003(\0132\013.RewardItem" +
-      "\022$\n\017firstKillReward\030\005 \003(\0132\013.RewardItem\022\t" +
-      "\n\001x\030\006 \001(\005\022\t\n\001y\030\007 \001(\005\022\035\n\010atkFight\030\010 \002(\0132\013" +
-      ".FighteInfo\022\017\n\007heroExp\030\t \001(\005\022\023\n\013remainBl" +
-      "ood\030\n \001(\002\022\020\n\010atkValue\030\013 \001(\002\022\022\n\nwoundCoun" +
-      "t\030\014 \001(\005\022\017\n\007atkBuff\030\r \001(\002\022\020\n\010atkTimes\030\016 \001" +
-      "(\005\022\020\n\010atkCount\030\017 \001(\005\022\022\n\nvalidCount\030\020 \001(\005" +
-      "\022\037\n\nkillReward\030\021 \003(\0132\013.RewardItem\022\020\n\010isA" +
-      "tkMax\030\022 \001(\010\022\020\n\010maxBlood\030\023 \001(\005\022\r\n\005fixed\030\024" +
-      " \001(\010\022\022\n\ntotalTimes\030\025 \001(\005\022\024\n\014killCntLimit",
-      "\030\026 \001(\010\"\234\002\n\024YuriRevengeFightMail\022\014\n\004turn\030" +
-      "\001 \002(\005\022\014\n\004posX\030\002 \002(\005\022\014\n\004posY\030\003 \002(\005\022\020\n\010ene" +
-      "myCnt\030\004 \002(\005\022\024\n\014enemyDeadCnt\030\005 \002(\005\022\023\n\013fai" +
-      "ledTimes\030\006 \002(\005\022\020\n\010killRate\030\007 \002(\005\022\020\n\010disP" +
-      "oint\030\010 \002(\005\022\020\n\010totalCnt\030\t \002(\005\022\020\n\010woundCnt" +
-      "\030\n \002(\005\022\r\n\005score\030\013 \002(\005\022!\n\010selfInfo\030\014 \001(\0132" +
-      "\017.MailPlayerInfo\022#\n\ntargetInfo\030\r \001(\0132\017.M" +
-      "ailPlayerInfo\"\301\004\n\014PveFightMail\022\034\n\006result" +
-      "\030\001 \001(\0162\014.FightResult\022#\n\nselfPlayer\030\002 \002(\013" +
-      "2\017.MailPlayerInfo\022\021\n\tmonsterId\030\003 \002(\005\022\032\n\005",
-      "items\030\004 \003(\0132\013.RewardItem\022\036\n\tselfFight\030\005 " +
-      "\002(\0132\013.FighteInfo\022\035\n\010oppFight\030\006 \002(\0132\013.Fig" +
-      "hteInfo\022\037\n\010selfArmy\030\007 \003(\0132\r.MailArmyInfo" +
-      "\022\036\n\007oppArmy\030\010 \003(\0132\r.MailArmyInfo\022\033\n\010self" +
-      "Effs\030\t \003(\0132\t.EffectPB\022\017\n\007battleX\030\n \002(\005\022\017" +
-      "\n\007battleY\030\013 \002(\005\022\026\n\016battleAnalysis\030\014 \002(\005\022" +
-      "\024\n\014battlePrompt\030\r \002(\005\022\023\n\013battleGreat\030\016 \001" +
-      "(\005\022\033\n\010oppfEffs\030\020 \003(\0132\t.EffectPB\022\"\n\toppPl" +
-      "ayer\030\021 \001(\0132\017.MailPlayerInfo\022\017\n\007duntype\030\022" +
-      " \001(\005\022\022\n\nextraParam\030\023 \003(\t\022\024\n\014fgylMaxBlood",
-      "\030\024 \001(\005\022\027\n\017fgylRemainBlood\030\025 \001(\005\022\025\n\rfgylK" +
-      "illBlood\030\026 \001(\005\022\021\n\tfgylEnemy\030\027 \001(\005\"W\n\017Col" +
-      "lectResource\022\017\n\007resType\030\001 \002(\005\022\r\n\005resId\030\002" +
-      " \002(\005\022\020\n\010resCount\030\003 \002(\005\022\022\n\nworldResId\030\004 \001" +
-      "(\005\"\265\002\n\013CollectMail\022\016\n\006mailId\030\001 \002(\005\022\035\n\003re" +
-      "s\030\002 \003(\0132\020.CollectResource\022\t\n\001x\030\003 \002(\021\022\t\n\001" +
-      "y\030\004 \002(\021\022\032\n\004type\030\005 \001(\0162\014.CollectType\022\023\n\013c" +
-      "ollectTime\030\006 \001(\005\022\021\n\tbeginTime\030\007 \001(\003\022\017\n\007e" +
-      "ndTime\030\010 \001(\003\022\r\n\005cfgId\030\t \001(\005\022\"\n\010firstRes\030" +
-      "\n \003(\0132\020.CollectResource\022\017\n\007isLimit\030\013 \001(\010",
-      "\022\020\n\010guildTag\030\014 \001(\t\022\025\n\rresTreasureId\030\r \001(" +
-      "\005\022\013\n\003tax\030\016 \001(\005\022\022\n\nisCrossTax\030\017 \001(\005\"\310\001\n\016M" +
-      "ailPlayerInfo\022\020\n\010playerId\030\001 \001(\t\022\014\n\004name\030" +
-      "\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\014\n\004icon\030\004 \001(\021\022\t\n" +
-      "\001x\030\005 \001(\021\022\t\n\001y\030\006 \001(\021\022\026\n\016commanderState\030\007 " +
-      "\001(\005\022\026\n\016disBattlePoint\030\010 \001(\005\022\021\n\tguildName" +
-      "\030\t \001(\t\022\016\n\006pfIcon\030\n \001(\t\022\r\n\005power\030\013 \001(\003\"\222\003" +
-      "\n\nFighteInfo\022\024\n\014totalSoldier\030\001 \001(\021\022\023\n\013de" +
-      "adSoldier\030\002 \001(\021\022\023\n\013hurtSoldier\030\003 \001(\021\022\027\n\017" +
-      "survivalSoldier\030\004 \001(\021\022\023\n\013killSoldier\030\005 \001",
-      "(\021\022\027\n\017battlefieldCure\030\006 \001(\021\022\024\n\014defBuildL" +
-      "ose\030\007 \001(\021\022\026\n\016disBattlePoint\030\010 \001(\021\022\026\n\016nat" +
-      "ionMilitary\030\t \001(\005\022\030\n\020nationalHospital\030\n " +
-      "\001(\005\022\022\n\nstaffPoint\030\013 \001(\005\022(\n\013staffSkills\030\014" +
-      " \003(\0132\023.PBStaffOfficeSkill\022\037\n\nstaffHeros\030" +
-      "\r \003(\0132\013.PBHeroInfo\022\023\n\013eff12111Cnt\030\016 \001(\005\022" +
-      "\025\n\rforceFieldMax\030\017 \001(\003\022\022\n\nforceField\030\020 \001" +
-      "(\003\"\272\006\n\rMailSoldierPB\022\021\n\tsoldierId\030\001 \002(\005\022" +
-      "\023\n\013survivedCnt\030\002 \001(\005\022\022\n\nwoundedCnt\030\003 \001(\005" +
-      "\022\017\n\007deadCnt\030\004 \001(\005\022\017\n\007killCnt\030\005 \001(\005\022\025\n\rde",
-      "fencedCount\030\006 \001(\005\022\024\n\014enchantLevel\030\007 \001(\005\022" +
-      "\014\n\004star\030\010 \001(\005\022\023\n\013realLoseCnt\030\t \001(\005\022\027\n\017sh" +
-      "adowVanishCnt\030\n \001(\005\022\025\n\rshadowLoseCnt\030\013 \001" +
-      "(\005\022\021\n\tplantStep\030\014 \001(\005\022\020\n\010save1634\030\r \001(\005\022" +
-      "\030\n\020help1635TarCount\030\016 \001(\005\022\025\n\rhelp1635Cou" +
-      "nt\030\017 \001(\005\022\020\n\010dodgeCnt\030\020 \001(\005\022\024\n\014extrAtktim" +
-      "es\030\021 \001(\005\022\027\n\017plantSkillLevel\030\022 \001(\005\022\023\n\013lia" +
-      "o1645Cnt\030\023 \001(\005\022\024\n\014liao1645Kill\030\024 \001(\005\022\030\n\020" +
-      "nationalHospital\030\025 \001(\005\022\025\n\rkunNa1652Help\030" +
-      "\026 \001(\005\022\025\n\rkunNa1653Kill\030\027 \001(\005\022\027\n\017sssKaiEn",
-      "1656Cnt\030\030 \001(\005\022\026\n\016sssSLM1667Kill\030\031 \001(\005\022\025\n" +
-      "\rsurvivedPower\030  \001(\005\022\024\n\014woundedPower\030! \001" +
-      "(\005\022\021\n\tdeadPower\030\" \001(\005\022\021\n\tkillPower\030# \001(\005" +
-      "\022\025\n\rrealLosePower\030$ \001(\005\022\027\n\017shadowLosePow" +
-      "er\030% \001(\005\022\025\n\reff12086Zhuan\030& \001(\005\022\030\n\020eff12" +
-      "086ZhuanAll\030\' \001(\005\022\032\n\022plantMilitaryLevel\030" +
-      "( \001(\005\022\023\n\013eff12339Cnt\030) \001(\005\022\025\n\reff12339Po" +
-      "wer\030* \001(\005\022\024\n\014eff11044Kill\030+ \001(\005\"K\n\021MailD" +
-      "efBuildingPB\022\022\n\nbuildingId\030\001 \002(\005\022\017\n\007kill" +
-      "Cnt\030\002 \002(\005\022\021\n\tkillPower\030\003 \001(\005\"\332\005\n\014MailArm",
-      "yInfo\022\022\n\nplayerName\030\001 \001(\t\022\r\n\005level\030\002 \001(\021" +
-      "\022\014\n\004icon\030\003 \001(\021\022\016\n\006pfIcon\030\004 \001(\t\022\037\n\007soldie" +
-      "r\030\005 \003(\0132\016.MailSoldierPB\022\020\n\010totalNum\030\006 \001(" +
-      "\005\022\024\n\014isAboutValue\030\007 \001(\010\022\031\n\004hero\030\010 \003(\0132\013." +
-      "PBHeroInfo\022\'\n\013defBuilding\030\t \003(\0132\022.MailDe" +
-      "fBuildingPB\022\023\n\013battlePoint\030\n \001(\005\022\026\n\016disB" +
-      "attlePoint\030\013 \001(\005\022\021\n\tguildName\030\014 \001(\t\022\020\n\010g" +
-      "uildTag\030\r \001(\t\022\025\n\rsuperWeponEff\030\016 \003(\005\022\020\n\010" +
-      "playerId\030\017 \001(\t\022%\n\010ssoldier\030\020 \001(\0132\023.PBSup" +
-      "erSoldierInfo\022%\n\013armourBrief\030\021 \001(\0132\020.Arm",
-      "ourBriefInfo\022\030\n\020blackHoleDeadCnt\030\022 \001(\005\022\021" +
-      "\n\tplantStep\030\023 \001(\005\022\026\n\016nationMilitary\030\024 \001(" +
-      "\005\022\033\n\006effVal\030\025 \003(\0132\013.MailEffVal\022\030\n\020nation" +
-      "alHospital\030\026 \001(\005\022\023\n\013swDeadCount\030\027 \001(\005\022#\n" +
-      "\tmanhattan\030\030 \001(\0132\020.PBManhattanInfo\022\021\n\tfg" +
-      "ylSkill\030\034 \001(\005\022&\n\016manhattan12541\030\035 \001(\0132\016." +
-      "PB12541Detail\022#\n\tmechacore\030\036 \001(\0132\020.PBMec" +
-      "haCoreInfo\022\035\n\004rise\030\037 \001(\0132\017.PBHeroRiseSho" +
-      "w\"\220\001\n\016PBHeroRiseShow\022\014\n\004type\030\001 \001(\005\022\021\n\tle" +
-      "ftSkill\030\002 \001(\005\022\022\n\nrightSkill\030\003 \001(\005\022\020\n\010lef",
-      "tHero\030\004 \001(\005\022\021\n\trightHero\030\005 \001(\005\022\023\n\013soldie" +
-      "rType\030\006 \001(\005\022\017\n\007lmLevel\030\007 \001(\005\"D\n\rPB12541D" +
-      "etail\022\022\n\nplayerName\030\001 \001(\t\022\021\n\tsoldierId\030\002" +
-      " \001(\005\022\014\n\004kill\030\003 \001(\005\"+\n\nMailEffVal\022\r\n\005effI" +
-      "d\030\001 \002(\005\022\016\n\006effVal\030\002 \002(\005\"\361\004\n\tFightMail\022\034\n" +
-      "\006result\030\001 \001(\0162\014.FightResult\022#\n\nselfPlaye" +
-      "r\030\002 \001(\0132\017.MailPlayerInfo\022\"\n\toppPlayer\030\003 " +
-      "\001(\0132\017.MailPlayerInfo\022\032\n\005items\030\004 \003(\0132\013.Re" +
-      "wardItem\022\036\n\tselfFight\030\005 \002(\0132\013.FighteInfo" +
-      "\022\035\n\010oppFight\030\006 \002(\0132\013.FighteInfo\022\037\n\010selfA",
-      "rmy\030\007 \003(\0132\r.MailArmyInfo\022\036\n\007oppArmy\030\010 \003(" +
-      "\0132\r.MailArmyInfo\022\033\n\010selfEffs\030\t \003(\0132\t.Eff" +
-      "ectPB\022\033\n\010oppfEffs\030\n \003(\0132\t.EffectPB\022\017\n\007ba" +
-      "ttleX\030\013 \002(\005\022\017\n\007battleY\030\014 \002(\005\022\023\n\013battleRo" +
-      "und\030\r \001(\005\022\026\n\016battleAnalysis\030\016 \002(\005\022\024\n\014bat" +
-      "tlePrompt\030\017 \002(\005\022\023\n\013battleGreat\030\020 \001(\005\022\032\n\022" +
-      "plunderupLimit1007\030\021 \001(\010\022\032\n\022plunderupLim" +
-      "it1008\030\022 \001(\010\022\032\n\022plunderupLimit1009\030\023 \001(\010" +
-      "\022\032\n\022plunderupLimit1010\030\024 \001(\010\022\016\n\006isLmjy\030\025" +
-      " \001(\010\022\016\n\006isTBLY\030\026 \001(\010\022\014\n\004isSW\030\031 \001(\010\022\017\n\007du",
-      "ntype\030\032 \001(\005\"}\n\017DefenceBuilding\022\n\n\002id\030\001 \001" +
-      "(\021\022\013\n\003num\030\002 \001(\021\022\014\n\004type\030\003 \001(\005\022\r\n\005level\030\004" +
-      " \001(\005\022\022\n\ncityDefVal\030\005 \001(\005\022\021\n\tfireSpeed\030\006 " +
-      "\001(\005\022\r\n\005honor\030\007 \001(\005\"\204\005\n\nDetectMail\022!\n\ndet" +
-      "ectData\030\001 \001(\0132\r.PBDetectData\022#\n\013detectMa" +
-      "nor\030\002 \001(\0132\016.PBDetectManor\022\021\n\tselfPower\030\003" +
-      " \001(\003\022\'\n\rdetectCapital\030\004 \001(\0132\020.PBDetectCa" +
-      "pital\022)\n\013strongpoint\030\005 \001(\0132\024.PBDetectStr" +
-      "ongpoint\022#\n\013detectFoggy\030\006 \001(\0132\016.PBDetect" +
-      "Foggy\022#\n\013detectTHRes\030\007 \001(\0132\016.PBDetectTHR",
-      "es\022\'\n\rdetectWarFlag\030\010 \001(\0132\020.PBDetectWarF" +
-      "lag\022(\n\ttblyBuild\030\t \001(\0132\025.PBDetectTBLYBui" +
-      "lding\022*\n\rstarwarsBuild\030\n \001(\0132\023.PBDetectS" +
-      "WBuilding\022,\n\013cyborgBuild\030\013 \001(\0132\027.PBDetec" +
-      "tCYBORGBuilding\022(\n\txlzjBuild\030\014 \001(\0132\025.PBD" +
-      "etectXLZJBuilding\022(\n\tdyzzBuild\030\r \001(\0132\025.P" +
-      "BDetectDYZZBuilding\022(\n\tyqzzBuild\030\016 \001(\0132\025" +
-      ".PBDetectYQZZBuilding\022(\n\txqhxBuild\030\017 \001(\013" +
-      "2\025.PBDetectXQHXBuilding\022(\n\thxctBuild\030\020 \001" +
-      "(\0132\025.PBDetectHXCTBuilding\"\307\001\n\024PBDetectHX",
-      "CTBuilding\022\017\n\007buildId\030\001 \001(\005\022\r\n\005index\030\002 \001" +
-      "(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006pointY\030\004 \001(\005\022\"\n\013de" +
-      "fenceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n\023defenc" +
-      "eArmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(\005\022\037\n\006pl" +
-      "ayer\030\010 \001(\0132\017.MailPlayerInfo\"\307\001\n\024PBDetect" +
-      "XQHXBuilding\022\017\n\007buildId\030\001 \001(\005\022\r\n\005index\030\002" +
-      " \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006pointY\030\004 \001(\005\022\"\n\013" +
-      "defenceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n\023defe" +
-      "nceArmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(\005\022\037\n\006" +
-      "player\030\010 \001(\0132\017.MailPlayerInfo\"\307\001\n\024PBDete",
-      "ctYQZZBuilding\022\017\n\007buildId\030\001 \001(\005\022\r\n\005index" +
-      "\030\002 \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006pointY\030\004 \001(\005\022\"" +
-      "\n\013defenceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n\023de" +
-      "fenceArmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(\005\022\037" +
-      "\n\006player\030\010 \001(\0132\017.MailPlayerInfo\"\307\001\n\024PBDe" +
-      "tectXLZJBuilding\022\017\n\007buildId\030\001 \001(\005\022\r\n\005ind" +
-      "ex\030\002 \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006pointY\030\004 \001(\005" +
-      "\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n\023" +
-      "defenceArmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(\005" +
-      "\022\037\n\006player\030\010 \001(\0132\017.MailPlayerInfo\"\305\001\n\022PB",
-      "DetectSWBuilding\022\017\n\007buildId\030\001 \001(\005\022\r\n\005ind" +
-      "ex\030\002 \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006pointY\030\004 \001(\005" +
-      "\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n\023" +
-      "defenceArmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(\005" +
-      "\022\037\n\006player\030\010 \001(\0132\017.MailPlayerInfo\"\311\001\n\026PB" +
-      "DetectCYBORGBuilding\022\017\n\007buildId\030\001 \001(\005\022\r\n" +
-      "\005index\030\002 \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006pointY\030\004" +
-      " \001(\005\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailArmyInfo" +
-      "\022\033\n\023defenceArmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007" +
-      " \001(\005\022\037\n\006player\030\010 \001(\0132\017.MailPlayerInfo\"\307\001",
-      "\n\024PBDetectTBLYBuilding\022\017\n\007buildId\030\001 \001(\005\022" +
-      "\r\n\005index\030\002 \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006pointY" +
-      "\030\004 \001(\005\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailArmyIn" +
-      "fo\022\033\n\023defenceArmyAboutNum\030\006 \001(\005\022\r\n\005level" +
-      "\030\007 \001(\005\022\037\n\006player\030\010 \001(\0132\017.MailPlayerInfo\"" +
-      "\307\001\n\024PBDetectDYZZBuilding\022\017\n\007buildId\030\001 \001(" +
-      "\005\022\r\n\005index\030\002 \001(\005\022\016\n\006pointX\030\003 \001(\005\022\016\n\006poin" +
-      "tY\030\004 \001(\005\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailArmy" +
-      "Info\022\033\n\023defenceArmyAboutNum\030\006 \001(\005\022\r\n\005lev" +
-      "el\030\007 \001(\005\022\037\n\006player\030\010 \001(\0132\017.MailPlayerInf",
-      "o\"\223\001\n\rPBDetectTHRes\022\022\n\nresourceId\030\001 \001(\005\022" +
-      "\016\n\006pointX\030\002 \001(\005\022\016\n\006pointY\030\003 \001(\005\022\"\n\013defen" +
-      "ceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n\023defenceAr" +
-      "myAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(\005\"\220\001\n\rPBDe" +
-      "tectFoggy\022\017\n\007foggyId\030\001 \001(\005\022\016\n\006pointX\030\002 \001" +
-      "(\005\022\016\n\006pointY\030\003 \001(\005\022\"\n\013defenceArmy\030\005 \003(\0132" +
-      "\r.MailArmyInfo\022\033\n\023defenceArmyAboutNum\030\006 " +
-      "\001(\005\022\r\n\005level\030\007 \001(\005\"\224\001\n\023PBDetectStrongpoi" +
-      "nt\022\016\n\006pointX\030\002 \001(\005\022\016\n\006pointY\030\003 \001(\005\022\"\n\013de" +
-      "fenceArmy\030\005 \003(\0132\r.MailArmyInfo\022\033\n\023defenc",
-      "eArmyAboutNum\030\006 \001(\005\022\r\n\005level\030\007 \001(\005\022\r\n\005cf" +
-      "gId\030\010 \001(\005\"\270\001\n\rPBDetectManor\022\021\n\tmanorName" +
-      "\030\001 \001(\t\022\016\n\006manorX\030\002 \001(\005\022\016\n\006manorY\030\003 \001(\005\022\022" +
-      "\n\nmanorState\030\004 \001(\005\022\"\n\013defenceArmy\030\005 \003(\0132" +
-      "\r.MailArmyInfo\022\033\n\023defenceArmyAboutNum\030\006 " +
-      "\001(\005\022\r\n\005level\030\007 \001(\005\022\020\n\010guildTag\030\010 \001(\t\"\307\001\n" +
-      "\017PBDetectWarFlag\022\016\n\006pointX\030\002 \001(\005\022\016\n\006poin" +
-      "tY\030\003 \001(\005\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailArmy" +
-      "Info\022\033\n\023defenceArmyAboutNum\030\006 \001(\005\022\r\n\005lev" +
-      "el\030\007 \001(\005\022\037\n\006player\030\010 \001(\0132\017.MailPlayerInf",
-      "o\022\020\n\010guildTag\030\t \001(\t\022\021\n\tguildName\030\n \001(\t\"\201" +
-      "\001\n\017PBDetectCapital\022\016\n\006pointX\030\002 \001(\005\022\016\n\006po" +
-      "intY\030\003 \001(\005\022\"\n\013defenceArmy\030\005 \003(\0132\r.MailAr" +
-      "myInfo\022\033\n\023defenceArmyAboutNum\030\006 \001(\005\022\r\n\005l" +
-      "evel\030\007 \001(\005\"\317\004\n\014PBDetectData\022\037\n\006player\030\001 " +
-      "\001(\0132\017.MailPlayerInfo\022#\n\016canPlunderItem\030\002" +
-      " \003(\0132\013.RewardItem\022\033\n\023defenceArmyAboutNum" +
-      "\030\003 \001(\005\022\030\n\020helpArmyAboutNum\030\004 \001(\005\022\"\n\013defe" +
-      "nceArmy\030\005 \001(\0132\r.MailArmyInfo\022\037\n\010helpArmy" +
-      "\030\006 \003(\0132\r.MailArmyInfo\022\022\n\ndefenceNum\030\007 \001(",
-      "\005\022*\n\020defenceBuildings\030\010 \003(\0132\020.DefenceBui" +
-      "lding\022\r\n\005level\030\t \001(\005\022(\n\023canPlunderItemSt" +
-      "ore\030\n \003(\0132\013.RewardItem\022\014\n\004tech\030\014 \003(\005\022\035\n\006" +
-      "talent\030\r \003(\0132\r.SpyTaltentPB\022\017\n\007massNum\030\016" +
-      " \001(\005\022\037\n\010massArmy\030\017 \003(\0132\r.MailArmyInfo\022\024\n" +
-      "\014massNumReach\030\020 \001(\005\022$\n\rmassArmyReach\030\021 \003" +
-      "(\0132\r.MailArmyInfo\022!\n\nhiddenArmy\030\022 \003(\0132\r." +
-      "MailArmyInfo\022\032\n\022hiddenArmyAboutNum\030\023 \001(\005" +
-      "\022\023\n\013myCityLevel\030\024 \001(\005\022\025\n\rleaderMarchId\030\025" +
-      " \001(\t\"/\n\014SpyTaltentPB\022\020\n\010talentId\030\001 \001(\005\022\r",
-      "\n\005level\030\002 \001(\005\"B\n\021DetectMailSoldier\022\n\n\002id" +
-      "\030\001 \002(\005\022\013\n\003num\030\002 \001(\005\022\024\n\014isAboutValue\030\003 \001(" +
-      "\010\"`\n\010CureMail\022\023\n\013hospitalCap\030\001 \002(\021\022\021\n\tto" +
-      "talHurt\030\002 \002(\021\022\014\n\004dead\030\003 \002(\021\022\036\n\006detail\030\004 " +
-      "\003(\0132\016.MailSoldierPB\"?\n\022ResourceAssistanc" +
-      "e\022\016\n\006itemId\030\001 \002(\005\022\014\n\004type\030\002 \002(\005\022\013\n\003num\030\003" +
-      " \002(\005\"\305\001\n\021ResAssistanceMail\022\022\n\nplayerIcon" +
-      "\030\001 \002(\005\022\n\n\002id\030\002 \002(\t\022\014\n\004name\030\003 \002(\t\022\r\n\005atim" +
-      "e\030\004 \002(\003\022\t\n\001x\030\005 \002(\021\022\t\n\001y\030\006 \002(\021\022\024\n\014tradeTa" +
-      "xRate\030\007 \002(\005\022%\n\010resource\030\010 \003(\0132\023.Resource",
-      "Assistance\022\016\n\006pfIcon\030\t \001(\t\022\020\n\010guildTag\030\n" +
-      " \001(\t\"\226\002\n\025SoilderAssistanceMail\022\022\n\nplayer" +
-      "Icon\030\001 \002(\005\022\n\n\002id\030\002 \002(\t\022\014\n\004name\030\003 \002(\t\022\r\n\005" +
-      "atime\030\004 \002(\003\022\t\n\001x\030\005 \002(\021\022\t\n\001y\030\006 \002(\021\022\037\n\007sol" +
-      "dier\030\007 \003(\0132\016.ArmySoldierPB\022\016\n\006pfIcon\030\010 \001" +
-      "(\t\022\031\n\004hero\030\t \003(\0132\013.PBHeroInfo\022\020\n\010guildTa" +
-      "g\030\n \001(\t\022%\n\010ssoldier\030\013 \001(\0132\023.PBSuperSoldi" +
-      "erInfo\022%\n\013armourBrief\030\014 \001(\0132\020.ArmourBrie" +
-      "fInfo\"*\n\016HPCheckMailReq\022\n\n\002id\030\001 \002(\t\022\014\n\004t" +
-      "ype\030\002 \002(\005\"\203\t\n\016HPCheckMailRes\022\n\n\002id\030\001 \002(\t",
-      "\022\022\n\ncreateTime\030\002 \001(\003\022\037\n\ncommonMail\030\003 \001(\013" +
-      "2\013.CommonMail\022#\n\014chatRoomMail\030\004 \001(\0132\r.Ch" +
-      "atRoomMail\022!\n\013monsterMail\030\005 \001(\0132\014.Monste" +
-      "rMail\022!\n\013collectMail\030\006 \001(\0132\014.CollectMail" +
-      "\022\037\n\ndetectMail\030\007 \001(\0132\013.DetectMail\022\035\n\tfig" +
-      "htMail\030\010 \001(\0132\n.FightMail\022\033\n\010cureMail\030\t \001" +
-      "(\0132\t.CureMail\022-\n\021resAssistanceMail\030\n \001(\013" +
-      "2\022.ResAssistanceMail\022.\n\016assistanceMail\030\013" +
-      " \001(\0132\026.SoilderAssistanceMail\022.\n\017yuriReve" +
-      "ngeMail\030\014 \001(\0132\025.YuriRevengeFightMail\022/\n\022",
-      "moveCityInviteMail\030\r \001(\0132\023.MoveCityInvit" +
-      "eMail\022)\n\017guildInviteMail\030\016 \001(\0132\020.GuildIn" +
-      "viteMail\022#\n\014pveFightMail\030\017 \001(\0132\r.PveFigh" +
-      "tMail\022-\n\020guildHospiceMail\030\020 \001(\0132\023.PBGuil" +
-      "dHospiceMail\022.\n\021guildRankTop3Mail\030\021 \001(\0132" +
-      "\023.PBGuildRankContent\022\'\n\rgundamStartup\030\022 " +
-      "\001(\0132\020.PBGundamStartUp\022\016\n\006isLmjy\030\023 \001(\010\022/\n" +
-      "\tdressSend\030\024 \001(\0132\034.PBPlayerDressAskMailC" +
-      "ontent\022\016\n\006isTBLY\030\025 \001(\010\022\014\n\004isSW\030\031 \001(\010\022-\n\013" +
-      "tblyNuclear\030\026 \001(\0132\030.PBTBLYNuclearHitCont",
-      "ent\0222\n\nguardDress\030\027 \001(\0132\036.PBPlayerGuardD" +
-      "ressMailContent\0221\n\rcyborgNuclear\030\033 \001(\0132\032" +
-      ".PBCYBORGNuclearHitContent\022\017\n\007duntype\030\034 " +
-      "\001(\005\022-\n\013xlzjNuclear\030\035 \001(\0132\030.PBXLZJNuclear" +
-      "HitContent\0225\n\022cyborgContribution\030\036 \001(\0132\031" +
-      ".PBCyborgContributionMail\022-\n\013yqzzNuclear" +
-      "\030\037 \001(\0132\030.PBYQZZNuclearHitContent\0225\n\rdrag" +
-      "onAtkMail\030  \001(\0132\036.PBGuildDragonAttackDam" +
-      "ageMail\"&\n\024HPCheckMailByTypeReq\022\016\n\006mailI" +
-      "d\030\001 \003(\t\"6\n\024HPCheckMailByTypeRes\022\036\n\005mails",
-      "\030\001 \003(\0132\017.HPCheckMailRes\"T\n\023HPCheckIntegr" +
-      "alMail\022\033\n\004lite\030\001 \002(\0132\r.MailLiteInfo\022 \n\007c" +
-      "ontent\030\002 \002(\0132\017.HPCheckMailRes\".\n\022HPGetMa" +
-      "ilRewardReq\022\n\n\002id\030\001 \002(\t\022\014\n\004type\030\002 \002(\005\"[\n" +
-      "\016HPMailShareReq\022\016\n\006mailId\030\001 \002(\t\022\014\n\004type\030" +
-      "\002 \002(\005\022\017\n\007parames\030\003 \003(\t\022\032\n\007channal\030\004 \001(\0162" +
-      "\t.ChatType\"K\n\031HPCheckOtherPlayerMailReq\022" +
-      "\020\n\010playerId\030\001 \002(\t\022\016\n\006mailId\030\002 \002(\t\022\014\n\004typ" +
-      "e\030\003 \002(\005\"4\n\021HistoryPlayersRes\022\037\n\006member\030\001" +
-      " \003(\0132\017.ChatRoomMember\"6\n\020ChangeMembersRe",
-      "q\022\020\n\010mailUuid\030\001 \002(\t\022\020\n\010playerId\030\002 \003(\t\"J\n" +
-      "\022ChangeChatRoomName\022\020\n\010mailUuid\030\001 \002(\t\022\014\n" +
-      "\004name\030\002 \002(\t\022\024\n\014operatorName\030\003 \001(\t\"\033\n\013Pus" +
-      "hDelMail\022\014\n\004uuid\030\001 \003(\t\":\n\024BeDelFromChatR" +
-      "oomRes\022\014\n\004uuid\030\001 \002(\t\022\024\n\014operatorName\030\002 \001" +
-      "(\t\" \n\020LeaveChatRoomReq\022\014\n\004uuid\030\001 \002(\t\"#\n\021" +
-      "UpdateChatRoomReq\022\016\n\006roomId\030\001 \002(\t\"v\n\016Upd" +
-      "ateChatRoom\022\014\n\004uuid\030\001 \002(\t\022\021\n\tcreaterId\030\002" +
-      " \001(\t\022\014\n\004name\030\003 \001(\t\022\024\n\014operatorType\030\004 \001(\005" +
-      "\022\037\n\006member\030\005 \003(\0132\017.ChatRoomMember\"\236\001\n\022Mo",
-      "veCityInviteMail\022\020\n\010playerId\030\001 \002(\t\022\014\n\004na" +
-      "me\030\002 \002(\t\022\014\n\004icon\030\003 \002(\021\022\016\n\006pfIcon\030\004 \001(\t\022\t" +
-      "\n\001x\030\005 \001(\005\022\t\n\001y\030\006 \001(\005\022\020\n\010guildTag\030\007 \001(\t\022\021" +
-      "\n\tmailState\030\010 \001(\005\022\017\n\007guildId\030\t \001(\t\"8\n\027Re" +
-      "plyMoveCityInviteMail\022\016\n\006mailId\030\001 \001(\t\022\r\n" +
-      "\005state\030\002 \001(\005\"\371\001\n\017GuildInviteMail\022\017\n\007guil" +
-      "dId\030\001 \002(\t\022\020\n\010playerId\030\002 \002(\t\022\014\n\004name\030\003 \002(" +
-      "\t\022\014\n\004icon\030\004 \002(\021\022\016\n\006pfIcon\030\005 \001(\t\022\023\n\013battl" +
-      "ePoint\030\006 \001(\003\022\021\n\tmemberNum\030\007 \001(\005\022\024\n\014membe" +
-      "rMaxNum\030\010 \001(\005\022\020\n\010guildTag\030\t \001(\t\022\021\n\tguild",
-      "Name\030\n \001(\t\022\021\n\tguildFlag\030\013 \001(\005\022!\n\013inviteS" +
-      "tate\030\014 \001(\0162\014.InviteState\"\362\001\n\022PBGuildHosp" +
-      "iceMail\022\016\n\006pfIcon\030\003 \001(\t\022\014\n\004icon\030\004 \001(\005\022\014\n" +
-      "\004name\030\005 \001(\t\022\020\n\010guildTag\030\006 \001(\t\022\017\n\007epfIcon" +
-      "\030\014 \001(\t\022\r\n\005eicon\030\r \001(\005\022\r\n\005ename\030\016 \001(\t\022\021\n\t" +
-      "eguildTag\030\017 \001(\t\022\017\n\007rewards\030\020 \001(\t\022\022\n\nbatt" +
-      "leTime\030\021 \001(\003\022\024\n\014overwhelming\030\022 \001(\005\022!\n\007he" +
-      "lpers\030\024 \003(\0132\020.PBHospiceHelper\"=\n\017PBHospi" +
-      "ceHelper\022\016\n\006pfIcon\030\001 \001(\t\022\014\n\004icon\030\002 \001(\005\022\014" +
-      "\n\004name\030\003 \001(\t\"6\n\022PBGuildRankContent\022 \n\005ra",
-      "nks\030\001 \003(\0132\021.GuildGetRankResp\"8\n\017PBGundam" +
-      "StartUp\022%\n\010ssoldier\030\001 \001(\0132\023.PBSuperSoldi" +
-      "erInfo\"\205\002\n\033PBPlayerDressAskMailContent\022\020" +
-      "\n\010playerId\030\001 \001(\t\022\022\n\nplayerName\030\002 \001(\t\022\016\n\006" +
-      "pfIcon\030\003 \001(\t\022\r\n\005level\030\004 \001(\005\022\021\n\tcityLevel" +
-      "\030\005 \001(\005\022\r\n\005power\030\006 \001(\003\022\021\n\tguildName\030\007 \001(\t" +
-      "\022\020\n\010guildTag\030\010 \001(\t\022\017\n\007guildId\030\t \001(\t\022\022\n\nl" +
-      "astOpTime\030\n \001(\003\022\020\n\010sendItem\030\013 \001(\t\022\022\n\nask" +
-      "DressId\030\014 \001(\005\022\017\n\007content\030\r \001(\t\"\207\002\n\035PBPla" +
-      "yerGuardDressMailContent\022\020\n\010playerId\030\001 \001",
-      "(\t\022\022\n\nplayerName\030\002 \001(\t\022\016\n\006pfIcon\030\003 \001(\t\022\r" +
-      "\n\005level\030\004 \001(\005\022\021\n\tcityLevel\030\005 \001(\005\022\r\n\005powe" +
-      "r\030\006 \001(\003\022\021\n\tguildName\030\007 \001(\t\022\020\n\010guildTag\030\010" +
-      " \001(\t\022\017\n\007guildId\030\t \001(\t\022\022\n\nlastOpTime\030\n \001(" +
-      "\003\022\020\n\010sendItem\030\013 \001(\t\022\022\n\naskDressId\030\014 \001(\005\022" +
-      "\017\n\007content\030\r \001(\t\"\313\001\n\027PBXLZJNuclearHitCon" +
-      "tent\022\t\n\001x\030\001 \001(\005\022\t\n\001y\030\002 \001(\005\022\020\n\010guildTag\030\003" +
-      " \001(\t\022\021\n\tguildname\030\004 \001(\t\022\014\n\004camp\030\005 \001(\005\022\"\n" +
-      "\ttarPlayer\030\006 \001(\0132\017.MailPlayerInfo\022\017\n\007kil" +
-      "lNum\030\007 \001(\005\022\017\n\007killPow\030\010 \001(\002\022!\n\nhitPlayer",
-      "s\030\t \003(\0132\r.MailArmyInfo\"\313\001\n\027PBTBLYNuclear" +
-      "HitContent\022\t\n\001x\030\001 \001(\005\022\t\n\001y\030\002 \001(\005\022\020\n\010guil" +
-      "dTag\030\003 \001(\t\022\021\n\tguildname\030\004 \001(\t\022\014\n\004camp\030\005 " +
-      "\001(\005\022\"\n\ttarPlayer\030\006 \001(\0132\017.MailPlayerInfo\022" +
-      "\017\n\007killNum\030\007 \001(\005\022\017\n\007killPow\030\010 \001(\002\022!\n\nhit" +
-      "Players\030\t \003(\0132\r.MailArmyInfo\"\315\001\n\031PBCYBOR" +
-      "GNuclearHitContent\022\t\n\001x\030\001 \001(\005\022\t\n\001y\030\002 \001(\005" +
-      "\022\020\n\010guildTag\030\003 \001(\t\022\021\n\tguildname\030\004 \001(\t\022\014\n" +
-      "\004camp\030\005 \001(\005\022\"\n\ttarPlayer\030\006 \001(\0132\017.MailPla" +
-      "yerInfo\022\017\n\007killNum\030\007 \001(\005\022\017\n\007killPow\030\010 \001(",
-      "\002\022!\n\nhitPlayers\030\t \003(\0132\r.MailArmyInfo\"\313\001\n" +
-      "\027PBYQZZNuclearHitContent\022\t\n\001x\030\001 \001(\005\022\t\n\001y" +
-      "\030\002 \001(\005\022\020\n\010guildTag\030\003 \001(\t\022\021\n\tguildname\030\004 " +
-      "\001(\t\022\014\n\004camp\030\005 \001(\005\022\"\n\ttarPlayer\030\006 \001(\0132\017.M" +
-      "ailPlayerInfo\022\017\n\007killNum\030\007 \001(\005\022\017\n\007killPo" +
-      "w\030\010 \001(\002\022!\n\nhitPlayers\030\t \003(\0132\r.MailArmyIn" +
-      "fo\"\244\001\n\030PBCyborgContributionMail\022*\n\007killM" +
-      "ax\030\001 \001(\0132\031.PBCyborgContributePlayer\022-\n\nd" +
-      "amagedMax\030\002 \001(\0132\031.PBCyborgContributePlay" +
-      "er\022-\n\nmonsterMax\030\003 \001(\0132\031.PBCyborgContrib",
-      "utePlayer\"\223\001\n\030PBCyborgContributePlayer\022\020" +
-      "\n\010playerId\030\001 \001(\t\022\014\n\004name\030\002 \001(\t\022\014\n\004icon\030\003" +
-      " \001(\021\022\016\n\006pfIcon\030\004 \001(\t\022\021\n\tkillPower\030\005 \001(\005\022" +
-      "\021\n\tlostPower\030\006 \001(\005\022\023\n\013killMonster\030\007 \001(\005\"" +
-      "\242\001\n\035PBGuildDragonAttackDamageMail\022\t\n\001x\030\001" +
-      " \001(\005\022\t\n\001y\030\002 \001(\005\0224\n\nselfDamage\030\003 \001(\0132 .PB" +
-      "GuildDragonAttackDamagePlayer\0225\n\013rankDam" +
-      "ages\030\004 \003(\0132 .PBGuildDragonAttackDamagePl" +
-      "ayer\"\200\001\n\037PBGuildDragonAttackDamagePlayer" +
-      "\022\020\n\010playerId\030\001 \001(\t\022\014\n\004name\030\002 \001(\t\022\014\n\004icon",
-      "\030\003 \001(\021\022\016\n\006pfIcon\030\004 \001(\t\022\014\n\004rank\030\005 \001(\005\022\021\n\t" +
-      "killScore\030\006 \001(\005*\206\001\n\013CollectType\022\016\n\nNORMA" +
-      "L_RES\020\000\022\r\n\tSUPER_RES\020\001\022\014\n\010YURI_RES\020\002\022\017\n\013" +
-      "STRONGPOINT\020\003\022\n\n\006TH_RES\020\004\022\021\n\rTRRES_TRESU" +
-      "RE\020\005\022\t\n\005PYLON\020\006\022\017\n\013TRESURE_386\020\007*5\n\013Invi" +
-      "teState\022\013\n\007NOTDEAL\020\000\022\014\n\010ACCEPTED\020\001\022\013\n\007RE" +
-      "FUSED\020\002B\030\n\026com.hawk.game.protocol"
+      "\t\n\001x\030\005 \001(\005\022\t\n\001y\030\006 \001(\005\022\020\n\010guildTag\030\007 \001(\t\022" +
+      "\021\n\tmailState\030\010 \001(\005\022\017\n\007guildId\030\t \001(\t\"8\n\027R" +
+      "eplyMoveCityInviteMail\022\016\n\006mailId\030\001 \001(\t\022\r",
+      "\n\005state\030\002 \001(\005\"\371\001\n\017GuildInviteMail\022\017\n\007gui" +
+      "ldId\030\001 \002(\t\022\020\n\010playerId\030\002 \002(\t\022\014\n\004name\030\003 \002" +
+      "(\t\022\014\n\004icon\030\004 \002(\021\022\016\n\006pfIcon\030\005 \001(\t\022\023\n\013batt" +
+      "lePoint\030\006 \001(\003\022\021\n\tmemberNum\030\007 \001(\005\022\024\n\014memb" +
+      "erMaxNum\030\010 \001(\005\022\020\n\010guildTag\030\t \001(\t\022\021\n\tguil" +
+      "dName\030\n \001(\t\022\021\n\tguildFlag\030\013 \001(\005\022!\n\013invite" +
+      "State\030\014 \001(\0162\014.InviteState\"\362\001\n\022PBGuildHos" +
+      "piceMail\022\016\n\006pfIcon\030\003 \001(\t\022\014\n\004icon\030\004 \001(\005\022\014" +
+      "\n\004name\030\005 \001(\t\022\020\n\010guildTag\030\006 \001(\t\022\017\n\007epfIco" +
+      "n\030\014 \001(\t\022\r\n\005eicon\030\r \001(\005\022\r\n\005ename\030\016 \001(\t\022\021\n",
+      "\teguildTag\030\017 \001(\t\022\017\n\007rewards\030\020 \001(\t\022\022\n\nbat" +
+      "tleTime\030\021 \001(\003\022\024\n\014overwhelming\030\022 \001(\005\022!\n\007h" +
+      "elpers\030\024 \003(\0132\020.PBHospiceHelper\"=\n\017PBHosp" +
+      "iceHelper\022\016\n\006pfIcon\030\001 \001(\t\022\014\n\004icon\030\002 \001(\005\022" +
+      "\014\n\004name\030\003 \001(\t\"6\n\022PBGuildRankContent\022 \n\005r" +
+      "anks\030\001 \003(\0132\021.GuildGetRankResp\"8\n\017PBGunda" +
+      "mStartUp\022%\n\010ssoldier\030\001 \001(\0132\023.PBSuperSold" +
+      "ierInfo\"\205\002\n\033PBPlayerDressAskMailContent\022" +
+      "\020\n\010playerId\030\001 \001(\t\022\022\n\nplayerName\030\002 \001(\t\022\016\n" +
+      "\006pfIcon\030\003 \001(\t\022\r\n\005level\030\004 \001(\005\022\021\n\tcityLeve",
+      "l\030\005 \001(\005\022\r\n\005power\030\006 \001(\003\022\021\n\tguildName\030\007 \001(" +
+      "\t\022\020\n\010guildTag\030\010 \001(\t\022\017\n\007guildId\030\t \001(\t\022\022\n\n" +
+      "lastOpTime\030\n \001(\003\022\020\n\010sendItem\030\013 \001(\t\022\022\n\nas" +
+      "kDressId\030\014 \001(\005\022\017\n\007content\030\r \001(\t\"\207\002\n\035PBPl" +
+      "ayerGuardDressMailContent\022\020\n\010playerId\030\001 " +
+      "\001(\t\022\022\n\nplayerName\030\002 \001(\t\022\016\n\006pfIcon\030\003 \001(\t\022" +
+      "\r\n\005level\030\004 \001(\005\022\021\n\tcityLevel\030\005 \001(\005\022\r\n\005pow" +
+      "er\030\006 \001(\003\022\021\n\tguildName\030\007 \001(\t\022\020\n\010guildTag\030" +
+      "\010 \001(\t\022\017\n\007guildId\030\t \001(\t\022\022\n\nlastOpTime\030\n \001" +
+      "(\003\022\020\n\010sendItem\030\013 \001(\t\022\022\n\naskDressId\030\014 \001(\005",
+      "\022\017\n\007content\030\r \001(\t\"\313\001\n\027PBXLZJNuclearHitCo" +
+      "ntent\022\t\n\001x\030\001 \001(\005\022\t\n\001y\030\002 \001(\005\022\020\n\010guildTag\030" +
+      "\003 \001(\t\022\021\n\tguildname\030\004 \001(\t\022\014\n\004camp\030\005 \001(\005\022\"" +
+      "\n\ttarPlayer\030\006 \001(\0132\017.MailPlayerInfo\022\017\n\007ki" +
+      "llNum\030\007 \001(\005\022\017\n\007killPow\030\010 \001(\002\022!\n\nhitPlaye" +
+      "rs\030\t \003(\0132\r.MailArmyInfo\"\313\001\n\027PBTBLYNuclea" +
+      "rHitContent\022\t\n\001x\030\001 \001(\005\022\t\n\001y\030\002 \001(\005\022\020\n\010gui" +
+      "ldTag\030\003 \001(\t\022\021\n\tguildname\030\004 \001(\t\022\014\n\004camp\030\005" +
+      " \001(\005\022\"\n\ttarPlayer\030\006 \001(\0132\017.MailPlayerInfo" +
+      "\022\017\n\007killNum\030\007 \001(\005\022\017\n\007killPow\030\010 \001(\002\022!\n\nhi",
+      "tPlayers\030\t \003(\0132\r.MailArmyInfo\"\315\001\n\031PBCYBO" +
+      "RGNuclearHitContent\022\t\n\001x\030\001 \001(\005\022\t\n\001y\030\002 \001(" +
+      "\005\022\020\n\010guildTag\030\003 \001(\t\022\021\n\tguildname\030\004 \001(\t\022\014" +
+      "\n\004camp\030\005 \001(\005\022\"\n\ttarPlayer\030\006 \001(\0132\017.MailPl" +
+      "ayerInfo\022\017\n\007killNum\030\007 \001(\005\022\017\n\007killPow\030\010 \001" +
+      "(\002\022!\n\nhitPlayers\030\t \003(\0132\r.MailArmyInfo\"\313\001" +
+      "\n\027PBYQZZNuclearHitContent\022\t\n\001x\030\001 \001(\005\022\t\n\001" +
+      "y\030\002 \001(\005\022\020\n\010guildTag\030\003 \001(\t\022\021\n\tguildname\030\004" +
+      " \001(\t\022\014\n\004camp\030\005 \001(\005\022\"\n\ttarPlayer\030\006 \001(\0132\017." +
+      "MailPlayerInfo\022\017\n\007killNum\030\007 \001(\005\022\017\n\007killP",
+      "ow\030\010 \001(\002\022!\n\nhitPlayers\030\t \003(\0132\r.MailArmyI" +
+      "nfo\"\244\001\n\030PBCyborgContributionMail\022*\n\007kill" +
+      "Max\030\001 \001(\0132\031.PBCyborgContributePlayer\022-\n\n" +
+      "damagedMax\030\002 \001(\0132\031.PBCyborgContributePla" +
+      "yer\022-\n\nmonsterMax\030\003 \001(\0132\031.PBCyborgContri" +
+      "butePlayer\"\223\001\n\030PBCyborgContributePlayer\022" +
+      "\020\n\010playerId\030\001 \001(\t\022\014\n\004name\030\002 \001(\t\022\014\n\004icon\030" +
+      "\003 \001(\021\022\016\n\006pfIcon\030\004 \001(\t\022\021\n\tkillPower\030\005 \001(\005" +
+      "\022\021\n\tlostPower\030\006 \001(\005\022\023\n\013killMonster\030\007 \001(\005" +
+      "\"\242\001\n\035PBGuildDragonAttackDamageMail\022\t\n\001x\030",
+      "\001 \001(\005\022\t\n\001y\030\002 \001(\005\0224\n\nselfDamage\030\003 \001(\0132 .P" +
+      "BGuildDragonAttackDamagePlayer\0225\n\013rankDa" +
+      "mages\030\004 \003(\0132 .PBGuildDragonAttackDamageP" +
+      "layer\"\200\001\n\037PBGuildDragonAttackDamagePlaye" +
+      "r\022\020\n\010playerId\030\001 \001(\t\022\014\n\004name\030\002 \001(\t\022\014\n\004ico" +
+      "n\030\003 \001(\021\022\016\n\006pfIcon\030\004 \001(\t\022\014\n\004rank\030\005 \001(\005\022\021\n" +
+      "\tkillScore\030\006 \001(\005*\206\001\n\013CollectType\022\016\n\nNORM" +
+      "AL_RES\020\000\022\r\n\tSUPER_RES\020\001\022\014\n\010YURI_RES\020\002\022\017\n" +
+      "\013STRONGPOINT\020\003\022\n\n\006TH_RES\020\004\022\021\n\rTRRES_TRES" +
+      "URE\020\005\022\t\n\005PYLON\020\006\022\017\n\013TRESURE_386\020\007*5\n\013Inv",
+      "iteState\022\013\n\007NOTDEAL\020\000\022\014\n\010ACCEPTED\020\001\022\013\n\007R" +
+      "EFUSED\020\002B\030\n\026com.hawk.game.protocol"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -151674,7 +152433,7 @@ public final class Mail {
           internal_static_FighteInfo_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_FighteInfo_descriptor,
-              new java.lang.String[] { "TotalSoldier", "DeadSoldier", "HurtSoldier", "SurvivalSoldier", "KillSoldier", "BattlefieldCure", "DefBuildLose", "DisBattlePoint", "NationMilitary", "NationalHospital", "StaffPoint", "StaffSkills", "StaffHeros", "Eff12111Cnt", "ForceFieldMax", "ForceField", });
+              new java.lang.String[] { "TotalSoldier", "DeadSoldier", "HurtSoldier", "SurvivalSoldier", "KillSoldier", "BattlefieldCure", "DefBuildLose", "DisBattlePoint", "NationMilitary", "NationalHospital", "StaffPoint", "StaffSkills", "StaffHeros", "Eff12111Cnt", "ForceFieldMax", "ForceField", "StarsPlaneVal", "StarsPlaneTrigger", });
           internal_static_MailSoldierPB_descriptor =
             getDescriptor().getMessageTypes().get(31);
           internal_static_MailSoldierPB_fieldAccessorTable = new
@@ -151692,7 +152451,7 @@ public final class Mail {
           internal_static_MailArmyInfo_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_MailArmyInfo_descriptor,
-              new java.lang.String[] { "PlayerName", "Level", "Icon", "PfIcon", "Soldier", "TotalNum", "IsAboutValue", "Hero", "DefBuilding", "BattlePoint", "DisBattlePoint", "GuildName", "GuildTag", "SuperWeponEff", "PlayerId", "Ssoldier", "ArmourBrief", "BlackHoleDeadCnt", "PlantStep", "NationMilitary", "EffVal", "NationalHospital", "SwDeadCount", "Manhattan", "FgylSkill", "Manhattan12541", "Mechacore", "Rise", });
+              new java.lang.String[] { "PlayerName", "Level", "Icon", "PfIcon", "Soldier", "TotalNum", "IsAboutValue", "Hero", "DefBuilding", "BattlePoint", "DisBattlePoint", "GuildName", "GuildTag", "SuperWeponEff", "PlayerId", "Ssoldier", "ArmourBrief", "BlackHoleDeadCnt", "PlantStep", "NationMilitary", "EffVal", "NationalHospital", "SwDeadCount", "Manhattan", "FgylSkill", "Manhattan12541", "Mechacore", "Rise", "StarsPlane", });
           internal_static_PBHeroRiseShow_descriptor =
             getDescriptor().getMessageTypes().get(34);
           internal_static_PBHeroRiseShow_fieldAccessorTable = new
@@ -151716,7 +152475,7 @@ public final class Mail {
           internal_static_FightMail_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_FightMail_descriptor,
-              new java.lang.String[] { "Result", "SelfPlayer", "OppPlayer", "Items", "SelfFight", "OppFight", "SelfArmy", "OppArmy", "SelfEffs", "OppfEffs", "BattleX", "BattleY", "BattleRound", "BattleAnalysis", "BattlePrompt", "BattleGreat", "PlunderupLimit1007", "PlunderupLimit1008", "PlunderupLimit1009", "PlunderupLimit1010", "IsLmjy", "IsTBLY", "IsSW", "Duntype", });
+              new java.lang.String[] { "Result", "SelfPlayer", "OppPlayer", "Items", "SelfFight", "OppFight", "SelfArmy", "OppArmy", "SelfEffs", "OppfEffs", "BattleX", "BattleY", "BattleRound", "BattleAnalysis", "BattlePrompt", "BattleGreat", "PlunderupLimit1007", "PlunderupLimit1008", "PlunderupLimit1009", "PlunderupLimit1010", "IsLmjy", "IsTBLY", "IsSW", "Duntype", "StarsPlane", });
           internal_static_DefenceBuilding_descriptor =
             getDescriptor().getMessageTypes().get(38);
           internal_static_DefenceBuilding_fieldAccessorTable = new
@@ -152069,6 +152828,8 @@ public final class Mail {
           com.hawk.game.protocol.Armour.getDescriptor(),
           com.hawk.game.protocol.Manhattan.getDescriptor(),
           com.hawk.game.protocol.MechaCore.getDescriptor(),
+          com.hawk.game.protocol.Starsplane.getDescriptor(),
+          com.hawk.game.protocol.StarsPlaneLocalV1.getDescriptor(),
         }, assigner);
   }
 

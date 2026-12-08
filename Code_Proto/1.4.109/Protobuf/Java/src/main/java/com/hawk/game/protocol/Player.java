@@ -24417,6 +24417,42 @@ public final class Player {
      * </pre>
      */
     long getHomeLandPower();
+
+    // optional int64 starsplaneAirportPower = 50;
+    /**
+     * <code>optional int64 starsplaneAirportPower = 50;</code>
+     *
+     * <pre>
+     *星轨机场战力
+     * </pre>
+     */
+    boolean hasStarsplaneAirportPower();
+    /**
+     * <code>optional int64 starsplaneAirportPower = 50;</code>
+     *
+     * <pre>
+     *星轨机场战力
+     * </pre>
+     */
+    long getStarsplaneAirportPower();
+
+    // optional int64 starsplaneFightPower = 51;
+    /**
+     * <code>optional int64 starsplaneFightPower = 51;</code>
+     *
+     * <pre>
+     *星轨战机战力
+     * </pre>
+     */
+    boolean hasStarsplaneFightPower();
+    /**
+     * <code>optional int64 starsplaneFightPower = 51;</code>
+     *
+     * <pre>
+     *星轨战机战力
+     * </pre>
+     */
+    long getStarsplaneFightPower();
   }
   /**
    * Protobuf type {@code PlayerDetailRes}
@@ -24623,6 +24659,16 @@ public final class Player {
             case 384: {
               bitField0_ |= 0x08000000;
               homeLandPower_ = input.readInt64();
+              break;
+            }
+            case 400: {
+              bitField0_ |= 0x10000000;
+              starsplaneAirportPower_ = input.readInt64();
+              break;
+            }
+            case 408: {
+              bitField0_ |= 0x20000000;
+              starsplaneFightPower_ = input.readInt64();
               break;
             }
           }
@@ -25357,6 +25403,54 @@ public final class Player {
       return homeLandPower_;
     }
 
+    // optional int64 starsplaneAirportPower = 50;
+    public static final int STARSPLANEAIRPORTPOWER_FIELD_NUMBER = 50;
+    private long starsplaneAirportPower_;
+    /**
+     * <code>optional int64 starsplaneAirportPower = 50;</code>
+     *
+     * <pre>
+     *星轨机场战力
+     * </pre>
+     */
+    public boolean hasStarsplaneAirportPower() {
+      return ((bitField0_ & 0x10000000) == 0x10000000);
+    }
+    /**
+     * <code>optional int64 starsplaneAirportPower = 50;</code>
+     *
+     * <pre>
+     *星轨机场战力
+     * </pre>
+     */
+    public long getStarsplaneAirportPower() {
+      return starsplaneAirportPower_;
+    }
+
+    // optional int64 starsplaneFightPower = 51;
+    public static final int STARSPLANEFIGHTPOWER_FIELD_NUMBER = 51;
+    private long starsplaneFightPower_;
+    /**
+     * <code>optional int64 starsplaneFightPower = 51;</code>
+     *
+     * <pre>
+     *星轨战机战力
+     * </pre>
+     */
+    public boolean hasStarsplaneFightPower() {
+      return ((bitField0_ & 0x20000000) == 0x20000000);
+    }
+    /**
+     * <code>optional int64 starsplaneFightPower = 51;</code>
+     *
+     * <pre>
+     *星轨战机战力
+     * </pre>
+     */
+    public long getStarsplaneFightPower() {
+      return starsplaneFightPower_;
+    }
+
     private void initFields() {
       statistic_ = com.hawk.game.protocol.Player.StatisticPB.getDefaultInstance();
       battlePoint_ = 0L;
@@ -25386,6 +25480,8 @@ public final class Player {
       mechacoreTechPower_ = 0L;
       mechacoreModulePower_ = 0L;
       homeLandPower_ = 0L;
+      starsplaneAirportPower_ = 0L;
+      starsplaneFightPower_ = 0L;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -25496,6 +25592,12 @@ public final class Player {
       }
       if (((bitField0_ & 0x08000000) == 0x08000000)) {
         output.writeInt64(48, homeLandPower_);
+      }
+      if (((bitField0_ & 0x10000000) == 0x10000000)) {
+        output.writeInt64(50, starsplaneAirportPower_);
+      }
+      if (((bitField0_ & 0x20000000) == 0x20000000)) {
+        output.writeInt64(51, starsplaneFightPower_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -25617,6 +25719,14 @@ public final class Player {
       if (((bitField0_ & 0x08000000) == 0x08000000)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(48, homeLandPower_);
+      }
+      if (((bitField0_ & 0x10000000) == 0x10000000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(50, starsplaneAirportPower_);
+      }
+      if (((bitField0_ & 0x20000000) == 0x20000000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(51, starsplaneFightPower_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -25800,6 +25910,10 @@ public final class Player {
         bitField0_ = (bitField0_ & ~0x04000000);
         homeLandPower_ = 0L;
         bitField0_ = (bitField0_ & ~0x08000000);
+        starsplaneAirportPower_ = 0L;
+        bitField0_ = (bitField0_ & ~0x10000000);
+        starsplaneFightPower_ = 0L;
+        bitField0_ = (bitField0_ & ~0x20000000);
         return this;
       }
 
@@ -25948,6 +26062,14 @@ public final class Player {
           to_bitField0_ |= 0x08000000;
         }
         result.homeLandPower_ = homeLandPower_;
+        if (((from_bitField0_ & 0x10000000) == 0x10000000)) {
+          to_bitField0_ |= 0x10000000;
+        }
+        result.starsplaneAirportPower_ = starsplaneAirportPower_;
+        if (((from_bitField0_ & 0x20000000) == 0x20000000)) {
+          to_bitField0_ |= 0x20000000;
+        }
+        result.starsplaneFightPower_ = starsplaneFightPower_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -26047,6 +26169,12 @@ public final class Player {
         }
         if (other.hasHomeLandPower()) {
           setHomeLandPower(other.getHomeLandPower());
+        }
+        if (other.hasStarsplaneAirportPower()) {
+          setStarsplaneAirportPower(other.getStarsplaneAirportPower());
+        }
+        if (other.hasStarsplaneFightPower()) {
+          setStarsplaneFightPower(other.getStarsplaneFightPower());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -27665,6 +27793,104 @@ public final class Player {
       public Builder clearHomeLandPower() {
         bitField0_ = (bitField0_ & ~0x08000000);
         homeLandPower_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // optional int64 starsplaneAirportPower = 50;
+      private long starsplaneAirportPower_ ;
+      /**
+       * <code>optional int64 starsplaneAirportPower = 50;</code>
+       *
+       * <pre>
+       *星轨机场战力
+       * </pre>
+       */
+      public boolean hasStarsplaneAirportPower() {
+        return ((bitField0_ & 0x10000000) == 0x10000000);
+      }
+      /**
+       * <code>optional int64 starsplaneAirportPower = 50;</code>
+       *
+       * <pre>
+       *星轨机场战力
+       * </pre>
+       */
+      public long getStarsplaneAirportPower() {
+        return starsplaneAirportPower_;
+      }
+      /**
+       * <code>optional int64 starsplaneAirportPower = 50;</code>
+       *
+       * <pre>
+       *星轨机场战力
+       * </pre>
+       */
+      public Builder setStarsplaneAirportPower(long value) {
+        bitField0_ |= 0x10000000;
+        starsplaneAirportPower_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 starsplaneAirportPower = 50;</code>
+       *
+       * <pre>
+       *星轨机场战力
+       * </pre>
+       */
+      public Builder clearStarsplaneAirportPower() {
+        bitField0_ = (bitField0_ & ~0x10000000);
+        starsplaneAirportPower_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // optional int64 starsplaneFightPower = 51;
+      private long starsplaneFightPower_ ;
+      /**
+       * <code>optional int64 starsplaneFightPower = 51;</code>
+       *
+       * <pre>
+       *星轨战机战力
+       * </pre>
+       */
+      public boolean hasStarsplaneFightPower() {
+        return ((bitField0_ & 0x20000000) == 0x20000000);
+      }
+      /**
+       * <code>optional int64 starsplaneFightPower = 51;</code>
+       *
+       * <pre>
+       *星轨战机战力
+       * </pre>
+       */
+      public long getStarsplaneFightPower() {
+        return starsplaneFightPower_;
+      }
+      /**
+       * <code>optional int64 starsplaneFightPower = 51;</code>
+       *
+       * <pre>
+       *星轨战机战力
+       * </pre>
+       */
+      public Builder setStarsplaneFightPower(long value) {
+        bitField0_ |= 0x20000000;
+        starsplaneFightPower_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 starsplaneFightPower = 51;</code>
+       *
+       * <pre>
+       *星轨战机战力
+       * </pre>
+       */
+      public Builder clearStarsplaneFightPower() {
+        bitField0_ = (bitField0_ & ~0x20000000);
+        starsplaneFightPower_ = 0L;
         onChanged();
         return this;
       }
@@ -68204,7 +68430,7 @@ public final class Player {
       "E\n\023PlayerCheckNameResp\022\016\n\006result\030\001 \002(\010\022\021" +
       "\n\terrorCode\030\002 \001(\005\022\013\n\003msg\030\003 \001(\t\"7\n\017Player" +
       "DetailReq\022\020\n\010playerId\030\001 \001(\t\022\022\n\nisAtkBuil" +
-      "d\030\002 \001(\010\"\204\006\n\017PlayerDetailRes\022\037\n\tstatistic" +
+      "d\030\002 \001(\010\"\302\006\n\017PlayerDetailRes\022\037\n\tstatistic" +
       "\030\001 \002(\0132\014.StatisticPB\022\023\n\013battlePoint\030\002 \001(" +
       "\003\022\031\n\021playerBattlePoint\030\003 \001(\003\022\027\n\017armyBatt" +
       "lePoint\030\004 \001(\003\022\030\n\020buildBattlePoint\030\005 \001(\003\022" +
@@ -68223,166 +68449,168 @@ public final class Player {
       "anhattanBaseBattlePoint\030, \001(\003\022\036\n\026manhatt" +
       "anSWBattlePoint\030- \001(\003\022\032\n\022mechacoreTechPo" +
       "wer\030. \001(\003\022\034\n\024mechacoreModulePower\030/ \001(\003\022" +
-      "\025\n\rhomeLandPower\0300 \001(\003\"\354\001\n\025OtherPlayerDe" +
-      "tailResp\022#\n\010snapshot\030\001 \001(\0132\021.PlayerSnaps" +
-      "hotPB\022\r\n\005state\030\002 \002(\005\022\014\n\004name\030\003 \001(\t\022\r\n\005le" +
-      "vel\030\004 \001(\005\022\014\n\004posX\030\005 \001(\005\022\014\n\004posY\030\006 \001(\005\022\023\n" +
-      "\013todayDueled\030\007 \001(\005\022$\n\narmourInfo\030\010 \001(\0132\020" +
-      ".ArmourBriefInfo\022+\n\016armourTechInfo\030\t \001(\013",
-      "2\023.ArmourTechInfoPush\"\211\004\n\020PlayerSnapshot" +
-      "PB\022\020\n\010playerId\030\001 \002(\t\022\014\n\004puid\030\002 \002(\t\022\014\n\004na" +
-      "me\030\003 \002(\t\022\r\n\005level\030\004 \002(\005\022\014\n\004icon\030\005 \002(\005\022\r\n" +
-      "\005power\030\006 \002(\003\022\017\n\007guildId\030\007 \001(\t\022\021\n\tguildNa" +
-      "me\030\010 \001(\t\022\020\n\010language\030\t \002(\t\022\020\n\010guildTag\030\n" +
-      " \001(\t\022\022\n\nlogoutTime\030\013 \002(\003\022\022\n\nserverName\030\014" +
-      " \002(\t\022\021\n\tcityLevel\030\r \002(\005\022\013\n\003vip\030\016 \002(\005\022\023\n\013" +
-      "achievement\030\017 \001(\005\022\016\n\006pfIcon\030\020 \001(\t\022\016\n\006liv" +
-      "ely\030\021 \001(\010\022\037\n\tequipSlot\030\022 \003(\0132\014.PBEquipSl" +
-      "ot\022\022\n\nlivelyMask\030\023 \001(\005\022\036\n\010statInfo\030\024 \001(\013",
-      "2\014.StatisticPB\022\027\n\017militaryRankLvl\030\025 \001(\005\022" +
-      "\035\n\006common\030\026 \001(\0132\r.PlayerCommon\022\026\n\016cityPl" +
-      "antLevel\030\027 \001(\005\022\025\n\ripBelongsAddr\030\030 \001(\t\022\032\n" +
-      "\022nationalMilitaryLv\030\031 \001(\005\"\316\001\n\013StatisticP" +
-      "B\022\021\n\twarWinCnt\030\001 \002(\005\022\022\n\nwarLoseCnt\030\002 \002(\005" +
-      "\022\021\n\tatkWinCnt\030\003 \002(\005\022\022\n\natkLoseCnt\030\004 \002(\005\022" +
-      "\021\n\tdefWinCnt\030\005 \002(\005\022\017\n\007winRate\030\006 \002(\005\022\016\n\006s" +
-      "pyCnt\030\007 \001(\005\022\023\n\013armyKillCnt\030\010 \002(\003\022\023\n\013army" +
-      "LoseCnt\030\t \002(\003\022\023\n\013armyCureCnt\030\n \002(\003\"k\n\tSt" +
-      "ateInfo\022\014\n\004type\030\001 \002(\005\022\013\n\003key\030\002 \002(\005\022\r\n\005va",
-      "lue\030\003 \002(\005\022\021\n\tstartTime\030\004 \001(\003\022\017\n\007endTime\030" +
-      "\005 \001(\003\022\020\n\010targetId\030\006 \001(\t\"/\n\rSynGlobalBuff" +
-      "\022\036\n\nstateInfos\030\001 \003(\0132\n.StateInfo\"/\n\rStat" +
-      "eInfoSync\022\036\n\nstateInfos\030\001 \003(\0132\n.StateInf" +
-      "o\":\n\024OtherPlayerEffectReq\022\020\n\010playerId\030\001 " +
-      "\002(\t\022\020\n\010effectId\030\002 \003(\005\";\n\010EffectPB\022\r\n\005eff" +
-      "Id\030\001 \002(\005\022\016\n\006effVal\030\002 \002(\005\022\020\n\010targetId\030\003 \001" +
-      "(\t\"0\n\022HPPlayerEffectSync\022\032\n\007effList\030\001 \003(" +
-      "\0132\t.EffectPB\"%\n\025GetPlayerBasicInfoReq\022\014\n" +
-      "\004name\030\001 \002(\t\"G\n\026GetPlayerBasicInfoResp\022 \n",
-      "\004info\030\001 \003(\0132\022.HPPlayerBasicInfo\022\013\n\003msg\030\002" +
-      " \001(\t\"\310\001\n\021HPPlayerBasicInfo\022\020\n\010playerId\030\001" +
-      " \002(\t\022\022\n\nplayerName\030\002 \002(\t\022\021\n\tguildName\030\003 " +
-      "\001(\t\022\r\n\005power\030\004 \002(\003\022\014\n\004icon\030\005 \002(\005\022\017\n\007king" +
-      "dom\030\006 \002(\t\022\020\n\010language\030\007 \002(\t\022\013\n\003vip\030\010 \001(\005" +
-      "\022\016\n\006pfIcon\030\t \001(\t\022\035\n\006common\030\n \001(\0132\r.Playe" +
-      "rCommon\"/\n\030HPGetPlayerLevelUpReward\022\023\n\013r" +
-      "ewardLevel\030\001 \001(\005\"J\n\020HPPlayerStatInfo\022\022\n\n" +
-      "onlineTime\030\001 \002(\003\022\020\n\010recvSize\030\002 \002(\003\022\020\n\010se" +
-      "ndSize\030\003 \002(\003\"\'\n\023UpdatePlayerDiamond\022\020\n\010d",
-      "iamonds\030\001 \002(\005\":\n\022SynPlayerDailyData\022$\n\007d" +
-      "ataMsg\030\001 \002(\0132\023.PlayerDailyDataMsg\"\201\001\n\022Pl" +
-      "ayerDailyDataMsg\022\036\n\026travelShopRefreshTim" +
-      "es\030\001 \001(\005\022*\n\020recieveMailTimes\030\002 \003(\0132\020.Key" +
-      "ValuePairInt\022\037\n\027armourStarAttrRandTimes\030" +
-      "\003 \001(\005\"w\n\rMiniPlayerMsg\022\020\n\010playerId\030\001 \001(\t" +
-      "\022\022\n\nplayerName\030\002 \001(\t\022\r\n\005power\030\003 \001(\003\022\014\n\004i" +
-      "con\030\004 \001(\005\022\016\n\006pfIcon\030\005 \001(\t\022\023\n\013offlineTime" +
-      "\030\006 \001(\005\"5\n\023PlayerFacadeInfoReq\022\020\n\010playerI" +
-      "d\030\001 \002(\t\022\014\n\004from\030\002 \002(\t\"l\n\024PlayerFacadeInf",
-      "oResp\022!\n\tplayerMsg\030\001 \001(\0132\016.MiniPlayerMsg" +
-      "\022\021\n\tguildName\030\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\014\n" +
-      "\004from\030\004 \002(\t\"-\n\023PlayerMigrateOutReq\022\026\n\016ta" +
-      "rgetServerId\030\001 \002(\t\"E\n\021PLAYER_STATUS_SYN\022" +
-      "\035\n\006status\030\001 \002(\0162\r.PlayerStatus\022\021\n\terrorC" +
-      "ode\030\002 \001(\005\"+\n\023GetRealPficonUrlReq\022\024\n\014iden" +
-      "tifyList\030\001 \003(\t\"D\n\024GetRealPficonUrlResp\022," +
-      "\n\017identifyUrlList\030\001 \003(\0132\023.KeyValuePairSt" +
-      "rStr\"\303\001\n\022HealthGameRemindPB\022\031\n\004type\030\001 \002(" +
-      "\0162\013.ReportType\022\022\n\nperiodTime\030\002 \001(\005\022\020\n\010re",
-      "stTime\030\003 \001(\005\022\017\n\007endTime\030\004 \001(\003\022\027\n\006zkType\030" +
-      "\005 \001(\0162\007.ZKType\022\017\n\007zkTitle\030\006 \001(\t\022\r\n\005zkMsg" +
-      "\030\007 \001(\t\022\021\n\tzkTraceId\030\010 \001(\t\022\017\n\007jsonStr\030\t \001" +
-      "(\t\"6\n\023HealthGameReportReq\022\037\n\nreportType\030" +
-      "\001 \002(\0162\013.ReportType\"\231\001\n\017ReportingInfoPB\022\024" +
-      "\n\014reportRoleId\030\001 \002(\t\022\023\n\013reportScene\030\002 \002(" +
-      "\005\022\022\n\nreportType\030\003 \003(\005\022\022\n\nreportDesc\030\004 \001(" +
-      "\t\022\031\n\021reportChatContent\030\005 \001(\t\022\030\n\020reportPi" +
-      "cUrlList\030\006 \003(\t\"P\n\rReportingCDPB\022\024\n\014repor" +
-      "tRoleId\030\001 \002(\t\022\031\n\021nextReportingTime\030\002 \002(\003",
-      "\022\016\n\006normal\030\003 \002(\010\"\035\n\rPlayerFlagSyn\022\014\n\004fla" +
-      "g\030\001 \002(\005\"-\n\027PlayerMilitaryRankAward\022\022\n\nis" +
-      "Received\030\001 \002(\010\"\265\001\n\014PlayerCommon\022\031\n\007vipFl" +
-      "ag\030\001 \001(\0162\010.VipFlag\022\033\n\010loginWay\030\002 \001(\0162\t.L" +
-      "oginWay\022\021\n\tsvipLevel\030\003 \001(\005\022\020\n\010serverId\030\004" +
-      " \001(\t\022\020\n\010officeId\030\005 \001(\005\022\035\n\025personalProtec" +
-      "tSwitch\030\006 \003(\005\022\027\n\017starWarOfficeId\030\007 \001(\005\"-" +
-      "\n\020ChangeVipFlagReq\022\031\n\007vipFlag\030\001 \002(\0162\010.Vi" +
-      "pFlag\"8\n\020UseImageOrCircle\022\030\n\004type\030\001 \002(\0162" +
-      "\n.ImageType\022\n\n\002id\030\002 \002(\005\"\343\001\n\030PlayerImageD",
-      "isplayOption\022>\n#displayPlatformPrivilege" +
-      "ImageCircle\030\001 \001(\0162\021.ImageDisPlayType\022/\n\024" +
-      "displayNobleIdentify\030\002 \001(\0162\021.ImageDisPla" +
-      "yType\022(\n\rdisplayCircle\030\003 \001(\0162\021.ImageDisP" +
-      "layType\022,\n\021displayChatCircle\030\004 \001(\0162\021.Ima" +
-      "geDisPlayType\"\241\001\n\027PlayerImageOrCircleInf" +
-      "o\022\'\n\005infos\030\001 \003(\0132\030.ImageOrCircleProperti" +
-      "es\0220\n\rdisplayOption\030\002 \002(\0132\031.PlayerImageD" +
-      "isplayOption\022\026\n\016image_resource\030\003 \001(\t\022\023\n\013" +
-      "image_small\030\004 \001(\t\"e\n\027ImageOrCircleProper",
-      "ties\022\030\n\004type\030\001 \002(\0162\n.ImageType\022\n\n\002id\030\002 \002" +
-      "(\005\022$\n\007useType\030\003 \002(\0162\023.ImageUseProperties" +
-      "\"!\n\rreqOtherImage\022\020\n\010playerId\030\001 \002(\t\")\n\025r" +
-      "esOtherResourceImage\022\020\n\010resource\030\001 \002(\t\"\327" +
-      "\001\n\021CrossPlayerStruct\022\020\n\010serverId\030\001 \001(\t\022\020" +
-      "\n\010playerId\030\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\017\n\007gu" +
-      "ildID\030\004 \001(\t\022\021\n\tguildName\030\005 \001(\t\022\016\n\006pfIcon" +
-      "\030\006 \001(\t\022\014\n\004icon\030\007 \001(\005\022\023\n\013battlePoint\030\010 \001(" +
-      "\003\022\014\n\004name\030\t \001(\t\022\021\n\tguildFlag\030\n \001(\005\022\024\n\014ma" +
-      "inServerId\030\013 \001(\t\"3\n\026AccountCancellationR",
-      "eq\022\014\n\004name\030\001 \002(\t\022\013\n\003num\030\002 \002(\t\"\177\n\027Account" +
-      "CancellationResp\022\017\n\007success\030\001 \002(\010\022(\n\005sta" +
-      "te\030\002 \001(\0162\031.AccountCancellationState\022\020\n\010c" +
-      "dRemain\030\003 \001(\003\022\027\n\017applicationTime\030\004 \001(\003\"3" +
-      "\n\033AccountCancellationInfoPush\022\024\n\014cdRemai" +
-      "nTime\030\001 \002(\003*\217\007\n\013MsgCategory\022\017\n\013PLAYER_NA" +
-      "ME\020e\022\024\n\020PLAYER_SIGNATURE\020f\022\020\n\014GUILD_NOTI" +
-      "CE\020g\022\024\n\020GUILD_MANOR_NAME\020h\022\022\n\016GUILD_ANNO" +
-      "UNCE\020i\022\016\n\nGUILD_SIGN\020j\022\016\n\nGUILD_NAME\020k\022\017" +
-      "\n\013GUILD_LEVEL\020l\022\r\n\tGUILD_TAG\020m\022\024\n\020PRESID",
-      "ENT_NOTICE\020n\022\023\n\017CYBOR_TEAM_NAME\020o\022\023\n\017TIB" +
-      "ER_TEAM_NAME\020p\022\r\n\tASK_DRESS\020q\022\016\n\nSEND_DR" +
-      "ESS\020r\022\022\n\016CHAT_ROOM_NAME\020s\022\021\n\rFRIEND_REMA" +
-      "RK\020t\022\017\n\013ENERGY_NAME\020u\022\025\n\021MARCH_PRESET_NA" +
-      "ME\020v\022\025\n\021ARMOUR_GROUP_NAME\020w\022\026\n\022WORLD_FAV" +
-      "ORITE_ADD\020x\022\021\n\rPLAYER_CREATE\020y\022\025\n\021GUILD_" +
-      "NAME_CHANGE\020z\022\027\n\023COLLEGE_NAME_CHANGE\020{\022\022" +
-      "\n\016COLLEGE_CREATE\020|\022\017\n\nWORLD_CHAT\020\351\007\022\017\n\nC" +
-      "HAT_GUILD\020\352\007\022\021\n\014PRIVATE_CHAT\020\353\007\022\017\n\nGROUP" +
-      "_CHAT\020\354\007\022\024\n\017WORLD_BROADCAST\020\355\007\022\025\n\020ADD_FR",
-      "IEND_FUYAN\020\321\017\022\024\n\017SEND_GUILD_MAIL\020\322\017\022\021\n\014G" +
-      "UILD_LIUYAN\020\271\027\022\022\n\rSEARCH_FRIEND\020\241\037\022\026\n\021SE" +
-      "ARCH_ADD_FRIEND\020\242\037\022\034\n\027PRESIDENT_SEARCH_M" +
-      "EMBER\020\243\037\022\025\n\020SEARCH_ADD_GUILD\020\244\037\022\025\n\020ASK_D" +
-      "RESS_SEARCH\020\245\037\022\026\n\021SEND_DRESS_SEARCH\020\246\037\022\035" +
-      "\n\030CROSS_GIFT_SEARCH_MEMBER\020\247\037\022\024\n\017GUILD_F" +
-      "ORMATION\020\250\037\022\035\n\030CHANGE_SVR_SEARCH_MEMBER\020" +
-      "\251\037\022\027\n\022YQZZ_SEARCH_MEMBER\020\252\037\022\020\n\013ITEM_SEAR" +
-      "CH\020\253\037*=\n\014PlayerStatus\022\t\n\005START\020\001\022\013\n\007PACK" +
-      "AGE\020\002\022\n\n\006FINISH\020\003\022\t\n\005ERROR\020\004*2\n\006ZKType\022\r",
-      "\n\tZK_REMIND\020\001\022\n\n\006ZK_BAN\020\002\022\r\n\tZK_VERIFY\020\003" +
-      "*\250\001\n\nReportType\022\022\n\016DEFAULT_REMIND\020\000\022\027\n\023O" +
-      "NCE_GAME_TIME_LONG\020\001\022\030\n\024ACCUMULATE_TIME_" +
-      "LONG\020\002\022\031\n\025ONECE_GAME_FORCE_EIXT\020\003\022\031\n\025ACC" +
-      "UMULATE_FORCE_EIXT\020\004\022\017\n\013CURFEW_GAME\020\005\022\014\n" +
-      "\010BAN_GAME\020\006*\345\001\n\022PlayerFlagPosition\022\r\n\tBR" +
-      "EAK_ICE\020\001\022\025\n\021GUIDE_TRAVEL_SHOP\020\002\022\024\n\020ADD_" +
-      "TALENT_POINT\020\003\022\014\n\010HERO_DEF\020\004\022\027\n\023GUARD_ON" +
-      "LINE_STATUS\020\005\022\022\n\016GUARD_POSITION\020\006\022\030\n\024GUA" +
-      "RD_PROTECTED_TIME\020\007\022\027\n\023GUARD_RECEIVE_RAD",
-      "ER\020\010\022\016\n\nGUARD_INIT\020\t\022\025\n\021PUSH_GIFT_SPECIA" +
-      "L\020\n*1\n\007VipFlag\022\023\n\017VIP_FLAG_COMMON\020\000\022\021\n\rV" +
-      "IP_FLAG_HIDE\020\001*2\n\010LoginWay\022\020\n\014COMMON_LOG" +
-      "IN\020\000\022\024\n\020GAMECENTER_LOGIN\020\001*(\n\020ImageDisPl" +
-      "ayType\022\010\n\004VIEW\020\001\022\n\n\006HIDDEN\020\002*\"\n\tImageTyp" +
-      "e\022\t\n\005IMAGE\020\001\022\n\n\006CIRCLE\020\002*]\n\022ImageUseProp" +
-      "erties\022\021\n\rIMAGE_DEFAULT\020\001\022\020\n\014IMAGE_CANUS" +
-      "E\020\002\022\021\n\rIMAGE_NOTGAIN\020\003\022\017\n\013IMAGE_INUSE\020\004*" +
-      "\'\n\013ImageSource\022\n\n\006FROMIM\020\001\022\014\n\010FROMGAME\020\002" +
-      "*\233\001\n\030AccountCancellationState\022\021\n\rCHECK_S",
-      "UCCESS\020\000\022\030\n\024CERTIFICATION_FAILED\020\001\022\024\n\020PR" +
-      "ESIDENT_FAILED\020\002\022\020\n\014CROSS_FAILDE\020\003\022\027\n\023GU" +
-      "ILD_LEADER_FAILED\020\004\022\021\n\rREQ_CD_FAILED\020\005B\030" +
-      "\n\026com.hawk.game.protocol"
+      "\025\n\rhomeLandPower\0300 \001(\003\022\036\n\026starsplaneAirp" +
+      "ortPower\0302 \001(\003\022\034\n\024starsplaneFightPower\0303" +
+      " \001(\003\"\354\001\n\025OtherPlayerDetailResp\022#\n\010snapsh" +
+      "ot\030\001 \001(\0132\021.PlayerSnapshotPB\022\r\n\005state\030\002 \002" +
+      "(\005\022\014\n\004name\030\003 \001(\t\022\r\n\005level\030\004 \001(\005\022\014\n\004posX\030" +
+      "\005 \001(\005\022\014\n\004posY\030\006 \001(\005\022\023\n\013todayDueled\030\007 \001(\005",
+      "\022$\n\narmourInfo\030\010 \001(\0132\020.ArmourBriefInfo\022+" +
+      "\n\016armourTechInfo\030\t \001(\0132\023.ArmourTechInfoP" +
+      "ush\"\211\004\n\020PlayerSnapshotPB\022\020\n\010playerId\030\001 \002" +
+      "(\t\022\014\n\004puid\030\002 \002(\t\022\014\n\004name\030\003 \002(\t\022\r\n\005level\030" +
+      "\004 \002(\005\022\014\n\004icon\030\005 \002(\005\022\r\n\005power\030\006 \002(\003\022\017\n\007gu" +
+      "ildId\030\007 \001(\t\022\021\n\tguildName\030\010 \001(\t\022\020\n\010langua" +
+      "ge\030\t \002(\t\022\020\n\010guildTag\030\n \001(\t\022\022\n\nlogoutTime" +
+      "\030\013 \002(\003\022\022\n\nserverName\030\014 \002(\t\022\021\n\tcityLevel\030" +
+      "\r \002(\005\022\013\n\003vip\030\016 \002(\005\022\023\n\013achievement\030\017 \001(\005\022" +
+      "\016\n\006pfIcon\030\020 \001(\t\022\016\n\006lively\030\021 \001(\010\022\037\n\tequip",
+      "Slot\030\022 \003(\0132\014.PBEquipSlot\022\022\n\nlivelyMask\030\023" +
+      " \001(\005\022\036\n\010statInfo\030\024 \001(\0132\014.StatisticPB\022\027\n\017" +
+      "militaryRankLvl\030\025 \001(\005\022\035\n\006common\030\026 \001(\0132\r." +
+      "PlayerCommon\022\026\n\016cityPlantLevel\030\027 \001(\005\022\025\n\r" +
+      "ipBelongsAddr\030\030 \001(\t\022\032\n\022nationalMilitaryL" +
+      "v\030\031 \001(\005\"\316\001\n\013StatisticPB\022\021\n\twarWinCnt\030\001 \002" +
+      "(\005\022\022\n\nwarLoseCnt\030\002 \002(\005\022\021\n\tatkWinCnt\030\003 \002(" +
+      "\005\022\022\n\natkLoseCnt\030\004 \002(\005\022\021\n\tdefWinCnt\030\005 \002(\005" +
+      "\022\017\n\007winRate\030\006 \002(\005\022\016\n\006spyCnt\030\007 \001(\005\022\023\n\013arm" +
+      "yKillCnt\030\010 \002(\003\022\023\n\013armyLoseCnt\030\t \002(\003\022\023\n\013a",
+      "rmyCureCnt\030\n \002(\003\"k\n\tStateInfo\022\014\n\004type\030\001 " +
+      "\002(\005\022\013\n\003key\030\002 \002(\005\022\r\n\005value\030\003 \002(\005\022\021\n\tstart" +
+      "Time\030\004 \001(\003\022\017\n\007endTime\030\005 \001(\003\022\020\n\010targetId\030" +
+      "\006 \001(\t\"/\n\rSynGlobalBuff\022\036\n\nstateInfos\030\001 \003" +
+      "(\0132\n.StateInfo\"/\n\rStateInfoSync\022\036\n\nstate" +
+      "Infos\030\001 \003(\0132\n.StateInfo\":\n\024OtherPlayerEf" +
+      "fectReq\022\020\n\010playerId\030\001 \002(\t\022\020\n\010effectId\030\002 " +
+      "\003(\005\";\n\010EffectPB\022\r\n\005effId\030\001 \002(\005\022\016\n\006effVal" +
+      "\030\002 \002(\005\022\020\n\010targetId\030\003 \001(\t\"0\n\022HPPlayerEffe" +
+      "ctSync\022\032\n\007effList\030\001 \003(\0132\t.EffectPB\"%\n\025Ge",
+      "tPlayerBasicInfoReq\022\014\n\004name\030\001 \002(\t\"G\n\026Get" +
+      "PlayerBasicInfoResp\022 \n\004info\030\001 \003(\0132\022.HPPl" +
+      "ayerBasicInfo\022\013\n\003msg\030\002 \001(\t\"\310\001\n\021HPPlayerB" +
+      "asicInfo\022\020\n\010playerId\030\001 \002(\t\022\022\n\nplayerName" +
+      "\030\002 \002(\t\022\021\n\tguildName\030\003 \001(\t\022\r\n\005power\030\004 \002(\003" +
+      "\022\014\n\004icon\030\005 \002(\005\022\017\n\007kingdom\030\006 \002(\t\022\020\n\010langu" +
+      "age\030\007 \002(\t\022\013\n\003vip\030\010 \001(\005\022\016\n\006pfIcon\030\t \001(\t\022\035" +
+      "\n\006common\030\n \001(\0132\r.PlayerCommon\"/\n\030HPGetPl" +
+      "ayerLevelUpReward\022\023\n\013rewardLevel\030\001 \001(\005\"J" +
+      "\n\020HPPlayerStatInfo\022\022\n\nonlineTime\030\001 \002(\003\022\020",
+      "\n\010recvSize\030\002 \002(\003\022\020\n\010sendSize\030\003 \002(\003\"\'\n\023Up" +
+      "datePlayerDiamond\022\020\n\010diamonds\030\001 \002(\005\":\n\022S" +
+      "ynPlayerDailyData\022$\n\007dataMsg\030\001 \002(\0132\023.Pla" +
+      "yerDailyDataMsg\"\201\001\n\022PlayerDailyDataMsg\022\036" +
+      "\n\026travelShopRefreshTimes\030\001 \001(\005\022*\n\020reciev" +
+      "eMailTimes\030\002 \003(\0132\020.KeyValuePairInt\022\037\n\027ar" +
+      "mourStarAttrRandTimes\030\003 \001(\005\"w\n\rMiniPlaye" +
+      "rMsg\022\020\n\010playerId\030\001 \001(\t\022\022\n\nplayerName\030\002 \001" +
+      "(\t\022\r\n\005power\030\003 \001(\003\022\014\n\004icon\030\004 \001(\005\022\016\n\006pfIco" +
+      "n\030\005 \001(\t\022\023\n\013offlineTime\030\006 \001(\005\"5\n\023PlayerFa",
+      "cadeInfoReq\022\020\n\010playerId\030\001 \002(\t\022\014\n\004from\030\002 " +
+      "\002(\t\"l\n\024PlayerFacadeInfoResp\022!\n\tplayerMsg" +
+      "\030\001 \001(\0132\016.MiniPlayerMsg\022\021\n\tguildName\030\002 \001(" +
+      "\t\022\020\n\010guildTag\030\003 \001(\t\022\014\n\004from\030\004 \002(\t\"-\n\023Pla" +
+      "yerMigrateOutReq\022\026\n\016targetServerId\030\001 \002(\t" +
+      "\"E\n\021PLAYER_STATUS_SYN\022\035\n\006status\030\001 \002(\0162\r." +
+      "PlayerStatus\022\021\n\terrorCode\030\002 \001(\005\"+\n\023GetRe" +
+      "alPficonUrlReq\022\024\n\014identifyList\030\001 \003(\t\"D\n\024" +
+      "GetRealPficonUrlResp\022,\n\017identifyUrlList\030" +
+      "\001 \003(\0132\023.KeyValuePairStrStr\"\303\001\n\022HealthGam",
+      "eRemindPB\022\031\n\004type\030\001 \002(\0162\013.ReportType\022\022\n\n" +
+      "periodTime\030\002 \001(\005\022\020\n\010restTime\030\003 \001(\005\022\017\n\007en" +
+      "dTime\030\004 \001(\003\022\027\n\006zkType\030\005 \001(\0162\007.ZKType\022\017\n\007" +
+      "zkTitle\030\006 \001(\t\022\r\n\005zkMsg\030\007 \001(\t\022\021\n\tzkTraceI" +
+      "d\030\010 \001(\t\022\017\n\007jsonStr\030\t \001(\t\"6\n\023HealthGameRe" +
+      "portReq\022\037\n\nreportType\030\001 \002(\0162\013.ReportType" +
+      "\"\231\001\n\017ReportingInfoPB\022\024\n\014reportRoleId\030\001 \002" +
+      "(\t\022\023\n\013reportScene\030\002 \002(\005\022\022\n\nreportType\030\003 " +
+      "\003(\005\022\022\n\nreportDesc\030\004 \001(\t\022\031\n\021reportChatCon" +
+      "tent\030\005 \001(\t\022\030\n\020reportPicUrlList\030\006 \003(\t\"P\n\r",
+      "ReportingCDPB\022\024\n\014reportRoleId\030\001 \002(\t\022\031\n\021n" +
+      "extReportingTime\030\002 \002(\003\022\016\n\006normal\030\003 \002(\010\"\035" +
+      "\n\rPlayerFlagSyn\022\014\n\004flag\030\001 \002(\005\"-\n\027PlayerM" +
+      "ilitaryRankAward\022\022\n\nisReceived\030\001 \002(\010\"\265\001\n" +
+      "\014PlayerCommon\022\031\n\007vipFlag\030\001 \001(\0162\010.VipFlag" +
+      "\022\033\n\010loginWay\030\002 \001(\0162\t.LoginWay\022\021\n\tsvipLev" +
+      "el\030\003 \001(\005\022\020\n\010serverId\030\004 \001(\t\022\020\n\010officeId\030\005" +
+      " \001(\005\022\035\n\025personalProtectSwitch\030\006 \003(\005\022\027\n\017s" +
+      "tarWarOfficeId\030\007 \001(\005\"-\n\020ChangeVipFlagReq" +
+      "\022\031\n\007vipFlag\030\001 \002(\0162\010.VipFlag\"8\n\020UseImageO",
+      "rCircle\022\030\n\004type\030\001 \002(\0162\n.ImageType\022\n\n\002id\030" +
+      "\002 \002(\005\"\343\001\n\030PlayerImageDisplayOption\022>\n#di" +
+      "splayPlatformPrivilegeImageCircle\030\001 \001(\0162" +
+      "\021.ImageDisPlayType\022/\n\024displayNobleIdenti" +
+      "fy\030\002 \001(\0162\021.ImageDisPlayType\022(\n\rdisplayCi" +
+      "rcle\030\003 \001(\0162\021.ImageDisPlayType\022,\n\021display" +
+      "ChatCircle\030\004 \001(\0162\021.ImageDisPlayType\"\241\001\n\027" +
+      "PlayerImageOrCircleInfo\022\'\n\005infos\030\001 \003(\0132\030" +
+      ".ImageOrCircleProperties\0220\n\rdisplayOptio" +
+      "n\030\002 \002(\0132\031.PlayerImageDisplayOption\022\026\n\016im",
+      "age_resource\030\003 \001(\t\022\023\n\013image_small\030\004 \001(\t\"" +
+      "e\n\027ImageOrCircleProperties\022\030\n\004type\030\001 \002(\016" +
+      "2\n.ImageType\022\n\n\002id\030\002 \002(\005\022$\n\007useType\030\003 \002(" +
+      "\0162\023.ImageUseProperties\"!\n\rreqOtherImage\022" +
+      "\020\n\010playerId\030\001 \002(\t\")\n\025resOtherResourceIma" +
+      "ge\022\020\n\010resource\030\001 \002(\t\"\327\001\n\021CrossPlayerStru" +
+      "ct\022\020\n\010serverId\030\001 \001(\t\022\020\n\010playerId\030\002 \001(\t\022\020" +
+      "\n\010guildTag\030\003 \001(\t\022\017\n\007guildID\030\004 \001(\t\022\021\n\tgui" +
+      "ldName\030\005 \001(\t\022\016\n\006pfIcon\030\006 \001(\t\022\014\n\004icon\030\007 \001" +
+      "(\005\022\023\n\013battlePoint\030\010 \001(\003\022\014\n\004name\030\t \001(\t\022\021\n",
+      "\tguildFlag\030\n \001(\005\022\024\n\014mainServerId\030\013 \001(\t\"3" +
+      "\n\026AccountCancellationReq\022\014\n\004name\030\001 \002(\t\022\013" +
+      "\n\003num\030\002 \002(\t\"\177\n\027AccountCancellationResp\022\017" +
+      "\n\007success\030\001 \002(\010\022(\n\005state\030\002 \001(\0162\031.Account" +
+      "CancellationState\022\020\n\010cdRemain\030\003 \001(\003\022\027\n\017a" +
+      "pplicationTime\030\004 \001(\003\"3\n\033AccountCancellat" +
+      "ionInfoPush\022\024\n\014cdRemainTime\030\001 \002(\003*\217\007\n\013Ms" +
+      "gCategory\022\017\n\013PLAYER_NAME\020e\022\024\n\020PLAYER_SIG" +
+      "NATURE\020f\022\020\n\014GUILD_NOTICE\020g\022\024\n\020GUILD_MANO" +
+      "R_NAME\020h\022\022\n\016GUILD_ANNOUNCE\020i\022\016\n\nGUILD_SI",
+      "GN\020j\022\016\n\nGUILD_NAME\020k\022\017\n\013GUILD_LEVEL\020l\022\r\n" +
+      "\tGUILD_TAG\020m\022\024\n\020PRESIDENT_NOTICE\020n\022\023\n\017CY" +
+      "BOR_TEAM_NAME\020o\022\023\n\017TIBER_TEAM_NAME\020p\022\r\n\t" +
+      "ASK_DRESS\020q\022\016\n\nSEND_DRESS\020r\022\022\n\016CHAT_ROOM" +
+      "_NAME\020s\022\021\n\rFRIEND_REMARK\020t\022\017\n\013ENERGY_NAM" +
+      "E\020u\022\025\n\021MARCH_PRESET_NAME\020v\022\025\n\021ARMOUR_GRO" +
+      "UP_NAME\020w\022\026\n\022WORLD_FAVORITE_ADD\020x\022\021\n\rPLA" +
+      "YER_CREATE\020y\022\025\n\021GUILD_NAME_CHANGE\020z\022\027\n\023C" +
+      "OLLEGE_NAME_CHANGE\020{\022\022\n\016COLLEGE_CREATE\020|" +
+      "\022\017\n\nWORLD_CHAT\020\351\007\022\017\n\nCHAT_GUILD\020\352\007\022\021\n\014PR",
+      "IVATE_CHAT\020\353\007\022\017\n\nGROUP_CHAT\020\354\007\022\024\n\017WORLD_" +
+      "BROADCAST\020\355\007\022\025\n\020ADD_FRIEND_FUYAN\020\321\017\022\024\n\017S" +
+      "END_GUILD_MAIL\020\322\017\022\021\n\014GUILD_LIUYAN\020\271\027\022\022\n\r" +
+      "SEARCH_FRIEND\020\241\037\022\026\n\021SEARCH_ADD_FRIEND\020\242\037" +
+      "\022\034\n\027PRESIDENT_SEARCH_MEMBER\020\243\037\022\025\n\020SEARCH" +
+      "_ADD_GUILD\020\244\037\022\025\n\020ASK_DRESS_SEARCH\020\245\037\022\026\n\021" +
+      "SEND_DRESS_SEARCH\020\246\037\022\035\n\030CROSS_GIFT_SEARC" +
+      "H_MEMBER\020\247\037\022\024\n\017GUILD_FORMATION\020\250\037\022\035\n\030CHA" +
+      "NGE_SVR_SEARCH_MEMBER\020\251\037\022\027\n\022YQZZ_SEARCH_" +
+      "MEMBER\020\252\037\022\020\n\013ITEM_SEARCH\020\253\037*=\n\014PlayerSta",
+      "tus\022\t\n\005START\020\001\022\013\n\007PACKAGE\020\002\022\n\n\006FINISH\020\003\022" +
+      "\t\n\005ERROR\020\004*2\n\006ZKType\022\r\n\tZK_REMIND\020\001\022\n\n\006Z" +
+      "K_BAN\020\002\022\r\n\tZK_VERIFY\020\003*\250\001\n\nReportType\022\022\n" +
+      "\016DEFAULT_REMIND\020\000\022\027\n\023ONCE_GAME_TIME_LONG" +
+      "\020\001\022\030\n\024ACCUMULATE_TIME_LONG\020\002\022\031\n\025ONECE_GA" +
+      "ME_FORCE_EIXT\020\003\022\031\n\025ACCUMULATE_FORCE_EIXT" +
+      "\020\004\022\017\n\013CURFEW_GAME\020\005\022\014\n\010BAN_GAME\020\006*\345\001\n\022Pl" +
+      "ayerFlagPosition\022\r\n\tBREAK_ICE\020\001\022\025\n\021GUIDE" +
+      "_TRAVEL_SHOP\020\002\022\024\n\020ADD_TALENT_POINT\020\003\022\014\n\010" +
+      "HERO_DEF\020\004\022\027\n\023GUARD_ONLINE_STATUS\020\005\022\022\n\016G",
+      "UARD_POSITION\020\006\022\030\n\024GUARD_PROTECTED_TIME\020" +
+      "\007\022\027\n\023GUARD_RECEIVE_RADER\020\010\022\016\n\nGUARD_INIT" +
+      "\020\t\022\025\n\021PUSH_GIFT_SPECIAL\020\n*1\n\007VipFlag\022\023\n\017" +
+      "VIP_FLAG_COMMON\020\000\022\021\n\rVIP_FLAG_HIDE\020\001*2\n\010" +
+      "LoginWay\022\020\n\014COMMON_LOGIN\020\000\022\024\n\020GAMECENTER" +
+      "_LOGIN\020\001*(\n\020ImageDisPlayType\022\010\n\004VIEW\020\001\022\n" +
+      "\n\006HIDDEN\020\002*\"\n\tImageType\022\t\n\005IMAGE\020\001\022\n\n\006CI" +
+      "RCLE\020\002*]\n\022ImageUseProperties\022\021\n\rIMAGE_DE" +
+      "FAULT\020\001\022\020\n\014IMAGE_CANUSE\020\002\022\021\n\rIMAGE_NOTGA" +
+      "IN\020\003\022\017\n\013IMAGE_INUSE\020\004*\'\n\013ImageSource\022\n\n\006",
+      "FROMIM\020\001\022\014\n\010FROMGAME\020\002*\233\001\n\030AccountCancel" +
+      "lationState\022\021\n\rCHECK_SUCCESS\020\000\022\030\n\024CERTIF" +
+      "ICATION_FAILED\020\001\022\024\n\020PRESIDENT_FAILED\020\002\022\020" +
+      "\n\014CROSS_FAILDE\020\003\022\027\n\023GUILD_LEADER_FAILED\020" +
+      "\004\022\021\n\rREQ_CD_FAILED\020\005B\030\n\026com.hawk.game.pr" +
+      "otocol"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -68508,7 +68736,7 @@ public final class Player {
           internal_static_PlayerDetailRes_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_PlayerDetailRes_descriptor,
-              new java.lang.String[] { "Statistic", "BattlePoint", "PlayerBattlePoint", "ArmyBattlePoint", "BuildBattlePoint", "TechBattlePoint", "TrapBattlePoint", "EquipBattlePoint", "HeroBattlePoint", "MechaBattlePoint", "ArmourBattlePoint", "EquipResearchPoint", "PlantTechBattlePoint", "PlantSoldierBattlePoint", "StarExporeBattlePoint", "MaxMarchNum", "MaxMarchSoldierNum", "MaxTrainNum", "MaxCapNum", "CityDefVal", "MaxTrapNum", "ArmourInfo", "PlantScienceBattlePoint", "ManhattanBaseBattlePoint", "ManhattanSWBattlePoint", "MechacoreTechPower", "MechacoreModulePower", "HomeLandPower", });
+              new java.lang.String[] { "Statistic", "BattlePoint", "PlayerBattlePoint", "ArmyBattlePoint", "BuildBattlePoint", "TechBattlePoint", "TrapBattlePoint", "EquipBattlePoint", "HeroBattlePoint", "MechaBattlePoint", "ArmourBattlePoint", "EquipResearchPoint", "PlantTechBattlePoint", "PlantSoldierBattlePoint", "StarExporeBattlePoint", "MaxMarchNum", "MaxMarchSoldierNum", "MaxTrainNum", "MaxCapNum", "CityDefVal", "MaxTrapNum", "ArmourInfo", "PlantScienceBattlePoint", "ManhattanBaseBattlePoint", "ManhattanSWBattlePoint", "MechacoreTechPower", "MechacoreModulePower", "HomeLandPower", "StarsplaneAirportPower", "StarsplaneFightPower", });
           internal_static_OtherPlayerDetailResp_descriptor =
             getDescriptor().getMessageTypes().get(20);
           internal_static_OtherPlayerDetailResp_fieldAccessorTable = new

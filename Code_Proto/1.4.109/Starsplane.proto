@@ -1,0 +1,77 @@
+option java_package = "com.hawk.game.protocol";
+
+message PBFighterInfo
+{
+	required string uuid = 1;
+	required int32 cfgId = 2;
+	required int32 level = 3;
+	required int32 stepLevel = 4;
+	required int32 starLevel = 5;
+	optional int32 deployed = 6;
+}
+
+message StarsplaneInfoSync
+{
+	required int32 funcUnlocked = 1;
+	optional PBStarsplaneInfo starsplaneInfo = 2;
+	repeated StarsplaneSuit suitList = 3;
+	optional int32 currSuit = 4;
+}
+
+message StarsplaneSuit
+{
+	required int32 suitId = 1;
+	optional string suitName = 2;
+	repeated DeployFighterPB fighters = 3;
+}
+
+message DeployFighterPB
+{
+	required string fighterId = 1;
+	required int32 slotId = 2;
+}
+
+message PBStarsplaneInfo
+{
+	optional int32 airportLevel = 1;
+	repeated PBFighterInfo fighterInfos = 2;
+	optional int32 power = 3;
+}
+
+message FighterUnlockReq
+{
+	required int32 fighterId = 1;
+}
+
+message FighterLevelUpReq
+{
+	required int32 fighterId = 1;
+}
+
+message FighterStepUpReq
+{
+	required int32 fighterId = 1;
+}
+
+message FighterDeployReq
+{
+	required int32 fighterId = 1;
+	optional int32 slotId = 2;
+}
+
+message FighterUndeployReq
+{
+	required int32 fighterId = 1;
+	optional int32 slotId = 2;
+}
+
+message StarsplaneSuitSwitchReq
+{
+	required int32 suitId = 1;
+}
+
+message StarsplaneSuitNameChangeReq
+{
+	required int32 suitId = 1;
+	required string suitName = 2;
+}

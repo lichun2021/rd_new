@@ -29,6 +29,9 @@ message	RechargeInfoSync
 {	
 	required int32 priceType					= 1;	//	货币种类
 	repeated GoodsItem items					= 2;	//	玩家的充值列表
+	repeated GoodsItem coinMoneyItems			= 3;	//	红警币充值列表
+	optional int32 coinMoneyDisplay				= 4;	//	红警币充值页签显示开关
+	optional int32 coinMoneyUse					= 5;	//	红警币支付直购开关
 }
 
 // 充值成功消息同步
@@ -50,6 +53,8 @@ message RechargeResp
 {
 	required string rechargeId = 1;  // 订单ID
 	required string goodsId    = 2;  // 充值商品ID
+	optional string redCoinToken    = 3; // 红警币支付token
+	optional string redCoinTokenUrl = 4; // 红警币支付tokenUrl
 }
 
 // 客户端充值成功通知请求（客户端向米大师请求成功后发送）

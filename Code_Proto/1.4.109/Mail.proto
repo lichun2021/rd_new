@@ -9,6 +9,8 @@ import "SuperSoldier.proto";
 import "Armour.proto";
 import "Manhattan.proto";
 import "MechaCore.proto";
+import "Starsplane.proto";
+import "StarsPlaneLocalV1.proto";
 
 message MailCreateChatRoomCD{
 	optional int64 cdTime = 1;
@@ -354,6 +356,8 @@ message	FighteInfo{
 	optional int32 eff12111Cnt = 14; // 军威：战斗开始前，使敌方 XX% 的部队军心动摇，无法参与战斗
 	optional int64 forceFieldMax = 15; // 星穹护盾 最大
 	optional int64 forceField = 16; //星穹护盾 当前
+	optional int64 starsPlaneVal = 17; // 星轨控制值
+	optional int32 starsPlaneTrigger = 18; // 是否触发星轨掌控
 }
 
 // 兵种数据
@@ -437,6 +441,7 @@ message	MailArmyInfo{
 	optional PB12541Detail manhattan12541 = 29; //心灵控制器
 	optional PBMechaCoreInfo mechacore    = 30; //机甲核心信息
 	optional PBHeroRiseShow rise 			= 31; // 星穹觉醒英雄技能  
+	optional StarsPlaneLocalV1.MemberSnapshot starsPlane = 32; // 星轨战机成员快照
 }
 
 message PBHeroRiseShow{
@@ -488,6 +493,7 @@ message	FightMail{
 	optional bool isTBLY					= 22; // 是联盟锦标赛邮件
 	optional bool isSW				= 25; // 是联盟锦标赛邮件
 	optional int32 duntype		= 26; // 1 lmjy 3 tbly 5 sw 7 cyborg
+	optional StarsPlaneLocalV1.CombatReport starsPlane = 27; // 星轨战机战斗快照
 }
 
 //防御建筑

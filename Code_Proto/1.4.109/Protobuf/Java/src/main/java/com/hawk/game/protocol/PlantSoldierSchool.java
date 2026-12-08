@@ -16971,7 +16971,7 @@ public final class PlantSoldierSchool {
      * <code>required int32 techId = 1;</code>
      *
      * <pre>
-     *科技ID
+     *升级到的科技ID
      * </pre>
      */
     boolean hasTechId();
@@ -16979,7 +16979,7 @@ public final class PlantSoldierSchool {
      * <code>required int32 techId = 1;</code>
      *
      * <pre>
-     *科技ID
+     *升级到的科技ID
      * </pre>
      */
     int getTechId();
@@ -17120,7 +17120,7 @@ public final class PlantSoldierSchool {
      * <code>required int32 techId = 1;</code>
      *
      * <pre>
-     *科技ID
+     *升级到的科技ID
      * </pre>
      */
     public boolean hasTechId() {
@@ -17130,7 +17130,7 @@ public final class PlantSoldierSchool {
      * <code>required int32 techId = 1;</code>
      *
      * <pre>
-     *科技ID
+     *升级到的科技ID
      * </pre>
      */
     public int getTechId() {
@@ -17431,7 +17431,7 @@ public final class PlantSoldierSchool {
        * <code>required int32 techId = 1;</code>
        *
        * <pre>
-       *科技ID
+       *升级到的科技ID
        * </pre>
        */
       public boolean hasTechId() {
@@ -17441,7 +17441,7 @@ public final class PlantSoldierSchool {
        * <code>required int32 techId = 1;</code>
        *
        * <pre>
-       *科技ID
+       *升级到的科技ID
        * </pre>
        */
       public int getTechId() {
@@ -17451,7 +17451,7 @@ public final class PlantSoldierSchool {
        * <code>required int32 techId = 1;</code>
        *
        * <pre>
-       *科技ID
+       *升级到的科技ID
        * </pre>
        */
       public Builder setTechId(int value) {
@@ -17464,7 +17464,7 @@ public final class PlantSoldierSchool {
        * <code>required int32 techId = 1;</code>
        *
        * <pre>
-       *科技ID
+       *升级到的科技ID
        * </pre>
        */
       public Builder clearTechId() {

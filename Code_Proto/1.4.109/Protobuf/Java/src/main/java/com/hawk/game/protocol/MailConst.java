@@ -8344,6 +8344,62 @@ public final class MailConst {
      * </pre>
      */
     LUXURY_DRESS_PURCHASE(1045, 2026011401),
+    /**
+     * <code>SEASON_IMMGRATION_ACCEPT_MAIL = 2026090701;</code>
+     *
+     * <pre>
+     *赛季移民410审批通过邮件
+     * </pre>
+     */
+    SEASON_IMMGRATION_ACCEPT_MAIL(1046, 2026090701),
+    /**
+     * <code>SEASON_IMMGRATION_REFUSE_MAIL = 2026090702;</code>
+     *
+     * <pre>
+     *赛季移民410审批拒绝邮件
+     * </pre>
+     */
+    SEASON_IMMGRATION_REFUSE_MAIL(1047, 2026090702),
+    /**
+     * <code>COIN_FESTIVAL_RANK_RECHARGE = 2026092402;</code>
+     *
+     * <pre>
+     *币享周年409充值榜奖励
+     * </pre>
+     */
+    COIN_FESTIVAL_RANK_RECHARGE(1048, 2026092402),
+    /**
+     * <code>COIN_FESTIVAL_RANK_CONSUME = 2026092403;</code>
+     *
+     * <pre>
+     *币享周年409消耗榜奖励
+     * </pre>
+     */
+    COIN_FESTIVAL_RANK_CONSUME(1049, 2026092403),
+    /**
+     * <code>COIN_FESTIVAL_RANK_TOTAL = 2026092404;</code>
+     *
+     * <pre>
+     *币享周年409总榜奖励
+     * </pre>
+     */
+    COIN_FESTIVAL_RANK_TOTAL(1050, 2026092404),
+    /**
+     * <code>COIN_FESTIVAL_PASS_PURCHASE = 2026092405;</code>
+     *
+     * <pre>
+     *币享周年409战令购买凭证
+     * </pre>
+     */
+    COIN_FESTIVAL_PASS_PURCHASE(1051, 2026092405),
+    /**
+     * <code>COIN_FESTIVAL_PURCHASE = 2026092406;</code>
+     *
+     * <pre>
+     *币享周年409直购凭证
+     * </pre>
+     */
+    COIN_FESTIVAL_PURCHASE(1052, 2026092406),
     ;
 
     /**
@@ -16673,6 +16729,62 @@ public final class MailConst {
      * </pre>
      */
     public static final int LUXURY_DRESS_PURCHASE_VALUE = 2026011401;
+    /**
+     * <code>SEASON_IMMGRATION_ACCEPT_MAIL = 2026090701;</code>
+     *
+     * <pre>
+     *赛季移民410审批通过邮件
+     * </pre>
+     */
+    public static final int SEASON_IMMGRATION_ACCEPT_MAIL_VALUE = 2026090701;
+    /**
+     * <code>SEASON_IMMGRATION_REFUSE_MAIL = 2026090702;</code>
+     *
+     * <pre>
+     *赛季移民410审批拒绝邮件
+     * </pre>
+     */
+    public static final int SEASON_IMMGRATION_REFUSE_MAIL_VALUE = 2026090702;
+    /**
+     * <code>COIN_FESTIVAL_RANK_RECHARGE = 2026092402;</code>
+     *
+     * <pre>
+     *币享周年409充值榜奖励
+     * </pre>
+     */
+    public static final int COIN_FESTIVAL_RANK_RECHARGE_VALUE = 2026092402;
+    /**
+     * <code>COIN_FESTIVAL_RANK_CONSUME = 2026092403;</code>
+     *
+     * <pre>
+     *币享周年409消耗榜奖励
+     * </pre>
+     */
+    public static final int COIN_FESTIVAL_RANK_CONSUME_VALUE = 2026092403;
+    /**
+     * <code>COIN_FESTIVAL_RANK_TOTAL = 2026092404;</code>
+     *
+     * <pre>
+     *币享周年409总榜奖励
+     * </pre>
+     */
+    public static final int COIN_FESTIVAL_RANK_TOTAL_VALUE = 2026092404;
+    /**
+     * <code>COIN_FESTIVAL_PASS_PURCHASE = 2026092405;</code>
+     *
+     * <pre>
+     *币享周年409战令购买凭证
+     * </pre>
+     */
+    public static final int COIN_FESTIVAL_PASS_PURCHASE_VALUE = 2026092405;
+    /**
+     * <code>COIN_FESTIVAL_PURCHASE = 2026092406;</code>
+     *
+     * <pre>
+     *币享周年409直购凭证
+     * </pre>
+     */
+    public static final int COIN_FESTIVAL_PURCHASE_VALUE = 2026092406;
 
 
     public final int getNumber() { return value; }
@@ -17725,6 +17837,13 @@ public final class MailConst {
         case 2026012201: return NEW_YEAR_STORE_PURCHASE;
         case 2025101611: return ARMOUR_IMMORT_BACK_ITEM;
         case 2026011401: return LUXURY_DRESS_PURCHASE;
+        case 2026090701: return SEASON_IMMGRATION_ACCEPT_MAIL;
+        case 2026090702: return SEASON_IMMGRATION_REFUSE_MAIL;
+        case 2026092402: return COIN_FESTIVAL_RANK_RECHARGE;
+        case 2026092403: return COIN_FESTIVAL_RANK_CONSUME;
+        case 2026092404: return COIN_FESTIVAL_RANK_TOTAL;
+        case 2026092405: return COIN_FESTIVAL_PASS_PURCHASE;
+        case 2026092406: return COIN_FESTIVAL_PURCHASE;
         default: return null;
       }
     }
@@ -17951,7 +18070,7 @@ public final class MailConst {
       descriptor;
   static {
     java.lang.String[] descriptorData = {
-      "\n\017MailConst.proto*\265\214\002\n\006MailId\022\017\n\tCHAT_MA" +
+      "\n\017MailConst.proto*\263\216\002\n\006MailId\022\017\n\tCHAT_MA" +
       "IL\020\221\327z\022\"\n\034MASS_FAILED_TARGET_DISAPPEAR\020\203" +
       "\337z\022\"\n\034MASS_FAILED_TARGET_PROTECTED\020\204\337z\022 " +
       "\n\032MASS_FAILED_TARGET_CHANGED\020\205\337z\022!\n\033MASS" +
@@ -18810,11 +18929,17 @@ public final class MailConst {
       "\n\nFSH_BE_SPY\020\251\262\322\305\007\022\025\n\rFSH_SEND_ITEM\020\252\262\322\305" +
       "\007\022\037\n\027NEW_YEAR_STORE_PURCHASE\020\251\374\211\306\007\022\037\n\027AR" +
       "MOUR_IMMORT_BACK_ITEM\020\253\262\322\305\007\022\035\n\025LUXURY_DR" +
-      "ESS_PURCHASE\020\211\366\211\306\007*y\n\nSysMsgType\022\016\n\nADD_",
-      "MEMBER\020\001\022\016\n\nDEL_MEMBER\020\002\022\020\n\014MEMBER_LEAVE" +
-      "\020\003\022\021\n\rBE_DEL_MEMBER\020\004\022\023\n\017CHANGE_CHATROOM" +
-      "\020\005\022\021\n\rUPDATE_MEMBER\020\006B\030\n\026com.hawk.game.p" +
-      "rotocol"
+      "ESS_PURCHASE\020\211\366\211\306\007\022%\n\035SEASON_IMMGRATION_",
+      "ACCEPT_MAIL\020\315\341\216\306\007\022%\n\035SEASON_IMMGRATION_R" +
+      "EFUSE_MAIL\020\316\341\216\306\007\022#\n\033COIN_FESTIVAL_RANK_R" +
+      "ECHARGE\020\362\356\216\306\007\022\"\n\032COIN_FESTIVAL_RANK_CONS" +
+      "UME\020\363\356\216\306\007\022 \n\030COIN_FESTIVAL_RANK_TOTAL\020\364\356" +
+      "\216\306\007\022#\n\033COIN_FESTIVAL_PASS_PURCHASE\020\365\356\216\306\007" +
+      "\022\036\n\026COIN_FESTIVAL_PURCHASE\020\366\356\216\306\007*y\n\nSysM" +
+      "sgType\022\016\n\nADD_MEMBER\020\001\022\016\n\nDEL_MEMBER\020\002\022\020" +
+      "\n\014MEMBER_LEAVE\020\003\022\021\n\rBE_DEL_MEMBER\020\004\022\023\n\017C" +
+      "HANGE_CHATROOM\020\005\022\021\n\rUPDATE_MEMBER\020\006B\030\n\026c" +
+      "om.hawk.game.protocol"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {

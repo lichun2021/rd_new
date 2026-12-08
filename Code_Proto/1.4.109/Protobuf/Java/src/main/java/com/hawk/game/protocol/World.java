@@ -83931,6 +83931,32 @@ public final class World {
      */
     com.google.protobuf.ByteString
         getMechacoreShowInfoBytes();
+
+    // optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+     *
+     * <pre>
+     * 星轨战机行军快照
+     * </pre>
+     */
+    boolean hasStarsPlane();
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+     *
+     * <pre>
+     * 星轨战机行军快照
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot getStarsPlane();
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+     *
+     * <pre>
+     * 星轨战机行军快照
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder getStarsPlaneOrBuilder();
   }
   /**
    * Protobuf type {@code WorldMarchPB}
@@ -84392,6 +84418,19 @@ public final class World {
             case 858: {
               bitField1_ |= 0x00200000;
               mechacoreShowInfo_ = input.readBytes();
+              break;
+            }
+            case 866: {
+              com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder subBuilder = null;
+              if (((bitField1_ & 0x00400000) == 0x00400000)) {
+                subBuilder = starsPlane_.toBuilder();
+              }
+              starsPlane_ = input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(starsPlane_);
+                starsPlane_ = subBuilder.buildPartial();
+              }
+              bitField1_ |= 0x00400000;
               break;
             }
           }
@@ -86196,6 +86235,40 @@ public final class World {
       }
     }
 
+    // optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;
+    public static final int STARSPLANE_FIELD_NUMBER = 108;
+    private com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot starsPlane_;
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+     *
+     * <pre>
+     * 星轨战机行军快照
+     * </pre>
+     */
+    public boolean hasStarsPlane() {
+      return ((bitField1_ & 0x00400000) == 0x00400000);
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+     *
+     * <pre>
+     * 星轨战机行军快照
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot getStarsPlane() {
+      return starsPlane_;
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+     *
+     * <pre>
+     * 星轨战机行军快照
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder getStarsPlaneOrBuilder() {
+      return starsPlane_;
+    }
+
     private void initFields() {
       marchId_ = "";
       playerId_ = "";
@@ -86256,6 +86329,7 @@ public final class World {
       fgylMoveCityCost_ = 0;
       fgylSkill_ = 0;
       mechacoreShowInfo_ = "";
+      starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -86324,6 +86398,12 @@ public final class World {
       }
       for (int i = 0; i < getXhjzPointsCount(); i++) {
         if (!getXhjzPoints(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      if (hasStarsPlane()) {
+        if (!getStarsPlane().isInitialized()) {
           memoizedIsInitialized = 0;
           return false;
         }
@@ -86511,6 +86591,9 @@ public final class World {
       }
       if (((bitField1_ & 0x00200000) == 0x00200000)) {
         output.writeBytes(107, getMechacoreShowInfoBytes());
+      }
+      if (((bitField1_ & 0x00400000) == 0x00400000)) {
+        output.writeMessage(108, starsPlane_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -86767,6 +86850,10 @@ public final class World {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(107, getMechacoreShowInfoBytes());
       }
+      if (((bitField1_ & 0x00400000) == 0x00400000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(108, starsPlane_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
       return size;
@@ -86887,6 +86974,7 @@ public final class World {
           getXhjzPointsFieldBuilder();
           getXhjzQuateredStateFieldBuilder();
           getDeployedSwInfoFieldBuilder();
+          getStarsPlaneFieldBuilder();
         }
       }
       private static Builder create() {
@@ -87045,6 +87133,12 @@ public final class World {
         bitField1_ = (bitField1_ & ~0x02000000);
         mechacoreShowInfo_ = "";
         bitField1_ = (bitField1_ & ~0x04000000);
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance();
+        } else {
+          starsPlaneBuilder_.clear();
+        }
+        bitField1_ = (bitField1_ & ~0x08000000);
         return this;
       }
 
@@ -87348,6 +87442,14 @@ public final class World {
           to_bitField1_ |= 0x00200000;
         }
         result.mechacoreShowInfo_ = mechacoreShowInfo_;
+        if (((from_bitField1_ & 0x08000000) == 0x08000000)) {
+          to_bitField1_ |= 0x00400000;
+        }
+        if (starsPlaneBuilder_ == null) {
+          result.starsPlane_ = starsPlane_;
+        } else {
+          result.starsPlane_ = starsPlaneBuilder_.build();
+        }
         result.bitField0_ = to_bitField0_;
         result.bitField1_ = to_bitField1_;
         onBuilt();
@@ -87637,6 +87739,9 @@ public final class World {
           mechacoreShowInfo_ = other.mechacoreShowInfo_;
           onChanged();
         }
+        if (other.hasStarsPlane()) {
+          mergeStarsPlane(other.getStarsPlane());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -87704,6 +87809,12 @@ public final class World {
         }
         for (int i = 0; i < getXhjzPointsCount(); i++) {
           if (!getXhjzPoints(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        if (hasStarsPlane()) {
+          if (!getStarsPlane().isInitialized()) {
             
             return false;
           }
@@ -92256,6 +92367,159 @@ public final class World {
         mechacoreShowInfo_ = value;
         onChanged();
         return this;
+      }
+
+      // optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;
+      private com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder> starsPlaneBuilder_;
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+       *
+       * <pre>
+       * 星轨战机行军快照
+       * </pre>
+       */
+      public boolean hasStarsPlane() {
+        return ((bitField1_ & 0x08000000) == 0x08000000);
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+       *
+       * <pre>
+       * 星轨战机行军快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot getStarsPlane() {
+        if (starsPlaneBuilder_ == null) {
+          return starsPlane_;
+        } else {
+          return starsPlaneBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+       *
+       * <pre>
+       * 星轨战机行军快照
+       * </pre>
+       */
+      public Builder setStarsPlane(com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot value) {
+        if (starsPlaneBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          starsPlane_ = value;
+          onChanged();
+        } else {
+          starsPlaneBuilder_.setMessage(value);
+        }
+        bitField1_ |= 0x08000000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+       *
+       * <pre>
+       * 星轨战机行军快照
+       * </pre>
+       */
+      public Builder setStarsPlane(
+          com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder builderForValue) {
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = builderForValue.build();
+          onChanged();
+        } else {
+          starsPlaneBuilder_.setMessage(builderForValue.build());
+        }
+        bitField1_ |= 0x08000000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+       *
+       * <pre>
+       * 星轨战机行军快照
+       * </pre>
+       */
+      public Builder mergeStarsPlane(com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot value) {
+        if (starsPlaneBuilder_ == null) {
+          if (((bitField1_ & 0x08000000) == 0x08000000) &&
+              starsPlane_ != com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance()) {
+            starsPlane_ =
+              com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.newBuilder(starsPlane_).mergeFrom(value).buildPartial();
+          } else {
+            starsPlane_ = value;
+          }
+          onChanged();
+        } else {
+          starsPlaneBuilder_.mergeFrom(value);
+        }
+        bitField1_ |= 0x08000000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+       *
+       * <pre>
+       * 星轨战机行军快照
+       * </pre>
+       */
+      public Builder clearStarsPlane() {
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance();
+          onChanged();
+        } else {
+          starsPlaneBuilder_.clear();
+        }
+        bitField1_ = (bitField1_ & ~0x08000000);
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+       *
+       * <pre>
+       * 星轨战机行军快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder getStarsPlaneBuilder() {
+        bitField1_ |= 0x08000000;
+        onChanged();
+        return getStarsPlaneFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+       *
+       * <pre>
+       * 星轨战机行军快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder getStarsPlaneOrBuilder() {
+        if (starsPlaneBuilder_ != null) {
+          return starsPlaneBuilder_.getMessageOrBuilder();
+        } else {
+          return starsPlane_;
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 108;</code>
+       *
+       * <pre>
+       * 星轨战机行军快照
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder> 
+          getStarsPlaneFieldBuilder() {
+        if (starsPlaneBuilder_ == null) {
+          starsPlaneBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder>(
+                  starsPlane_,
+                  getParentForChildren(),
+                  isClean());
+          starsPlane_ = null;
+        }
+        return starsPlaneBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:WorldMarchPB)
@@ -108540,6 +108804,58 @@ public final class World {
      * </pre>
      */
     com.hawk.game.protocol.World.PresetMarchManhattanOrBuilder getManhattanOrBuilder();
+
+    // optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;
+    /**
+     * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+     *
+     * <pre>
+     * 星轨战机出征方案选择
+     * </pre>
+     */
+    boolean hasStarsPlaneSelection();
+    /**
+     * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+     *
+     * <pre>
+     * 星轨战机出征方案选择
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection getStarsPlaneSelection();
+    /**
+     * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+     *
+     * <pre>
+     * 星轨战机出征方案选择
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelectionOrBuilder getStarsPlaneSelectionOrBuilder();
+
+    // repeated int32 starsFighterId = 32;
+    /**
+     * <code>repeated int32 starsFighterId = 32;</code>
+     *
+     * <pre>
+     * 星轨战机出战列表
+     * </pre>
+     */
+    java.util.List<java.lang.Integer> getStarsFighterIdList();
+    /**
+     * <code>repeated int32 starsFighterId = 32;</code>
+     *
+     * <pre>
+     * 星轨战机出战列表
+     * </pre>
+     */
+    int getStarsFighterIdCount();
+    /**
+     * <code>repeated int32 starsFighterId = 32;</code>
+     *
+     * <pre>
+     * 星轨战机出战列表
+     * </pre>
+     */
+    int getStarsFighterId(int index);
   }
   /**
    * Protobuf type {@code WorldMarchReq}
@@ -108841,6 +109157,40 @@ public final class World {
               bitField0_ |= 0x00800000;
               break;
             }
+            case 250: {
+              com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.Builder subBuilder = null;
+              if (((bitField0_ & 0x01000000) == 0x01000000)) {
+                subBuilder = starsPlaneSelection_.toBuilder();
+              }
+              starsPlaneSelection_ = input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(starsPlaneSelection_);
+                starsPlaneSelection_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x01000000;
+              break;
+            }
+            case 256: {
+              if (!((mutable_bitField0_ & 0x80000000) == 0x80000000)) {
+                starsFighterId_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x80000000;
+              }
+              starsFighterId_.add(input.readInt32());
+              break;
+            }
+            case 258: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x80000000) == 0x80000000) && input.getBytesUntilLimit() > 0) {
+                starsFighterId_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x80000000;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                starsFighterId_.add(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -108866,6 +109216,9 @@ public final class World {
         }
         if (((mutable_bitField0_ & 0x01000000) == 0x01000000)) {
           xhjzPoints_ = java.util.Collections.unmodifiableList(xhjzPoints_);
+        }
+        if (((mutable_bitField0_ & 0x80000000) == 0x80000000)) {
+          starsFighterId_ = java.util.Collections.unmodifiableList(starsFighterId_);
         }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
@@ -109851,6 +110204,75 @@ public final class World {
       return manhattan_;
     }
 
+    // optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;
+    public static final int STARSPLANESELECTION_FIELD_NUMBER = 31;
+    private com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection starsPlaneSelection_;
+    /**
+     * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+     *
+     * <pre>
+     * 星轨战机出征方案选择
+     * </pre>
+     */
+    public boolean hasStarsPlaneSelection() {
+      return ((bitField0_ & 0x01000000) == 0x01000000);
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+     *
+     * <pre>
+     * 星轨战机出征方案选择
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection getStarsPlaneSelection() {
+      return starsPlaneSelection_;
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+     *
+     * <pre>
+     * 星轨战机出征方案选择
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelectionOrBuilder getStarsPlaneSelectionOrBuilder() {
+      return starsPlaneSelection_;
+    }
+
+    // repeated int32 starsFighterId = 32;
+    public static final int STARSFIGHTERID_FIELD_NUMBER = 32;
+    private java.util.List<java.lang.Integer> starsFighterId_;
+    /**
+     * <code>repeated int32 starsFighterId = 32;</code>
+     *
+     * <pre>
+     * 星轨战机出战列表
+     * </pre>
+     */
+    public java.util.List<java.lang.Integer>
+        getStarsFighterIdList() {
+      return starsFighterId_;
+    }
+    /**
+     * <code>repeated int32 starsFighterId = 32;</code>
+     *
+     * <pre>
+     * 星轨战机出战列表
+     * </pre>
+     */
+    public int getStarsFighterIdCount() {
+      return starsFighterId_.size();
+    }
+    /**
+     * <code>repeated int32 starsFighterId = 32;</code>
+     *
+     * <pre>
+     * 星轨战机出战列表
+     * </pre>
+     */
+    public int getStarsFighterId(int index) {
+      return starsFighterId_.get(index);
+    }
+
     private void initFields() {
       posX_ = 0;
       posY_ = 0;
@@ -109882,6 +110304,8 @@ public final class World {
       fgylSkill_ = 0;
       mechacoreSuit_ = com.hawk.game.protocol.MechaCore.MechaCoreSuitType.MECHA_NONE;
       manhattan_ = com.hawk.game.protocol.World.PresetMarchManhattan.getDefaultInstance();
+      starsPlaneSelection_ = com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.getDefaultInstance();
+      starsFighterId_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -109910,6 +110334,12 @@ public final class World {
       }
       for (int i = 0; i < getXhjzPointsCount(); i++) {
         if (!getXhjzPoints(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      if (hasStarsPlaneSelection()) {
+        if (!getStarsPlaneSelection().isInitialized()) {
           memoizedIsInitialized = 0;
           return false;
         }
@@ -110010,6 +110440,12 @@ public final class World {
       }
       if (((bitField0_ & 0x00800000) == 0x00800000)) {
         output.writeMessage(30, manhattan_);
+      }
+      if (((bitField0_ & 0x01000000) == 0x01000000)) {
+        output.writeMessage(31, starsPlaneSelection_);
+      }
+      for (int i = 0; i < starsFighterId_.size(); i++) {
+        output.writeInt32(32, starsFighterId_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -110155,6 +110591,19 @@ public final class World {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(30, manhattan_);
       }
+      if (((bitField0_ & 0x01000000) == 0x01000000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(31, starsPlaneSelection_);
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < starsFighterId_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(starsFighterId_.get(i));
+        }
+        size += dataSize;
+        size += 2 * getStarsFighterIdList().size();
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
       return size;
@@ -110271,6 +110720,7 @@ public final class World {
           getAssistantFieldBuilder();
           getXhjzPointsFieldBuilder();
           getManhattanFieldBuilder();
+          getStarsPlaneSelectionFieldBuilder();
         }
       }
       private static Builder create() {
@@ -110355,6 +110805,14 @@ public final class World {
           manhattanBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x20000000);
+        if (starsPlaneSelectionBuilder_ == null) {
+          starsPlaneSelection_ = com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.getDefaultInstance();
+        } else {
+          starsPlaneSelectionBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x40000000);
+        starsFighterId_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x80000000);
         return this;
       }
 
@@ -110525,6 +110983,19 @@ public final class World {
         } else {
           result.manhattan_ = manhattanBuilder_.build();
         }
+        if (((from_bitField0_ & 0x40000000) == 0x40000000)) {
+          to_bitField0_ |= 0x01000000;
+        }
+        if (starsPlaneSelectionBuilder_ == null) {
+          result.starsPlaneSelection_ = starsPlaneSelection_;
+        } else {
+          result.starsPlaneSelection_ = starsPlaneSelectionBuilder_.build();
+        }
+        if (((bitField0_ & 0x80000000) == 0x80000000)) {
+          starsFighterId_ = java.util.Collections.unmodifiableList(starsFighterId_);
+          bitField0_ = (bitField0_ & ~0x80000000);
+        }
+        result.starsFighterId_ = starsFighterId_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -110727,6 +111198,19 @@ public final class World {
         if (other.hasManhattan()) {
           mergeManhattan(other.getManhattan());
         }
+        if (other.hasStarsPlaneSelection()) {
+          mergeStarsPlaneSelection(other.getStarsPlaneSelection());
+        }
+        if (!other.starsFighterId_.isEmpty()) {
+          if (starsFighterId_.isEmpty()) {
+            starsFighterId_ = other.starsFighterId_;
+            bitField0_ = (bitField0_ & ~0x80000000);
+          } else {
+            ensureStarsFighterIdIsMutable();
+            starsFighterId_.addAll(other.starsFighterId_);
+          }
+          onChanged();
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -110754,6 +111238,12 @@ public final class World {
         }
         for (int i = 0; i < getXhjzPointsCount(); i++) {
           if (!getXhjzPoints(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        if (hasStarsPlaneSelection()) {
+          if (!getStarsPlaneSelection().isInitialized()) {
             
             return false;
           }
@@ -113438,6 +113928,253 @@ public final class World {
           manhattan_ = null;
         }
         return manhattanBuilder_;
+      }
+
+      // optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;
+      private com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection starsPlaneSelection_ = com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection, com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelectionOrBuilder> starsPlaneSelectionBuilder_;
+      /**
+       * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+       *
+       * <pre>
+       * 星轨战机出征方案选择
+       * </pre>
+       */
+      public boolean hasStarsPlaneSelection() {
+        return ((bitField0_ & 0x40000000) == 0x40000000);
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+       *
+       * <pre>
+       * 星轨战机出征方案选择
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection getStarsPlaneSelection() {
+        if (starsPlaneSelectionBuilder_ == null) {
+          return starsPlaneSelection_;
+        } else {
+          return starsPlaneSelectionBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+       *
+       * <pre>
+       * 星轨战机出征方案选择
+       * </pre>
+       */
+      public Builder setStarsPlaneSelection(com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection value) {
+        if (starsPlaneSelectionBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          starsPlaneSelection_ = value;
+          onChanged();
+        } else {
+          starsPlaneSelectionBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x40000000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+       *
+       * <pre>
+       * 星轨战机出征方案选择
+       * </pre>
+       */
+      public Builder setStarsPlaneSelection(
+          com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.Builder builderForValue) {
+        if (starsPlaneSelectionBuilder_ == null) {
+          starsPlaneSelection_ = builderForValue.build();
+          onChanged();
+        } else {
+          starsPlaneSelectionBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x40000000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+       *
+       * <pre>
+       * 星轨战机出征方案选择
+       * </pre>
+       */
+      public Builder mergeStarsPlaneSelection(com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection value) {
+        if (starsPlaneSelectionBuilder_ == null) {
+          if (((bitField0_ & 0x40000000) == 0x40000000) &&
+              starsPlaneSelection_ != com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.getDefaultInstance()) {
+            starsPlaneSelection_ =
+              com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.newBuilder(starsPlaneSelection_).mergeFrom(value).buildPartial();
+          } else {
+            starsPlaneSelection_ = value;
+          }
+          onChanged();
+        } else {
+          starsPlaneSelectionBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x40000000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+       *
+       * <pre>
+       * 星轨战机出征方案选择
+       * </pre>
+       */
+      public Builder clearStarsPlaneSelection() {
+        if (starsPlaneSelectionBuilder_ == null) {
+          starsPlaneSelection_ = com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.getDefaultInstance();
+          onChanged();
+        } else {
+          starsPlaneSelectionBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x40000000);
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+       *
+       * <pre>
+       * 星轨战机出征方案选择
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.Builder getStarsPlaneSelectionBuilder() {
+        bitField0_ |= 0x40000000;
+        onChanged();
+        return getStarsPlaneSelectionFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+       *
+       * <pre>
+       * 星轨战机出征方案选择
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelectionOrBuilder getStarsPlaneSelectionOrBuilder() {
+        if (starsPlaneSelectionBuilder_ != null) {
+          return starsPlaneSelectionBuilder_.getMessageOrBuilder();
+        } else {
+          return starsPlaneSelection_;
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31;</code>
+       *
+       * <pre>
+       * 星轨战机出征方案选择
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection, com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelectionOrBuilder> 
+          getStarsPlaneSelectionFieldBuilder() {
+        if (starsPlaneSelectionBuilder_ == null) {
+          starsPlaneSelectionBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection, com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelectionOrBuilder>(
+                  starsPlaneSelection_,
+                  getParentForChildren(),
+                  isClean());
+          starsPlaneSelection_ = null;
+        }
+        return starsPlaneSelectionBuilder_;
+      }
+
+      // repeated int32 starsFighterId = 32;
+      private java.util.List<java.lang.Integer> starsFighterId_ = java.util.Collections.emptyList();
+      private void ensureStarsFighterIdIsMutable() {
+        if (!((bitField0_ & 0x80000000) == 0x80000000)) {
+          starsFighterId_ = new java.util.ArrayList<java.lang.Integer>(starsFighterId_);
+          bitField0_ |= 0x80000000;
+         }
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 32;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public java.util.List<java.lang.Integer>
+          getStarsFighterIdList() {
+        return java.util.Collections.unmodifiableList(starsFighterId_);
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 32;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public int getStarsFighterIdCount() {
+        return starsFighterId_.size();
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 32;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public int getStarsFighterId(int index) {
+        return starsFighterId_.get(index);
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 32;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public Builder setStarsFighterId(
+          int index, int value) {
+        ensureStarsFighterIdIsMutable();
+        starsFighterId_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 32;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public Builder addStarsFighterId(int value) {
+        ensureStarsFighterIdIsMutable();
+        starsFighterId_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 32;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public Builder addAllStarsFighterId(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureStarsFighterIdIsMutable();
+        super.addAll(values, starsFighterId_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 32;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public Builder clearStarsFighterId() {
+        starsFighterId_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x80000000);
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:WorldMarchReq)
@@ -155156,6 +155893,24 @@ public final class World {
      * </pre>
      */
     com.hawk.game.protocol.World.PresetMarchManhattanOrBuilder getManhattanOrBuilder();
+
+    // optional int32 starsplaneSuit = 21;
+    /**
+     * <code>optional int32 starsplaneSuit = 21;</code>
+     *
+     * <pre>
+     * 星轨战机编队方案
+     * </pre>
+     */
+    boolean hasStarsplaneSuit();
+    /**
+     * <code>optional int32 starsplaneSuit = 21;</code>
+     *
+     * <pre>
+     * 星轨战机编队方案
+     * </pre>
+     */
+    int getStarsplaneSuit();
   }
   /**
    * Protobuf type {@code PresetMarchInfo}
@@ -155351,6 +156106,11 @@ public final class World {
                 manhattan_ = subBuilder.buildPartial();
               }
               bitField0_ |= 0x00001000;
+              break;
+            }
+            case 168: {
+              bitField0_ |= 0x00002000;
+              starsplaneSuit_ = input.readInt32();
               break;
             }
           }
@@ -155881,6 +156641,30 @@ public final class World {
       return manhattan_;
     }
 
+    // optional int32 starsplaneSuit = 21;
+    public static final int STARSPLANESUIT_FIELD_NUMBER = 21;
+    private int starsplaneSuit_;
+    /**
+     * <code>optional int32 starsplaneSuit = 21;</code>
+     *
+     * <pre>
+     * 星轨战机编队方案
+     * </pre>
+     */
+    public boolean hasStarsplaneSuit() {
+      return ((bitField0_ & 0x00002000) == 0x00002000);
+    }
+    /**
+     * <code>optional int32 starsplaneSuit = 21;</code>
+     *
+     * <pre>
+     * 星轨战机编队方案
+     * </pre>
+     */
+    public int getStarsplaneSuit() {
+      return starsplaneSuit_;
+    }
+
     private void initFields() {
       idx_ = 0;
       army_ = java.util.Collections.emptyList();
@@ -155898,6 +156682,7 @@ public final class World {
       isActivateDressGroup_ = false;
       mechacoreSuit_ = com.hawk.game.protocol.MechaCore.MechaCoreSuitType.MECHA_NONE;
       manhattan_ = com.hawk.game.protocol.World.PresetMarchManhattan.getDefaultInstance();
+      starsplaneSuit_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -155968,6 +156753,9 @@ public final class World {
       }
       if (((bitField0_ & 0x00001000) == 0x00001000)) {
         output.writeMessage(20, manhattan_);
+      }
+      if (((bitField0_ & 0x00002000) == 0x00002000)) {
+        output.writeInt32(21, starsplaneSuit_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -156051,6 +156839,10 @@ public final class World {
       if (((bitField0_ & 0x00001000) == 0x00001000)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(20, manhattan_);
+      }
+      if (((bitField0_ & 0x00002000) == 0x00002000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(21, starsplaneSuit_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -156214,6 +157006,8 @@ public final class World {
           manhattanBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00008000);
+        starsplaneSuit_ = 0;
+        bitField0_ = (bitField0_ & ~0x00010000);
         return this;
       }
 
@@ -156317,6 +157111,10 @@ public final class World {
         } else {
           result.manhattan_ = manhattanBuilder_.build();
         }
+        if (((from_bitField0_ & 0x00010000) == 0x00010000)) {
+          to_bitField0_ |= 0x00002000;
+        }
+        result.starsplaneSuit_ = starsplaneSuit_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -156419,6 +157217,9 @@ public final class World {
         }
         if (other.hasManhattan()) {
           mergeManhattan(other.getManhattan());
+        }
+        if (other.hasStarsplaneSuit()) {
+          setStarsplaneSuit(other.getStarsplaneSuit());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -157754,6 +158555,55 @@ public final class World {
           manhattan_ = null;
         }
         return manhattanBuilder_;
+      }
+
+      // optional int32 starsplaneSuit = 21;
+      private int starsplaneSuit_ ;
+      /**
+       * <code>optional int32 starsplaneSuit = 21;</code>
+       *
+       * <pre>
+       * 星轨战机编队方案
+       * </pre>
+       */
+      public boolean hasStarsplaneSuit() {
+        return ((bitField0_ & 0x00010000) == 0x00010000);
+      }
+      /**
+       * <code>optional int32 starsplaneSuit = 21;</code>
+       *
+       * <pre>
+       * 星轨战机编队方案
+       * </pre>
+       */
+      public int getStarsplaneSuit() {
+        return starsplaneSuit_;
+      }
+      /**
+       * <code>optional int32 starsplaneSuit = 21;</code>
+       *
+       * <pre>
+       * 星轨战机编队方案
+       * </pre>
+       */
+      public Builder setStarsplaneSuit(int value) {
+        bitField0_ |= 0x00010000;
+        starsplaneSuit_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 starsplaneSuit = 21;</code>
+       *
+       * <pre>
+       * 星轨战机编队方案
+       * </pre>
+       */
+      public Builder clearStarsplaneSuit() {
+        bitField0_ = (bitField0_ & ~0x00010000);
+        starsplaneSuit_ = 0;
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:PresetMarchInfo)
@@ -172451,6 +173301,32 @@ public final class World {
      * </pre>
      */
     com.hawk.game.protocol.World.PresetMarchManhattanOrBuilder getManhattanOrBuilder();
+
+    // repeated int32 starsFighterId = 11;
+    /**
+     * <code>repeated int32 starsFighterId = 11;</code>
+     *
+     * <pre>
+     * 星轨战机出战列表
+     * </pre>
+     */
+    java.util.List<java.lang.Integer> getStarsFighterIdList();
+    /**
+     * <code>repeated int32 starsFighterId = 11;</code>
+     *
+     * <pre>
+     * 星轨战机出战列表
+     * </pre>
+     */
+    int getStarsFighterIdCount();
+    /**
+     * <code>repeated int32 starsFighterId = 11;</code>
+     *
+     * <pre>
+     * 星轨战机出战列表
+     * </pre>
+     */
+    int getStarsFighterId(int index);
   }
   /**
    * Protobuf type {@code AutoMarchPB}
@@ -172602,6 +173478,27 @@ public final class World {
               bitField0_ |= 0x00000080;
               break;
             }
+            case 88: {
+              if (!((mutable_bitField0_ & 0x00000400) == 0x00000400)) {
+                starsFighterId_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000400;
+              }
+              starsFighterId_.add(input.readInt32());
+              break;
+            }
+            case 90: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000400) == 0x00000400) && input.getBytesUntilLimit() > 0) {
+                starsFighterId_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000400;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                starsFighterId_.add(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -172615,6 +173512,9 @@ public final class World {
         }
         if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
           heroIds_ = java.util.Collections.unmodifiableList(heroIds_);
+        }
+        if (((mutable_bitField0_ & 0x00000400) == 0x00000400)) {
+          starsFighterId_ = java.util.Collections.unmodifiableList(starsFighterId_);
         }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
@@ -172941,6 +173841,41 @@ public final class World {
       return manhattan_;
     }
 
+    // repeated int32 starsFighterId = 11;
+    public static final int STARSFIGHTERID_FIELD_NUMBER = 11;
+    private java.util.List<java.lang.Integer> starsFighterId_;
+    /**
+     * <code>repeated int32 starsFighterId = 11;</code>
+     *
+     * <pre>
+     * 星轨战机出战列表
+     * </pre>
+     */
+    public java.util.List<java.lang.Integer>
+        getStarsFighterIdList() {
+      return starsFighterId_;
+    }
+    /**
+     * <code>repeated int32 starsFighterId = 11;</code>
+     *
+     * <pre>
+     * 星轨战机出战列表
+     * </pre>
+     */
+    public int getStarsFighterIdCount() {
+      return starsFighterId_.size();
+    }
+    /**
+     * <code>repeated int32 starsFighterId = 11;</code>
+     *
+     * <pre>
+     * 星轨战机出战列表
+     * </pre>
+     */
+    public int getStarsFighterId(int index) {
+      return starsFighterId_.get(index);
+    }
+
     private void initFields() {
       army_ = java.util.Collections.emptyList();
       heroIds_ = java.util.Collections.emptyList();
@@ -172952,6 +173887,7 @@ public final class World {
       superLab_ = 0;
       mechacoreSuit_ = com.hawk.game.protocol.MechaCore.MechaCoreSuitType.MECHA_NONE;
       manhattan_ = com.hawk.game.protocol.World.PresetMarchManhattan.getDefaultInstance();
+      starsFighterId_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -173000,6 +173936,9 @@ public final class World {
       }
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
         output.writeMessage(10, manhattan_);
+      }
+      for (int i = 0; i < starsFighterId_.size(); i++) {
+        output.writeInt32(11, starsFighterId_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -173054,6 +173993,15 @@ public final class World {
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(10, manhattan_);
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < starsFighterId_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(starsFighterId_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getStarsFighterIdList().size();
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -173205,6 +174153,8 @@ public final class World {
           manhattanBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000200);
+        starsFighterId_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000400);
         return this;
       }
 
@@ -173283,6 +174233,11 @@ public final class World {
         } else {
           result.manhattan_ = manhattanBuilder_.build();
         }
+        if (((bitField0_ & 0x00000400) == 0x00000400)) {
+          starsFighterId_ = java.util.Collections.unmodifiableList(starsFighterId_);
+          bitField0_ = (bitField0_ & ~0x00000400);
+        }
+        result.starsFighterId_ = starsFighterId_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -173358,6 +174313,16 @@ public final class World {
         }
         if (other.hasManhattan()) {
           mergeManhattan(other.getManhattan());
+        }
+        if (!other.starsFighterId_.isEmpty()) {
+          if (starsFighterId_.isEmpty()) {
+            starsFighterId_ = other.starsFighterId_;
+            bitField0_ = (bitField0_ & ~0x00000400);
+          } else {
+            ensureStarsFighterIdIsMutable();
+            starsFighterId_.addAll(other.starsFighterId_);
+          }
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -174301,6 +175266,100 @@ public final class World {
           manhattan_ = null;
         }
         return manhattanBuilder_;
+      }
+
+      // repeated int32 starsFighterId = 11;
+      private java.util.List<java.lang.Integer> starsFighterId_ = java.util.Collections.emptyList();
+      private void ensureStarsFighterIdIsMutable() {
+        if (!((bitField0_ & 0x00000400) == 0x00000400)) {
+          starsFighterId_ = new java.util.ArrayList<java.lang.Integer>(starsFighterId_);
+          bitField0_ |= 0x00000400;
+         }
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 11;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public java.util.List<java.lang.Integer>
+          getStarsFighterIdList() {
+        return java.util.Collections.unmodifiableList(starsFighterId_);
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 11;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public int getStarsFighterIdCount() {
+        return starsFighterId_.size();
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 11;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public int getStarsFighterId(int index) {
+        return starsFighterId_.get(index);
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 11;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public Builder setStarsFighterId(
+          int index, int value) {
+        ensureStarsFighterIdIsMutable();
+        starsFighterId_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 11;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public Builder addStarsFighterId(int value) {
+        ensureStarsFighterIdIsMutable();
+        starsFighterId_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 11;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public Builder addAllStarsFighterId(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureStarsFighterIdIsMutable();
+        super.addAll(values, starsFighterId_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 starsFighterId = 11;</code>
+       *
+       * <pre>
+       * 星轨战机出战列表
+       * </pre>
+       */
+      public Builder clearStarsFighterId() {
+        starsFighterId_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000400);
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:AutoMarchPB)
@@ -197011,868 +198070,874 @@ public final class World {
       "proto\032\nHero.proto\032\013Dress.proto\032\022SuperSol" +
       "dier.proto\032\014Armour.proto\032\014Talent.proto\032\t" +
       "XZQ.proto\032\020SpaceMecha.proto\032\017Manhattan.p" +
-      "roto\032\017MechaCore.proto\"(\n\023WorldBeatingWar" +
-      "ning\022\021\n\tisWarning\030\001 \002(\010\"\254\033\n\014WorldPointPB" +
-      "\022\016\n\006pointX\030\001 \002(\005\022\016\n\006pointY\030\002 \002(\005\022\"\n\tpoin" +
-      "tType\030\003 \002(\0162\017.WorldPointType\022\020\n\010playerId" +
-      "\030\004 \001(\t\022\022\n\nplayerName\030\005 \001(\t\022\021\n\tcityLevel\030",
-      "\006 \001(\005\022\017\n\007guildId\030\010 \001(\t\022\020\n\010guildTag\030\t \001(\t" +
-      "\022\021\n\tguildFlag\030\n \001(\005\022\021\n\tmonsterId\030\013 \001(\005\022\022" +
-      "\n\nresourceId\030\014 \001(\005\022\017\n\007marchId\030\r \001(\t\022\030\n\020p" +
-      "rotectedEndTime\030\016 \001(\003\022\025\n\rcommonEndTime\030\017" +
-      " \001(\003\022\017\n\007terriId\030\020 \001(\005\022\022\n\nterriLevel\030\021 \001(" +
-      "\005\022\"\n\rguildMineType\030\022 \001(\0162\013.PlayerAttr\022\017\n" +
-      "\007ownerId\030\023 \001(\t\022\021\n\townerName\030\024 \001(\t\022\024\n\014has" +
-      "MarchStop\030\025 \001(\010\022\022\n\nmanorState\030\026 \001(\005\022\027\n\017m" +
-      "anorBuildIndex\030\027 \001(\005\022\026\n\016manorBuildName\030\030" +
-      " \001(\t\022\026\n\016manorBuildTime\030\031 \001(\003\022\024\n\014manorCom",
-      "Time\030\032 \001(\003\022\022\n\nshowEffect\030\033 \001(\005\022\025\n\rstrong" +
-      "pointId\030\034 \001(\005\022\"\n\006status\030\035 \001(\0162\022.Strongpo" +
-      "intStatus\022\026\n\016lastActiveTime\030\036 \001(\003\022\"\n\tdre" +
-      "ssShow\030\037 \003(\0132\017.WorldShowDress\022\025\n\rcounter" +
-      "Attack\030  \001(\010\022\023\n\013remainBlood\030! \001(\005\022\027\n\017mon" +
-      "sterMaxBlood\030\" \001(\005\022\027\n\017superWeaponType\030# " +
-      "\001(\005\022\023\n\013swHasSignUp\030$ \001(\010\022\030\n\020swHasGuildSi" +
-      "gnUp\030% \001(\010\022\'\n\016signatureState\030& \001(\0162\017.Sig" +
-      "natureState\022\021\n\tsignature\030\' \001(\t\022\031\n\007spyMar" +
-      "k\030( \001(\0132\010.SpyMark\022\021\n\tlmjyState\030) \001(\005\022\017\n\007",
-      "lmjyNpc\030* \001(\005\022\020\n\010serverId\030+ \001(\t\022#\n\013treaC" +
-      "ollrec\030- \003(\0132\016.PBTreaCollRec\022\020\n\010flagView" +
-      "\030. \001(\005\022\026\n\016tblyMoveCityCD\030/ \001(\003\022\030\n\020tblyMo" +
-      "veCityCost\0300 \001(\005\022\021\n\tofficerId\0301 \001(\005\022\025\n\rg" +
-      "uardPlayerId\0302 \001(\t\022\017\n\007dressId\0303 \001(\005\022\033\n\023g" +
-      "uardPlyaerServerId\0304 \001(\t\022\024\n\014guardPlayerX" +
-      "\0305 \001(\005\022\024\n\014guardPlayerY\0306 \001(\005\022\024\n\014swMoveCi" +
-      "tyCD\0307 \001(\003\022\026\n\016swMoveCityCost\0308 \001(\005\022\022\n\nem" +
-      "oticonId\0309 \001(\005\022\027\n\017emoticonEndTime\030: \001(\003\022" +
-      "\034\n\024tblyNuclearReadyTime\030; \001(\003\022\'\n\014snowbal",
-      "lInfo\030< \001(\0132\021.SnowballKickInfo\022\031\n\021snowba" +
-      "llGoalCount\030= \001(\005\022\033\n\023snowballTargetCount" +
-      "\030> \001(\005\022\030\n\020snowballGuildAtk\030? \001(\010\022\034\n\024snow" +
-      "ballOwnGoalCount\030A \001(\005\022\027\n\017snowballLastAt" +
-      "k\030B \001(\t\022\030\n\020cyborgMoveCityCD\030F \001(\003\022\032\n\022cyb" +
-      "orgMoveCityCost\030G \001(\005\022\036\n\026cyborgNuclearRe" +
-      "adyTime\030H \001(\003\022\032\n\022cyborgCanMarchCamp\030I \003(" +
-      "\005\022\025\n\rstayArmycount\030L \001(\005\022\025\n\rshowEquipTec" +
-      "h\030M \001(\005\022\020\n\010isCenter\030N \001(\010\022\026\n\016isCenterAct" +
-      "ive\030Y \001(\010\022\026\n\016flagOccupyLife\030Z \001(\005\022\034\n\024xlz",
-      "jNuclearReadyTime\030[ \001(\003\022\026\n\016xlzjMoveCityC" +
-      "D\030\\ \001(\003\022\030\n\020xlzjMoveCityCost\030] \001(\005\022\025\n\rxlz" +
-      "jRectangle\030^ \001(\005\022\021\n\tfireworks\030_ \001(\005\022\031\n\021h" +
-      "asOffensiveMarch\030` \001(\010\022\032\n\022offensiveMarch" +
-      "Time\030a \001(\003\022!\n\014xzqBuildInfo\030b \001(\0132\013.PBXZQ" +
-      "Build\022\035\n\025personalProtectSwitch\030c \003(\005\022\026\n\016" +
-      "cityPlantLevel\030d \001(\005\022\026\n\016dressTitleType\030e" +
-      " \001(\005\022\025\n\requipStarShow\030f \001(\005\022\026\n\016dyzzMoveC" +
-      "ityCD\030g \001(\003\022\030\n\020dyzzMoveCityCost\030h \001(\005\022\031\n" +
-      "\021nationalBuildType\030i \001(\005\022\032\n\022nationalBuil",
-      "dState\030j \001(\005\022\030\n\020nationalBuildLvl\030k \001(\005\022\030" +
-      "\n\020nationalBuildVal\030l \001(\005\022\034\n\024nationalBuil" +
-      "dEndTime\030m \001(\003\022\036\n\026nationalRunningEndTime" +
-      "\030n \001(\003\022 \n\030nationalRunningTotalTime\030o \001(\003" +
-      "\022\035\n\025nationalRunningParams\030p \001(\t\022\032\n\022resou" +
-      "rceSpreeBoxId\030q \001(\005\022)\n\014superVipSkin\030r \001(" +
-      "\0132\023.SuperVipSkinEffect\022\'\n\016equipTechLevel" +
-      "\030s \003(\0132\017.EquipTechLevel\0222\n\023dyzzFameHallM" +
-      "embers\030t \003(\0132\025.PBDYZZFameHallMember\022\030\n\020t" +
-      "blyAddHonorCamp\030u \001(\005\022\024\n\014tblyAddHonor\030v ",
-      "\001(\005\022\027\n\017tblyAddHonorMax\030w \001(\010\022\026\n\016yqzzMove" +
-      "CityCD\030} \001(\003\022\030\n\020yqzzMoveCityCost\030~ \001(\005\022#" +
-      "\n\ndeclareWar\030\177 \003(\0132\017.YQZZDeclareWar\022$\n\no" +
-      "nwerGuild\030\200\001 \001(\0132\017.YQZZDeclareWar\022\"\n\nstr" +
-      "ongHold\030\201\001 \001(\0132\r.StrongHoldPB\022\"\n\nmechaSp" +
-      "ace\030\202\001 \001(\0132\r.MechaSpacePB\022\036\n\010mechaBox\030\203\001" +
-      " \001(\0132\013.MechaBoxPB\022\034\n\023tblyChronoReadyTime" +
-      "\030\204\001 \001(\003\022#\n\tformation\030\205\001 \001(\0132\017.WorldForma" +
-      "tion\022\030\n\017tblyPerMinHonor\030\206\001 \001(\005\022\035\n\024tblyCa" +
-      "mpAZhanLingPct\030\207\001 \001(\005\022)\n\rtblyOrderBuff\030\210",
-      "\001 \003(\0132\021.PBTBLYBuildSkill\022\032\n\021tblyTotalPoi" +
-      "ntPct\030\211\001 \001(\005\022\033\n\022plantMilitaryLevel\030\212\001 \001(" +
-      "\005\022\030\n\017starExploreShow\030\213\001 \001(\005\022*\n\016deployedS" +
-      "wInfo\030\214\001 \001(\0132\021.PBDeployedSwInfo\022\'\n\016dress" +
-      "EditDatas\030\215\001 \003(\0132\016.DressEditData\022\027\n\016xhjz" +
-      "BianduiNum\030\216\001 \003(\005\022\027\n\016fgylMoveCityCD\030\217\001 \001" +
-      "(\003\022\031\n\020fgylMoveCityCost\030\220\001 \001(\005\022\026\n\rfgylKil" +
-      "lEnemy\030\221\001 \003(\005\022\032\n\021plantMilitaryShow\030\222\001 \001(" +
-      "\005\022\032\n\021mechacoreShowInfo\030\223\001 \001(\t\022\035\n\024guildDr" +
-      "agonTrapState\030\224\001 \001(\005\022!\n\030guildDragonTrapO",
-      "penLimit\030\225\001 \001(\003\022$\n\033guildDragonTrapFightE" +
-      "ndTime\030\226\001 \001(\003\022\031\n\020tblyNextNpcMarch\030\233\001 \001(\003" +
-      "\022\034\n\023equipImmortEchoShow\030\234\001 \001(\005\022\032\n\021protec" +
-      "tedShowTime\030\235\001 \001(\003\022\032\n\021protectedShowType\030" +
-      "\236\001 \003(\005\"\360\001\n\016YQZZDeclareWar\022\021\n\tstartTime\030\001" +
-      " \001(\003\022\017\n\007endTime\030\002 \001(\003\022\017\n\007guildId\030\003 \001(\t\022\021" +
-      "\n\tguildName\030\004 \001(\t\022\020\n\010guildTag\030\005 \001(\t\022\022\n\np" +
-      "layerName\030\006 \001(\t\022\020\n\010playerId\030\007 \001(\t\022\021\n\tbat" +
-      "tleEnd\030\010 \001(\003\022\021\n\tguildFlag\030\t \001(\005\022\020\n\010serve" +
-      "rId\030\n \001(\t\022\020\n\010flagView\030\013 \001(\005\022\t\n\001x\030\014 \001(\005\022\t",
-      "\n\001y\030\r \001(\005\"<\n\022SuperVipSkinEffect\022\021\n\tskinL" +
-      "evel\030\001 \002(\005\022\023\n\013skinEndTime\030\002 \002(\003\"/\n\016Equip" +
-      "TechLevel\022\016\n\006techId\030\001 \002(\005\022\r\n\005level\030\002 \002(\005" +
-      "\"\240\001\n\020SnowballKickInfo\022\022\n\ncreateTime\030\001 \001(" +
-      "\003\022\r\n\005fromX\030\002 \001(\005\022\r\n\005fromY\030\003 \001(\005\022\022\n\nobsta" +
-      "celeX\030\004 \001(\005\022\022\n\nobstaceleY\030\005 \001(\005\022\017\n\007targe" +
-      "tX\030\006 \001(\005\022\017\n\007targetY\030\007 \001(\005\022\020\n\010playerId\030\010 " +
-      "\001(\t\"b\n\020SnowballGoalInfo\022\r\n\005fromX\030\001 \001(\005\022\r" +
-      "\n\005fromY\030\002 \001(\005\022\017\n\007targetX\030\003 \001(\005\022\017\n\007target" +
-      "Y\030\004 \001(\005\022\016\n\006number\030\005 \001(\005\">\n\027PBGenResTreas",
-      "ureSuccess\022\t\n\001x\030\001 \001(\005\022\t\n\001y\030\002 \001(\005\022\r\n\005cfgI" +
-      "d\030\003 \001(\005\"t\n\rPBTreaCollRec\022\022\n\nplayerName\030\001" +
-      " \001(\t\022\r\n\005award\030\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\020\n" +
-      "\010playerId\030\004 \001(\t\022\014\n\004icon\030\005 \001(\005\022\016\n\006pfIcon\030" +
-      "\006 \001(\t\"*\n\007SpyMark\022\017\n\007spyTime\030\001 \002(\005\022\016\n\006mai" +
-      "lId\030\002 \001(\t\"\204\001\n\016WorldShowDress\022\035\n\tdressTyp" +
-      "e\030\001 \002(\0162\n.DressType\022\021\n\tmodelType\030\002 \002(\005\022\026" +
-      "\n\016remainShowTime\030\003 \002(\003\022\020\n\010showType\030\004 \001(\005" +
-      "\022\026\n\016showRemainTime\030\005 \001(\003\"5\n\023ReqWorldPoin" +
-      "tDetail\022\016\n\006pointX\030\001 \002(\005\022\016\n\006pointY\030\002 \002(\005\"",
-      "~\n\024RespWorldPointDetail\022\"\n\005point\030\001 \002(\0132\023" +
-      ".WorldPointDetailPB\022\027\n\017hasMarchTowards\030\002" +
-      " \001(\010\022)\n\014relationType\030\003 \003(\0162\023.WorldMarchR" +
-      "elation\"\225\001\n\020TowardsMarchPush\022\026\n\016initPlay" +
-      "erName\030\001 \002(\t\022\014\n\004posX\030\002 \002(\005\022\014\n\004posY\030\003 \002(\005" +
-      "\022)\n\014relationType\030\004 \003(\0162\023.WorldMarchRelat" +
-      "ion\022\"\n\tmarchType\030\005 \001(\0162\017.WorldMarchType\"" +
-      "\254\036\n\022WorldPointDetailPB\022\016\n\006pointX\030\001 \002(\005\022\016" +
-      "\n\006pointY\030\002 \002(\005\022\"\n\tpointType\030\003 \002(\0162\017.Worl" +
-      "dPointType\022\020\n\010playerId\030\004 \001(\t\022\022\n\nplayerNa",
-      "me\030\005 \001(\t\022\021\n\tcityLevel\030\006 \001(\005\022\022\n\nplayerIco" +
-      "n\030\007 \001(\005\022\017\n\007guildId\030\010 \001(\t\022\020\n\010guildTag\030\t \001" +
-      "(\t\022\021\n\tguildFlag\030\n \001(\005\022\021\n\tmonsterId\030\013 \001(\005" +
-      "\022\023\n\013remainBlood\030\014 \001(\005\022\027\n\017monsterMaxBlood" +
-      "\030\r \001(\005\022\022\n\nresourceId\030\016 \001(\005\022\033\n\023currentRem" +
-      "ainResNum\030\017 \001(\003\022\031\n\021totalRemainResNum\030\020 \001" +
-      "(\003\022\017\n\007marchId\030\021 \001(\t\022\030\n\020protectedEndTime\030" +
-      "\022 \001(\003\022\025\n\rcommonEndTime\030\023 \001(\003\022\017\n\007terriId\030" +
-      "\024 \001(\005\022\022\n\nterriLevel\030\025 \001(\005\022\"\n\rguildMineTy" +
-      "pe\030\026 \001(\0162\013.PlayerAttr\022\017\n\007ownerId\030\027 \001(\t\022\021",
-      "\n\townerName\030\030 \001(\t\022\024\n\014hasMarchStop\030\031 \001(\010\022" +
-      "\022\n\nmanorState\030\032 \001(\005\022\024\n\014playerPfIcon\030\033 \001(" +
-      "\t\022\027\n\017manorBuildIndex\030\034 \001(\005\022\026\n\016manorBuild" +
-      "Name\030\035 \001(\t\022\026\n\016manorBuildLife\030\036 \001(\005\022\026\n\016ma" +
-      "norBuildTime\030\037 \001(\003\022\024\n\014manorComTime\030  \001(\003" +
-      "\022\024\n\014collectSpeed\030! \001(\001\022\022\n\nshowEffect\030\" \001" +
-      "(\005\022\025\n\rstrongpointId\030# \001(\005\022\"\n\006status\030$ \001(" +
-      "\0162\022.StrongpointStatus\022\026\n\016lastActiveTime\030" +
-      "% \001(\003\022\"\n\tdressShow\030& \003(\0132\017.WorldShowDres" +
-      "s\022\025\n\rcounterAttack\030\' \001(\010\022\024\n\014addBuffTimes",
-      "\030( \001(\005\022\027\n\017addBuffLeftTime\030) \001(\003\022\r\n\005power" +
-      "\030* \001(\003\022\027\n\017superWeaponType\030+ \001(\005\022\023\n\013swHas" +
-      "SignUp\030, \001(\010\022\030\n\020swHasGuildSignUp\030- \001(\010\022\'" +
-      "\n\016signatureState\030. \001(\0162\017.SignatureState\022" +
-      "\021\n\tsignature\030/ \001(\t\022\031\n\007spyMark\0300 \001(\0132\010.Sp" +
-      "yMark\022\021\n\tlmjyState\0301 \001(\005\022\017\n\007lmjyNpc\0302 \001(" +
-      "\005\022\020\n\010serverId\0303 \001(\t\022\020\n\010targetId\0304 \001(\t\022\020\n" +
-      "\010flagView\0305 \001(\005\022#\n\013treaCollrec\0306 \003(\0132\016.P" +
-      "BTreaCollRec\022!\n\013tblyHoldRec\0307 \003(\0132\014.TBLY" +
-      "HoldRec\022\021\n\tofficerId\0308 \001(\005\022\025\n\rguardPlaye",
-      "rId\0309 \001(\t\022\017\n\007dressId\030: \001(\005\022\033\n\023guardPlyae" +
-      "rServerId\030; \001(\t\022\024\n\014guardPlayerX\030< \001(\005\022\024\n" +
-      "\014guardPlayerY\030= \001(\005\022\021\n\tduelPower\030> \001(\005\022\035" +
-      "\n\tswHoldRec\030A \003(\0132\n.SWHoldRec\022\031\n\021swLastC" +
-      "ontrolTime\030B \001(\003\022\022\n\nemoticonId\030C \001(\005\022\027\n\017" +
-      "emoticonEndTime\030D \001(\003\022\034\n\024tblyNuclearRead" +
-      "yTime\030E \001(\003\022\031\n\021snowballGoalCount\030F \001(\005\022\033" +
-      "\n\023snowballTargetCount\030G \001(\005\022\035\n\025snwballAt" +
-      "kTimesBefore\030H \001(\005\022\030\n\020snowballGuildAtk\030I" +
-      " \001(\010\022\025\n\rsnowballStage\030J \001(\005\022\030\n\020snowballA",
-      "tkTimes\030O \001(\005\022\034\n\024snowballOwnGoalCount\030P " +
-      "\001(\005\022\027\n\017snowballLastAtk\030M \001(\t\022\032\n\022cyborgCa" +
-      "nMarchCamp\030N \003(\005\022\036\n\026cyborgNuclearReadyTi" +
-      "me\030R \001(\003\022%\n\rsyborgHoldRec\030S \003(\0132\016.CYBORG" +
-      "HoldRec\022\025\n\rstayArmycount\030W \001(\005\022\025\n\rshowEq" +
-      "uipTech\030X \001(\005\022\020\n\010isCenter\030Y \001(\010\022\026\n\016isCen" +
-      "terActive\030Z \001(\010\022\026\n\016flagOccupyLife\030[ \001(\005\022" +
-      "!\n\013xlzjHoldRec\030\\ \003(\0132\014.XLZJHoldRec\022\034\n\024xl" +
-      "zjNuclearReadyTime\030] \001(\003\022\025\n\rxlzjRectangl" +
-      "e\030^ \001(\005\022\021\n\tfireworks\030_ \001(\005\022\031\n\021hasOffensi",
-      "veMarch\030` \001(\010\022\032\n\022offensiveMarchTime\030a \001(" +
-      "\003\022\'\n\014xzqBuildInfo\030b \001(\0132\021.PBXZQBuildDeta" +
-      "il\022\026\n\016cityPlantLevel\030d \001(\005\022\026\n\016dressTitle" +
-      "Type\030e \001(\005\022\025\n\requipStarShow\030f \001(\005\022\031\n\021nat" +
-      "ionalBuildType\030g \001(\005\022\032\n\022nationalBuildSta" +
-      "te\030h \001(\005\022\030\n\020nationalBuildLvl\030i \001(\005\022\030\n\020na" +
-      "tionalBuildVal\030j \001(\005\022\034\n\024nationalBuildEnd" +
-      "Time\030k \001(\003\022\036\n\026nationalRunningEndTime\030l \001" +
-      "(\003\022 \n\030nationalRunningTotalTime\030m \001(\003\022\035\n\025" +
-      "nationalRunningParams\030n \001(\t\022!\n\013dyzzHoldR",
-      "ec\030o \003(\0132\014.DYZZHoldRec\022\'\n\016dyzzAtkBaseRec" +
-      "\030p \003(\0132\017.DYZZAtkBaseRec\022\'\n\016dyzzBasedefRe" +
-      "c\030q \003(\0132\017.DYZZBaseDefRec\022\032\n\022resourceSpre" +
-      "eBoxId\030r \001(\005\022)\n\014superVipSkin\030s \001(\0132\023.Sup" +
-      "erVipSkinEffect\022\'\n\016equipTechLevel\030t \003(\0132" +
-      "\017.EquipTechLevel\0222\n\023dyzzFameHallMembers\030" +
-      "u \003(\0132\025.PBDYZZFameHallMember\022!\n\013yqzzHold" +
-      "Rec\030v \003(\0132\014.YQZZHoldRec\022\035\n\025dyzzHighTower" +
-      "WinCount\030w \001(\005\022\031\n\021dyzzInTowerAtkAdd\030x \001(" +
-      "\005\022#\n\ndeclareWar\030\177 \003(\0132\017.YQZZDeclareWar\022$",
+      "roto\032\017MechaCore.proto\032\020Starsplane.proto\032" +
+      "\027StarsPlaneLocalV1.proto\"(\n\023WorldBeating" +
+      "Warning\022\021\n\tisWarning\030\001 \002(\010\"\254\033\n\014WorldPoin" +
+      "tPB\022\016\n\006pointX\030\001 \002(\005\022\016\n\006pointY\030\002 \002(\005\022\"\n\tp" +
+      "ointType\030\003 \002(\0162\017.WorldPointType\022\020\n\010playe",
+      "rId\030\004 \001(\t\022\022\n\nplayerName\030\005 \001(\t\022\021\n\tcityLev" +
+      "el\030\006 \001(\005\022\017\n\007guildId\030\010 \001(\t\022\020\n\010guildTag\030\t " +
+      "\001(\t\022\021\n\tguildFlag\030\n \001(\005\022\021\n\tmonsterId\030\013 \001(" +
+      "\005\022\022\n\nresourceId\030\014 \001(\005\022\017\n\007marchId\030\r \001(\t\022\030" +
+      "\n\020protectedEndTime\030\016 \001(\003\022\025\n\rcommonEndTim" +
+      "e\030\017 \001(\003\022\017\n\007terriId\030\020 \001(\005\022\022\n\nterriLevel\030\021" +
+      " \001(\005\022\"\n\rguildMineType\030\022 \001(\0162\013.PlayerAttr" +
+      "\022\017\n\007ownerId\030\023 \001(\t\022\021\n\townerName\030\024 \001(\t\022\024\n\014" +
+      "hasMarchStop\030\025 \001(\010\022\022\n\nmanorState\030\026 \001(\005\022\027" +
+      "\n\017manorBuildIndex\030\027 \001(\005\022\026\n\016manorBuildNam",
+      "e\030\030 \001(\t\022\026\n\016manorBuildTime\030\031 \001(\003\022\024\n\014manor" +
+      "ComTime\030\032 \001(\003\022\022\n\nshowEffect\030\033 \001(\005\022\025\n\rstr" +
+      "ongpointId\030\034 \001(\005\022\"\n\006status\030\035 \001(\0162\022.Stron" +
+      "gpointStatus\022\026\n\016lastActiveTime\030\036 \001(\003\022\"\n\t" +
+      "dressShow\030\037 \003(\0132\017.WorldShowDress\022\025\n\rcoun" +
+      "terAttack\030  \001(\010\022\023\n\013remainBlood\030! \001(\005\022\027\n\017" +
+      "monsterMaxBlood\030\" \001(\005\022\027\n\017superWeaponType" +
+      "\030# \001(\005\022\023\n\013swHasSignUp\030$ \001(\010\022\030\n\020swHasGuil" +
+      "dSignUp\030% \001(\010\022\'\n\016signatureState\030& \001(\0162\017." +
+      "SignatureState\022\021\n\tsignature\030\' \001(\t\022\031\n\007spy",
+      "Mark\030( \001(\0132\010.SpyMark\022\021\n\tlmjyState\030) \001(\005\022" +
+      "\017\n\007lmjyNpc\030* \001(\005\022\020\n\010serverId\030+ \001(\t\022#\n\013tr" +
+      "eaCollrec\030- \003(\0132\016.PBTreaCollRec\022\020\n\010flagV" +
+      "iew\030. \001(\005\022\026\n\016tblyMoveCityCD\030/ \001(\003\022\030\n\020tbl" +
+      "yMoveCityCost\0300 \001(\005\022\021\n\tofficerId\0301 \001(\005\022\025" +
+      "\n\rguardPlayerId\0302 \001(\t\022\017\n\007dressId\0303 \001(\005\022\033" +
+      "\n\023guardPlyaerServerId\0304 \001(\t\022\024\n\014guardPlay" +
+      "erX\0305 \001(\005\022\024\n\014guardPlayerY\0306 \001(\005\022\024\n\014swMov" +
+      "eCityCD\0307 \001(\003\022\026\n\016swMoveCityCost\0308 \001(\005\022\022\n" +
+      "\nemoticonId\0309 \001(\005\022\027\n\017emoticonEndTime\030: \001",
+      "(\003\022\034\n\024tblyNuclearReadyTime\030; \001(\003\022\'\n\014snow" +
+      "ballInfo\030< \001(\0132\021.SnowballKickInfo\022\031\n\021sno" +
+      "wballGoalCount\030= \001(\005\022\033\n\023snowballTargetCo" +
+      "unt\030> \001(\005\022\030\n\020snowballGuildAtk\030? \001(\010\022\034\n\024s" +
+      "nowballOwnGoalCount\030A \001(\005\022\027\n\017snowballLas" +
+      "tAtk\030B \001(\t\022\030\n\020cyborgMoveCityCD\030F \001(\003\022\032\n\022" +
+      "cyborgMoveCityCost\030G \001(\005\022\036\n\026cyborgNuclea" +
+      "rReadyTime\030H \001(\003\022\032\n\022cyborgCanMarchCamp\030I" +
+      " \003(\005\022\025\n\rstayArmycount\030L \001(\005\022\025\n\rshowEquip" +
+      "Tech\030M \001(\005\022\020\n\010isCenter\030N \001(\010\022\026\n\016isCenter",
+      "Active\030Y \001(\010\022\026\n\016flagOccupyLife\030Z \001(\005\022\034\n\024" +
+      "xlzjNuclearReadyTime\030[ \001(\003\022\026\n\016xlzjMoveCi" +
+      "tyCD\030\\ \001(\003\022\030\n\020xlzjMoveCityCost\030] \001(\005\022\025\n\r" +
+      "xlzjRectangle\030^ \001(\005\022\021\n\tfireworks\030_ \001(\005\022\031" +
+      "\n\021hasOffensiveMarch\030` \001(\010\022\032\n\022offensiveMa" +
+      "rchTime\030a \001(\003\022!\n\014xzqBuildInfo\030b \001(\0132\013.PB" +
+      "XZQBuild\022\035\n\025personalProtectSwitch\030c \003(\005\022" +
+      "\026\n\016cityPlantLevel\030d \001(\005\022\026\n\016dressTitleTyp" +
+      "e\030e \001(\005\022\025\n\requipStarShow\030f \001(\005\022\026\n\016dyzzMo" +
+      "veCityCD\030g \001(\003\022\030\n\020dyzzMoveCityCost\030h \001(\005",
+      "\022\031\n\021nationalBuildType\030i \001(\005\022\032\n\022nationalB" +
+      "uildState\030j \001(\005\022\030\n\020nationalBuildLvl\030k \001(" +
+      "\005\022\030\n\020nationalBuildVal\030l \001(\005\022\034\n\024nationalB" +
+      "uildEndTime\030m \001(\003\022\036\n\026nationalRunningEndT" +
+      "ime\030n \001(\003\022 \n\030nationalRunningTotalTime\030o " +
+      "\001(\003\022\035\n\025nationalRunningParams\030p \001(\t\022\032\n\022re" +
+      "sourceSpreeBoxId\030q \001(\005\022)\n\014superVipSkin\030r" +
+      " \001(\0132\023.SuperVipSkinEffect\022\'\n\016equipTechLe" +
+      "vel\030s \003(\0132\017.EquipTechLevel\0222\n\023dyzzFameHa" +
+      "llMembers\030t \003(\0132\025.PBDYZZFameHallMember\022\030",
+      "\n\020tblyAddHonorCamp\030u \001(\005\022\024\n\014tblyAddHonor" +
+      "\030v \001(\005\022\027\n\017tblyAddHonorMax\030w \001(\010\022\026\n\016yqzzM" +
+      "oveCityCD\030} \001(\003\022\030\n\020yqzzMoveCityCost\030~ \001(" +
+      "\005\022#\n\ndeclareWar\030\177 \003(\0132\017.YQZZDeclareWar\022$" +
       "\n\nonwerGuild\030\200\001 \001(\0132\017.YQZZDeclareWar\022\"\n\n" +
       "strongHold\030\201\001 \001(\0132\r.StrongHoldPB\022\"\n\nmech" +
       "aSpace\030\202\001 \001(\0132\r.MechaSpacePB\022\036\n\010mechaBox" +
       "\030\203\001 \001(\0132\013.MechaBoxPB\022\034\n\023tblyChronoReadyT" +
       "ime\030\204\001 \001(\003\022#\n\tformation\030\205\001 \001(\0132\017.WorldFo" +
-      "rmation\022\030\n\017tblyPerMinHonor\030\206\001 \001(\005\022\035\n\024tbl" +
+      "rmation\022\030\n\017tblyPerMinHonor\030\206\001 \001(\005\022\035\n\024tbl",
       "yCampAZhanLingPct\030\207\001 \001(\005\022)\n\rtblyOrderBuf" +
       "f\030\210\001 \003(\0132\021.PBTBLYBuildSkill\022\032\n\021tblyTotal" +
       "PointPct\030\211\001 \001(\005\022\033\n\022plantMilitaryLevel\030\212\001" +
-      " \001(\005\022\030\n\017starExploreShow\030\213\001 \001(\005\022\"\n\013xhjzHo",
-      "ldRec\030\214\001 \003(\0132\014.XHJZHoldRec\022*\n\016deployedSw" +
-      "Info\030\215\001 \001(\0132\021.PBDeployedSwInfo\022\'\n\016dressE" +
-      "ditDatas\030\216\001 \003(\0132\016.DressEditData\022\027\n\016xhjzB" +
-      "ianduiNum\030\217\001 \001(\005\022\027\n\016fgylMoveCityCD\030\220\001 \001(" +
-      "\003\022\031\n\020fgylMoveCityCost\030\221\001 \001(\005\022+\n\014fgylHurt" +
-      "Rank\030\222\001 \003(\0132\024.PBFGYLBuildHurtRank\022\026\n\rfgy" +
-      "lKillEnemy\030\223\001 \003(\005\022\032\n\021plantMilitaryShow\030\224" +
-      "\001 \001(\005\022\032\n\021mechacoreShowInfo\030\225\001 \001(\t\022\"\n\013xqh" +
-      "xHoldRec\030\226\001 \003(\0132\014.XQHXHoldRec\022\035\n\024guildDr" +
-      "agonTrapState\030\227\001 \001(\005\022!\n\030guildDragonTrapO",
-      "penLimit\030\230\001 \001(\003\022$\n\033guildDragonTrapFightE" +
-      "ndTime\030\231\001 \001(\003\022\031\n\020tblyNextNpcMarch\030\233\001 \001(\003" +
-      "\022\034\n\023equipImmortEchoShow\030\235\001 \001(\005\022\032\n\021protec" +
-      "tedShowTime\030\236\001 \001(\003\022\032\n\021protectedShowType\030" +
-      "\237\001 \003(\005\"1\n\023PBFGYLBuildHurtRank\022\014\n\004name\030\001 " +
-      "\001(\t\022\014\n\004kill\030\002 \001(\005\"3\n\025PBFGYLMonsterKillRa" +
-      "nk\022\014\n\004name\030\001 \001(\t\022\014\n\004kill\030\002 \001(\005\"}\n\020PBTBLY" +
-      "BuildSkill\022\017\n\007skillId\030\001 \001(\005\022\014\n\004camp\030\002 \001(" +
-      "\005\022\t\n\001x\030\003 \001(\005\022\t\n\001y\030\004 \001(\005\022\021\n\tstartTime\030\005 \001" +
-      "(\003\022\017\n\007endTime\030\006 \001(\003\022\020\n\010npcCfgId\030\007 \001(\005\"\323\001",
-      "\n\013YQZZHoldRec\022\020\n\010holdTime\030\001 \001(\003\022\022\n\nplaye" +
-      "rName\030\002 \001(\t\022\017\n\007guildId\030\003 \001(\t\022\020\n\010serverId" +
-      "\030\004 \001(\t\022\020\n\010guildTag\030\005 \001(\t\022\036\n\005ptype\030\006 \001(\0162" +
-      "\017.WorldPointType\022\t\n\001x\030\007 \001(\005\022\t\n\001y\030\010 \001(\005\022\020" +
-      "\n\010flagView\030\t \001(\005\022\021\n\tguildName\030\n \001(\t\022\016\n\006p" +
-      "fIcon\030\013 \001(\t\"\211\001\n\024PBDYZZFameHallMember\022\020\n\010" +
-      "playerId\030\001 \002(\t\022\022\n\nplayerName\030\002 \002(\t\022\020\n\010se" +
-      "rverId\030\003 \002(\t\022\014\n\004icon\030\004 \002(\005\022\016\n\006pfIcon\030\005 \001" +
-      "(\t\022\014\n\004rank\030\006 \002(\005\022\r\n\005score\030\007 \002(\005\"v\n\016DYZZA" +
-      "tkBaseRec\022\r\n\005fromX\030\001 \001(\005\022\r\n\005fromY\030\002 \001(\005\022",
-      "\013\n\003toX\030\003 \001(\005\022\013\n\003toY\030\004 \001(\005\022\014\n\004type\030\005 \001(\005\022" +
-      "\014\n\004hurt\030\006 \001(\005\022\020\n\010hurtTime\030\007 \001(\003\"v\n\016DYZZB" +
-      "aseDefRec\022\r\n\005fromX\030\001 \001(\005\022\r\n\005fromY\030\002 \001(\005\022" +
-      "\013\n\003toX\030\003 \001(\005\022\013\n\003toY\030\004 \001(\005\022\014\n\004type\030\005 \001(\005\022" +
-      "\014\n\004hurt\030\006 \001(\005\022\020\n\010hurtTime\030\007 \001(\003\"\215\001\n\013XLZJ" +
-      "HoldRec\022\020\n\010holdTime\030\001 \001(\003\022\022\n\nplayerName\030" +
-      "\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\036\n\005ptype\030\004 \001(\0162\017" +
-      ".WorldPointType\022\t\n\001x\030\005 \001(\005\022\t\n\001y\030\006 \001(\005\022\020\n" +
-      "\010flagView\030\007 \001(\005\"\215\001\n\013TBLYHoldRec\022\020\n\010holdT" +
-      "ime\030\001 \001(\003\022\022\n\nplayerName\030\002 \001(\t\022\020\n\010guildTa",
-      "g\030\003 \001(\t\022\036\n\005ptype\030\004 \001(\0162\017.WorldPointType\022" +
-      "\t\n\001x\030\005 \001(\005\022\t\n\001y\030\006 \001(\005\022\020\n\010flagView\030\007 \001(\005\"" +
-      "\215\001\n\013XQHXHoldRec\022\020\n\010holdTime\030\001 \001(\003\022\022\n\npla" +
-      "yerName\030\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\036\n\005ptype" +
-      "\030\004 \001(\0162\017.WorldPointType\022\t\n\001x\030\005 \001(\005\022\t\n\001y\030" +
-      "\006 \001(\005\022\020\n\010flagView\030\007 \001(\005\"\261\001\n\013XHJZHoldRec\022" +
-      "\020\n\010holdTime\030\001 \001(\003\022\022\n\nplayerName\030\002 \001(\t\022\020\n" +
-      "\010guildTag\030\003 \001(\t\022\036\n\005ptype\030\004 \001(\0162\017.WorldPo" +
-      "intType\022\t\n\001x\030\005 \001(\005\022\t\n\001y\030\006 \001(\005\022\020\n\010flagVie" +
-      "w\030\007 \001(\005\022\021\n\tguildName\030\010 \001(\t\022\017\n\007guildId\030\t ",
-      "\001(\t\"\241\001\n\013DYZZHoldRec\022\020\n\010holdTime\030\001 \001(\003\022\022\n" +
-      "\nplayerName\030\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\036\n\005p" +
-      "type\030\004 \001(\0162\017.WorldPointType\022\t\n\001x\030\005 \001(\005\022\t" +
-      "\n\001y\030\006 \001(\005\022\020\n\010flagView\030\007 \001(\005\022\022\n\nbuildStat" +
-      "e\030\010 \001(\005\"\217\001\n\rCYBORGHoldRec\022\020\n\010holdTime\030\001 " +
-      "\001(\003\022\022\n\nplayerName\030\002 \001(\t\022\020\n\010guildTag\030\003 \001(" +
-      "\t\022\036\n\005ptype\030\004 \001(\0162\017.WorldPointType\022\t\n\001x\030\005" +
-      " \001(\005\022\t\n\001y\030\006 \001(\005\022\020\n\010flagView\030\007 \001(\005\"\257\001\n\tSW" +
-      "HoldRec\022\020\n\010holdTime\030\001 \001(\003\022\022\n\nplayerName\030" +
-      "\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\036\n\005ptype\030\004 \001(\0162\017",
-      ".WorldPointType\022\t\n\001x\030\005 \001(\005\022\t\n\001y\030\006 \001(\005\022\017\n" +
-      "\007guildId\030\007 \001(\t\022\020\n\010serverId\030\010 \001(\t\022\021\n\ttota" +
-      "lHold\030\t \001(\003\"\255\013\n\014WorldMarchPB\022\017\n\007marchId\030" +
-      "\n \002(\t\022\020\n\010playerId\030\013 \002(\t\022\022\n\nplayerName\030\014 " +
-      "\002(\t\022\020\n\010origionX\030\r \002(\005\022\020\n\010origionY\030\016 \002(\005\022" +
-      "\021\n\tterminalX\030\017 \002(\005\022\021\n\tterminalY\030\020 \002(\005\022\021\n" +
-      "\tstartTime\030\024 \002(\003\022\017\n\007endTime\030\025 \002(\003\022\"\n\tmar" +
-      "chType\030\026 \002(\0162\017.WorldMarchType\022&\n\013marchSt" +
-      "atus\030\027 \002(\0162\021.WorldMarchStatus\022\030\n\020marchJo" +
-      "urneyTime\030\037 \001(\003\022%\n\010relation\030  \001(\0162\023.Worl",
-      "dMarchRelation\022\020\n\010targetId\030! \002(\t\022\020\n\010guil" +
-      "dTag\030\" \001(\t\022\020\n\010itemUseX\030( \001(\001\022\020\n\010itemUseY" +
-      "\030) \001(\001\022\023\n\013itemUseTime\030* \001(\003\022\022\n\nspeedTime" +
-      "s\030+ \001(\005\022\021\n\tcallBackX\0302 \001(\001\022\021\n\tcallBackY\030" +
-      "3 \001(\001\022\024\n\014callBackTime\0304 \001(\003\022\024\n\014resStartT" +
-      "ime\030< \001(\003\022\022\n\nresEndTime\030= \001(\003\022\025\n\rmassRea" +
-      "dyTime\030F \001(\003\022\034\n\004army\030I \003(\0132\016.ArmySoldier" +
-      "PB\022\020\n\010modelLvl\030K \001(\005\022\017\n\007showEff\030L \003(\005\022\030\n" +
-      "\020collectBaseSpeed\030M \001(\001\022\024\n\014collectSpeed\030" +
-      "N \001(\001\022\035\n\010heroList\030O \003(\0132\013.PBHeroInfo\022%\n\010",
-      "ssoldier\030P \001(\0132\023.PBSuperSoldierInfo\022\026\n\016m" +
-      "archShowDress\030Q \001(\005\022\025\n\rextraSpyMarch\030R \001" +
-      "(\010\022\023\n\013autoMonster\030S \001(\005\022#\n\narmourSuit\030T " +
-      "\001(\0162\017.ArmourSuitType\022\037\n\ntalentType\030U \001(\016" +
-      "2\013.TalentType\022\020\n\010superLab\030V \001(\005\022\023\n\013isOff" +
-      "ensive\030W \001(\010\022\022\n\nemoticonId\030X \001(\005\022\027\n\017emot" +
-      "iconEndTime\030Y \001(\003\022%\n\013armourBrief\030Z \001(\0132\020" +
-      ".ArmourBriefInfo\022\032\n\022marchDressShowType\030[" +
-      " \001(\005\022\024\n\014autoResource\030\\ \001(\005\022\025\n\rtreasureCo" +
-      "unt\030] \001(\005\022\031\n\021proficiencyEffect\030^ \003(\005\022\"\n\t",
-      "formation\030_ \001(\0132\017.WorldFormation\022\035\n\nxhjz" +
-      "Points\030` \003(\0132\t.Position\022\024\n\014xhjzGasoline\030" +
-      "a \001(\005\022-\n\021xhjzQuateredState\030b \001(\0132\022.XHJZQ" +
-      "uateredState\022\017\n\007massNum\030c \001(\005\022\023\n\013xhjzArm" +
-      "ycnt\030d \001(\005\022\014\n\004camp\030e \001(\005\022)\n\016deployedSwIn" +
-      "fo\030f \001(\0132\021.PBDeployedSwInfo\022\026\n\016xhjzBiand" +
-      "uiNum\030g \001(\005\022\026\n\016fgylMoveCityCD\030h \001(\003\022\030\n\020f" +
-      "gylMoveCityCost\030i \001(\005\022\021\n\tfgylSkill\030j \001(\005" +
-      "\022\031\n\021mechacoreShowInfo\030k \001(\t\"Q\n\021XHJZQuate" +
-      "redState\022\r\n\005state\030\001 \001(\005\022\026\n\016zhanLingJieSh",
-      "u\030\002 \001(\003\022\025\n\rzhuShouKaishi\030\003 \001(\003\"=\n\024XHJZBu" +
-      "ildMarchesResp\022%\n\nmarchGroup\030\001 \003(\0132\021.XHJ" +
-      "ZBuildMarches\"1\n\020XHJZBuildMarches\022\035\n\006mar" +
-      "chs\030\001 \003(\0132\r.WorldMarchPB\"F\n\020ArmyBuilding" +
-      "Info\022 \n\tbuildType\030\001 \002(\0162\r.BuildingType\022\020" +
-      "\n\010buildLvl\030\002 \002(\005\"k\n\rWorldInfoPush\022\017\n\007tar" +
-      "getX\030\001 \002(\005\022\017\n\007targetY\030\002 \002(\005\022\022\n\nisRecreat" +
-      "e\030\003 \001(\010\022\021\n\tguildPosX\030\004 \001(\005\022\021\n\tguildPosY\030" +
-      "\005 \001(\005\":\n\020PlayerEnterWorld\022\t\n\001x\030\001 \002(\005\022\t\n\001" +
-      "y\030\002 \002(\005\022\020\n\010serverId\030\003 \001(\t\"H\n\017PlayerWorld",
-      "Move\022\t\n\001x\030\001 \002(\005\022\t\n\001y\030\002 \002(\005\022\020\n\010serverId\030\003" +
-      " \001(\t\022\r\n\005speed\030\004 \001(\002\"$\n\020PlayerLeaveWorld\022" +
-      "\020\n\010serverId\030\001 \001(\t\"S\n\016WorldPointSync\022\035\n\006p" +
-      "oints\030\001 \003(\0132\r.WorldPointPB\022\020\n\010serverId\030\002" +
-      " \001(\t\022\020\n\010isRemove\030\003 \001(\010\"N\n\025FetchInviewWor" +
-      "ldPoint\022\t\n\001x\030\001 \002(\005\022\t\n\001y\030\002 \002(\005\022\020\n\010serverI" +
-      "d\030\003 \001(\t\022\r\n\005speed\030\004 \001(\002\"<\n\tMarchData\022\017\n\007m" +
-      "archId\030\001 \002(\t\022\036\n\007marchPB\030\002 \001(\0132\r.WorldMar" +
-      "chPB\"B\n\016MarchEventSync\022\021\n\teventType\030\001 \002(" +
-      "\005\022\035\n\tmarchData\030\002 \003(\0132\n.MarchData\"W\n\020Worl",
-      "dMoveCityReq\022\014\n\004type\030\001 \002(\005\022\t\n\001x\030\002 \001(\005\022\t\n" +
-      "\001y\030\003 \001(\005\022\020\n\010serverId\030\004 \001(\t\022\r\n\005force\030\005 \001(" +
-      "\010\"Z\n\021WorldMoveCityResp\022\016\n\006result\030\001 \002(\010\022\t" +
-      "\n\001x\030\002 \001(\005\022\t\n\001y\030\003 \001(\005\022\037\n\nserverInfo\030\004 \001(\013" +
-      "2\013.ServerInfo\"9\n\021GuildMoveCityResp\022\016\n\006re" +
-      "sult\030\001 \002(\010\022\t\n\001x\030\002 \001(\005\022\t\n\001y\030\003 \001(\005\"\301\001\n\017Wor" +
-      "ldFavoritePB\022\013\n\003tag\030\001 \002(\005\022\014\n\004type\030\002 \002(\t\022" +
-      "\014\n\004name\030\003 \002(\t\022\020\n\010serverId\030\004 \002(\005\022\014\n\004posX\030" +
-      "\005 \002(\005\022\014\n\004posY\030\006 \002(\005\022\022\n\nfavoriteId\030\007 \001(\t\022" +
-      "\022\n\nupdateTime\030\010 \001(\003\022\016\n\006pfIcon\030\t \001(\t\022\r\n\005c",
-      "fgId\030\n \001(\005\022\020\n\010extCfgId\030\013 \001(\005\"5\n\023WorldFav" +
-      "oriteAddReq\022\036\n\004info\030\001 \002(\0132\020.WorldFavorit" +
-      "ePB\"8\n\026WorldFavoriteUpdateReq\022\036\n\004info\030\001 " +
-      "\002(\0132\020.WorldFavoritePB\"+\n\025WorldFavoriteDe" +
-      "lteReq\022\022\n\nfavoriteId\030\001 \003(\t\"K\n\023HPWorldFav" +
-      "oriteSync\022#\n\tfavorites\030\001 \003(\0132\020.WorldFavo" +
-      "ritePB\022\017\n\007synType\030\002 \001(\005\"\375\005\n\rWorldMarchRe" +
-      "q\022\014\n\004posX\030\001 \002(\005\022\014\n\004posY\030\002 \002(\005\022 \n\010armyInf" +
-      "o\030\003 \003(\0132\016.ArmySoldierPB\022\017\n\007marchId\030\004 \001(\t" +
-      "\022\020\n\010massTime\030\005 \001(\005\022\023\n\013attackModel\030\006 \001(\005\022",
-      "\036\n\tassistant\030\007 \003(\0132\013.RewardItem\022\035\n\004type\030" +
-      "\010 \001(\0162\017.WorldMarchType\022\016\n\006heroId\030\t \003(\005\022\022" +
-      "\n\nuseSkillId\030\n \003(\005\022\022\n\nspyUseGold\030\013 \001(\010\022\026" +
-      "\n\016presidentTower\030\014 \001(\005\022\026\n\016superSoldierId" +
-      "\030\r \001(\005\022#\n\narmourSuit\030\016 \001(\0162\017.ArmourSuitT" +
-      "ype\022\037\n\ntalentType\030\017 \001(\0162\013.TalentType\022\020\n\010" +
-      "superLab\030\020 \001(\005\022)\n\tdirection\030\021 \001(\0162\026.Kick" +
-      "SnowballDirection\022\022\n\nagencyUuid\030\022 \001(\t\022\017\n" +
-      "\007nopType\030\023 \001(\005\022\025\n\rnationQuestId\030\024 \001(\t\022\026\n" +
-      "\016guildFormation\030\025 \001(\005\022\021\n\tformation\030\026 \001(\005",
-      "\022\022\n\nmarchDress\030\027 \003(\005\022\034\n\024isActivateDressG" +
-      "roup\030\030 \001(\010\022\035\n\nxhjzPoints\030\031 \003(\0132\t.Positio" +
-      "n\022\024\n\014xhjzGasoline\030\032 \001(\005\022\026\n\016xhjzBianduiNu" +
-      "m\030\033 \001(\005\022\021\n\tfgylSkill\030\034 \001(\005\022)\n\rmechacoreS" +
-      "uit\030\035 \001(\0162\022.MechaCoreSuitType\022(\n\tmanhatt" +
-      "an\030\036 \001(\0132\025.PresetMarchManhattan\"R\n\016World" +
-      "MarchResp\022\017\n\007success\030\001 \002(\010\022\035\n\004type\030\002 \001(\016" +
-      "2\017.WorldMarchType\022\020\n\010targetId\030\003 \001(\t\"O\n\rM" +
-      "archReportPB\022*\n\014attackReport\030\001 \001(\0132\024.Att" +
-      "ackMarchReportPB\022\022\n\ntargetType\030\004 \002(\005\"\201\003\n",
-      "\023AttackMarchReportPB\022\021\n\tmarchUUID\030\001 \002(\t\022" +
-      "\021\n\tmarchType\030\002 \002(\005\022\021\n\toriginalX\030\003 \001(\005\022\021\n" +
-      "\toriginalY\030\004 \001(\005\022\023\n\013arrivalTime\030\005 \001(\003\022\032\n" +
-      "\006leader\030\010 \001(\0132\n.GeneralPB\022\032\n\006member\030\t \003(" +
-      "\0132\n.GeneralPB\022\026\n\016marchStartTime\030\n \001(\003\022\026\n" +
-      "\016armyTotalAbout\030\013 \001(\005\022\017\n\007targetX\030\016 \001(\005\022\017" +
-      "\n\007targetY\030\017 \001(\005\022\030\n\020yuriNextPushTime\030\020 \001(" +
-      "\003\022\021\n\tyuriRound\030\021 \001(\005\022\025\n\ryuriLastRound\030\022 " +
-      "\001(\010\022\021\n\tassistant\030\023 \001(\t\022\021\n\tsameGuild\030\024 \001(" +
-      "\010\022\025\n\rmassReadyTime\030\025 \001(\003\",\n\tTaltentPB\022\020\n",
-      "\010talentId\030\001 \001(\005\022\r\n\005level\030\002 \001(\005\"\346\001\n\026Assis" +
-      "tantMarchReportPB\022\021\n\tmarchUUID\030\001 \002(\t\022\021\n\t" +
-      "originalX\030\002 \002(\005\022\021\n\toriginalY\030\003 \002(\005\022\020\n\010pl" +
-      "ayerId\030\004 \002(\t\022\014\n\004name\030\005 \002(\t\022\014\n\004icon\030\006 \002(\005" +
-      "\022\023\n\013arrivalTime\030\007 \002(\003\022 \n\010armyInfo\030\010 \003(\0132" +
-      "\016.ArmySoldierPB\022\036\n\tresources\030\t \003(\0132\013.Rew" +
-      "ardItem\022\016\n\006pfIcon\030\n \001(\t\"\232\001\n\030NuclearExplo" +
-      "sionReportPB\022\017\n\007centerX\030\001 \002(\005\022\017\n\007centerY" +
-      "\030\002 \002(\005\022\017\n\007nuclear\030\003 \002(\005\022\021\n\tguildIcon\030\004 \001" +
-      "(\005\022\021\n\tguildName\030\005 \001(\t\022\025\n\rexplosionTime\030\006",
-      " \001(\003\022\016\n\006bombId\030\007 \002(\t\"7\n\023WorldMarchRefres" +
-      "hPB\022\017\n\007marchId\030\001 \002(\t\022\017\n\007endTime\030\002 \001(\003\"\'\n" +
-      "\025NuclearExplosionEndPB\022\016\n\006bombId\030\001 \002(\t\"\346" +
-      "\002\n\tGeneralPB\022\n\n\002id\030\001 \002(\t\022\014\n\004name\030\002 \002(\t\022\014" +
-      "\n\004icon\030\003 \002(\005\022\r\n\005level\030\004 \001(\005\022 \n\010armyInfo\030" +
-      "\005 \003(\0132\016.ArmySoldierPB\022\035\n\010heroInfo\030\007 \003(\0132" +
-      "\013.PBHeroInfo\022\016\n\006pfIcon\030\010 \001(\t\022\021\n\tguildNam" +
-      "e\030\t \001(\t\022\017\n\007guildId\030\n \001(\t\022\020\n\010guildTag\030\013 \001" +
-      "(\t\022\014\n\004tech\030\014 \003(\005\022\032\n\006talent\030\r \003(\0132\n.Talte" +
-      "ntPB\022%\n\010ssoldier\030\016 \001(\0132\023.PBSuperSoldierI",
-      "nfo\022#\n\narmourSuit\030\017 \001(\0162\017.ArmourSuitType" +
-      "\022%\n\013armourBrief\030\020 \001(\0132\020.ArmourBriefInfo\"" +
-      "N\n\024WorldMarchDeletePush\022\017\n\007marchId\030\001 \002(\t" +
-      "\022%\n\010relation\030\002 \001(\0162\023.WorldMarchRelation\"" +
-      "4\n\023WorldMarchLoginPush\022\035\n\006marchs\030\001 \003(\0132\r" +
-      ".WorldMarchPB\"k\n\024WorldMarchSpeedUpReq\022\017\n" +
-      "\007marchId\030\001 \002(\t\022\016\n\006itemId\030\002 \002(\005\022!\n\006status" +
-      "\030\003 \001(\0162\021.WorldMarchStatus\022\017\n\007isGuide\030\004 \001" +
-      "(\010\"a\n\032WorldSecondaryAllianceInfo\022\016\n\006poin" +
-      "tX\030\001 \002(\005\022\016\n\006pointY\030\002 \002(\005\022#\n\014guildPositon",
-      "\030\003 \002(\0162\r.GuildPositon\";\n\027WorldSecondaryM" +
-      "anorInfo\022\017\n\007manorId\030\001 \002(\005\022\017\n\007guildId\030\002 \001" +
-      "(\t\"\232\002\n\025WorldSecondaryMapInfo\022+\n\tmanorInf" +
-      "o\030\001 \003(\0132\030.WorldSecondaryManorInfo\0221\n\014all" +
-      "ianceInfo\030\002 \003(\0132\033.WorldSecondaryAlliance" +
-      "Info\022\020\n\010kingName\030\003 \001(\t\022\020\n\010bannerId\030\004 \001(\t" +
-      "\022\023\n\013countryName\030\005 \001(\t\022\023\n\013countryIcon\030\006 \001" +
-      "(\005\022*\n\014superBarrack\030\007 \003(\0132\024.SuperBarrackM" +
-      "apInfo\022\'\n\014tblyFameHall\030\010 \003(\0132\021.TBLYFameH" +
-      "allInfo\"w\n\023SuperBarrackMapInfo\022\016\n\006pointX",
-      "\030\001 \002(\005\022\016\n\006pointY\030\002 \002(\005\022\021\n\thasSignUp\030\003 \001(" +
-      "\010\022\026\n\016occupyGuildTag\030\004 \001(\t\022\025\n\rhasAutoSign" +
-      "Up\030\005 \001(\010\"2\n\020TBLYFameHallInfo\022\016\n\006pointX\030\001" +
-      " \002(\005\022\016\n\006pointY\030\002 \002(\005\"R\n\032WorldKingDistrib" +
-      "uteMapInfo\022\020\n\010serverId\030\001 \002(\t\022\020\n\010kingName" +
-      "\030\002 \001(\t\022\020\n\010bannerId\030\003 \001(\t\"X\n\031WorldKingDis" +
-      "tributeMapRes\022;\n\026worldKingDistributeMap\030" +
-      "\001 \003(\0132\033.WorldKingDistributeMapInfo\"*\n\024Wo" +
-      "rldSecondaryMapReq\022\022\n\nserverName\030\001 \002(\t\"." +
-      "\n\033WorldMarchServerCallBackReq\022\017\n\007marchId",
-      "\030\001 \002(\t\".\n\034WorldMarchServerCallBackResp\022\016" +
-      "\n\006result\030\001 \002(\010\")\n\026WorldMassRepatriateReq" +
-      "\022\017\n\007marchId\030\001 \002(\t\")\n\027WorldMassRepatriate" +
-      "Resp\022\016\n\006result\030\001 \002(\010\"\'\n\024WorldMassDissolv" +
-      "eReq\022\017\n\007marchId\030\001 \002(\t\"\'\n\025WorldMassDissol" +
-      "veResp\022\016\n\006result\030\001 \002(\010\":\n\027WorldResourceS" +
-      "peedUpReq\022\017\n\007marchId\030\001 \002(\t\022\016\n\006itemId\030\002 \002" +
-      "(\005\"*\n\030WorldResourceSpeedUpResp\022\016\n\006result" +
-      "\030\001 \002(\010\"z\n\016WorldSearchReq\022\031\n\004type\030\001 \002(\0162\013" +
-      ".SearchType\022\n\n\002id\030\002 \001(\005\022#\n\tmanorType\030\003 \001",
-      "(\0162\020.SearchManorType\022\r\n\005index\030\004 \001(\005\022\r\n\005l" +
-      "evel\030\005 \001(\005\"_\n\017WorldSearchResp\022\017\n\007targetX" +
-      "\030\001 \002(\005\022\017\n\007targetY\030\002 \002(\005\022\031\n\004type\030\003 \001(\0162\013." +
-      "SearchType\022\017\n\007success\030\004 \001(\010\"c\n\024SuperMine" +
-      "MarchShowPB\022\017\n\007marchId\030\001 \002(\t\022\022\n\nplayerNa" +
-      "me\030\002 \002(\t\022\022\n\nplayerIcon\030\003 \002(\005\022\022\n\ncollectN" +
-      "um\030\004 \002(\005\"-\n\025GetSuperMineMarchsReq\022\t\n\001x\030\001" +
-      " \002(\005\022\t\n\001y\030\002 \002(\005\"A\n\026GetSuperMineMarchsRes" +
-      "p\022\'\n\010showData\030\001 \003(\0132\025.SuperMineMarchShow" +
-      "PB\"L\n\026ChangeSuperMineTypeReq\022\t\n\001x\030\001 \002(\005\022",
-      "\t\n\001y\030\002 \002(\005\022\034\n\007resType\030\003 \002(\0162\013.PlayerAttr" +
-      "\"U\n\032WorldPointMarchCallBackReq\022\t\n\001x\030\001 \002(" +
-      "\005\022\t\n\001y\030\002 \002(\005\022\020\n\010playerId\030\003 \001(\t\022\017\n\007marchI" +
-      "d\030\004 \001(\t\"\267\001\n\026HPBattleResultInfoSync\022\020\n\010my" +
-      "ArmyId\030\001 \003(\005\022\021\n\toppArmyId\030\002 \003(\005\022\r\n\005isWin" +
-      "\030\003 \002(\005\022\017\n\007marchId\030\004 \002(\t\022\025\n\risMonsterDead" +
-      "\030\005 \001(\010\022\026\n\016isDeadlyStrike\030\006 \001(\010\022)\n\tdirect" +
-      "ion\030\007 \001(\0162\026.KickSnowballDirection\"}\n\017Kil" +
-      "lMonsterPush\022\022\n\nkillMaxLvl\030\001 \002(\005\022\021\n\tmons" +
-      "terId\030\002 \001(\005\022\r\n\005isWin\030\003 \001(\010\022\030\n\020newMonster",
-      "MaxLvl\030\004 \002(\005\022\032\n\022atkNewMonsterTimes\030\005 \001(\005" +
-      "\"0\n\nYuriReward\022\013\n\003idx\030\001 \002(\005\022\025\n\rrewardCon" +
-      "tent\030\002 \001(\t\"Q\n\016YuriRewardList\022\021\n\tstartTim" +
-      "e\030\001 \002(\003\022\017\n\007endTime\030\002 \002(\003\022\033\n\006reward\030\003 \003(\013" +
-      "2\013.YuriReward\"]\n\020GenWorldPointReq\022\035\n\004typ" +
-      "e\030\001 \002(\0162\017.WorldPointType\022\014\n\004posX\030\002 \002(\005\022\014" +
-      "\n\004posY\030\003 \002(\005\022\016\n\006itemId\030\004 \002(\005\"R\n\022ShareCoo" +
-      "rdinateReq\022\014\n\004posX\030\001 \002(\005\022\014\n\004posY\030\002 \002(\005\022\021" +
-      "\n\tpointName\030\003 \002(\t\022\r\n\005level\030\004 \001(\005\"\022\n\020MaxM" +
-      "onsterLvlReq\"X\n\021MaxMonsterLvlResp\022\020\n\010max",
-      "Level\030\001 \002(\005\022\032\n\022maxNewMonsterLevel\030\002 \002(\005\022" +
-      "\025\n\rmaxFoggyLevel\030\003 \002(\005\"5\n\030PresetMarchNam" +
-      "eChangeReq\022\014\n\004name\030\001 \002(\t\022\013\n\003idx\030\002 \002(\005\"J\n" +
-      "\024PresetMarchManhattan\022\030\n\020manhattanAtkSwI" +
-      "d\030\001 \001(\005\022\030\n\020manhattanDefSwId\030\002 \001(\005\"\236\003\n\017Pr" +
-      "esetMarchInfo\022\013\n\003idx\030\001 \002(\005\022\034\n\004army\030\002 \003(\013" +
-      "2\016.ArmySoldierPB\022\017\n\007heroIds\030\003 \003(\005\022\014\n\004nam" +
-      "e\030\004 \001(\t\022\023\n\013percentArmy\030\005 \001(\010\022\023\n\013commandH" +
-      "ero\030\006 \001(\010\022\020\n\010sameArmy\030\007 \001(\010\022\016\n\006itemId\030\010 " +
-      "\001(\005\022\026\n\016superSoldierId\030\t \001(\005\022#\n\narmourSui",
-      "t\030\016 \001(\0162\017.ArmourSuitType\022\037\n\ntalentType\030\017" +
-      " \001(\0162\013.TalentType\022\020\n\010superLab\030\020 \001(\005\022\022\n\nm" +
-      "archDress\030\021 \003(\005\022\034\n\024isActivateDressGroup\030" +
-      "\022 \001(\010\022)\n\rmechacoreSuit\030\023 \001(\0162\022.MechaCore" +
-      "SuitType\022(\n\tmanhattan\030\024 \001(\0132\025.PresetMarc" +
-      "hManhattan\"=\n\025PlayerPresetMarchInfo\022$\n\nm" +
-      "archInfos\030\001 \003(\0132\020.PresetMarchInfo\">\n\024Rep" +
-      "atriateManorMarch\022\t\n\001x\030\001 \002(\005\022\t\n\001y\030\002 \002(\005\022" +
-      "\020\n\010playerId\030\003 \002(\t\":\n\020AppointedCaptain\022\t\n" +
-      "\001x\030\001 \002(\005\022\t\n\001y\030\002 \002(\005\022\020\n\010playerId\030\003 \002(\t\"*\n",
-      "\022GetFoggyDetailInfo\022\t\n\001x\030\001 \002(\005\022\t\n\001y\030\002 \002(" +
-      "\005\"p\n\017FoggyDetailInfo\022\032\n\005heros\030\001 \003(\0132\013.PB" +
-      "HeroInfo\022 \n\010armyInfo\030\002 \003(\0132\016.ArmySoldier" +
-      "PB\022\037\n\nrewardItem\030\003 \003(\0132\013.RewardItem\"-\n\032N" +
-      "otifyAssistantMarchChange\022\017\n\007marchId\030\001 \003" +
-      "(\t\"%\n\022MarchArmyDetailReq\022\017\n\007marchId\030\001 \002(" +
-      "\t\"9\n\023MarchArmyDetailResp\022\"\n\004info\030\001 \003(\0132\024" +
-      ".MarchArmyDetailInfo\"\202\002\n\023MarchArmyDetail" +
-      "Info\022\022\n\nplayerName\030\001 \002(\t\022\032\n\005heros\030\002 \003(\0132" +
-      "\013.ArmyHeroPB\022\035\n\005armys\030\003 \003(\0132\016.ArmySoldie",
-      "rPB\022\035\n\010heroList\030\004 \003(\0132\013.PBHeroInfo\022%\n\010ss" +
-      "oldier\030\005 \001(\0132\023.PBSuperSoldierInfo\022#\n\narm" +
-      "ourSuit\030\006 \001(\0162\017.ArmourSuitType\022\037\n\ntalent" +
-      "Type\030\007 \001(\0162\013.TalentType\022\020\n\010superLab\030\010 \001(" +
-      "\005\")\n\nGundamPush\022\033\n\006gundam\030\001 \003(\0132\013.Gundam" +
-      "Info\":\n\nGundamInfo\022\014\n\004posX\030\001 \002(\005\022\014\n\004posY" +
-      "\030\002 \002(\005\022\020\n\010atkTimes\030\003 \002(\005\"#\n\010NianPush\022\027\n\004" +
-      "nian\030\001 \003(\0132\t.NianInfo\"8\n\010NianInfo\022\014\n\004pos" +
-      "X\030\001 \002(\005\022\014\n\004posY\030\002 \002(\005\022\020\n\010atkTimes\030\003 \002(\005\"" +
-      "\022\n\020ChristmasInfoReq\"%\n\021ChristmasInfoResp",
-      "\022\020\n\010atkTimes\030\001 \002(\005\"8\n\025PushTreasureHuntEv" +
-      "ent\022\037\n\004type\030\001 \002(\0162\021.TreasureHuntType\"\\\n\010" +
-      "Position\022\t\n\001x\030\001 \002(\005\022\t\n\001y\030\002 \002(\005\022\021\n\treachT" +
-      "ime\030\003 \001(\003\022\021\n\tstartTime\030\004 \001(\003\022\024\n\014xhjzGaso" +
-      "line\030\005 \001(\005\"\224\001\n\034SwitchAtkMonsterAutoMarch" +
-      "Req\022\016\n\006isOpen\030\001 \002(\005\022\037\n\nsearchType\030\002 \003(\0162" +
-      "\013.SearchType\022\020\n\010minLevel\030\003 \001(\005\022\020\n\010maxLev" +
-      "el\030\004 \001(\005\022\037\n\tmarchInfo\030\006 \003(\0132\014.AutoMarchP" +
-      "B\"\243\002\n\013AutoMarchPB\022\034\n\004army\030\001 \003(\0132\016.ArmySo" +
-      "ldierPB\022\017\n\007heroIds\030\002 \003(\005\022\026\n\016superSoldier",
-      "Id\030\003 \001(\005\022\016\n\006troops\030\004 \001(\005\022\020\n\010priority\030\005 \001" +
-      "(\005\022#\n\narmourSuit\030\006 \001(\0162\017.ArmourSuitType\022" +
-      "\037\n\ntalentType\030\007 \001(\0162\013.TalentType\022\020\n\010supe" +
-      "rLab\030\010 \001(\005\022)\n\rmechacoreSuit\030\t \001(\0162\022.Mech" +
-      "aCoreSuitType\022(\n\tmanhattan\030\n \001(\0132\025.Prese" +
-      "tMarchManhattan\"-\n\033AtkMonsterAutoMarchSt" +
-      "atusPB\022\016\n\006status\030\001 \002(\005\" \n\rInviteMassReq\022" +
-      "\017\n\007marchId\030\001 \002(\t\":\n\023UseMarchEmoticonReq\022" +
-      "\017\n\007marchId\030\001 \001(\t\022\022\n\nemoticonId\030\002 \002(\005\"-\n\031" +
-      "UnlockedMarchEmoticonSync\022\020\n\010emoticon\030\001 ",
-      "\003(\005\"O\n\023SnowballLastAtkPush\022\022\n\nhasLastAtk" +
-      "\030\001 \002(\010\022\022\n\nlastAtkNum\030\002 \002(\005\022\020\n\010atkTimes\030\003" +
-      " \001(\005\")\n\021SnowballAttackReq\022\t\n\001x\030\001 \002(\005\022\t\n\001" +
-      "y\030\002 \002(\005\"L\n\022SnowballAttackResp\022\r\n\005fromX\030\001" +
-      " \002(\005\022\r\n\005fromY\030\002 \002(\005\022\013\n\003toX\030\003 \002(\005\022\013\n\003toY\030" +
-      "\004 \002(\005\"4\n\014PBDragonBoat\022\016\n\006boatId\030\001 \002(\003\022\024\n" +
-      "\014awardRecords\030\002 \003(\t\"\252\001\n\014PBTowerGhost\022\032\n\005" +
-      "heros\030\001 \003(\0132\013.PBHeroInfo\022 \n\010armyInfo\030\002 \003" +
-      "(\0132\016.ArmySoldierPB\022%\n\010ssoldier\030\003 \001(\0132\023.P" +
-      "BSuperSoldierInfo\022$\n\narmourBire\030\004 \001(\0132\020.",
-      "ArmourBriefInfo\022\017\n\007stageId\030\005 \002(\005\"W\n\013PBCa" +
-      "keShare\022\016\n\006cakeId\030\001 \002(\005\022\024\n\014awardRecords\030" +
-      "\002 \003(\t\022\021\n\tstartTime\030\003 \001(\003\022\017\n\007endTime\030\004 \001(" +
-      "\003\"b\n\023MonsterKillDataSync\022\"\n\010killData\030\001 \003" +
-      "(\0132\020.MonsterKillData\022\'\n\010dropData\030\002 \003(\0132\025" +
-      ".MonsterDropLimitData\"5\n\017MonsterKillData" +
-      "\022\021\n\tmonsterId\030\001 \002(\005\022\017\n\007killCnt\030\002 \002(\005\"7\n\024" +
-      "MonsterDropLimitData\022\016\n\006itemId\030\001 \002(\005\022\017\n\007" +
-      "dropCnt\030\002 \002(\005\"\300\001\n\026AutoGatherParaSetupReq" +
-      "\022\025\n\rsuper_res_sel\030\001 \002(\010\022\026\n\016normal_res_se",
-      "l\030\002 \002(\010\022\r\n\005put_x\030\003 \002(\005\022\r\n\005put_y\030\004 \002(\005\022\020\n" +
-      "\010gather_x\030\005 \002(\005\022\020\n\010gather_y\030\006 \002(\005\022\037\n\tmar" +
-      "chInfo\030\007 \003(\0132\014.AutoMarchPB\022\024\n\014huge_res_s" +
-      "el\030\010 \002(\010\"D\n\021AutoGatherStopReq\022\025\n\rstop_au" +
-      "to_put\030\001 \002(\010\022\030\n\020stop_auto_gather\030\002 \002(\010\"?" +
-      "\n\026AutoGatherStatusNotice\022\020\n\010auto_put\030\001 \002" +
-      "(\010\022\023\n\013auto_gather\030\002 \002(\010\"\037\n\016WorldFormatio" +
-      "n\022\r\n\005index\030\001 \001(\005\"\"\n\017MassCardInfoReq\022\017\n\007m" +
-      "archId\030\001 \003(\t\"3\n\020MassCardInfoResp\022\037\n\010card" +
-      "Info\030\001 \003(\0132\r.MassCardInfo\"\241\001\n\014MassCardIn",
-      "fo\022\017\n\007marchId\030\001 \002(\t\022\020\n\010isLeader\030\002 \001(\010\022\024\n" +
-      "\014hasFormation\030\003 \001(\010\022\023\n\013inFormation\030\004 \001(\010" +
-      "\022\021\n\thasJoined\030\005 \001(\010\022\020\n\010massFull\030\006 \001(\010\022\017\n" +
-      "\007isMarch\030\007 \001(\010\022\r\n\005isEnd\030\010 \001(\010\"`\n\026AutoMas" +
-      "sJoinSettingReq\022\020\n\010marchCnt\030\001 \002(\005\022\022\n\nsol" +
-      "dierPer\030\002 \002(\005\022 \n\005types\030\003 \003(\0162\021.AutoMassJ" +
-      "oinType\"\232\001\n\027AutoMassJoinSettingResp\022\020\n\010m" +
-      "archCnt\030\001 \002(\005\022\022\n\nsoldierPer\030\002 \002(\005\022 \n\005typ" +
-      "es\030\003 \003(\0162\021.AutoMassJoinType\022\021\n\tstartTime" +
-      "\030\004 \002(\003\022\017\n\007endTime\030\005 \002(\003\022\023\n\013memberIndex\030\006",
-      " \002(\005\"v\n\023WorldSummonItemResp\022\017\n\007targetX\030\001" +
-      " \002(\005\022\017\n\007targetY\030\002 \002(\005\022\031\n\004type\030\003 \001(\0162\013.Se" +
-      "archType\022\017\n\007success\030\004 \001(\010\022\021\n\tmonsterId\030\005" +
-      " \001(\005\"_\n\023PveBattleTroopsInfo\022 \n\010armyInfo\030" +
-      "\001 \003(\0132\016.ArmySoldierPB\022\026\n\016superSoldierId\030" +
-      "\002 \001(\005\022\016\n\006heroId\030\003 \003(\005\"S\n\032BuildingAreaUnl" +
-      "ockFightReq\022\016\n\006areaId\030\001 \002(\005\022%\n\007pveInfo\030\002" +
-      " \002(\0132\024.PveBattleTroopsInfo\"j\n\033BuildingAr" +
-      "eaUnlockFightResp\022\016\n\006areaId\030\001 \002(\005\022\026\n\016bat" +
-      "tleProgress\030\002 \002(\005\022\016\n\006result\030\003 \002(\005\022\023\n\013atk",
-      "Strength\030\004 \002(\003\"w\n\024WorldTreasure386Resp\022\017" +
-      "\n\007targetX\030\001 \002(\005\022\017\n\007targetY\030\002 \002(\005\022\031\n\004type" +
-      "\030\003 \001(\0162\013.SearchType\022\017\n\007success\030\004 \001(\010\022\021\n\t" +
-      "resouceId\030\005 \001(\005*\263\016\n\016WorldPointType\022\t\n\005EM" +
-      "PTY\020\000\022\014\n\010RESOURCE\020\001\022\013\n\007MONSTER\020\002\022\n\n\006PLAY" +
-      "ER\020\003\022\014\n\010OCCUPIED\020\004\022\r\n\tQUARTERED\020\005\022\023\n\017GUI" +
-      "LD_TERRITORY\020\007\022\017\n\013KING_PALACE\020\010\022\t\n\005ROBOT" +
-      "\020\n\022\020\n\014YURI_FACTORY\020\013\022\007\n\003BOX\020\014\022\n\n\006ANIMAL\020" +
-      "\r\022\021\n\rCAPITAL_TOWER\020\016\022\020\n\014STRONG_POINT\020\017\022\022" +
-      "\n\016FOGGY_FORTRESS\020\020\022\020\n\014SUPER_WEAPON\020\021\022\017\n\013",
-      "YURI_STRIKE\020\022\022\n\n\006GUNDAM\020\023\022\010\n\004NIAN\020\024\022\016\n\nT" +
-      "H_MONSTER\020\025\022\017\n\013TH_RESOURCE\020\026\022\022\n\016WAR_FLAG" +
-      "_POINT\020\027\022\023\n\017RESOURC_TRESURE\020\030\022\022\n\016CROSS_F" +
-      "ORTRESS\020\031\022\021\n\rTBLY_FUELBANK\020\032\022\034\n\030TBLY_IRO" +
-      "N_CRUTAIN_DIVICE\020\033\022\035\n\031TBLY_NUCLEAR_MISSI" +
-      "LE_SILO\020\035\022\033\n\027TBLY_WEATHER_CONTROLLER\020\036\022\026" +
-      "\n\022TBLY_CHRONO_SPHERE\020\037\022\027\n\023TBLY_COMMAND_C" +
-      "ENTER\020 \022\026\n\022TBLY_MILITARY_BASE\020!\022\025\n\021TBLY_" +
-      "HEADQUARTERS\020\"\022\022\n\016TBLY_FAME_HALL\020#\022\027\n\023TB" +
-      "LY_TECHNOLOGY_LAB\020\\\022\025\n\021TBLY_COMMAND_POST",
-      "\020b\022\023\n\017SW_HEADQUARTERS\020)\022\025\n\021SW_COMMAND_CE" +
-      "NTER\020*\022\014\n\010NIAN_BOX\020+\022\t\n\005PYLON\020,\022\022\n\016CHRIS" +
-      "TMAS_BOSS\020-\022\021\n\rCHRISTMAS_BOX\020.\022\014\n\010SNOWBA" +
-      "LL\020/\022\024\n\020COUNTRY_BUILDING\0200\022\023\n\017CYBORG_FUE" +
-      "LBANK\0203\022\036\n\032CYBORG_IRON_CRUTAIN_DIVICE\0204\022" +
-      "\037\n\033CYBORG_NUCLEAR_MISSILE_SILO\0205\022\035\n\031CYBO" +
-      "RG_WEATHER_CONTROLLER\0206\022\030\n\024CYBORG_CHRONO" +
-      "_SPHERE\0207\022\031\n\025CYBORG_COMMAND_CENTER\0208\022\030\n\024" +
-      "CYBORG_MILITARY_BASE\0209\022\027\n\023CYBORG_HEADQUA" +
-      "RTERS\020:\022\027\n\023GHOST_TOWER_MONSTER\020;\022\017\n\013DRAG",
-      "ON_BOAT\020<\022\r\n\tSTAR_WARS\020=\022\020\n\014XIAO_ZHAN_QU" +
-      "\020>\022\016\n\nCAKE_SHARE\020A\022\021\n\rXLZJ_FUELBANK\020B\022\034\n" +
-      "\030XLZJ_IRON_CRUTAIN_DIVICE\020C\022\035\n\031XLZJ_NUCL" +
-      "EAR_MISSILE_SILO\020D\022\033\n\027XLZJ_WEATHER_CONTR" +
-      "OLLER\020E\022\026\n\022XLZJ_CHRONO_SPHERE\020F\022\027\n\023XLZJ_" +
-      "COMMAND_CENTER\020G\022\026\n\022XLZJ_MILITARY_BASE\020H" +
-      "\022\025\n\021XLZJ_HEADQUARTERS\020I\022\022\n\016AGEYENCY_POIN" +
-      "T\020K\022\r\n\tDYZZ_BASE\020M\022\016\n\nDYZZ_TOWER\020N\022\021\n\rDY" +
-      "ZZ_FUELBANK\020O\022\024\n\020DYZZ_ENERGY_WELL\020P\022\033\n\027N" +
-      "ATIONAL_BUILDING_POINT\020Q\022\036\n\032AUTO_GATHER_",
-      "RESOURCE_POINT\020R\022\026\n\022RESOURCE_SPREE_BOX\020S" +
-      "\022\022\n\016DYZZ_FAME_HALL\020T\022\021\n\rYQZZ_BUILDING\020U\022" +
-      "\023\n\017DYZZ_HIGH_TOWER\020V\022\024\n\020SPACE_MECHA_MAIN" +
-      "\020W\022\025\n\021SPACE_MECHA_SLAVE\020X\022\027\n\023SPACE_MECHA" +
-      "_MONSTER\020Y\022\033\n\027SPACE_MECHA_STRONG_HOLD\020Z\022" +
-      "\023\n\017SPACE_MECHA_BOX\020[\022\021\n\rMEDAL_FACTORY\020]\022" +
-      "\021\n\rXHJZ_BUILDING\020^\022\021\n\rFGYL_BUILDING\020_\022\021\n" +
-      "\rXQHX_BUILDING\020`\022\016\n\nXQHX_PYLON\020a\022\020\n\014TREA" +
-      "SURE_386\020c\022\024\n\020TREASURE_386_BOX\020d\022\t\n\004MARK" +
-      "\020\346\007\022\020\n\013NEWBIE_CITY\020\347\007*5\n\016WorldFieldType\022",
-      "\020\n\014COMMON_FIELD\020\000\022\021\n\rCAPITAL_FIELD\020\002*p\n\022" +
-      "WorldMarchRelation\022\010\n\004SELF\020\001\022\020\n\014GUILD_FR" +
-      "IEND\020\002\022\t\n\005ENEMY\020\003\022\017\n\013TEAM_LEADER\020\004\022\010\n\004NO" +
-      "NE\020\005\022\030\n\024YURI_STRIKE_RELATION\020\006*g\n\014Nuclea" +
-      "rState\022\020\n\014NORMAL_STATE\020\000\022\n\n\006VOTING\020\001\022\016\n\n" +
-      "CAN_OPENUP\020\002\022\016\n\nCAN_LAUNCH\020\003\022\r\n\tLAUNCHIN" +
-      "G\020\004\022\n\n\006CANCEL\020\005*\303,\n\016WorldMarchType\022\024\n\020CO" +
-      "LLECT_RESOURCE\020\001\022\022\n\016ATTACK_MONSTER\020\002\022\021\n\r" +
-      "ATTACK_PLAYER\020\003\022\016\n\nASSISTANCE\020\004\022\022\n\016ARMY_" +
-      "QUARTERED\020\005\022\007\n\003SPY\020\006\022\010\n\004MASS\020\007\022\r\n\tMASS_J",
-      "OIN\020\010\022\022\n\016ASSISTANCE_RES\020\t\022\023\n\017CAPTIVE_REL" +
-      "EASE\020\n\022\020\n\014MANOR_SINGLE\020\013\022\016\n\nMANOR_MASS\020\014" +
-      "\022\023\n\017MANOR_MASS_JOIN\020\r\022\031\n\025MANOR_ASSISTANC" +
-      "E_MASS\020\016\022\036\n\032MANOR_ASSISTANCE_MASS_JOIN\020\017" +
-      "\022\021\n\rMANOR_COLLECT\020\020\022\024\n\020MANOR_ASSISTANCE\020" +
-      "\021\022\024\n\020PRESIDENT_SINGLE\020\022\022\022\n\016PRESIDENT_MAS" +
-      "S\020\023\022\027\n\023PRESIDENT_MASS_JOIN\020\024\022\035\n\031PRESIDEN" +
-      "T_ASSISTANCE_MASS\020\025\022\"\n\036PRESIDENT_ASSISTA" +
-      "NCE_MASS_JOIN\020\026\022\030\n\024PRESIDENT_ASSISTANCE\020" +
-      "\027\022\020\n\014MONSTER_MASS\020\030\022\025\n\021MONSTER_MASS_JOIN",
-      "\020\031\022\017\n\013MANOR_BUILD\020\032\022\020\n\014MANOR_REPAIR\020\033\022\023\n" +
-      "\017WAREHOUSE_STORE\020#\022\021\n\rWAREHOUSE_GET\020$\022\020\n" +
-      "\014YURI_EXPLORE\020%\022\020\n\014YURI_MONSTER\020&\022\016\n\nRAN" +
-      "DOM_BOX\020(\022\032\n\026PRESIDENT_TOWER_SINGLE\020)\022\030\n" +
-      "\024PRESIDENT_TOWER_MASS\020*\022\035\n\031PRESIDENT_TOW" +
-      "ER_MASS_JOIN\020+\022\017\n\013STRONGPOINT\020,\022\026\n\022NEWBI" +
-      "E_YURI_ATTACK\020-\022\027\n\023FOGGY_FORTRESS_MASS\020." +
-      "\022\034\n\030FOGGY_FORTRESS_MASS_JOIN\020/\022\017\n\013NEW_MO" +
-      "NSTER\0200\022\020\n\014HIDDEN_MARCH\0201\022\027\n\023SUPER_WEAPO" +
-      "N_SINGLE\0202\022\025\n\021SUPER_WEAPON_MASS\0203\022\032\n\026SUP",
-      "ER_WEAPON_MASS_JOIN\0204\022\020\n\014FOGGY_SINGLE\0205\022" +
-      "\025\n\021YURI_STRIKE_MARCH\0206\022\032\n\026YURI_STRIKE_CI" +
-      "TY_MARCH\0207\022\021\n\rGUILD_HOSPICE\0208\022\020\n\014GHOST_S" +
-      "TRIKE\0209\022\021\n\rGUNDAM_SINGLE\020:\022\017\n\013GUNDAM_MAS" +
-      "S\020;\022\024\n\020GUNDAM_MASS_JOIN\020<\022\017\n\013NIAN_SINGLE" +
-      "\020=\022\r\n\tNIAN_MASS\020>\022\022\n\016NIAN_MASS_JOIN\020?\022\021\n" +
-      "\rTREASURE_HUNT\020@\022\032\n\026TREASURE_HUNT_RESOUR" +
-      "CE\020A\022\036\n\032TREASURE_HUNT_MONSTER_MASS\020B\022#\n\037" +
-      "TREASURE_HUNT_MONSTER_MASS_JOIN\020C\022\022\n\016WAR" +
-      "_FLAG_MARCH\020D\022\030\n\024COLLECT_RES_TREASURE\020E\022",
-      "\023\n\017FORTRESS_SINGLE\020F\022\021\n\rFORTRESS_MASS\020G\022" +
-      "\021\n\rFORTRESS_JOIN\020H\022#\n\037TBLY_IRON_CRUTAIN_" +
-      "DIVICE_SINGLE\020e\022$\n TBLY_NUCLEAR_MISSILE_" +
-      "SILO_SINGLE\020f\022\"\n\036TBLY_WEATHER_CONTROLLER" +
-      "_SINGLE\020g\022\035\n\031TBLY_CHRONO_SPHERE_SINGLE\020h" +
-      "\022\036\n\032TBLY_COMMAND_CENTER_SINGLE\020i\022\035\n\031TBLY" +
-      "_MILITARY_BASE_SINGLE\020j\022\034\n\030TBLY_HEADQUAR" +
-      "TERS_SINGLE\020k\022\036\n\032TBLY_TECHNOLOGY_LAB_SIN" +
-      "GLE\020l\022!\n\035TBLY_IRON_CRUTAIN_DIVICE_MASS\020o" +
-      "\022\"\n\036TBLY_NUCLEAR_MISSILE_SILO_MASS\020p\022 \n\034",
-      "TBLY_WEATHER_CONTROLLER_MASS\020q\022\033\n\027TBLY_C" +
-      "HRONO_SPHERE_MASS\020r\022\034\n\030TBLY_COMMAND_CENT" +
-      "ER_MASS\020s\022\033\n\027TBLY_MILITARY_BASE_MASS\020t\022\032" +
-      "\n\026TBLY_HEADQUARTERS_MASS\020u\022\034\n\030TBLY_TECHN" +
-      "OLOGY_LAB_MASS\020v\022&\n\"TBLY_IRON_CRUTAIN_DI" +
-      "VICE_MASS_JOIN\020y\022\'\n#TBLY_NUCLEAR_MISSILE" +
-      "_SILO_MASS_JOIN\020z\022%\n!TBLY_WEATHER_CONTRO" +
-      "LLER_MASS_JOIN\020{\022 \n\034TBLY_CHRONO_SPHERE_M" +
-      "ASS_JOIN\020|\022!\n\035TBLY_COMMAND_CENTER_MASS_J" +
-      "OIN\020}\022 \n\034TBLY_MILITARY_BASE_MASS_JOIN\020~\022",
-      "\037\n\033TBLY_HEADQUARTERS_MASS_JOIN\020\177\022\"\n\035TBLY" +
-      "_TECHNOLOGY_LAB_MASS_JOIN\020\200\001\022\033\n\026SW_HEADQ" +
-      "UARTERS_SINGLE\020\203\001\022\035\n\030SW_COMMAND_CENTER_S" +
-      "INGLE\020\204\001\022\031\n\024SW_HEADQUARTERS_MASS\020\205\001\022\033\n\026S" +
-      "W_COMMAND_CENTER_MASS\020\206\001\022\036\n\031SW_HEADQUART" +
-      "ERS_MASS_JOIN\020\207\001\022 \n\033SW_COMMAND_CENTER_MA" +
-      "SS_JOIN\020\210\001\022\023\n\016NIAN_BOX_MARCH\020\211\001\022\020\n\013PYLON" +
-      "_MARCH\020\212\001\022\025\n\020CHRISTMAS_SINGLE\020\213\001\022\023\n\016CHRI" +
-      "STMAS_MASS\020\214\001\022\030\n\023CHRISTMAS_MASS_JOIN\020\215\001\022" +
-      "\030\n\023CHRISTMAS_BOX_MARCH\020\216\001\022\023\n\016SNOWBALL_MA",
-      "RCH\020\217\001\022\024\n\017ESPIONAGE_MARCH\020\221\001\022\026\n\021GHOST_TO" +
-      "WER_MARCH\020\222\001\022\026\n\021DRAGON_BOAT_MARCH\020\223\001\022\035\n\030" +
-      "CENTER_FLAG_REWARD_MARCH\020\224\001\022&\n!CYBORG_IR" +
-      "ON_CRUTAIN_DIVICE_SINGLE\020\241\001\022\'\n\"CYBORG_NU" +
-      "CLEAR_MISSILE_SILO_SINGLE\020\242\001\022%\n CYBORG_W" +
-      "EATHER_CONTROLLER_SINGLE\020\243\001\022 \n\033CYBORG_CH" +
-      "RONO_SPHERE_SINGLE\020\244\001\022!\n\034CYBORG_COMMAND_" +
-      "CENTER_SINGLE\020\245\001\022 \n\033CYBORG_MILITARY_BASE" +
-      "_SINGLE\020\246\001\022\037\n\032CYBORG_HEADQUARTERS_SINGLE" +
-      "\020\247\001\022$\n\037CYBORG_IRON_CRUTAIN_DIVICE_MASS\020\253",
-      "\001\022%\n CYBORG_NUCLEAR_MISSILE_SILO_MASS\020\254\001" +
-      "\022#\n\036CYBORG_WEATHER_CONTROLLER_MASS\020\255\001\022\036\n" +
-      "\031CYBORG_CHRONO_SPHERE_MASS\020\256\001\022\037\n\032CYBORG_" +
-      "COMMAND_CENTER_MASS\020\257\001\022\036\n\031CYBORG_MILITAR" +
-      "Y_BASE_MASS\020\260\001\022\035\n\030CYBORG_HEADQUARTERS_MA" +
-      "SS\020\261\001\022)\n$CYBORG_IRON_CRUTAIN_DIVICE_MASS" +
-      "_JOIN\020\265\001\022*\n%CYBORG_NUCLEAR_MISSILE_SILO_" +
-      "MASS_JOIN\020\266\001\022(\n#CYBORG_WEATHER_CONTROLLE" +
-      "R_MASS_JOIN\020\267\001\022#\n\036CYBORG_CHRONO_SPHERE_M" +
-      "ASS_JOIN\020\270\001\022$\n\037CYBORG_COMMAND_CENTER_MAS",
-      "S_JOIN\020\271\001\022#\n\036CYBORG_MILITARY_BASE_MASS_J" +
-      "OIN\020\272\001\022\"\n\035CYBORG_HEADQUARTERS_MASS_JOIN\020" +
-      "\273\001\022\022\n\rWAR_FLAG_MASS\020\274\001\022\027\n\022WAR_FLAG_MASS_" +
-      "JOIN\020\275\001\022\025\n\020CAKE_SHARE_MARCH\020\276\001\022\030\n\023AGENCY" +
-      "_MARCH_RESCUR\020\277\001\022\031\n\024AGENCY_MARCH_COASTER" +
-      "\020\300\001\022\031\n\024AGENCY_MARCH_MONSTER\020\301\001\022\035\n\030RESOUR" +
-      "CE_SPREE_BOX_MARCH\020\304\001\022$\n\037XLZJ_IRON_CRUTA" +
-      "IN_DIVICE_SINGLE\020\311\001\022%\n XLZJ_NUCLEAR_MISS" +
-      "ILE_SILO_SINGLE\020\312\001\022#\n\036XLZJ_WEATHER_CONTR" +
-      "OLLER_SINGLE\020\313\001\022\036\n\031XLZJ_CHRONO_SPHERE_SI",
-      "NGLE\020\314\001\022\037\n\032XLZJ_COMMAND_CENTER_SINGLE\020\315\001" +
-      "\022\036\n\031XLZJ_MILITARY_BASE_SINGLE\020\316\001\022\035\n\030XLZJ" +
-      "_HEADQUARTERS_SINGLE\020\317\001\022\"\n\035XLZJ_IRON_CRU" +
-      "TAIN_DIVICE_MASS\020\320\001\022#\n\036XLZJ_NUCLEAR_MISS" +
-      "ILE_SILO_MASS\020\321\001\022!\n\034XLZJ_WEATHER_CONTROL" +
-      "LER_MASS\020\322\001\022\034\n\027XLZJ_CHRONO_SPHERE_MASS\020\323" +
-      "\001\022\035\n\030XLZJ_COMMAND_CENTER_MASS\020\324\001\022\034\n\027XLZJ" +
-      "_MILITARY_BASE_MASS\020\325\001\022\033\n\026XLZJ_HEADQUART" +
-      "ERS_MASS\020\326\001\022\'\n\"XLZJ_IRON_CRUTAIN_DIVICE_" +
-      "MASS_JOIN\020\327\001\022(\n#XLZJ_NUCLEAR_MISSILE_SIL",
-      "O_MASS_JOIN\020\330\001\022&\n!XLZJ_WEATHER_CONTROLLE" +
-      "R_MASS_JOIN\020\331\001\022!\n\034XLZJ_CHRONO_SPHERE_MAS" +
-      "S_JOIN\020\332\001\022\"\n\035XLZJ_COMMAND_CENTER_MASS_JO" +
-      "IN\020\333\001\022!\n\034XLZJ_MILITARY_BASE_MASS_JOIN\020\334\001" +
-      "\022 \n\033XLZJ_HEADQUARTERS_MASS_JOIN\020\335\001\022\017\n\nXZ" +
-      "Q_SINGLE\020\347\001\022\r\n\010XZQ_MASS\020\350\001\022\022\n\rXZQ_MASS_J" +
-      "OIN\020\351\001\022\025\n\020DYZZ_BASE_SINGLE\020\361\001\022\026\n\021DYZZ_TO" +
-      "WER_SINGLE\020\362\001\022\031\n\024DYZZ_FUELBANK_SINGLE\020\363\001" +
-      "\022\034\n\027DYZZ_ENERGY_WELL_SINGLE\020\364\001\022\033\n\026DYZZ_H" +
-      "IGH_TOWER_SINGLE\020\365\001\022\023\n\016DYZZ_BASE_MASS\020\373\001",
-      "\022\024\n\017DYZZ_TOWER_MASS\020\374\001\022\027\n\022DYZZ_FUELBANK_" +
-      "MASS\020\375\001\022\032\n\025DYZZ_ENERGY_WELL_MASS\020\376\001\022\031\n\024D" +
-      "YZZ_HIGH_TOWER_MASS\020\377\001\022\030\n\023DYZZ_BASE_MASS" +
-      "_JOIN\020\205\002\022\031\n\024DYZZ_TOWER_MASS_JOIN\020\206\002\022\034\n\027D" +
-      "YZZ_FUELBANK_MASS_JOIN\020\207\002\022\037\n\032DYZZ_ENERGY" +
-      "_WELL_MASS_JOIN\020\210\002\022\036\n\031DYZZ_HIGH_TOWER_MA" +
-      "SS_JOIN\020\211\002\022\034\n\027NATIONAL_BUILDING_MARCH\020\352\001" +
-      "\022\031\n\024YQZZ_BUILDING_SINGLE\020\217\002\022\027\n\022YQZZ_BUIL" +
-      "DING_MASS\020\220\002\022\034\n\027YQZZ_BUILDING_MASS_JOIN\020" +
-      "\221\002\022\"\n\035SPACE_MECHA_MAIN_MARCH_SINGLE\020\222\002\022 ",
-      "\n\033SPACE_MECHA_MAIN_MARCH_MASS\020\223\002\022%\n SPAC" +
-      "E_MECHA_MAIN_MARCH_MASS_JOIN\020\224\002\022#\n\036SPACE" +
-      "_MECHA_SLAVE_MARCH_SINGLE\020\225\002\022%\n SPACE_ME" +
-      "CHA_MONSTER_ATTACK_MARCH\020\226\002\022\034\n\027SPACE_MEC" +
-      "HA_BOX_COLLECT\020\227\002\022\'\n\"SPACE_MECHA_ATK_STR" +
-      "ONG_HOLD_SINGLE\020\230\002\022%\n SPACE_MECHA_ATK_ST" +
-      "RONG_HOLD_MASS\020\231\002\022*\n%SPACE_MECHA_ATK_STR" +
-      "ONG_HOLD_MASS_JOIN\020\232\002\022\034\n\027SPACE_MECHA_EMP" +
-      "TY_MARCH\020\233\002\022\034\n\027OVERLORD_BLESSING_MARCH\020\234" +
-      "\002\022\031\n\024XHJZ_BUILDING_SINGLE\020\235\002\022\027\n\022XHJZ_BUI",
-      "LDING_MASS\020\236\002\022\034\n\027XHJZ_BUILDING_MASS_JOIN" +
-      "\020\237\002\022\031\n\024FGYL_BUILDING_SINGLE\020\240\002\022\027\n\022FGYL_B" +
-      "UILDING_MASS\020\241\002\022\034\n\027FGYL_BUILDING_MASS_JO" +
-      "IN\020\242\002\022\031\n\024XQHX_BUILDING_SINGLE\020\244\002\022\027\n\022XQHX" +
-      "_BUILDING_MASS\020\245\002\022\034\n\027XQHX_BUILDING_MASS_" +
-      "JOIN\020\246\002\022\027\n\022DRAGON_ATTACT_MASS\020\247\002\022\034\n\027DRAG" +
-      "ON_ATTACT_MASS_JOIN\020\250\002\022\016\n\tMT_SINGLE\020\251\002\022\r" +
-      "\n\010MT_GUILD\020\252\002\022\020\n\013MT_GUILDBIG\020\253\002\022\025\n\020TREAS" +
-      "URE_386_SPY\020\254\002\022\025\n\020TREASURE_386_RES\020\255\002*K\n" +
-      "\023WorldMarchIntention\022\030\n\024MARCH_INTENTION_",
-      "NONE\020\000\022\032\n\026MARCH_INTENTION_ATTACK\020\001*\346\003\n\020W" +
-      "orldMarchStatus\022\026\n\022MARCH_STATUS_MARCH\020\001\022" +
-      "\034\n\030MARCH_STATUS_MARCH_REACH\020\002\022\036\n\032MARCH_S" +
-      "TATUS_MARCH_COLLECT\020\003\022 \n\034MARCH_STATUS_MA" +
-      "RCH_QUARTERED\020\004\022\035\n\031MARCH_STATUS_MARCH_AS" +
-      "SIST\020\005\022\034\n\030MARCH_STATUS_RETURN_BACK\020\006\022\030\n\024" +
-      "MARCH_STATUS_WAITING\020\007\022\034\n\030MARCH_STATUS_M" +
-      "ANOR_BUILD\020\010\022\035\n\031MARCH_STATUS_MANOR_REPAI" +
-      "R\020\t\022\034\n\030MARCH_STATUS_MANOR_BREAK\020\n\022 \n\034MAR" +
-      "CH_STATUS_MANOR_GARRASION\020\013\022\033\n\027MARCH_STA",
-      "TUS_JOIN_MARCH\020\014\022\030\n\024MARCH_STATUS_EXPLORE" +
-      "\020\r\022\027\n\023MARCH_STATUS_HIDDEN\020\016\022\027\n\023MARCH_STA" +
-      "TUS_OCCUPY\020\017\022\035\n\031MARCH_STATUS_NATION_QUES" +
-      "T\020\020*v\n\014CityMoveType\022\017\n\013RANDOM_MOVE\020\001\022\017\n\013" +
-      "SELECT_MOVE\020\002\022\016\n\nGUILD_MOVE\020\003\022\032\n\026GUILD_C" +
-      "REATE_AUTO_MOVE\020\004\022\030\n\024GUILD_JOIN_AUTO_MOV" +
-      "E\020\005*O\n\nMarchEvent\022\016\n\nMARCH_SYNC\020\001\022\r\n\tMAR" +
-      "CH_ADD\020\002\022\020\n\014MARCH_UPDATE\020\003\022\020\n\014MARCH_DELE" +
-      "TE\020\004*\274\001\n\025KickSnowballDirection\022\017\n\013SNOWBA" +
-      "LL_UP\020\001\022\021\n\rSNOWBALL_DOWN\020\002\022\021\n\rSNOWBALL_L",
-      "EFT\020\003\022\022\n\016SNOWBALL_RIGHT\020\004\022\023\n\017SNOWBALL_UP" +
-      "LEFT\020\005\022\024\n\020SNOWBALL_UPRIGHT\020\006\022\025\n\021SNOWBALL" +
-      "_DOWNLEFT\020\007\022\026\n\022SNOWBALL_DOWNRIGHT\020\010*\247\013\n\024" +
-      "MarchTargetPointType\022\025\n\021PLAYER_CITY_POIN" +
-      "T\020\001\022\022\n\016RESOURCE_POINT\020\002\022\023\n\017QUARTERED_POI" +
-      "NT\020\003\022\027\n\023GUILD_BASTION_POINT\020\004\022\031\n\025LAUNCH_" +
-      "PLATFORM_POINT\020\005\022\021\n\rCAPITAL_POINT\020\006\022\r\n\tA" +
-      "LLY_CITY\020\007\022\024\n\020GUILD_SUPER_MINE\020\010\022\017\n\013GUIL" +
-      "D_TOWER\020\t\022\024\n\020GUILD_WARE_HOUSE\020\n\022\027\n\023CAPIT" +
-      "AL_TOWER_POINT\020\013\022\025\n\021WORLD_STRONGPOINT\020\014\022",
-      "\026\n\022SUPER_WEAPON_POINT\020\r\022\025\n\021WAR_FLAG_MAP_" +
-      "POIT\020\016\022\026\n\022TBLY_FUELBANK_POIT\020\017\022!\n\035TBLY_I" +
-      "RON_CRUTAIN_DIVICE_POIT\020\020\022\"\n\036TBLY_NUCLEA" +
-      "R_MISSILE_SILO_POIT\020\021\022 \n\034TBLY_WEATHER_CO" +
-      "NTROLLER_POIT\020\022\022\033\n\027TBLY_CHRONO_SPHERE_PO" +
-      "IT\020\023\022\034\n\030TBLY_COMMAND_CENTER_POIT\020\024\022\033\n\027TB" +
-      "LY_MILITARY_BASE_POIT\020\025\022\032\n\026TBLY_HEADQUAR" +
-      "TERS_POIT\020\026\022\035\n\031TBLY_TECHNOLOGY_LAB_POINT" +
-      "\020R\022\033\n\027TBLY_COMMAND_POST_POINT\020X\022\030\n\024CROSS" +
-      "_FORTRESS_POINT\020\027\022\031\n\025SW_HEADQUARTERS_POI",
-      "NT\020\031\022\032\n\026SW_COMMAND_CENTER_POIT\020\032\022\030\n\024CYBO" +
-      "RG_FUELBANK_POIT\020\037\022#\n\037CYBORG_IRON_CRUTAI" +
-      "N_DIVICE_POIT\020 \022$\n CYBORG_NUCLEAR_MISSIL" +
-      "E_SILO_POIT\020!\022\"\n\036CYBORG_WEATHER_CONTROLL" +
-      "ER_POIT\020\"\022\035\n\031CYBORG_CHRONO_SPHERE_POIT\020#" +
-      "\022\036\n\032CYBORG_COMMAND_CENTER_POIT\020$\022\035\n\031CYBO" +
-      "RG_MILITARY_BASE_POIT\020%\022\034\n\030CYBORG_HEADQU" +
-      "ARTERS_POIT\020&\022\024\n\020CENTER_FLAG_POIT\020\'\022\026\n\022X" +
-      "LZJ_FUELBANK_POIT\020)\022!\n\035XLZJ_IRON_CRUTAIN" +
-      "_DIVICE_POIT\020*\022\"\n\036XLZJ_NUCLEAR_MISSILE_S",
-      "ILO_POIT\020+\022 \n\034XLZJ_WEATHER_CONTROLLER_PO" +
-      "IT\020,\022\033\n\027XLZJ_CHRONO_SPHERE_POIT\020-\022\034\n\030XLZ" +
-      "J_COMMAND_CENTER_POIT\020.\022\033\n\027XLZJ_MILITARY" +
-      "_BASE_POIT\020/\022\032\n\026XLZJ_HEADQUARTERS_POIT\0200" +
-      "\022\r\n\tXZQ_POINT\0201\022\022\n\016DYZZ_BASE_POIT\020M\022\023\n\017D" +
-      "YZZ_TOWER_POIT\020N\022\026\n\022DYZZ_FUELBANK_POIT\020O" +
-      "\022\031\n\025DYZZ_ENERGY_WELL_POIT\020P\022\030\n\024DYZZ_HIGH" +
-      "_TOWER_POIT\020Q\022\026\n\022YQZZ_BUILDING_POIT\020U\022\026\n" +
-      "\022XHJZ_BUILDING_POIT\020V\022\026\n\022XQHX_BUILDING_P" +
-      "OIT\020W*\374\002\n\nSearchType\022\023\n\017SEARCH_RESOURCE\020",
-      "\001\022\022\n\016SEARCH_MONSTER\020\002\022\026\n\022SEARCH_GUILD_MA" +
-      "NOR\020\003\022\016\n\nSEARCH_BOX\020\004\022\027\n\023SEARCH_YURI_FAC" +
-      "TORY\020\005\022\026\n\022SEARCH_STRONGPOINT\020\006\022\020\n\014SEARCH" +
-      "_FOGGY\020\007\022\026\n\022SEARCH_NEW_MONSTER\020\010\022\027\n\023SEAR" +
-      "CH_YURI_MONSTER\020\t\022\026\n\022SEARCH_EMPTY_POINT\020" +
-      "\n\022\021\n\rSEARCH_GUNDAM\020\014\022\017\n\013SEARCH_NIAN\020\r\022\020\n" +
-      "\014SEARCH_PYLON\020\016\022\031\n\025SEARCH_CHRISTMAS_BOSS" +
-      "\020\017\022\023\n\017SEARCH_SNOWBALL\020\020\022\017\n\013SEARCH_CAKE\020\021" +
-      "\022\032\n\026SEARCH_NEW_ACT_MONSTER\020\022*k\n\017SearchMa" +
-      "norType\022\031\n\025SEARCH_MANOR_OCCUPIED\020\001\022\037\n\033SE",
-      "ARCH_MANOR_ENEMY_OCCUPIED\020\002\022\034\n\030SEARCH_MA" +
-      "NOR_UN_OCCUPIED\020\003*\273\001\n\013MonsterType\022\n\n\006TYP" +
-      "E_1\020\001\022\n\n\006TYPE_2\020\002\022\n\n\006TYPE_3\020\003\022\n\n\006TYPE_4\020" +
-      "\004\022\n\n\006TYPE_5\020\005\022\n\n\006TYPE_7\020\007\022\n\n\006TYPE_8\020\010\022\n\n" +
-      "\006TYPE_9\020\t\022\013\n\007TYPE_10\020\n\022\013\n\007TYPE_11\020\013\022\013\n\007T" +
-      "YPE_12\020\014\022\013\n\007TYPE_13\020\r\022\013\n\007TYPE_14\020\016\022\013\n\007TY" +
-      "PE_15\020\017*>\n\021StrongpointStatus\022\013\n\007SP_INIT\020" +
-      "\001\022\016\n\nSP_COLLECT\020\002\022\014\n\010SP_EMPTY\020\003*n\n\016Signa" +
-      "tureState\022\031\n\025CAN_NOT_SIGNATURE_NOT\020\001\022\025\n\021" +
-      "CAN_SIGNATURE_NOT\020\002\022\027\n\023CAN_SIGNATURE_EMP",
-      "TY\020\003\022\021\n\rCAN_SIGNATURE\020\004*Q\n\020TreasureHuntT" +
-      "ype\022\022\n\016TH_TYPE_REWARD\020\001\022\023\n\017TH_TYPE_MONST" +
-      "ER\020\002\022\024\n\020TH_TYPE_RESOURCE\020\003*+\n\tModelType\022" +
-      "\016\n\tMONSTER_1\020\346\007\022\016\n\tMONSTER_2\020\347\007*X\n\020AutoM" +
-      "assJoinType\022\016\n\nFOGGY_JOIN\020\001\022\031\n\025OLD_BOSS_" +
-      "MONSTER_JOIN\020\002\022\031\n\025NEW_BOSS_MONSTER_JOIN\020" +
-      "\003B\030\n\026com.hawk.game.protocol"
+      " \001(\005\022\030\n\017starExploreShow\030\213\001 \001(\005\022*\n\016deploy" +
+      "edSwInfo\030\214\001 \001(\0132\021.PBDeployedSwInfo\022\'\n\016dr" +
+      "essEditDatas\030\215\001 \003(\0132\016.DressEditData\022\027\n\016x" +
+      "hjzBianduiNum\030\216\001 \003(\005\022\027\n\016fgylMoveCityCD\030\217" +
+      "\001 \001(\003\022\031\n\020fgylMoveCityCost\030\220\001 \001(\005\022\026\n\rfgyl" +
+      "KillEnemy\030\221\001 \003(\005\022\032\n\021plantMilitaryShow\030\222\001" +
+      " \001(\005\022\032\n\021mechacoreShowInfo\030\223\001 \001(\t\022\035\n\024guil",
+      "dDragonTrapState\030\224\001 \001(\005\022!\n\030guildDragonTr" +
+      "apOpenLimit\030\225\001 \001(\003\022$\n\033guildDragonTrapFig" +
+      "htEndTime\030\226\001 \001(\003\022\031\n\020tblyNextNpcMarch\030\233\001 " +
+      "\001(\003\022\034\n\023equipImmortEchoShow\030\234\001 \001(\005\022\032\n\021pro" +
+      "tectedShowTime\030\235\001 \001(\003\022\032\n\021protectedShowTy" +
+      "pe\030\236\001 \003(\005\"\360\001\n\016YQZZDeclareWar\022\021\n\tstartTim" +
+      "e\030\001 \001(\003\022\017\n\007endTime\030\002 \001(\003\022\017\n\007guildId\030\003 \001(" +
+      "\t\022\021\n\tguildName\030\004 \001(\t\022\020\n\010guildTag\030\005 \001(\t\022\022" +
+      "\n\nplayerName\030\006 \001(\t\022\020\n\010playerId\030\007 \001(\t\022\021\n\t" +
+      "battleEnd\030\010 \001(\003\022\021\n\tguildFlag\030\t \001(\005\022\020\n\010se",
+      "rverId\030\n \001(\t\022\020\n\010flagView\030\013 \001(\005\022\t\n\001x\030\014 \001(" +
+      "\005\022\t\n\001y\030\r \001(\005\"<\n\022SuperVipSkinEffect\022\021\n\tsk" +
+      "inLevel\030\001 \002(\005\022\023\n\013skinEndTime\030\002 \002(\003\"/\n\016Eq" +
+      "uipTechLevel\022\016\n\006techId\030\001 \002(\005\022\r\n\005level\030\002 " +
+      "\002(\005\"\240\001\n\020SnowballKickInfo\022\022\n\ncreateTime\030\001" +
+      " \001(\003\022\r\n\005fromX\030\002 \001(\005\022\r\n\005fromY\030\003 \001(\005\022\022\n\nob" +
+      "staceleX\030\004 \001(\005\022\022\n\nobstaceleY\030\005 \001(\005\022\017\n\007ta" +
+      "rgetX\030\006 \001(\005\022\017\n\007targetY\030\007 \001(\005\022\020\n\010playerId" +
+      "\030\010 \001(\t\"b\n\020SnowballGoalInfo\022\r\n\005fromX\030\001 \001(" +
+      "\005\022\r\n\005fromY\030\002 \001(\005\022\017\n\007targetX\030\003 \001(\005\022\017\n\007tar",
+      "getY\030\004 \001(\005\022\016\n\006number\030\005 \001(\005\">\n\027PBGenResTr" +
+      "easureSuccess\022\t\n\001x\030\001 \001(\005\022\t\n\001y\030\002 \001(\005\022\r\n\005c" +
+      "fgId\030\003 \001(\005\"t\n\rPBTreaCollRec\022\022\n\nplayerNam" +
+      "e\030\001 \001(\t\022\r\n\005award\030\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t" +
+      "\022\020\n\010playerId\030\004 \001(\t\022\014\n\004icon\030\005 \001(\005\022\016\n\006pfIc" +
+      "on\030\006 \001(\t\"*\n\007SpyMark\022\017\n\007spyTime\030\001 \002(\005\022\016\n\006" +
+      "mailId\030\002 \001(\t\"\204\001\n\016WorldShowDress\022\035\n\tdress" +
+      "Type\030\001 \002(\0162\n.DressType\022\021\n\tmodelType\030\002 \002(" +
+      "\005\022\026\n\016remainShowTime\030\003 \002(\003\022\020\n\010showType\030\004 " +
+      "\001(\005\022\026\n\016showRemainTime\030\005 \001(\003\"5\n\023ReqWorldP",
+      "ointDetail\022\016\n\006pointX\030\001 \002(\005\022\016\n\006pointY\030\002 \002" +
+      "(\005\"~\n\024RespWorldPointDetail\022\"\n\005point\030\001 \002(" +
+      "\0132\023.WorldPointDetailPB\022\027\n\017hasMarchToward" +
+      "s\030\002 \001(\010\022)\n\014relationType\030\003 \003(\0162\023.WorldMar" +
+      "chRelation\"\225\001\n\020TowardsMarchPush\022\026\n\016initP" +
+      "layerName\030\001 \002(\t\022\014\n\004posX\030\002 \002(\005\022\014\n\004posY\030\003 " +
+      "\002(\005\022)\n\014relationType\030\004 \003(\0162\023.WorldMarchRe" +
+      "lation\022\"\n\tmarchType\030\005 \001(\0162\017.WorldMarchTy" +
+      "pe\"\254\036\n\022WorldPointDetailPB\022\016\n\006pointX\030\001 \002(" +
+      "\005\022\016\n\006pointY\030\002 \002(\005\022\"\n\tpointType\030\003 \002(\0162\017.W",
+      "orldPointType\022\020\n\010playerId\030\004 \001(\t\022\022\n\nplaye" +
+      "rName\030\005 \001(\t\022\021\n\tcityLevel\030\006 \001(\005\022\022\n\nplayer" +
+      "Icon\030\007 \001(\005\022\017\n\007guildId\030\010 \001(\t\022\020\n\010guildTag\030" +
+      "\t \001(\t\022\021\n\tguildFlag\030\n \001(\005\022\021\n\tmonsterId\030\013 " +
+      "\001(\005\022\023\n\013remainBlood\030\014 \001(\005\022\027\n\017monsterMaxBl" +
+      "ood\030\r \001(\005\022\022\n\nresourceId\030\016 \001(\005\022\033\n\023current" +
+      "RemainResNum\030\017 \001(\003\022\031\n\021totalRemainResNum\030" +
+      "\020 \001(\003\022\017\n\007marchId\030\021 \001(\t\022\030\n\020protectedEndTi" +
+      "me\030\022 \001(\003\022\025\n\rcommonEndTime\030\023 \001(\003\022\017\n\007terri" +
+      "Id\030\024 \001(\005\022\022\n\nterriLevel\030\025 \001(\005\022\"\n\rguildMin",
+      "eType\030\026 \001(\0162\013.PlayerAttr\022\017\n\007ownerId\030\027 \001(" +
+      "\t\022\021\n\townerName\030\030 \001(\t\022\024\n\014hasMarchStop\030\031 \001" +
+      "(\010\022\022\n\nmanorState\030\032 \001(\005\022\024\n\014playerPfIcon\030\033" +
+      " \001(\t\022\027\n\017manorBuildIndex\030\034 \001(\005\022\026\n\016manorBu" +
+      "ildName\030\035 \001(\t\022\026\n\016manorBuildLife\030\036 \001(\005\022\026\n" +
+      "\016manorBuildTime\030\037 \001(\003\022\024\n\014manorComTime\030  " +
+      "\001(\003\022\024\n\014collectSpeed\030! \001(\001\022\022\n\nshowEffect\030" +
+      "\" \001(\005\022\025\n\rstrongpointId\030# \001(\005\022\"\n\006status\030$" +
+      " \001(\0162\022.StrongpointStatus\022\026\n\016lastActiveTi" +
+      "me\030% \001(\003\022\"\n\tdressShow\030& \003(\0132\017.WorldShowD",
+      "ress\022\025\n\rcounterAttack\030\' \001(\010\022\024\n\014addBuffTi" +
+      "mes\030( \001(\005\022\027\n\017addBuffLeftTime\030) \001(\003\022\r\n\005po" +
+      "wer\030* \001(\003\022\027\n\017superWeaponType\030+ \001(\005\022\023\n\013sw" +
+      "HasSignUp\030, \001(\010\022\030\n\020swHasGuildSignUp\030- \001(" +
+      "\010\022\'\n\016signatureState\030. \001(\0162\017.SignatureSta" +
+      "te\022\021\n\tsignature\030/ \001(\t\022\031\n\007spyMark\0300 \001(\0132\010" +
+      ".SpyMark\022\021\n\tlmjyState\0301 \001(\005\022\017\n\007lmjyNpc\0302" +
+      " \001(\005\022\020\n\010serverId\0303 \001(\t\022\020\n\010targetId\0304 \001(\t" +
+      "\022\020\n\010flagView\0305 \001(\005\022#\n\013treaCollrec\0306 \003(\0132" +
+      "\016.PBTreaCollRec\022!\n\013tblyHoldRec\0307 \003(\0132\014.T",
+      "BLYHoldRec\022\021\n\tofficerId\0308 \001(\005\022\025\n\rguardPl" +
+      "ayerId\0309 \001(\t\022\017\n\007dressId\030: \001(\005\022\033\n\023guardPl" +
+      "yaerServerId\030; \001(\t\022\024\n\014guardPlayerX\030< \001(\005" +
+      "\022\024\n\014guardPlayerY\030= \001(\005\022\021\n\tduelPower\030> \001(" +
+      "\005\022\035\n\tswHoldRec\030A \003(\0132\n.SWHoldRec\022\031\n\021swLa" +
+      "stControlTime\030B \001(\003\022\022\n\nemoticonId\030C \001(\005\022" +
+      "\027\n\017emoticonEndTime\030D \001(\003\022\034\n\024tblyNuclearR" +
+      "eadyTime\030E \001(\003\022\031\n\021snowballGoalCount\030F \001(" +
+      "\005\022\033\n\023snowballTargetCount\030G \001(\005\022\035\n\025snwbal" +
+      "lAtkTimesBefore\030H \001(\005\022\030\n\020snowballGuildAt",
+      "k\030I \001(\010\022\025\n\rsnowballStage\030J \001(\005\022\030\n\020snowba" +
+      "llAtkTimes\030O \001(\005\022\034\n\024snowballOwnGoalCount" +
+      "\030P \001(\005\022\027\n\017snowballLastAtk\030M \001(\t\022\032\n\022cybor" +
+      "gCanMarchCamp\030N \003(\005\022\036\n\026cyborgNuclearRead" +
+      "yTime\030R \001(\003\022%\n\rsyborgHoldRec\030S \003(\0132\016.CYB" +
+      "ORGHoldRec\022\025\n\rstayArmycount\030W \001(\005\022\025\n\rsho" +
+      "wEquipTech\030X \001(\005\022\020\n\010isCenter\030Y \001(\010\022\026\n\016is" +
+      "CenterActive\030Z \001(\010\022\026\n\016flagOccupyLife\030[ \001" +
+      "(\005\022!\n\013xlzjHoldRec\030\\ \003(\0132\014.XLZJHoldRec\022\034\n" +
+      "\024xlzjNuclearReadyTime\030] \001(\003\022\025\n\rxlzjRecta",
+      "ngle\030^ \001(\005\022\021\n\tfireworks\030_ \001(\005\022\031\n\021hasOffe" +
+      "nsiveMarch\030` \001(\010\022\032\n\022offensiveMarchTime\030a" +
+      " \001(\003\022\'\n\014xzqBuildInfo\030b \001(\0132\021.PBXZQBuildD" +
+      "etail\022\026\n\016cityPlantLevel\030d \001(\005\022\026\n\016dressTi" +
+      "tleType\030e \001(\005\022\025\n\requipStarShow\030f \001(\005\022\031\n\021" +
+      "nationalBuildType\030g \001(\005\022\032\n\022nationalBuild" +
+      "State\030h \001(\005\022\030\n\020nationalBuildLvl\030i \001(\005\022\030\n" +
+      "\020nationalBuildVal\030j \001(\005\022\034\n\024nationalBuild" +
+      "EndTime\030k \001(\003\022\036\n\026nationalRunningEndTime\030" +
+      "l \001(\003\022 \n\030nationalRunningTotalTime\030m \001(\003\022",
+      "\035\n\025nationalRunningParams\030n \001(\t\022!\n\013dyzzHo" +
+      "ldRec\030o \003(\0132\014.DYZZHoldRec\022\'\n\016dyzzAtkBase" +
+      "Rec\030p \003(\0132\017.DYZZAtkBaseRec\022\'\n\016dyzzBasede" +
+      "fRec\030q \003(\0132\017.DYZZBaseDefRec\022\032\n\022resourceS" +
+      "preeBoxId\030r \001(\005\022)\n\014superVipSkin\030s \001(\0132\023." +
+      "SuperVipSkinEffect\022\'\n\016equipTechLevel\030t \003" +
+      "(\0132\017.EquipTechLevel\0222\n\023dyzzFameHallMembe" +
+      "rs\030u \003(\0132\025.PBDYZZFameHallMember\022!\n\013yqzzH" +
+      "oldRec\030v \003(\0132\014.YQZZHoldRec\022\035\n\025dyzzHighTo" +
+      "werWinCount\030w \001(\005\022\031\n\021dyzzInTowerAtkAdd\030x",
+      " \001(\005\022#\n\ndeclareWar\030\177 \003(\0132\017.YQZZDeclareWa" +
+      "r\022$\n\nonwerGuild\030\200\001 \001(\0132\017.YQZZDeclareWar\022" +
+      "\"\n\nstrongHold\030\201\001 \001(\0132\r.StrongHoldPB\022\"\n\nm" +
+      "echaSpace\030\202\001 \001(\0132\r.MechaSpacePB\022\036\n\010mecha" +
+      "Box\030\203\001 \001(\0132\013.MechaBoxPB\022\034\n\023tblyChronoRea" +
+      "dyTime\030\204\001 \001(\003\022#\n\tformation\030\205\001 \001(\0132\017.Worl" +
+      "dFormation\022\030\n\017tblyPerMinHonor\030\206\001 \001(\005\022\035\n\024" +
+      "tblyCampAZhanLingPct\030\207\001 \001(\005\022)\n\rtblyOrder" +
+      "Buff\030\210\001 \003(\0132\021.PBTBLYBuildSkill\022\032\n\021tblyTo" +
+      "talPointPct\030\211\001 \001(\005\022\033\n\022plantMilitaryLevel",
+      "\030\212\001 \001(\005\022\030\n\017starExploreShow\030\213\001 \001(\005\022\"\n\013xhj" +
+      "zHoldRec\030\214\001 \003(\0132\014.XHJZHoldRec\022*\n\016deploye" +
+      "dSwInfo\030\215\001 \001(\0132\021.PBDeployedSwInfo\022\'\n\016dre" +
+      "ssEditDatas\030\216\001 \003(\0132\016.DressEditData\022\027\n\016xh" +
+      "jzBianduiNum\030\217\001 \001(\005\022\027\n\016fgylMoveCityCD\030\220\001" +
+      " \001(\003\022\031\n\020fgylMoveCityCost\030\221\001 \001(\005\022+\n\014fgylH" +
+      "urtRank\030\222\001 \003(\0132\024.PBFGYLBuildHurtRank\022\026\n\r" +
+      "fgylKillEnemy\030\223\001 \003(\005\022\032\n\021plantMilitarySho" +
+      "w\030\224\001 \001(\005\022\032\n\021mechacoreShowInfo\030\225\001 \001(\t\022\"\n\013" +
+      "xqhxHoldRec\030\226\001 \003(\0132\014.XQHXHoldRec\022\035\n\024guil",
+      "dDragonTrapState\030\227\001 \001(\005\022!\n\030guildDragonTr" +
+      "apOpenLimit\030\230\001 \001(\003\022$\n\033guildDragonTrapFig" +
+      "htEndTime\030\231\001 \001(\003\022\031\n\020tblyNextNpcMarch\030\233\001 " +
+      "\001(\003\022\034\n\023equipImmortEchoShow\030\235\001 \001(\005\022\032\n\021pro" +
+      "tectedShowTime\030\236\001 \001(\003\022\032\n\021protectedShowTy" +
+      "pe\030\237\001 \003(\005\"1\n\023PBFGYLBuildHurtRank\022\014\n\004name" +
+      "\030\001 \001(\t\022\014\n\004kill\030\002 \001(\005\"3\n\025PBFGYLMonsterKil" +
+      "lRank\022\014\n\004name\030\001 \001(\t\022\014\n\004kill\030\002 \001(\005\"}\n\020PBT" +
+      "BLYBuildSkill\022\017\n\007skillId\030\001 \001(\005\022\014\n\004camp\030\002" +
+      " \001(\005\022\t\n\001x\030\003 \001(\005\022\t\n\001y\030\004 \001(\005\022\021\n\tstartTime\030",
+      "\005 \001(\003\022\017\n\007endTime\030\006 \001(\003\022\020\n\010npcCfgId\030\007 \001(\005" +
+      "\"\323\001\n\013YQZZHoldRec\022\020\n\010holdTime\030\001 \001(\003\022\022\n\npl" +
+      "ayerName\030\002 \001(\t\022\017\n\007guildId\030\003 \001(\t\022\020\n\010serve" +
+      "rId\030\004 \001(\t\022\020\n\010guildTag\030\005 \001(\t\022\036\n\005ptype\030\006 \001" +
+      "(\0162\017.WorldPointType\022\t\n\001x\030\007 \001(\005\022\t\n\001y\030\010 \001(" +
+      "\005\022\020\n\010flagView\030\t \001(\005\022\021\n\tguildName\030\n \001(\t\022\016" +
+      "\n\006pfIcon\030\013 \001(\t\"\211\001\n\024PBDYZZFameHallMember\022" +
+      "\020\n\010playerId\030\001 \002(\t\022\022\n\nplayerName\030\002 \002(\t\022\020\n" +
+      "\010serverId\030\003 \002(\t\022\014\n\004icon\030\004 \002(\005\022\016\n\006pfIcon\030" +
+      "\005 \001(\t\022\014\n\004rank\030\006 \002(\005\022\r\n\005score\030\007 \002(\005\"v\n\016DY",
+      "ZZAtkBaseRec\022\r\n\005fromX\030\001 \001(\005\022\r\n\005fromY\030\002 \001" +
+      "(\005\022\013\n\003toX\030\003 \001(\005\022\013\n\003toY\030\004 \001(\005\022\014\n\004type\030\005 \001" +
+      "(\005\022\014\n\004hurt\030\006 \001(\005\022\020\n\010hurtTime\030\007 \001(\003\"v\n\016DY" +
+      "ZZBaseDefRec\022\r\n\005fromX\030\001 \001(\005\022\r\n\005fromY\030\002 \001" +
+      "(\005\022\013\n\003toX\030\003 \001(\005\022\013\n\003toY\030\004 \001(\005\022\014\n\004type\030\005 \001" +
+      "(\005\022\014\n\004hurt\030\006 \001(\005\022\020\n\010hurtTime\030\007 \001(\003\"\215\001\n\013X" +
+      "LZJHoldRec\022\020\n\010holdTime\030\001 \001(\003\022\022\n\nplayerNa" +
+      "me\030\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\036\n\005ptype\030\004 \001(" +
+      "\0162\017.WorldPointType\022\t\n\001x\030\005 \001(\005\022\t\n\001y\030\006 \001(\005" +
+      "\022\020\n\010flagView\030\007 \001(\005\"\215\001\n\013TBLYHoldRec\022\020\n\010ho",
+      "ldTime\030\001 \001(\003\022\022\n\nplayerName\030\002 \001(\t\022\020\n\010guil" +
+      "dTag\030\003 \001(\t\022\036\n\005ptype\030\004 \001(\0162\017.WorldPointTy" +
+      "pe\022\t\n\001x\030\005 \001(\005\022\t\n\001y\030\006 \001(\005\022\020\n\010flagView\030\007 \001" +
+      "(\005\"\215\001\n\013XQHXHoldRec\022\020\n\010holdTime\030\001 \001(\003\022\022\n\n" +
+      "playerName\030\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\036\n\005pt" +
+      "ype\030\004 \001(\0162\017.WorldPointType\022\t\n\001x\030\005 \001(\005\022\t\n" +
+      "\001y\030\006 \001(\005\022\020\n\010flagView\030\007 \001(\005\"\261\001\n\013XHJZHoldR" +
+      "ec\022\020\n\010holdTime\030\001 \001(\003\022\022\n\nplayerName\030\002 \001(\t" +
+      "\022\020\n\010guildTag\030\003 \001(\t\022\036\n\005ptype\030\004 \001(\0162\017.Worl" +
+      "dPointType\022\t\n\001x\030\005 \001(\005\022\t\n\001y\030\006 \001(\005\022\020\n\010flag",
+      "View\030\007 \001(\005\022\021\n\tguildName\030\010 \001(\t\022\017\n\007guildId" +
+      "\030\t \001(\t\"\241\001\n\013DYZZHoldRec\022\020\n\010holdTime\030\001 \001(\003" +
+      "\022\022\n\nplayerName\030\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\036" +
+      "\n\005ptype\030\004 \001(\0162\017.WorldPointType\022\t\n\001x\030\005 \001(" +
+      "\005\022\t\n\001y\030\006 \001(\005\022\020\n\010flagView\030\007 \001(\005\022\022\n\nbuildS" +
+      "tate\030\010 \001(\005\"\217\001\n\rCYBORGHoldRec\022\020\n\010holdTime" +
+      "\030\001 \001(\003\022\022\n\nplayerName\030\002 \001(\t\022\020\n\010guildTag\030\003" +
+      " \001(\t\022\036\n\005ptype\030\004 \001(\0162\017.WorldPointType\022\t\n\001" +
+      "x\030\005 \001(\005\022\t\n\001y\030\006 \001(\005\022\020\n\010flagView\030\007 \001(\005\"\257\001\n" +
+      "\tSWHoldRec\022\020\n\010holdTime\030\001 \001(\003\022\022\n\nplayerNa",
+      "me\030\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\036\n\005ptype\030\004 \001(" +
+      "\0162\017.WorldPointType\022\t\n\001x\030\005 \001(\005\022\t\n\001y\030\006 \001(\005" +
+      "\022\017\n\007guildId\030\007 \001(\t\022\020\n\010serverId\030\010 \001(\t\022\021\n\tt" +
+      "otalHold\030\t \001(\003\"\344\013\n\014WorldMarchPB\022\017\n\007march" +
+      "Id\030\n \002(\t\022\020\n\010playerId\030\013 \002(\t\022\022\n\nplayerName" +
+      "\030\014 \002(\t\022\020\n\010origionX\030\r \002(\005\022\020\n\010origionY\030\016 \002" +
+      "(\005\022\021\n\tterminalX\030\017 \002(\005\022\021\n\tterminalY\030\020 \002(\005" +
+      "\022\021\n\tstartTime\030\024 \002(\003\022\017\n\007endTime\030\025 \002(\003\022\"\n\t" +
+      "marchType\030\026 \002(\0162\017.WorldMarchType\022&\n\013marc" +
+      "hStatus\030\027 \002(\0162\021.WorldMarchStatus\022\030\n\020marc",
+      "hJourneyTime\030\037 \001(\003\022%\n\010relation\030  \001(\0162\023.W" +
+      "orldMarchRelation\022\020\n\010targetId\030! \002(\t\022\020\n\010g" +
+      "uildTag\030\" \001(\t\022\020\n\010itemUseX\030( \001(\001\022\020\n\010itemU" +
+      "seY\030) \001(\001\022\023\n\013itemUseTime\030* \001(\003\022\022\n\nspeedT" +
+      "imes\030+ \001(\005\022\021\n\tcallBackX\0302 \001(\001\022\021\n\tcallBac" +
+      "kY\0303 \001(\001\022\024\n\014callBackTime\0304 \001(\003\022\024\n\014resSta" +
+      "rtTime\030< \001(\003\022\022\n\nresEndTime\030= \001(\003\022\025\n\rmass" +
+      "ReadyTime\030F \001(\003\022\034\n\004army\030I \003(\0132\016.ArmySold" +
+      "ierPB\022\020\n\010modelLvl\030K \001(\005\022\017\n\007showEff\030L \003(\005" +
+      "\022\030\n\020collectBaseSpeed\030M \001(\001\022\024\n\014collectSpe",
+      "ed\030N \001(\001\022\035\n\010heroList\030O \003(\0132\013.PBHeroInfo\022" +
+      "%\n\010ssoldier\030P \001(\0132\023.PBSuperSoldierInfo\022\026" +
+      "\n\016marchShowDress\030Q \001(\005\022\025\n\rextraSpyMarch\030" +
+      "R \001(\010\022\023\n\013autoMonster\030S \001(\005\022#\n\narmourSuit" +
+      "\030T \001(\0162\017.ArmourSuitType\022\037\n\ntalentType\030U " +
+      "\001(\0162\013.TalentType\022\020\n\010superLab\030V \001(\005\022\023\n\013is" +
+      "Offensive\030W \001(\010\022\022\n\nemoticonId\030X \001(\005\022\027\n\017e" +
+      "moticonEndTime\030Y \001(\003\022%\n\013armourBrief\030Z \001(" +
+      "\0132\020.ArmourBriefInfo\022\032\n\022marchDressShowTyp" +
+      "e\030[ \001(\005\022\024\n\014autoResource\030\\ \001(\005\022\025\n\rtreasur",
+      "eCount\030] \001(\005\022\031\n\021proficiencyEffect\030^ \003(\005\022" +
+      "\"\n\tformation\030_ \001(\0132\017.WorldFormation\022\035\n\nx" +
+      "hjzPoints\030` \003(\0132\t.Position\022\024\n\014xhjzGasoli" +
+      "ne\030a \001(\005\022-\n\021xhjzQuateredState\030b \001(\0132\022.XH" +
+      "JZQuateredState\022\017\n\007massNum\030c \001(\005\022\023\n\013xhjz" +
+      "Armycnt\030d \001(\005\022\014\n\004camp\030e \001(\005\022)\n\016deployedS" +
+      "wInfo\030f \001(\0132\021.PBDeployedSwInfo\022\026\n\016xhjzBi" +
+      "anduiNum\030g \001(\005\022\026\n\016fgylMoveCityCD\030h \001(\003\022\030" +
+      "\n\020fgylMoveCityCost\030i \001(\005\022\021\n\tfgylSkill\030j " +
+      "\001(\005\022\031\n\021mechacoreShowInfo\030k \001(\t\0225\n\nstarsP",
+      "lane\030l \001(\0132!.StarsPlaneLocalV1.MemberSna" +
+      "pshot\"Q\n\021XHJZQuateredState\022\r\n\005state\030\001 \001(" +
+      "\005\022\026\n\016zhanLingJieShu\030\002 \001(\003\022\025\n\rzhuShouKais" +
+      "hi\030\003 \001(\003\"=\n\024XHJZBuildMarchesResp\022%\n\nmarc" +
+      "hGroup\030\001 \003(\0132\021.XHJZBuildMarches\"1\n\020XHJZB" +
+      "uildMarches\022\035\n\006marchs\030\001 \003(\0132\r.WorldMarch" +
+      "PB\"F\n\020ArmyBuildingInfo\022 \n\tbuildType\030\001 \002(" +
+      "\0162\r.BuildingType\022\020\n\010buildLvl\030\002 \002(\005\"k\n\rWo" +
+      "rldInfoPush\022\017\n\007targetX\030\001 \002(\005\022\017\n\007targetY\030" +
+      "\002 \002(\005\022\022\n\nisRecreate\030\003 \001(\010\022\021\n\tguildPosX\030\004",
+      " \001(\005\022\021\n\tguildPosY\030\005 \001(\005\":\n\020PlayerEnterWo" +
+      "rld\022\t\n\001x\030\001 \002(\005\022\t\n\001y\030\002 \002(\005\022\020\n\010serverId\030\003 " +
+      "\001(\t\"H\n\017PlayerWorldMove\022\t\n\001x\030\001 \002(\005\022\t\n\001y\030\002" +
+      " \002(\005\022\020\n\010serverId\030\003 \001(\t\022\r\n\005speed\030\004 \001(\002\"$\n" +
+      "\020PlayerLeaveWorld\022\020\n\010serverId\030\001 \001(\t\"S\n\016W" +
+      "orldPointSync\022\035\n\006points\030\001 \003(\0132\r.WorldPoi" +
+      "ntPB\022\020\n\010serverId\030\002 \001(\t\022\020\n\010isRemove\030\003 \001(\010" +
+      "\"N\n\025FetchInviewWorldPoint\022\t\n\001x\030\001 \002(\005\022\t\n\001" +
+      "y\030\002 \002(\005\022\020\n\010serverId\030\003 \001(\t\022\r\n\005speed\030\004 \001(\002" +
+      "\"<\n\tMarchData\022\017\n\007marchId\030\001 \002(\t\022\036\n\007marchP",
+      "B\030\002 \001(\0132\r.WorldMarchPB\"B\n\016MarchEventSync" +
+      "\022\021\n\teventType\030\001 \002(\005\022\035\n\tmarchData\030\002 \003(\0132\n" +
+      ".MarchData\"W\n\020WorldMoveCityReq\022\014\n\004type\030\001" +
+      " \002(\005\022\t\n\001x\030\002 \001(\005\022\t\n\001y\030\003 \001(\005\022\020\n\010serverId\030\004" +
+      " \001(\t\022\r\n\005force\030\005 \001(\010\"Z\n\021WorldMoveCityResp" +
+      "\022\016\n\006result\030\001 \002(\010\022\t\n\001x\030\002 \001(\005\022\t\n\001y\030\003 \001(\005\022\037" +
+      "\n\nserverInfo\030\004 \001(\0132\013.ServerInfo\"9\n\021Guild" +
+      "MoveCityResp\022\016\n\006result\030\001 \002(\010\022\t\n\001x\030\002 \001(\005\022" +
+      "\t\n\001y\030\003 \001(\005\"\301\001\n\017WorldFavoritePB\022\013\n\003tag\030\001 " +
+      "\002(\005\022\014\n\004type\030\002 \002(\t\022\014\n\004name\030\003 \002(\t\022\020\n\010serve",
+      "rId\030\004 \002(\005\022\014\n\004posX\030\005 \002(\005\022\014\n\004posY\030\006 \002(\005\022\022\n" +
+      "\nfavoriteId\030\007 \001(\t\022\022\n\nupdateTime\030\010 \001(\003\022\016\n" +
+      "\006pfIcon\030\t \001(\t\022\r\n\005cfgId\030\n \001(\005\022\020\n\010extCfgId" +
+      "\030\013 \001(\005\"5\n\023WorldFavoriteAddReq\022\036\n\004info\030\001 " +
+      "\002(\0132\020.WorldFavoritePB\"8\n\026WorldFavoriteUp" +
+      "dateReq\022\036\n\004info\030\001 \002(\0132\020.WorldFavoritePB\"" +
+      "+\n\025WorldFavoriteDelteReq\022\022\n\nfavoriteId\030\001" +
+      " \003(\t\"K\n\023HPWorldFavoriteSync\022#\n\tfavorites" +
+      "\030\001 \003(\0132\020.WorldFavoritePB\022\017\n\007synType\030\002 \001(" +
+      "\005\"\325\006\n\rWorldMarchReq\022\014\n\004posX\030\001 \002(\005\022\014\n\004pos",
+      "Y\030\002 \002(\005\022 \n\010armyInfo\030\003 \003(\0132\016.ArmySoldierP" +
+      "B\022\017\n\007marchId\030\004 \001(\t\022\020\n\010massTime\030\005 \001(\005\022\023\n\013" +
+      "attackModel\030\006 \001(\005\022\036\n\tassistant\030\007 \003(\0132\013.R" +
+      "ewardItem\022\035\n\004type\030\010 \001(\0162\017.WorldMarchType" +
+      "\022\016\n\006heroId\030\t \003(\005\022\022\n\nuseSkillId\030\n \003(\005\022\022\n\n" +
+      "spyUseGold\030\013 \001(\010\022\026\n\016presidentTower\030\014 \001(\005" +
+      "\022\026\n\016superSoldierId\030\r \001(\005\022#\n\narmourSuit\030\016" +
+      " \001(\0162\017.ArmourSuitType\022\037\n\ntalentType\030\017 \001(" +
+      "\0162\013.TalentType\022\020\n\010superLab\030\020 \001(\005\022)\n\tdire" +
+      "ction\030\021 \001(\0162\026.KickSnowballDirection\022\022\n\na",
+      "gencyUuid\030\022 \001(\t\022\017\n\007nopType\030\023 \001(\005\022\025\n\rnati" +
+      "onQuestId\030\024 \001(\t\022\026\n\016guildFormation\030\025 \001(\005\022" +
+      "\021\n\tformation\030\026 \001(\005\022\022\n\nmarchDress\030\027 \003(\005\022\034" +
+      "\n\024isActivateDressGroup\030\030 \001(\010\022\035\n\nxhjzPoin" +
+      "ts\030\031 \003(\0132\t.Position\022\024\n\014xhjzGasoline\030\032 \001(" +
+      "\005\022\026\n\016xhjzBianduiNum\030\033 \001(\005\022\021\n\tfgylSkill\030\034" +
+      " \001(\005\022)\n\rmechacoreSuit\030\035 \001(\0162\022.MechaCoreS" +
+      "uitType\022(\n\tmanhattan\030\036 \001(\0132\025.PresetMarch" +
+      "Manhattan\022>\n\023starsPlaneSelection\030\037 \001(\0132!" +
+      ".StarsPlaneLocalV1.MarchSelection\022\026\n\016sta",
+      "rsFighterId\030  \003(\005\"R\n\016WorldMarchResp\022\017\n\007s" +
+      "uccess\030\001 \002(\010\022\035\n\004type\030\002 \001(\0162\017.WorldMarchT" +
+      "ype\022\020\n\010targetId\030\003 \001(\t\"O\n\rMarchReportPB\022*" +
+      "\n\014attackReport\030\001 \001(\0132\024.AttackMarchReport" +
+      "PB\022\022\n\ntargetType\030\004 \002(\005\"\201\003\n\023AttackMarchRe" +
+      "portPB\022\021\n\tmarchUUID\030\001 \002(\t\022\021\n\tmarchType\030\002" +
+      " \002(\005\022\021\n\toriginalX\030\003 \001(\005\022\021\n\toriginalY\030\004 \001" +
+      "(\005\022\023\n\013arrivalTime\030\005 \001(\003\022\032\n\006leader\030\010 \001(\0132" +
+      "\n.GeneralPB\022\032\n\006member\030\t \003(\0132\n.GeneralPB\022" +
+      "\026\n\016marchStartTime\030\n \001(\003\022\026\n\016armyTotalAbou",
+      "t\030\013 \001(\005\022\017\n\007targetX\030\016 \001(\005\022\017\n\007targetY\030\017 \001(" +
+      "\005\022\030\n\020yuriNextPushTime\030\020 \001(\003\022\021\n\tyuriRound" +
+      "\030\021 \001(\005\022\025\n\ryuriLastRound\030\022 \001(\010\022\021\n\tassista" +
+      "nt\030\023 \001(\t\022\021\n\tsameGuild\030\024 \001(\010\022\025\n\rmassReady" +
+      "Time\030\025 \001(\003\",\n\tTaltentPB\022\020\n\010talentId\030\001 \001(" +
+      "\005\022\r\n\005level\030\002 \001(\005\"\346\001\n\026AssistantMarchRepor" +
+      "tPB\022\021\n\tmarchUUID\030\001 \002(\t\022\021\n\toriginalX\030\002 \002(" +
+      "\005\022\021\n\toriginalY\030\003 \002(\005\022\020\n\010playerId\030\004 \002(\t\022\014" +
+      "\n\004name\030\005 \002(\t\022\014\n\004icon\030\006 \002(\005\022\023\n\013arrivalTim" +
+      "e\030\007 \002(\003\022 \n\010armyInfo\030\010 \003(\0132\016.ArmySoldierP",
+      "B\022\036\n\tresources\030\t \003(\0132\013.RewardItem\022\016\n\006pfI" +
+      "con\030\n \001(\t\"\232\001\n\030NuclearExplosionReportPB\022\017" +
+      "\n\007centerX\030\001 \002(\005\022\017\n\007centerY\030\002 \002(\005\022\017\n\007nucl" +
+      "ear\030\003 \002(\005\022\021\n\tguildIcon\030\004 \001(\005\022\021\n\tguildNam" +
+      "e\030\005 \001(\t\022\025\n\rexplosionTime\030\006 \001(\003\022\016\n\006bombId" +
+      "\030\007 \002(\t\"7\n\023WorldMarchRefreshPB\022\017\n\007marchId" +
+      "\030\001 \002(\t\022\017\n\007endTime\030\002 \001(\003\"\'\n\025NuclearExplos" +
+      "ionEndPB\022\016\n\006bombId\030\001 \002(\t\"\346\002\n\tGeneralPB\022\n" +
+      "\n\002id\030\001 \002(\t\022\014\n\004name\030\002 \002(\t\022\014\n\004icon\030\003 \002(\005\022\r" +
+      "\n\005level\030\004 \001(\005\022 \n\010armyInfo\030\005 \003(\0132\016.ArmySo",
+      "ldierPB\022\035\n\010heroInfo\030\007 \003(\0132\013.PBHeroInfo\022\016" +
+      "\n\006pfIcon\030\010 \001(\t\022\021\n\tguildName\030\t \001(\t\022\017\n\007gui" +
+      "ldId\030\n \001(\t\022\020\n\010guildTag\030\013 \001(\t\022\014\n\004tech\030\014 \003" +
+      "(\005\022\032\n\006talent\030\r \003(\0132\n.TaltentPB\022%\n\010ssoldi" +
+      "er\030\016 \001(\0132\023.PBSuperSoldierInfo\022#\n\narmourS" +
+      "uit\030\017 \001(\0162\017.ArmourSuitType\022%\n\013armourBrie" +
+      "f\030\020 \001(\0132\020.ArmourBriefInfo\"N\n\024WorldMarchD" +
+      "eletePush\022\017\n\007marchId\030\001 \002(\t\022%\n\010relation\030\002" +
+      " \001(\0162\023.WorldMarchRelation\"4\n\023WorldMarchL" +
+      "oginPush\022\035\n\006marchs\030\001 \003(\0132\r.WorldMarchPB\"",
+      "k\n\024WorldMarchSpeedUpReq\022\017\n\007marchId\030\001 \002(\t" +
+      "\022\016\n\006itemId\030\002 \002(\005\022!\n\006status\030\003 \001(\0162\021.World" +
+      "MarchStatus\022\017\n\007isGuide\030\004 \001(\010\"a\n\032WorldSec" +
+      "ondaryAllianceInfo\022\016\n\006pointX\030\001 \002(\005\022\016\n\006po" +
+      "intY\030\002 \002(\005\022#\n\014guildPositon\030\003 \002(\0162\r.Guild" +
+      "Positon\";\n\027WorldSecondaryManorInfo\022\017\n\007ma" +
+      "norId\030\001 \002(\005\022\017\n\007guildId\030\002 \001(\t\"\232\002\n\025WorldSe" +
+      "condaryMapInfo\022+\n\tmanorInfo\030\001 \003(\0132\030.Worl" +
+      "dSecondaryManorInfo\0221\n\014allianceInfo\030\002 \003(" +
+      "\0132\033.WorldSecondaryAllianceInfo\022\020\n\010kingNa",
+      "me\030\003 \001(\t\022\020\n\010bannerId\030\004 \001(\t\022\023\n\013countryNam" +
+      "e\030\005 \001(\t\022\023\n\013countryIcon\030\006 \001(\005\022*\n\014superBar" +
+      "rack\030\007 \003(\0132\024.SuperBarrackMapInfo\022\'\n\014tbly" +
+      "FameHall\030\010 \003(\0132\021.TBLYFameHallInfo\"w\n\023Sup" +
+      "erBarrackMapInfo\022\016\n\006pointX\030\001 \002(\005\022\016\n\006poin" +
+      "tY\030\002 \002(\005\022\021\n\thasSignUp\030\003 \001(\010\022\026\n\016occupyGui" +
+      "ldTag\030\004 \001(\t\022\025\n\rhasAutoSignUp\030\005 \001(\010\"2\n\020TB" +
+      "LYFameHallInfo\022\016\n\006pointX\030\001 \002(\005\022\016\n\006pointY" +
+      "\030\002 \002(\005\"R\n\032WorldKingDistributeMapInfo\022\020\n\010" +
+      "serverId\030\001 \002(\t\022\020\n\010kingName\030\002 \001(\t\022\020\n\010bann",
+      "erId\030\003 \001(\t\"X\n\031WorldKingDistributeMapRes\022" +
+      ";\n\026worldKingDistributeMap\030\001 \003(\0132\033.WorldK" +
+      "ingDistributeMapInfo\"*\n\024WorldSecondaryMa" +
+      "pReq\022\022\n\nserverName\030\001 \002(\t\".\n\033WorldMarchSe" +
+      "rverCallBackReq\022\017\n\007marchId\030\001 \002(\t\".\n\034Worl" +
+      "dMarchServerCallBackResp\022\016\n\006result\030\001 \002(\010" +
+      "\")\n\026WorldMassRepatriateReq\022\017\n\007marchId\030\001 " +
+      "\002(\t\")\n\027WorldMassRepatriateResp\022\016\n\006result" +
+      "\030\001 \002(\010\"\'\n\024WorldMassDissolveReq\022\017\n\007marchI" +
+      "d\030\001 \002(\t\"\'\n\025WorldMassDissolveResp\022\016\n\006resu",
+      "lt\030\001 \002(\010\":\n\027WorldResourceSpeedUpReq\022\017\n\007m" +
+      "archId\030\001 \002(\t\022\016\n\006itemId\030\002 \002(\005\"*\n\030WorldRes" +
+      "ourceSpeedUpResp\022\016\n\006result\030\001 \002(\010\"z\n\016Worl" +
+      "dSearchReq\022\031\n\004type\030\001 \002(\0162\013.SearchType\022\n\n" +
+      "\002id\030\002 \001(\005\022#\n\tmanorType\030\003 \001(\0162\020.SearchMan" +
+      "orType\022\r\n\005index\030\004 \001(\005\022\r\n\005level\030\005 \001(\005\"_\n\017" +
+      "WorldSearchResp\022\017\n\007targetX\030\001 \002(\005\022\017\n\007targ" +
+      "etY\030\002 \002(\005\022\031\n\004type\030\003 \001(\0162\013.SearchType\022\017\n\007" +
+      "success\030\004 \001(\010\"c\n\024SuperMineMarchShowPB\022\017\n" +
+      "\007marchId\030\001 \002(\t\022\022\n\nplayerName\030\002 \002(\t\022\022\n\npl",
+      "ayerIcon\030\003 \002(\005\022\022\n\ncollectNum\030\004 \002(\005\"-\n\025Ge" +
+      "tSuperMineMarchsReq\022\t\n\001x\030\001 \002(\005\022\t\n\001y\030\002 \002(" +
+      "\005\"A\n\026GetSuperMineMarchsResp\022\'\n\010showData\030" +
+      "\001 \003(\0132\025.SuperMineMarchShowPB\"L\n\026ChangeSu" +
+      "perMineTypeReq\022\t\n\001x\030\001 \002(\005\022\t\n\001y\030\002 \002(\005\022\034\n\007" +
+      "resType\030\003 \002(\0162\013.PlayerAttr\"U\n\032WorldPoint" +
+      "MarchCallBackReq\022\t\n\001x\030\001 \002(\005\022\t\n\001y\030\002 \002(\005\022\020" +
+      "\n\010playerId\030\003 \001(\t\022\017\n\007marchId\030\004 \001(\t\"\267\001\n\026HP" +
+      "BattleResultInfoSync\022\020\n\010myArmyId\030\001 \003(\005\022\021" +
+      "\n\toppArmyId\030\002 \003(\005\022\r\n\005isWin\030\003 \002(\005\022\017\n\007marc",
+      "hId\030\004 \002(\t\022\025\n\risMonsterDead\030\005 \001(\010\022\026\n\016isDe" +
+      "adlyStrike\030\006 \001(\010\022)\n\tdirection\030\007 \001(\0162\026.Ki" +
+      "ckSnowballDirection\"}\n\017KillMonsterPush\022\022" +
+      "\n\nkillMaxLvl\030\001 \002(\005\022\021\n\tmonsterId\030\002 \001(\005\022\r\n" +
+      "\005isWin\030\003 \001(\010\022\030\n\020newMonsterMaxLvl\030\004 \002(\005\022\032" +
+      "\n\022atkNewMonsterTimes\030\005 \001(\005\"0\n\nYuriReward" +
+      "\022\013\n\003idx\030\001 \002(\005\022\025\n\rrewardContent\030\002 \001(\t\"Q\n\016" +
+      "YuriRewardList\022\021\n\tstartTime\030\001 \002(\003\022\017\n\007end" +
+      "Time\030\002 \002(\003\022\033\n\006reward\030\003 \003(\0132\013.YuriReward\"" +
+      "]\n\020GenWorldPointReq\022\035\n\004type\030\001 \002(\0162\017.Worl",
+      "dPointType\022\014\n\004posX\030\002 \002(\005\022\014\n\004posY\030\003 \002(\005\022\016" +
+      "\n\006itemId\030\004 \002(\005\"R\n\022ShareCoordinateReq\022\014\n\004" +
+      "posX\030\001 \002(\005\022\014\n\004posY\030\002 \002(\005\022\021\n\tpointName\030\003 " +
+      "\002(\t\022\r\n\005level\030\004 \001(\005\"\022\n\020MaxMonsterLvlReq\"X" +
+      "\n\021MaxMonsterLvlResp\022\020\n\010maxLevel\030\001 \002(\005\022\032\n" +
+      "\022maxNewMonsterLevel\030\002 \002(\005\022\025\n\rmaxFoggyLev" +
+      "el\030\003 \002(\005\"5\n\030PresetMarchNameChangeReq\022\014\n\004" +
+      "name\030\001 \002(\t\022\013\n\003idx\030\002 \002(\005\"J\n\024PresetMarchMa" +
+      "nhattan\022\030\n\020manhattanAtkSwId\030\001 \001(\005\022\030\n\020man" +
+      "hattanDefSwId\030\002 \001(\005\"\266\003\n\017PresetMarchInfo\022",
+      "\013\n\003idx\030\001 \002(\005\022\034\n\004army\030\002 \003(\0132\016.ArmySoldier" +
+      "PB\022\017\n\007heroIds\030\003 \003(\005\022\014\n\004name\030\004 \001(\t\022\023\n\013per" +
+      "centArmy\030\005 \001(\010\022\023\n\013commandHero\030\006 \001(\010\022\020\n\010s" +
+      "ameArmy\030\007 \001(\010\022\016\n\006itemId\030\010 \001(\005\022\026\n\016superSo" +
+      "ldierId\030\t \001(\005\022#\n\narmourSuit\030\016 \001(\0162\017.Armo" +
+      "urSuitType\022\037\n\ntalentType\030\017 \001(\0162\013.TalentT" +
+      "ype\022\020\n\010superLab\030\020 \001(\005\022\022\n\nmarchDress\030\021 \003(" +
+      "\005\022\034\n\024isActivateDressGroup\030\022 \001(\010\022)\n\rmecha" +
+      "coreSuit\030\023 \001(\0162\022.MechaCoreSuitType\022(\n\tma" +
+      "nhattan\030\024 \001(\0132\025.PresetMarchManhattan\022\026\n\016",
+      "starsplaneSuit\030\025 \001(\005\"=\n\025PlayerPresetMarc" +
+      "hInfo\022$\n\nmarchInfos\030\001 \003(\0132\020.PresetMarchI" +
+      "nfo\">\n\024RepatriateManorMarch\022\t\n\001x\030\001 \002(\005\022\t" +
+      "\n\001y\030\002 \002(\005\022\020\n\010playerId\030\003 \002(\t\":\n\020Appointed" +
+      "Captain\022\t\n\001x\030\001 \002(\005\022\t\n\001y\030\002 \002(\005\022\020\n\010playerI" +
+      "d\030\003 \002(\t\"*\n\022GetFoggyDetailInfo\022\t\n\001x\030\001 \002(\005" +
+      "\022\t\n\001y\030\002 \002(\005\"p\n\017FoggyDetailInfo\022\032\n\005heros\030" +
+      "\001 \003(\0132\013.PBHeroInfo\022 \n\010armyInfo\030\002 \003(\0132\016.A" +
+      "rmySoldierPB\022\037\n\nrewardItem\030\003 \003(\0132\013.Rewar" +
+      "dItem\"-\n\032NotifyAssistantMarchChange\022\017\n\007m",
+      "archId\030\001 \003(\t\"%\n\022MarchArmyDetailReq\022\017\n\007ma" +
+      "rchId\030\001 \002(\t\"9\n\023MarchArmyDetailResp\022\"\n\004in" +
+      "fo\030\001 \003(\0132\024.MarchArmyDetailInfo\"\202\002\n\023March" +
+      "ArmyDetailInfo\022\022\n\nplayerName\030\001 \002(\t\022\032\n\005he" +
+      "ros\030\002 \003(\0132\013.ArmyHeroPB\022\035\n\005armys\030\003 \003(\0132\016." +
+      "ArmySoldierPB\022\035\n\010heroList\030\004 \003(\0132\013.PBHero" +
+      "Info\022%\n\010ssoldier\030\005 \001(\0132\023.PBSuperSoldierI" +
+      "nfo\022#\n\narmourSuit\030\006 \001(\0162\017.ArmourSuitType" +
+      "\022\037\n\ntalentType\030\007 \001(\0162\013.TalentType\022\020\n\010sup" +
+      "erLab\030\010 \001(\005\")\n\nGundamPush\022\033\n\006gundam\030\001 \003(",
+      "\0132\013.GundamInfo\":\n\nGundamInfo\022\014\n\004posX\030\001 \002" +
+      "(\005\022\014\n\004posY\030\002 \002(\005\022\020\n\010atkTimes\030\003 \002(\005\"#\n\010Ni" +
+      "anPush\022\027\n\004nian\030\001 \003(\0132\t.NianInfo\"8\n\010NianI" +
+      "nfo\022\014\n\004posX\030\001 \002(\005\022\014\n\004posY\030\002 \002(\005\022\020\n\010atkTi" +
+      "mes\030\003 \002(\005\"\022\n\020ChristmasInfoReq\"%\n\021Christm" +
+      "asInfoResp\022\020\n\010atkTimes\030\001 \002(\005\"8\n\025PushTrea" +
+      "sureHuntEvent\022\037\n\004type\030\001 \002(\0162\021.TreasureHu" +
+      "ntType\"\\\n\010Position\022\t\n\001x\030\001 \002(\005\022\t\n\001y\030\002 \002(\005" +
+      "\022\021\n\treachTime\030\003 \001(\003\022\021\n\tstartTime\030\004 \001(\003\022\024" +
+      "\n\014xhjzGasoline\030\005 \001(\005\"\224\001\n\034SwitchAtkMonste",
+      "rAutoMarchReq\022\016\n\006isOpen\030\001 \002(\005\022\037\n\nsearchT" +
+      "ype\030\002 \003(\0162\013.SearchType\022\020\n\010minLevel\030\003 \001(\005" +
+      "\022\020\n\010maxLevel\030\004 \001(\005\022\037\n\tmarchInfo\030\006 \003(\0132\014." +
+      "AutoMarchPB\"\273\002\n\013AutoMarchPB\022\034\n\004army\030\001 \003(" +
+      "\0132\016.ArmySoldierPB\022\017\n\007heroIds\030\002 \003(\005\022\026\n\016su" +
+      "perSoldierId\030\003 \001(\005\022\016\n\006troops\030\004 \001(\005\022\020\n\010pr" +
+      "iority\030\005 \001(\005\022#\n\narmourSuit\030\006 \001(\0162\017.Armou" +
+      "rSuitType\022\037\n\ntalentType\030\007 \001(\0162\013.TalentTy" +
+      "pe\022\020\n\010superLab\030\010 \001(\005\022)\n\rmechacoreSuit\030\t " +
+      "\001(\0162\022.MechaCoreSuitType\022(\n\tmanhattan\030\n \001",
+      "(\0132\025.PresetMarchManhattan\022\026\n\016starsFighte" +
+      "rId\030\013 \003(\005\"-\n\033AtkMonsterAutoMarchStatusPB" +
+      "\022\016\n\006status\030\001 \002(\005\" \n\rInviteMassReq\022\017\n\007mar" +
+      "chId\030\001 \002(\t\":\n\023UseMarchEmoticonReq\022\017\n\007mar" +
+      "chId\030\001 \001(\t\022\022\n\nemoticonId\030\002 \002(\005\"-\n\031Unlock" +
+      "edMarchEmoticonSync\022\020\n\010emoticon\030\001 \003(\005\"O\n" +
+      "\023SnowballLastAtkPush\022\022\n\nhasLastAtk\030\001 \002(\010" +
+      "\022\022\n\nlastAtkNum\030\002 \002(\005\022\020\n\010atkTimes\030\003 \001(\005\")" +
+      "\n\021SnowballAttackReq\022\t\n\001x\030\001 \002(\005\022\t\n\001y\030\002 \002(" +
+      "\005\"L\n\022SnowballAttackResp\022\r\n\005fromX\030\001 \002(\005\022\r",
+      "\n\005fromY\030\002 \002(\005\022\013\n\003toX\030\003 \002(\005\022\013\n\003toY\030\004 \002(\005\"" +
+      "4\n\014PBDragonBoat\022\016\n\006boatId\030\001 \002(\003\022\024\n\014award" +
+      "Records\030\002 \003(\t\"\252\001\n\014PBTowerGhost\022\032\n\005heros\030" +
+      "\001 \003(\0132\013.PBHeroInfo\022 \n\010armyInfo\030\002 \003(\0132\016.A" +
+      "rmySoldierPB\022%\n\010ssoldier\030\003 \001(\0132\023.PBSuper" +
+      "SoldierInfo\022$\n\narmourBire\030\004 \001(\0132\020.Armour" +
+      "BriefInfo\022\017\n\007stageId\030\005 \002(\005\"W\n\013PBCakeShar" +
+      "e\022\016\n\006cakeId\030\001 \002(\005\022\024\n\014awardRecords\030\002 \003(\t\022" +
+      "\021\n\tstartTime\030\003 \001(\003\022\017\n\007endTime\030\004 \001(\003\"b\n\023M" +
+      "onsterKillDataSync\022\"\n\010killData\030\001 \003(\0132\020.M",
+      "onsterKillData\022\'\n\010dropData\030\002 \003(\0132\025.Monst" +
+      "erDropLimitData\"5\n\017MonsterKillData\022\021\n\tmo" +
+      "nsterId\030\001 \002(\005\022\017\n\007killCnt\030\002 \002(\005\"7\n\024Monste" +
+      "rDropLimitData\022\016\n\006itemId\030\001 \002(\005\022\017\n\007dropCn" +
+      "t\030\002 \002(\005\"\300\001\n\026AutoGatherParaSetupReq\022\025\n\rsu" +
+      "per_res_sel\030\001 \002(\010\022\026\n\016normal_res_sel\030\002 \002(" +
+      "\010\022\r\n\005put_x\030\003 \002(\005\022\r\n\005put_y\030\004 \002(\005\022\020\n\010gathe" +
+      "r_x\030\005 \002(\005\022\020\n\010gather_y\030\006 \002(\005\022\037\n\tmarchInfo" +
+      "\030\007 \003(\0132\014.AutoMarchPB\022\024\n\014huge_res_sel\030\010 \002" +
+      "(\010\"D\n\021AutoGatherStopReq\022\025\n\rstop_auto_put",
+      "\030\001 \002(\010\022\030\n\020stop_auto_gather\030\002 \002(\010\"?\n\026Auto" +
+      "GatherStatusNotice\022\020\n\010auto_put\030\001 \002(\010\022\023\n\013" +
+      "auto_gather\030\002 \002(\010\"\037\n\016WorldFormation\022\r\n\005i" +
+      "ndex\030\001 \001(\005\"\"\n\017MassCardInfoReq\022\017\n\007marchId" +
+      "\030\001 \003(\t\"3\n\020MassCardInfoResp\022\037\n\010cardInfo\030\001" +
+      " \003(\0132\r.MassCardInfo\"\241\001\n\014MassCardInfo\022\017\n\007" +
+      "marchId\030\001 \002(\t\022\020\n\010isLeader\030\002 \001(\010\022\024\n\014hasFo" +
+      "rmation\030\003 \001(\010\022\023\n\013inFormation\030\004 \001(\010\022\021\n\tha" +
+      "sJoined\030\005 \001(\010\022\020\n\010massFull\030\006 \001(\010\022\017\n\007isMar" +
+      "ch\030\007 \001(\010\022\r\n\005isEnd\030\010 \001(\010\"`\n\026AutoMassJoinS",
+      "ettingReq\022\020\n\010marchCnt\030\001 \002(\005\022\022\n\nsoldierPe" +
+      "r\030\002 \002(\005\022 \n\005types\030\003 \003(\0162\021.AutoMassJoinTyp" +
+      "e\"\232\001\n\027AutoMassJoinSettingResp\022\020\n\010marchCn" +
+      "t\030\001 \002(\005\022\022\n\nsoldierPer\030\002 \002(\005\022 \n\005types\030\003 \003" +
+      "(\0162\021.AutoMassJoinType\022\021\n\tstartTime\030\004 \002(\003" +
+      "\022\017\n\007endTime\030\005 \002(\003\022\023\n\013memberIndex\030\006 \002(\005\"v" +
+      "\n\023WorldSummonItemResp\022\017\n\007targetX\030\001 \002(\005\022\017" +
+      "\n\007targetY\030\002 \002(\005\022\031\n\004type\030\003 \001(\0162\013.SearchTy" +
+      "pe\022\017\n\007success\030\004 \001(\010\022\021\n\tmonsterId\030\005 \001(\005\"_" +
+      "\n\023PveBattleTroopsInfo\022 \n\010armyInfo\030\001 \003(\0132",
+      "\016.ArmySoldierPB\022\026\n\016superSoldierId\030\002 \001(\005\022" +
+      "\016\n\006heroId\030\003 \003(\005\"S\n\032BuildingAreaUnlockFig" +
+      "htReq\022\016\n\006areaId\030\001 \002(\005\022%\n\007pveInfo\030\002 \002(\0132\024" +
+      ".PveBattleTroopsInfo\"j\n\033BuildingAreaUnlo" +
+      "ckFightResp\022\016\n\006areaId\030\001 \002(\005\022\026\n\016battlePro" +
+      "gress\030\002 \002(\005\022\016\n\006result\030\003 \002(\005\022\023\n\013atkStreng" +
+      "th\030\004 \002(\003\"w\n\024WorldTreasure386Resp\022\017\n\007targ" +
+      "etX\030\001 \002(\005\022\017\n\007targetY\030\002 \002(\005\022\031\n\004type\030\003 \001(\016" +
+      "2\013.SearchType\022\017\n\007success\030\004 \001(\010\022\021\n\tresouc" +
+      "eId\030\005 \001(\005*\263\016\n\016WorldPointType\022\t\n\005EMPTY\020\000\022",
+      "\014\n\010RESOURCE\020\001\022\013\n\007MONSTER\020\002\022\n\n\006PLAYER\020\003\022\014" +
+      "\n\010OCCUPIED\020\004\022\r\n\tQUARTERED\020\005\022\023\n\017GUILD_TER" +
+      "RITORY\020\007\022\017\n\013KING_PALACE\020\010\022\t\n\005ROBOT\020\n\022\020\n\014" +
+      "YURI_FACTORY\020\013\022\007\n\003BOX\020\014\022\n\n\006ANIMAL\020\r\022\021\n\rC" +
+      "APITAL_TOWER\020\016\022\020\n\014STRONG_POINT\020\017\022\022\n\016FOGG" +
+      "Y_FORTRESS\020\020\022\020\n\014SUPER_WEAPON\020\021\022\017\n\013YURI_S" +
+      "TRIKE\020\022\022\n\n\006GUNDAM\020\023\022\010\n\004NIAN\020\024\022\016\n\nTH_MONS" +
+      "TER\020\025\022\017\n\013TH_RESOURCE\020\026\022\022\n\016WAR_FLAG_POINT" +
+      "\020\027\022\023\n\017RESOURC_TRESURE\020\030\022\022\n\016CROSS_FORTRES" +
+      "S\020\031\022\021\n\rTBLY_FUELBANK\020\032\022\034\n\030TBLY_IRON_CRUT",
+      "AIN_DIVICE\020\033\022\035\n\031TBLY_NUCLEAR_MISSILE_SIL" +
+      "O\020\035\022\033\n\027TBLY_WEATHER_CONTROLLER\020\036\022\026\n\022TBLY" +
+      "_CHRONO_SPHERE\020\037\022\027\n\023TBLY_COMMAND_CENTER\020" +
+      " \022\026\n\022TBLY_MILITARY_BASE\020!\022\025\n\021TBLY_HEADQU" +
+      "ARTERS\020\"\022\022\n\016TBLY_FAME_HALL\020#\022\027\n\023TBLY_TEC" +
+      "HNOLOGY_LAB\020\\\022\025\n\021TBLY_COMMAND_POST\020b\022\023\n\017" +
+      "SW_HEADQUARTERS\020)\022\025\n\021SW_COMMAND_CENTER\020*" +
+      "\022\014\n\010NIAN_BOX\020+\022\t\n\005PYLON\020,\022\022\n\016CHRISTMAS_B" +
+      "OSS\020-\022\021\n\rCHRISTMAS_BOX\020.\022\014\n\010SNOWBALL\020/\022\024" +
+      "\n\020COUNTRY_BUILDING\0200\022\023\n\017CYBORG_FUELBANK\020",
+      "3\022\036\n\032CYBORG_IRON_CRUTAIN_DIVICE\0204\022\037\n\033CYB" +
+      "ORG_NUCLEAR_MISSILE_SILO\0205\022\035\n\031CYBORG_WEA" +
+      "THER_CONTROLLER\0206\022\030\n\024CYBORG_CHRONO_SPHER" +
+      "E\0207\022\031\n\025CYBORG_COMMAND_CENTER\0208\022\030\n\024CYBORG" +
+      "_MILITARY_BASE\0209\022\027\n\023CYBORG_HEADQUARTERS\020" +
+      ":\022\027\n\023GHOST_TOWER_MONSTER\020;\022\017\n\013DRAGON_BOA" +
+      "T\020<\022\r\n\tSTAR_WARS\020=\022\020\n\014XIAO_ZHAN_QU\020>\022\016\n\n" +
+      "CAKE_SHARE\020A\022\021\n\rXLZJ_FUELBANK\020B\022\034\n\030XLZJ_" +
+      "IRON_CRUTAIN_DIVICE\020C\022\035\n\031XLZJ_NUCLEAR_MI" +
+      "SSILE_SILO\020D\022\033\n\027XLZJ_WEATHER_CONTROLLER\020",
+      "E\022\026\n\022XLZJ_CHRONO_SPHERE\020F\022\027\n\023XLZJ_COMMAN" +
+      "D_CENTER\020G\022\026\n\022XLZJ_MILITARY_BASE\020H\022\025\n\021XL" +
+      "ZJ_HEADQUARTERS\020I\022\022\n\016AGEYENCY_POINT\020K\022\r\n" +
+      "\tDYZZ_BASE\020M\022\016\n\nDYZZ_TOWER\020N\022\021\n\rDYZZ_FUE" +
+      "LBANK\020O\022\024\n\020DYZZ_ENERGY_WELL\020P\022\033\n\027NATIONA" +
+      "L_BUILDING_POINT\020Q\022\036\n\032AUTO_GATHER_RESOUR" +
+      "CE_POINT\020R\022\026\n\022RESOURCE_SPREE_BOX\020S\022\022\n\016DY" +
+      "ZZ_FAME_HALL\020T\022\021\n\rYQZZ_BUILDING\020U\022\023\n\017DYZ" +
+      "Z_HIGH_TOWER\020V\022\024\n\020SPACE_MECHA_MAIN\020W\022\025\n\021" +
+      "SPACE_MECHA_SLAVE\020X\022\027\n\023SPACE_MECHA_MONST",
+      "ER\020Y\022\033\n\027SPACE_MECHA_STRONG_HOLD\020Z\022\023\n\017SPA" +
+      "CE_MECHA_BOX\020[\022\021\n\rMEDAL_FACTORY\020]\022\021\n\rXHJ" +
+      "Z_BUILDING\020^\022\021\n\rFGYL_BUILDING\020_\022\021\n\rXQHX_" +
+      "BUILDING\020`\022\016\n\nXQHX_PYLON\020a\022\020\n\014TREASURE_3" +
+      "86\020c\022\024\n\020TREASURE_386_BOX\020d\022\t\n\004MARK\020\346\007\022\020\n" +
+      "\013NEWBIE_CITY\020\347\007*5\n\016WorldFieldType\022\020\n\014COM" +
+      "MON_FIELD\020\000\022\021\n\rCAPITAL_FIELD\020\002*p\n\022WorldM" +
+      "archRelation\022\010\n\004SELF\020\001\022\020\n\014GUILD_FRIEND\020\002" +
+      "\022\t\n\005ENEMY\020\003\022\017\n\013TEAM_LEADER\020\004\022\010\n\004NONE\020\005\022\030" +
+      "\n\024YURI_STRIKE_RELATION\020\006*g\n\014NuclearState",
+      "\022\020\n\014NORMAL_STATE\020\000\022\n\n\006VOTING\020\001\022\016\n\nCAN_OP" +
+      "ENUP\020\002\022\016\n\nCAN_LAUNCH\020\003\022\r\n\tLAUNCHING\020\004\022\n\n" +
+      "\006CANCEL\020\005*\303,\n\016WorldMarchType\022\024\n\020COLLECT_" +
+      "RESOURCE\020\001\022\022\n\016ATTACK_MONSTER\020\002\022\021\n\rATTACK" +
+      "_PLAYER\020\003\022\016\n\nASSISTANCE\020\004\022\022\n\016ARMY_QUARTE" +
+      "RED\020\005\022\007\n\003SPY\020\006\022\010\n\004MASS\020\007\022\r\n\tMASS_JOIN\020\010\022" +
+      "\022\n\016ASSISTANCE_RES\020\t\022\023\n\017CAPTIVE_RELEASE\020\n" +
+      "\022\020\n\014MANOR_SINGLE\020\013\022\016\n\nMANOR_MASS\020\014\022\023\n\017MA" +
+      "NOR_MASS_JOIN\020\r\022\031\n\025MANOR_ASSISTANCE_MASS" +
+      "\020\016\022\036\n\032MANOR_ASSISTANCE_MASS_JOIN\020\017\022\021\n\rMA",
+      "NOR_COLLECT\020\020\022\024\n\020MANOR_ASSISTANCE\020\021\022\024\n\020P" +
+      "RESIDENT_SINGLE\020\022\022\022\n\016PRESIDENT_MASS\020\023\022\027\n" +
+      "\023PRESIDENT_MASS_JOIN\020\024\022\035\n\031PRESIDENT_ASSI" +
+      "STANCE_MASS\020\025\022\"\n\036PRESIDENT_ASSISTANCE_MA" +
+      "SS_JOIN\020\026\022\030\n\024PRESIDENT_ASSISTANCE\020\027\022\020\n\014M" +
+      "ONSTER_MASS\020\030\022\025\n\021MONSTER_MASS_JOIN\020\031\022\017\n\013" +
+      "MANOR_BUILD\020\032\022\020\n\014MANOR_REPAIR\020\033\022\023\n\017WAREH" +
+      "OUSE_STORE\020#\022\021\n\rWAREHOUSE_GET\020$\022\020\n\014YURI_" +
+      "EXPLORE\020%\022\020\n\014YURI_MONSTER\020&\022\016\n\nRANDOM_BO" +
+      "X\020(\022\032\n\026PRESIDENT_TOWER_SINGLE\020)\022\030\n\024PRESI",
+      "DENT_TOWER_MASS\020*\022\035\n\031PRESIDENT_TOWER_MAS" +
+      "S_JOIN\020+\022\017\n\013STRONGPOINT\020,\022\026\n\022NEWBIE_YURI" +
+      "_ATTACK\020-\022\027\n\023FOGGY_FORTRESS_MASS\020.\022\034\n\030FO" +
+      "GGY_FORTRESS_MASS_JOIN\020/\022\017\n\013NEW_MONSTER\020" +
+      "0\022\020\n\014HIDDEN_MARCH\0201\022\027\n\023SUPER_WEAPON_SING" +
+      "LE\0202\022\025\n\021SUPER_WEAPON_MASS\0203\022\032\n\026SUPER_WEA" +
+      "PON_MASS_JOIN\0204\022\020\n\014FOGGY_SINGLE\0205\022\025\n\021YUR" +
+      "I_STRIKE_MARCH\0206\022\032\n\026YURI_STRIKE_CITY_MAR" +
+      "CH\0207\022\021\n\rGUILD_HOSPICE\0208\022\020\n\014GHOST_STRIKE\020" +
+      "9\022\021\n\rGUNDAM_SINGLE\020:\022\017\n\013GUNDAM_MASS\020;\022\024\n",
+      "\020GUNDAM_MASS_JOIN\020<\022\017\n\013NIAN_SINGLE\020=\022\r\n\t" +
+      "NIAN_MASS\020>\022\022\n\016NIAN_MASS_JOIN\020?\022\021\n\rTREAS" +
+      "URE_HUNT\020@\022\032\n\026TREASURE_HUNT_RESOURCE\020A\022\036" +
+      "\n\032TREASURE_HUNT_MONSTER_MASS\020B\022#\n\037TREASU" +
+      "RE_HUNT_MONSTER_MASS_JOIN\020C\022\022\n\016WAR_FLAG_" +
+      "MARCH\020D\022\030\n\024COLLECT_RES_TREASURE\020E\022\023\n\017FOR" +
+      "TRESS_SINGLE\020F\022\021\n\rFORTRESS_MASS\020G\022\021\n\rFOR" +
+      "TRESS_JOIN\020H\022#\n\037TBLY_IRON_CRUTAIN_DIVICE" +
+      "_SINGLE\020e\022$\n TBLY_NUCLEAR_MISSILE_SILO_S" +
+      "INGLE\020f\022\"\n\036TBLY_WEATHER_CONTROLLER_SINGL",
+      "E\020g\022\035\n\031TBLY_CHRONO_SPHERE_SINGLE\020h\022\036\n\032TB" +
+      "LY_COMMAND_CENTER_SINGLE\020i\022\035\n\031TBLY_MILIT" +
+      "ARY_BASE_SINGLE\020j\022\034\n\030TBLY_HEADQUARTERS_S" +
+      "INGLE\020k\022\036\n\032TBLY_TECHNOLOGY_LAB_SINGLE\020l\022" +
+      "!\n\035TBLY_IRON_CRUTAIN_DIVICE_MASS\020o\022\"\n\036TB" +
+      "LY_NUCLEAR_MISSILE_SILO_MASS\020p\022 \n\034TBLY_W" +
+      "EATHER_CONTROLLER_MASS\020q\022\033\n\027TBLY_CHRONO_" +
+      "SPHERE_MASS\020r\022\034\n\030TBLY_COMMAND_CENTER_MAS" +
+      "S\020s\022\033\n\027TBLY_MILITARY_BASE_MASS\020t\022\032\n\026TBLY" +
+      "_HEADQUARTERS_MASS\020u\022\034\n\030TBLY_TECHNOLOGY_",
+      "LAB_MASS\020v\022&\n\"TBLY_IRON_CRUTAIN_DIVICE_M" +
+      "ASS_JOIN\020y\022\'\n#TBLY_NUCLEAR_MISSILE_SILO_" +
+      "MASS_JOIN\020z\022%\n!TBLY_WEATHER_CONTROLLER_M" +
+      "ASS_JOIN\020{\022 \n\034TBLY_CHRONO_SPHERE_MASS_JO" +
+      "IN\020|\022!\n\035TBLY_COMMAND_CENTER_MASS_JOIN\020}\022" +
+      " \n\034TBLY_MILITARY_BASE_MASS_JOIN\020~\022\037\n\033TBL" +
+      "Y_HEADQUARTERS_MASS_JOIN\020\177\022\"\n\035TBLY_TECHN" +
+      "OLOGY_LAB_MASS_JOIN\020\200\001\022\033\n\026SW_HEADQUARTER" +
+      "S_SINGLE\020\203\001\022\035\n\030SW_COMMAND_CENTER_SINGLE\020" +
+      "\204\001\022\031\n\024SW_HEADQUARTERS_MASS\020\205\001\022\033\n\026SW_COMM",
+      "AND_CENTER_MASS\020\206\001\022\036\n\031SW_HEADQUARTERS_MA" +
+      "SS_JOIN\020\207\001\022 \n\033SW_COMMAND_CENTER_MASS_JOI" +
+      "N\020\210\001\022\023\n\016NIAN_BOX_MARCH\020\211\001\022\020\n\013PYLON_MARCH" +
+      "\020\212\001\022\025\n\020CHRISTMAS_SINGLE\020\213\001\022\023\n\016CHRISTMAS_" +
+      "MASS\020\214\001\022\030\n\023CHRISTMAS_MASS_JOIN\020\215\001\022\030\n\023CHR" +
+      "ISTMAS_BOX_MARCH\020\216\001\022\023\n\016SNOWBALL_MARCH\020\217\001" +
+      "\022\024\n\017ESPIONAGE_MARCH\020\221\001\022\026\n\021GHOST_TOWER_MA" +
+      "RCH\020\222\001\022\026\n\021DRAGON_BOAT_MARCH\020\223\001\022\035\n\030CENTER" +
+      "_FLAG_REWARD_MARCH\020\224\001\022&\n!CYBORG_IRON_CRU" +
+      "TAIN_DIVICE_SINGLE\020\241\001\022\'\n\"CYBORG_NUCLEAR_",
+      "MISSILE_SILO_SINGLE\020\242\001\022%\n CYBORG_WEATHER" +
+      "_CONTROLLER_SINGLE\020\243\001\022 \n\033CYBORG_CHRONO_S" +
+      "PHERE_SINGLE\020\244\001\022!\n\034CYBORG_COMMAND_CENTER" +
+      "_SINGLE\020\245\001\022 \n\033CYBORG_MILITARY_BASE_SINGL" +
+      "E\020\246\001\022\037\n\032CYBORG_HEADQUARTERS_SINGLE\020\247\001\022$\n" +
+      "\037CYBORG_IRON_CRUTAIN_DIVICE_MASS\020\253\001\022%\n C" +
+      "YBORG_NUCLEAR_MISSILE_SILO_MASS\020\254\001\022#\n\036CY" +
+      "BORG_WEATHER_CONTROLLER_MASS\020\255\001\022\036\n\031CYBOR" +
+      "G_CHRONO_SPHERE_MASS\020\256\001\022\037\n\032CYBORG_COMMAN" +
+      "D_CENTER_MASS\020\257\001\022\036\n\031CYBORG_MILITARY_BASE",
+      "_MASS\020\260\001\022\035\n\030CYBORG_HEADQUARTERS_MASS\020\261\001\022" +
+      ")\n$CYBORG_IRON_CRUTAIN_DIVICE_MASS_JOIN\020" +
+      "\265\001\022*\n%CYBORG_NUCLEAR_MISSILE_SILO_MASS_J" +
+      "OIN\020\266\001\022(\n#CYBORG_WEATHER_CONTROLLER_MASS" +
+      "_JOIN\020\267\001\022#\n\036CYBORG_CHRONO_SPHERE_MASS_JO" +
+      "IN\020\270\001\022$\n\037CYBORG_COMMAND_CENTER_MASS_JOIN" +
+      "\020\271\001\022#\n\036CYBORG_MILITARY_BASE_MASS_JOIN\020\272\001" +
+      "\022\"\n\035CYBORG_HEADQUARTERS_MASS_JOIN\020\273\001\022\022\n\r" +
+      "WAR_FLAG_MASS\020\274\001\022\027\n\022WAR_FLAG_MASS_JOIN\020\275" +
+      "\001\022\025\n\020CAKE_SHARE_MARCH\020\276\001\022\030\n\023AGENCY_MARCH",
+      "_RESCUR\020\277\001\022\031\n\024AGENCY_MARCH_COASTER\020\300\001\022\031\n" +
+      "\024AGENCY_MARCH_MONSTER\020\301\001\022\035\n\030RESOURCE_SPR" +
+      "EE_BOX_MARCH\020\304\001\022$\n\037XLZJ_IRON_CRUTAIN_DIV" +
+      "ICE_SINGLE\020\311\001\022%\n XLZJ_NUCLEAR_MISSILE_SI" +
+      "LO_SINGLE\020\312\001\022#\n\036XLZJ_WEATHER_CONTROLLER_" +
+      "SINGLE\020\313\001\022\036\n\031XLZJ_CHRONO_SPHERE_SINGLE\020\314" +
+      "\001\022\037\n\032XLZJ_COMMAND_CENTER_SINGLE\020\315\001\022\036\n\031XL" +
+      "ZJ_MILITARY_BASE_SINGLE\020\316\001\022\035\n\030XLZJ_HEADQ" +
+      "UARTERS_SINGLE\020\317\001\022\"\n\035XLZJ_IRON_CRUTAIN_D" +
+      "IVICE_MASS\020\320\001\022#\n\036XLZJ_NUCLEAR_MISSILE_SI",
+      "LO_MASS\020\321\001\022!\n\034XLZJ_WEATHER_CONTROLLER_MA" +
+      "SS\020\322\001\022\034\n\027XLZJ_CHRONO_SPHERE_MASS\020\323\001\022\035\n\030X" +
+      "LZJ_COMMAND_CENTER_MASS\020\324\001\022\034\n\027XLZJ_MILIT" +
+      "ARY_BASE_MASS\020\325\001\022\033\n\026XLZJ_HEADQUARTERS_MA" +
+      "SS\020\326\001\022\'\n\"XLZJ_IRON_CRUTAIN_DIVICE_MASS_J" +
+      "OIN\020\327\001\022(\n#XLZJ_NUCLEAR_MISSILE_SILO_MASS" +
+      "_JOIN\020\330\001\022&\n!XLZJ_WEATHER_CONTROLLER_MASS" +
+      "_JOIN\020\331\001\022!\n\034XLZJ_CHRONO_SPHERE_MASS_JOIN" +
+      "\020\332\001\022\"\n\035XLZJ_COMMAND_CENTER_MASS_JOIN\020\333\001\022" +
+      "!\n\034XLZJ_MILITARY_BASE_MASS_JOIN\020\334\001\022 \n\033XL",
+      "ZJ_HEADQUARTERS_MASS_JOIN\020\335\001\022\017\n\nXZQ_SING" +
+      "LE\020\347\001\022\r\n\010XZQ_MASS\020\350\001\022\022\n\rXZQ_MASS_JOIN\020\351\001" +
+      "\022\025\n\020DYZZ_BASE_SINGLE\020\361\001\022\026\n\021DYZZ_TOWER_SI" +
+      "NGLE\020\362\001\022\031\n\024DYZZ_FUELBANK_SINGLE\020\363\001\022\034\n\027DY" +
+      "ZZ_ENERGY_WELL_SINGLE\020\364\001\022\033\n\026DYZZ_HIGH_TO" +
+      "WER_SINGLE\020\365\001\022\023\n\016DYZZ_BASE_MASS\020\373\001\022\024\n\017DY" +
+      "ZZ_TOWER_MASS\020\374\001\022\027\n\022DYZZ_FUELBANK_MASS\020\375" +
+      "\001\022\032\n\025DYZZ_ENERGY_WELL_MASS\020\376\001\022\031\n\024DYZZ_HI" +
+      "GH_TOWER_MASS\020\377\001\022\030\n\023DYZZ_BASE_MASS_JOIN\020" +
+      "\205\002\022\031\n\024DYZZ_TOWER_MASS_JOIN\020\206\002\022\034\n\027DYZZ_FU",
+      "ELBANK_MASS_JOIN\020\207\002\022\037\n\032DYZZ_ENERGY_WELL_" +
+      "MASS_JOIN\020\210\002\022\036\n\031DYZZ_HIGH_TOWER_MASS_JOI" +
+      "N\020\211\002\022\034\n\027NATIONAL_BUILDING_MARCH\020\352\001\022\031\n\024YQ" +
+      "ZZ_BUILDING_SINGLE\020\217\002\022\027\n\022YQZZ_BUILDING_M" +
+      "ASS\020\220\002\022\034\n\027YQZZ_BUILDING_MASS_JOIN\020\221\002\022\"\n\035" +
+      "SPACE_MECHA_MAIN_MARCH_SINGLE\020\222\002\022 \n\033SPAC" +
+      "E_MECHA_MAIN_MARCH_MASS\020\223\002\022%\n SPACE_MECH" +
+      "A_MAIN_MARCH_MASS_JOIN\020\224\002\022#\n\036SPACE_MECHA" +
+      "_SLAVE_MARCH_SINGLE\020\225\002\022%\n SPACE_MECHA_MO" +
+      "NSTER_ATTACK_MARCH\020\226\002\022\034\n\027SPACE_MECHA_BOX",
+      "_COLLECT\020\227\002\022\'\n\"SPACE_MECHA_ATK_STRONG_HO" +
+      "LD_SINGLE\020\230\002\022%\n SPACE_MECHA_ATK_STRONG_H" +
+      "OLD_MASS\020\231\002\022*\n%SPACE_MECHA_ATK_STRONG_HO" +
+      "LD_MASS_JOIN\020\232\002\022\034\n\027SPACE_MECHA_EMPTY_MAR" +
+      "CH\020\233\002\022\034\n\027OVERLORD_BLESSING_MARCH\020\234\002\022\031\n\024X" +
+      "HJZ_BUILDING_SINGLE\020\235\002\022\027\n\022XHJZ_BUILDING_" +
+      "MASS\020\236\002\022\034\n\027XHJZ_BUILDING_MASS_JOIN\020\237\002\022\031\n" +
+      "\024FGYL_BUILDING_SINGLE\020\240\002\022\027\n\022FGYL_BUILDIN" +
+      "G_MASS\020\241\002\022\034\n\027FGYL_BUILDING_MASS_JOIN\020\242\002\022" +
+      "\031\n\024XQHX_BUILDING_SINGLE\020\244\002\022\027\n\022XQHX_BUILD",
+      "ING_MASS\020\245\002\022\034\n\027XQHX_BUILDING_MASS_JOIN\020\246" +
+      "\002\022\027\n\022DRAGON_ATTACT_MASS\020\247\002\022\034\n\027DRAGON_ATT" +
+      "ACT_MASS_JOIN\020\250\002\022\016\n\tMT_SINGLE\020\251\002\022\r\n\010MT_G" +
+      "UILD\020\252\002\022\020\n\013MT_GUILDBIG\020\253\002\022\025\n\020TREASURE_38" +
+      "6_SPY\020\254\002\022\025\n\020TREASURE_386_RES\020\255\002*K\n\023World" +
+      "MarchIntention\022\030\n\024MARCH_INTENTION_NONE\020\000" +
+      "\022\032\n\026MARCH_INTENTION_ATTACK\020\001*\346\003\n\020WorldMa" +
+      "rchStatus\022\026\n\022MARCH_STATUS_MARCH\020\001\022\034\n\030MAR" +
+      "CH_STATUS_MARCH_REACH\020\002\022\036\n\032MARCH_STATUS_" +
+      "MARCH_COLLECT\020\003\022 \n\034MARCH_STATUS_MARCH_QU",
+      "ARTERED\020\004\022\035\n\031MARCH_STATUS_MARCH_ASSIST\020\005" +
+      "\022\034\n\030MARCH_STATUS_RETURN_BACK\020\006\022\030\n\024MARCH_" +
+      "STATUS_WAITING\020\007\022\034\n\030MARCH_STATUS_MANOR_B" +
+      "UILD\020\010\022\035\n\031MARCH_STATUS_MANOR_REPAIR\020\t\022\034\n" +
+      "\030MARCH_STATUS_MANOR_BREAK\020\n\022 \n\034MARCH_STA" +
+      "TUS_MANOR_GARRASION\020\013\022\033\n\027MARCH_STATUS_JO" +
+      "IN_MARCH\020\014\022\030\n\024MARCH_STATUS_EXPLORE\020\r\022\027\n\023" +
+      "MARCH_STATUS_HIDDEN\020\016\022\027\n\023MARCH_STATUS_OC" +
+      "CUPY\020\017\022\035\n\031MARCH_STATUS_NATION_QUEST\020\020*v\n" +
+      "\014CityMoveType\022\017\n\013RANDOM_MOVE\020\001\022\017\n\013SELECT",
+      "_MOVE\020\002\022\016\n\nGUILD_MOVE\020\003\022\032\n\026GUILD_CREATE_" +
+      "AUTO_MOVE\020\004\022\030\n\024GUILD_JOIN_AUTO_MOVE\020\005*O\n" +
+      "\nMarchEvent\022\016\n\nMARCH_SYNC\020\001\022\r\n\tMARCH_ADD" +
+      "\020\002\022\020\n\014MARCH_UPDATE\020\003\022\020\n\014MARCH_DELETE\020\004*\274" +
+      "\001\n\025KickSnowballDirection\022\017\n\013SNOWBALL_UP\020" +
+      "\001\022\021\n\rSNOWBALL_DOWN\020\002\022\021\n\rSNOWBALL_LEFT\020\003\022" +
+      "\022\n\016SNOWBALL_RIGHT\020\004\022\023\n\017SNOWBALL_UPLEFT\020\005" +
+      "\022\024\n\020SNOWBALL_UPRIGHT\020\006\022\025\n\021SNOWBALL_DOWNL" +
+      "EFT\020\007\022\026\n\022SNOWBALL_DOWNRIGHT\020\010*\247\013\n\024MarchT" +
+      "argetPointType\022\025\n\021PLAYER_CITY_POINT\020\001\022\022\n",
+      "\016RESOURCE_POINT\020\002\022\023\n\017QUARTERED_POINT\020\003\022\027" +
+      "\n\023GUILD_BASTION_POINT\020\004\022\031\n\025LAUNCH_PLATFO" +
+      "RM_POINT\020\005\022\021\n\rCAPITAL_POINT\020\006\022\r\n\tALLY_CI" +
+      "TY\020\007\022\024\n\020GUILD_SUPER_MINE\020\010\022\017\n\013GUILD_TOWE" +
+      "R\020\t\022\024\n\020GUILD_WARE_HOUSE\020\n\022\027\n\023CAPITAL_TOW" +
+      "ER_POINT\020\013\022\025\n\021WORLD_STRONGPOINT\020\014\022\026\n\022SUP" +
+      "ER_WEAPON_POINT\020\r\022\025\n\021WAR_FLAG_MAP_POIT\020\016" +
+      "\022\026\n\022TBLY_FUELBANK_POIT\020\017\022!\n\035TBLY_IRON_CR" +
+      "UTAIN_DIVICE_POIT\020\020\022\"\n\036TBLY_NUCLEAR_MISS" +
+      "ILE_SILO_POIT\020\021\022 \n\034TBLY_WEATHER_CONTROLL",
+      "ER_POIT\020\022\022\033\n\027TBLY_CHRONO_SPHERE_POIT\020\023\022\034" +
+      "\n\030TBLY_COMMAND_CENTER_POIT\020\024\022\033\n\027TBLY_MIL" +
+      "ITARY_BASE_POIT\020\025\022\032\n\026TBLY_HEADQUARTERS_P" +
+      "OIT\020\026\022\035\n\031TBLY_TECHNOLOGY_LAB_POINT\020R\022\033\n\027" +
+      "TBLY_COMMAND_POST_POINT\020X\022\030\n\024CROSS_FORTR" +
+      "ESS_POINT\020\027\022\031\n\025SW_HEADQUARTERS_POINT\020\031\022\032" +
+      "\n\026SW_COMMAND_CENTER_POIT\020\032\022\030\n\024CYBORG_FUE" +
+      "LBANK_POIT\020\037\022#\n\037CYBORG_IRON_CRUTAIN_DIVI" +
+      "CE_POIT\020 \022$\n CYBORG_NUCLEAR_MISSILE_SILO" +
+      "_POIT\020!\022\"\n\036CYBORG_WEATHER_CONTROLLER_POI",
+      "T\020\"\022\035\n\031CYBORG_CHRONO_SPHERE_POIT\020#\022\036\n\032CY" +
+      "BORG_COMMAND_CENTER_POIT\020$\022\035\n\031CYBORG_MIL" +
+      "ITARY_BASE_POIT\020%\022\034\n\030CYBORG_HEADQUARTERS" +
+      "_POIT\020&\022\024\n\020CENTER_FLAG_POIT\020\'\022\026\n\022XLZJ_FU" +
+      "ELBANK_POIT\020)\022!\n\035XLZJ_IRON_CRUTAIN_DIVIC" +
+      "E_POIT\020*\022\"\n\036XLZJ_NUCLEAR_MISSILE_SILO_PO" +
+      "IT\020+\022 \n\034XLZJ_WEATHER_CONTROLLER_POIT\020,\022\033" +
+      "\n\027XLZJ_CHRONO_SPHERE_POIT\020-\022\034\n\030XLZJ_COMM" +
+      "AND_CENTER_POIT\020.\022\033\n\027XLZJ_MILITARY_BASE_" +
+      "POIT\020/\022\032\n\026XLZJ_HEADQUARTERS_POIT\0200\022\r\n\tXZ",
+      "Q_POINT\0201\022\022\n\016DYZZ_BASE_POIT\020M\022\023\n\017DYZZ_TO" +
+      "WER_POIT\020N\022\026\n\022DYZZ_FUELBANK_POIT\020O\022\031\n\025DY" +
+      "ZZ_ENERGY_WELL_POIT\020P\022\030\n\024DYZZ_HIGH_TOWER" +
+      "_POIT\020Q\022\026\n\022YQZZ_BUILDING_POIT\020U\022\026\n\022XHJZ_" +
+      "BUILDING_POIT\020V\022\026\n\022XQHX_BUILDING_POIT\020W*" +
+      "\374\002\n\nSearchType\022\023\n\017SEARCH_RESOURCE\020\001\022\022\n\016S" +
+      "EARCH_MONSTER\020\002\022\026\n\022SEARCH_GUILD_MANOR\020\003\022" +
+      "\016\n\nSEARCH_BOX\020\004\022\027\n\023SEARCH_YURI_FACTORY\020\005" +
+      "\022\026\n\022SEARCH_STRONGPOINT\020\006\022\020\n\014SEARCH_FOGGY" +
+      "\020\007\022\026\n\022SEARCH_NEW_MONSTER\020\010\022\027\n\023SEARCH_YUR",
+      "I_MONSTER\020\t\022\026\n\022SEARCH_EMPTY_POINT\020\n\022\021\n\rS" +
+      "EARCH_GUNDAM\020\014\022\017\n\013SEARCH_NIAN\020\r\022\020\n\014SEARC" +
+      "H_PYLON\020\016\022\031\n\025SEARCH_CHRISTMAS_BOSS\020\017\022\023\n\017" +
+      "SEARCH_SNOWBALL\020\020\022\017\n\013SEARCH_CAKE\020\021\022\032\n\026SE" +
+      "ARCH_NEW_ACT_MONSTER\020\022*k\n\017SearchManorTyp" +
+      "e\022\031\n\025SEARCH_MANOR_OCCUPIED\020\001\022\037\n\033SEARCH_M" +
+      "ANOR_ENEMY_OCCUPIED\020\002\022\034\n\030SEARCH_MANOR_UN" +
+      "_OCCUPIED\020\003*\273\001\n\013MonsterType\022\n\n\006TYPE_1\020\001\022" +
+      "\n\n\006TYPE_2\020\002\022\n\n\006TYPE_3\020\003\022\n\n\006TYPE_4\020\004\022\n\n\006T" +
+      "YPE_5\020\005\022\n\n\006TYPE_7\020\007\022\n\n\006TYPE_8\020\010\022\n\n\006TYPE_",
+      "9\020\t\022\013\n\007TYPE_10\020\n\022\013\n\007TYPE_11\020\013\022\013\n\007TYPE_12" +
+      "\020\014\022\013\n\007TYPE_13\020\r\022\013\n\007TYPE_14\020\016\022\013\n\007TYPE_15\020" +
+      "\017*>\n\021StrongpointStatus\022\013\n\007SP_INIT\020\001\022\016\n\nS" +
+      "P_COLLECT\020\002\022\014\n\010SP_EMPTY\020\003*n\n\016SignatureSt" +
+      "ate\022\031\n\025CAN_NOT_SIGNATURE_NOT\020\001\022\025\n\021CAN_SI" +
+      "GNATURE_NOT\020\002\022\027\n\023CAN_SIGNATURE_EMPTY\020\003\022\021" +
+      "\n\rCAN_SIGNATURE\020\004*Q\n\020TreasureHuntType\022\022\n" +
+      "\016TH_TYPE_REWARD\020\001\022\023\n\017TH_TYPE_MONSTER\020\002\022\024" +
+      "\n\020TH_TYPE_RESOURCE\020\003*+\n\tModelType\022\016\n\tMON" +
+      "STER_1\020\346\007\022\016\n\tMONSTER_2\020\347\007*X\n\020AutoMassJoi",
+      "nType\022\016\n\nFOGGY_JOIN\020\001\022\031\n\025OLD_BOSS_MONSTE" +
+      "R_JOIN\020\002\022\031\n\025NEW_BOSS_MONSTER_JOIN\020\003B\030\n\026c" +
+      "om.hawk.game.protocol"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -198058,7 +199123,7 @@ public final class World {
           internal_static_WorldMarchPB_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_WorldMarchPB_descriptor,
-              new java.lang.String[] { "MarchId", "PlayerId", "PlayerName", "OrigionX", "OrigionY", "TerminalX", "TerminalY", "StartTime", "EndTime", "MarchType", "MarchStatus", "MarchJourneyTime", "Relation", "TargetId", "GuildTag", "ItemUseX", "ItemUseY", "ItemUseTime", "SpeedTimes", "CallBackX", "CallBackY", "CallBackTime", "ResStartTime", "ResEndTime", "MassReadyTime", "Army", "ModelLvl", "ShowEff", "CollectBaseSpeed", "CollectSpeed", "HeroList", "Ssoldier", "MarchShowDress", "ExtraSpyMarch", "AutoMonster", "ArmourSuit", "TalentType", "SuperLab", "IsOffensive", "EmoticonId", "EmoticonEndTime", "ArmourBrief", "MarchDressShowType", "AutoResource", "TreasureCount", "ProficiencyEffect", "Formation", "XhjzPoints", "XhjzGasoline", "XhjzQuateredState", "MassNum", "XhjzArmycnt", "Camp", "DeployedSwInfo", "XhjzBianduiNum", "FgylMoveCityCD", "FgylMoveCityCost", "FgylSkill", "MechacoreShowInfo", });
+              new java.lang.String[] { "MarchId", "PlayerId", "PlayerName", "OrigionX", "OrigionY", "TerminalX", "TerminalY", "StartTime", "EndTime", "MarchType", "MarchStatus", "MarchJourneyTime", "Relation", "TargetId", "GuildTag", "ItemUseX", "ItemUseY", "ItemUseTime", "SpeedTimes", "CallBackX", "CallBackY", "CallBackTime", "ResStartTime", "ResEndTime", "MassReadyTime", "Army", "ModelLvl", "ShowEff", "CollectBaseSpeed", "CollectSpeed", "HeroList", "Ssoldier", "MarchShowDress", "ExtraSpyMarch", "AutoMonster", "ArmourSuit", "TalentType", "SuperLab", "IsOffensive", "EmoticonId", "EmoticonEndTime", "ArmourBrief", "MarchDressShowType", "AutoResource", "TreasureCount", "ProficiencyEffect", "Formation", "XhjzPoints", "XhjzGasoline", "XhjzQuateredState", "MassNum", "XhjzArmycnt", "Camp", "DeployedSwInfo", "XhjzBianduiNum", "FgylMoveCityCD", "FgylMoveCityCost", "FgylSkill", "MechacoreShowInfo", "StarsPlane", });
           internal_static_XHJZQuateredState_descriptor =
             getDescriptor().getMessageTypes().get(30);
           internal_static_XHJZQuateredState_fieldAccessorTable = new
@@ -198184,7 +199249,7 @@ public final class World {
           internal_static_WorldMarchReq_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_WorldMarchReq_descriptor,
-              new java.lang.String[] { "PosX", "PosY", "ArmyInfo", "MarchId", "MassTime", "AttackModel", "Assistant", "Type", "HeroId", "UseSkillId", "SpyUseGold", "PresidentTower", "SuperSoldierId", "ArmourSuit", "TalentType", "SuperLab", "Direction", "AgencyUuid", "NopType", "NationQuestId", "GuildFormation", "Formation", "MarchDress", "IsActivateDressGroup", "XhjzPoints", "XhjzGasoline", "XhjzBianduiNum", "FgylSkill", "MechacoreSuit", "Manhattan", });
+              new java.lang.String[] { "PosX", "PosY", "ArmyInfo", "MarchId", "MassTime", "AttackModel", "Assistant", "Type", "HeroId", "UseSkillId", "SpyUseGold", "PresidentTower", "SuperSoldierId", "ArmourSuit", "TalentType", "SuperLab", "Direction", "AgencyUuid", "NopType", "NationQuestId", "GuildFormation", "Formation", "MarchDress", "IsActivateDressGroup", "XhjzPoints", "XhjzGasoline", "XhjzBianduiNum", "FgylSkill", "MechacoreSuit", "Manhattan", "StarsPlaneSelection", "StarsFighterId", });
           internal_static_WorldMarchResp_descriptor =
             getDescriptor().getMessageTypes().get(51);
           internal_static_WorldMarchResp_fieldAccessorTable = new
@@ -198460,7 +199525,7 @@ public final class World {
           internal_static_PresetMarchInfo_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_PresetMarchInfo_descriptor,
-              new java.lang.String[] { "Idx", "Army", "HeroIds", "Name", "PercentArmy", "CommandHero", "SameArmy", "ItemId", "SuperSoldierId", "ArmourSuit", "TalentType", "SuperLab", "MarchDress", "IsActivateDressGroup", "MechacoreSuit", "Manhattan", });
+              new java.lang.String[] { "Idx", "Army", "HeroIds", "Name", "PercentArmy", "CommandHero", "SameArmy", "ItemId", "SuperSoldierId", "ArmourSuit", "TalentType", "SuperLab", "MarchDress", "IsActivateDressGroup", "MechacoreSuit", "Manhattan", "StarsplaneSuit", });
           internal_static_PlayerPresetMarchInfo_descriptor =
             getDescriptor().getMessageTypes().get(97);
           internal_static_PlayerPresetMarchInfo_fieldAccessorTable = new
@@ -198574,7 +199639,7 @@ public final class World {
           internal_static_AutoMarchPB_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_AutoMarchPB_descriptor,
-              new java.lang.String[] { "Army", "HeroIds", "SuperSoldierId", "Troops", "Priority", "ArmourSuit", "TalentType", "SuperLab", "MechacoreSuit", "Manhattan", });
+              new java.lang.String[] { "Army", "HeroIds", "SuperSoldierId", "Troops", "Priority", "ArmourSuit", "TalentType", "SuperLab", "MechacoreSuit", "Manhattan", "StarsFighterId", });
           internal_static_AtkMonsterAutoMarchStatusPB_descriptor =
             getDescriptor().getMessageTypes().get(116);
           internal_static_AtkMonsterAutoMarchStatusPB_fieldAccessorTable = new
@@ -198757,6 +199822,8 @@ public final class World {
           com.hawk.game.protocol.SpaceMecha.getDescriptor(),
           com.hawk.game.protocol.Manhattan.getDescriptor(),
           com.hawk.game.protocol.MechaCore.getDescriptor(),
+          com.hawk.game.protocol.Starsplane.getDescriptor(),
+          com.hawk.game.protocol.StarsPlaneLocalV1.getDescriptor(),
         }, assigner);
   }
 

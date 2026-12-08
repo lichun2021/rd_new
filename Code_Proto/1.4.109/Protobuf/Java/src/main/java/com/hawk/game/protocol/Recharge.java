@@ -2319,6 +2319,87 @@ public final class Recharge {
      */
     com.hawk.game.protocol.Recharge.GoodsItemOrBuilder getItemsOrBuilder(
         int index);
+
+    // repeated .GoodsItem coinMoneyItems = 3;
+    /**
+     * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+     *
+     * <pre>
+     *	红警币充值列表
+     * </pre>
+     */
+    java.util.List<com.hawk.game.protocol.Recharge.GoodsItem> 
+        getCoinMoneyItemsList();
+    /**
+     * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+     *
+     * <pre>
+     *	红警币充值列表
+     * </pre>
+     */
+    com.hawk.game.protocol.Recharge.GoodsItem getCoinMoneyItems(int index);
+    /**
+     * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+     *
+     * <pre>
+     *	红警币充值列表
+     * </pre>
+     */
+    int getCoinMoneyItemsCount();
+    /**
+     * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+     *
+     * <pre>
+     *	红警币充值列表
+     * </pre>
+     */
+    java.util.List<? extends com.hawk.game.protocol.Recharge.GoodsItemOrBuilder> 
+        getCoinMoneyItemsOrBuilderList();
+    /**
+     * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+     *
+     * <pre>
+     *	红警币充值列表
+     * </pre>
+     */
+    com.hawk.game.protocol.Recharge.GoodsItemOrBuilder getCoinMoneyItemsOrBuilder(
+        int index);
+
+    // optional int32 coinMoneyDisplay = 4;
+    /**
+     * <code>optional int32 coinMoneyDisplay = 4;</code>
+     *
+     * <pre>
+     *	红警币充值页签显示开关
+     * </pre>
+     */
+    boolean hasCoinMoneyDisplay();
+    /**
+     * <code>optional int32 coinMoneyDisplay = 4;</code>
+     *
+     * <pre>
+     *	红警币充值页签显示开关
+     * </pre>
+     */
+    int getCoinMoneyDisplay();
+
+    // optional int32 coinMoneyUse = 5;
+    /**
+     * <code>optional int32 coinMoneyUse = 5;</code>
+     *
+     * <pre>
+     *	红警币支付直购开关
+     * </pre>
+     */
+    boolean hasCoinMoneyUse();
+    /**
+     * <code>optional int32 coinMoneyUse = 5;</code>
+     *
+     * <pre>
+     *	红警币支付直购开关
+     * </pre>
+     */
+    int getCoinMoneyUse();
   }
   /**
    * Protobuf type {@code RechargeInfoSync}
@@ -2388,6 +2469,24 @@ public final class Recharge {
               items_.add(input.readMessage(com.hawk.game.protocol.Recharge.GoodsItem.PARSER, extensionRegistry));
               break;
             }
+            case 26: {
+              if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+                coinMoneyItems_ = new java.util.ArrayList<com.hawk.game.protocol.Recharge.GoodsItem>();
+                mutable_bitField0_ |= 0x00000004;
+              }
+              coinMoneyItems_.add(input.readMessage(com.hawk.game.protocol.Recharge.GoodsItem.PARSER, extensionRegistry));
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000002;
+              coinMoneyDisplay_ = input.readInt32();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000004;
+              coinMoneyUse_ = input.readInt32();
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -2398,6 +2497,9 @@ public final class Recharge {
       } finally {
         if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
           items_ = java.util.Collections.unmodifiableList(items_);
+        }
+        if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+          coinMoneyItems_ = java.util.Collections.unmodifiableList(coinMoneyItems_);
         }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
@@ -2511,9 +2613,116 @@ public final class Recharge {
       return items_.get(index);
     }
 
+    // repeated .GoodsItem coinMoneyItems = 3;
+    public static final int COINMONEYITEMS_FIELD_NUMBER = 3;
+    private java.util.List<com.hawk.game.protocol.Recharge.GoodsItem> coinMoneyItems_;
+    /**
+     * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+     *
+     * <pre>
+     *	红警币充值列表
+     * </pre>
+     */
+    public java.util.List<com.hawk.game.protocol.Recharge.GoodsItem> getCoinMoneyItemsList() {
+      return coinMoneyItems_;
+    }
+    /**
+     * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+     *
+     * <pre>
+     *	红警币充值列表
+     * </pre>
+     */
+    public java.util.List<? extends com.hawk.game.protocol.Recharge.GoodsItemOrBuilder> 
+        getCoinMoneyItemsOrBuilderList() {
+      return coinMoneyItems_;
+    }
+    /**
+     * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+     *
+     * <pre>
+     *	红警币充值列表
+     * </pre>
+     */
+    public int getCoinMoneyItemsCount() {
+      return coinMoneyItems_.size();
+    }
+    /**
+     * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+     *
+     * <pre>
+     *	红警币充值列表
+     * </pre>
+     */
+    public com.hawk.game.protocol.Recharge.GoodsItem getCoinMoneyItems(int index) {
+      return coinMoneyItems_.get(index);
+    }
+    /**
+     * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+     *
+     * <pre>
+     *	红警币充值列表
+     * </pre>
+     */
+    public com.hawk.game.protocol.Recharge.GoodsItemOrBuilder getCoinMoneyItemsOrBuilder(
+        int index) {
+      return coinMoneyItems_.get(index);
+    }
+
+    // optional int32 coinMoneyDisplay = 4;
+    public static final int COINMONEYDISPLAY_FIELD_NUMBER = 4;
+    private int coinMoneyDisplay_;
+    /**
+     * <code>optional int32 coinMoneyDisplay = 4;</code>
+     *
+     * <pre>
+     *	红警币充值页签显示开关
+     * </pre>
+     */
+    public boolean hasCoinMoneyDisplay() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int32 coinMoneyDisplay = 4;</code>
+     *
+     * <pre>
+     *	红警币充值页签显示开关
+     * </pre>
+     */
+    public int getCoinMoneyDisplay() {
+      return coinMoneyDisplay_;
+    }
+
+    // optional int32 coinMoneyUse = 5;
+    public static final int COINMONEYUSE_FIELD_NUMBER = 5;
+    private int coinMoneyUse_;
+    /**
+     * <code>optional int32 coinMoneyUse = 5;</code>
+     *
+     * <pre>
+     *	红警币支付直购开关
+     * </pre>
+     */
+    public boolean hasCoinMoneyUse() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 coinMoneyUse = 5;</code>
+     *
+     * <pre>
+     *	红警币支付直购开关
+     * </pre>
+     */
+    public int getCoinMoneyUse() {
+      return coinMoneyUse_;
+    }
+
     private void initFields() {
       priceType_ = 0;
       items_ = java.util.Collections.emptyList();
+      coinMoneyItems_ = java.util.Collections.emptyList();
+      coinMoneyDisplay_ = 0;
+      coinMoneyUse_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2526,6 +2735,12 @@ public final class Recharge {
       }
       for (int i = 0; i < getItemsCount(); i++) {
         if (!getItems(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      for (int i = 0; i < getCoinMoneyItemsCount(); i++) {
+        if (!getCoinMoneyItems(i).isInitialized()) {
           memoizedIsInitialized = 0;
           return false;
         }
@@ -2543,6 +2758,15 @@ public final class Recharge {
       for (int i = 0; i < items_.size(); i++) {
         output.writeMessage(2, items_.get(i));
       }
+      for (int i = 0; i < coinMoneyItems_.size(); i++) {
+        output.writeMessage(3, coinMoneyItems_.get(i));
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(4, coinMoneyDisplay_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(5, coinMoneyUse_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -2559,6 +2783,18 @@ public final class Recharge {
       for (int i = 0; i < items_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, items_.get(i));
+      }
+      for (int i = 0; i < coinMoneyItems_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, coinMoneyItems_.get(i));
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, coinMoneyDisplay_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(5, coinMoneyUse_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2673,6 +2909,7 @@ public final class Recharge {
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           getItemsFieldBuilder();
+          getCoinMoneyItemsFieldBuilder();
         }
       }
       private static Builder create() {
@@ -2689,6 +2926,16 @@ public final class Recharge {
         } else {
           itemsBuilder_.clear();
         }
+        if (coinMoneyItemsBuilder_ == null) {
+          coinMoneyItems_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+        } else {
+          coinMoneyItemsBuilder_.clear();
+        }
+        coinMoneyDisplay_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        coinMoneyUse_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000010);
         return this;
       }
 
@@ -2730,6 +2977,23 @@ public final class Recharge {
         } else {
           result.items_ = itemsBuilder_.build();
         }
+        if (coinMoneyItemsBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004)) {
+            coinMoneyItems_ = java.util.Collections.unmodifiableList(coinMoneyItems_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
+          result.coinMoneyItems_ = coinMoneyItems_;
+        } else {
+          result.coinMoneyItems_ = coinMoneyItemsBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.coinMoneyDisplay_ = coinMoneyDisplay_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.coinMoneyUse_ = coinMoneyUse_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -2775,6 +3039,38 @@ public final class Recharge {
             }
           }
         }
+        if (coinMoneyItemsBuilder_ == null) {
+          if (!other.coinMoneyItems_.isEmpty()) {
+            if (coinMoneyItems_.isEmpty()) {
+              coinMoneyItems_ = other.coinMoneyItems_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureCoinMoneyItemsIsMutable();
+              coinMoneyItems_.addAll(other.coinMoneyItems_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.coinMoneyItems_.isEmpty()) {
+            if (coinMoneyItemsBuilder_.isEmpty()) {
+              coinMoneyItemsBuilder_.dispose();
+              coinMoneyItemsBuilder_ = null;
+              coinMoneyItems_ = other.coinMoneyItems_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              coinMoneyItemsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getCoinMoneyItemsFieldBuilder() : null;
+            } else {
+              coinMoneyItemsBuilder_.addAllMessages(other.coinMoneyItems_);
+            }
+          }
+        }
+        if (other.hasCoinMoneyDisplay()) {
+          setCoinMoneyDisplay(other.getCoinMoneyDisplay());
+        }
+        if (other.hasCoinMoneyUse()) {
+          setCoinMoneyUse(other.getCoinMoneyUse());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -2786,6 +3082,12 @@ public final class Recharge {
         }
         for (int i = 0; i < getItemsCount(); i++) {
           if (!getItems(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        for (int i = 0; i < getCoinMoneyItemsCount(); i++) {
+          if (!getCoinMoneyItems(i).isInitialized()) {
             
             return false;
           }
@@ -3171,6 +3473,416 @@ public final class Recharge {
           items_ = null;
         }
         return itemsBuilder_;
+      }
+
+      // repeated .GoodsItem coinMoneyItems = 3;
+      private java.util.List<com.hawk.game.protocol.Recharge.GoodsItem> coinMoneyItems_ =
+        java.util.Collections.emptyList();
+      private void ensureCoinMoneyItemsIsMutable() {
+        if (!((bitField0_ & 0x00000004) == 0x00000004)) {
+          coinMoneyItems_ = new java.util.ArrayList<com.hawk.game.protocol.Recharge.GoodsItem>(coinMoneyItems_);
+          bitField0_ |= 0x00000004;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.Recharge.GoodsItem, com.hawk.game.protocol.Recharge.GoodsItem.Builder, com.hawk.game.protocol.Recharge.GoodsItemOrBuilder> coinMoneyItemsBuilder_;
+
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public java.util.List<com.hawk.game.protocol.Recharge.GoodsItem> getCoinMoneyItemsList() {
+        if (coinMoneyItemsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(coinMoneyItems_);
+        } else {
+          return coinMoneyItemsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public int getCoinMoneyItemsCount() {
+        if (coinMoneyItemsBuilder_ == null) {
+          return coinMoneyItems_.size();
+        } else {
+          return coinMoneyItemsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public com.hawk.game.protocol.Recharge.GoodsItem getCoinMoneyItems(int index) {
+        if (coinMoneyItemsBuilder_ == null) {
+          return coinMoneyItems_.get(index);
+        } else {
+          return coinMoneyItemsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public Builder setCoinMoneyItems(
+          int index, com.hawk.game.protocol.Recharge.GoodsItem value) {
+        if (coinMoneyItemsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureCoinMoneyItemsIsMutable();
+          coinMoneyItems_.set(index, value);
+          onChanged();
+        } else {
+          coinMoneyItemsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public Builder setCoinMoneyItems(
+          int index, com.hawk.game.protocol.Recharge.GoodsItem.Builder builderForValue) {
+        if (coinMoneyItemsBuilder_ == null) {
+          ensureCoinMoneyItemsIsMutable();
+          coinMoneyItems_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          coinMoneyItemsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public Builder addCoinMoneyItems(com.hawk.game.protocol.Recharge.GoodsItem value) {
+        if (coinMoneyItemsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureCoinMoneyItemsIsMutable();
+          coinMoneyItems_.add(value);
+          onChanged();
+        } else {
+          coinMoneyItemsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public Builder addCoinMoneyItems(
+          int index, com.hawk.game.protocol.Recharge.GoodsItem value) {
+        if (coinMoneyItemsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureCoinMoneyItemsIsMutable();
+          coinMoneyItems_.add(index, value);
+          onChanged();
+        } else {
+          coinMoneyItemsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public Builder addCoinMoneyItems(
+          com.hawk.game.protocol.Recharge.GoodsItem.Builder builderForValue) {
+        if (coinMoneyItemsBuilder_ == null) {
+          ensureCoinMoneyItemsIsMutable();
+          coinMoneyItems_.add(builderForValue.build());
+          onChanged();
+        } else {
+          coinMoneyItemsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public Builder addCoinMoneyItems(
+          int index, com.hawk.game.protocol.Recharge.GoodsItem.Builder builderForValue) {
+        if (coinMoneyItemsBuilder_ == null) {
+          ensureCoinMoneyItemsIsMutable();
+          coinMoneyItems_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          coinMoneyItemsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public Builder addAllCoinMoneyItems(
+          java.lang.Iterable<? extends com.hawk.game.protocol.Recharge.GoodsItem> values) {
+        if (coinMoneyItemsBuilder_ == null) {
+          ensureCoinMoneyItemsIsMutable();
+          super.addAll(values, coinMoneyItems_);
+          onChanged();
+        } else {
+          coinMoneyItemsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public Builder clearCoinMoneyItems() {
+        if (coinMoneyItemsBuilder_ == null) {
+          coinMoneyItems_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+        } else {
+          coinMoneyItemsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public Builder removeCoinMoneyItems(int index) {
+        if (coinMoneyItemsBuilder_ == null) {
+          ensureCoinMoneyItemsIsMutable();
+          coinMoneyItems_.remove(index);
+          onChanged();
+        } else {
+          coinMoneyItemsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public com.hawk.game.protocol.Recharge.GoodsItem.Builder getCoinMoneyItemsBuilder(
+          int index) {
+        return getCoinMoneyItemsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public com.hawk.game.protocol.Recharge.GoodsItemOrBuilder getCoinMoneyItemsOrBuilder(
+          int index) {
+        if (coinMoneyItemsBuilder_ == null) {
+          return coinMoneyItems_.get(index);  } else {
+          return coinMoneyItemsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public java.util.List<? extends com.hawk.game.protocol.Recharge.GoodsItemOrBuilder> 
+           getCoinMoneyItemsOrBuilderList() {
+        if (coinMoneyItemsBuilder_ != null) {
+          return coinMoneyItemsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(coinMoneyItems_);
+        }
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public com.hawk.game.protocol.Recharge.GoodsItem.Builder addCoinMoneyItemsBuilder() {
+        return getCoinMoneyItemsFieldBuilder().addBuilder(
+            com.hawk.game.protocol.Recharge.GoodsItem.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public com.hawk.game.protocol.Recharge.GoodsItem.Builder addCoinMoneyItemsBuilder(
+          int index) {
+        return getCoinMoneyItemsFieldBuilder().addBuilder(
+            index, com.hawk.game.protocol.Recharge.GoodsItem.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .GoodsItem coinMoneyItems = 3;</code>
+       *
+       * <pre>
+       *	红警币充值列表
+       * </pre>
+       */
+      public java.util.List<com.hawk.game.protocol.Recharge.GoodsItem.Builder> 
+           getCoinMoneyItemsBuilderList() {
+        return getCoinMoneyItemsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.Recharge.GoodsItem, com.hawk.game.protocol.Recharge.GoodsItem.Builder, com.hawk.game.protocol.Recharge.GoodsItemOrBuilder> 
+          getCoinMoneyItemsFieldBuilder() {
+        if (coinMoneyItemsBuilder_ == null) {
+          coinMoneyItemsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.hawk.game.protocol.Recharge.GoodsItem, com.hawk.game.protocol.Recharge.GoodsItem.Builder, com.hawk.game.protocol.Recharge.GoodsItemOrBuilder>(
+                  coinMoneyItems_,
+                  ((bitField0_ & 0x00000004) == 0x00000004),
+                  getParentForChildren(),
+                  isClean());
+          coinMoneyItems_ = null;
+        }
+        return coinMoneyItemsBuilder_;
+      }
+
+      // optional int32 coinMoneyDisplay = 4;
+      private int coinMoneyDisplay_ ;
+      /**
+       * <code>optional int32 coinMoneyDisplay = 4;</code>
+       *
+       * <pre>
+       *	红警币充值页签显示开关
+       * </pre>
+       */
+      public boolean hasCoinMoneyDisplay() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 coinMoneyDisplay = 4;</code>
+       *
+       * <pre>
+       *	红警币充值页签显示开关
+       * </pre>
+       */
+      public int getCoinMoneyDisplay() {
+        return coinMoneyDisplay_;
+      }
+      /**
+       * <code>optional int32 coinMoneyDisplay = 4;</code>
+       *
+       * <pre>
+       *	红警币充值页签显示开关
+       * </pre>
+       */
+      public Builder setCoinMoneyDisplay(int value) {
+        bitField0_ |= 0x00000008;
+        coinMoneyDisplay_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 coinMoneyDisplay = 4;</code>
+       *
+       * <pre>
+       *	红警币充值页签显示开关
+       * </pre>
+       */
+      public Builder clearCoinMoneyDisplay() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        coinMoneyDisplay_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // optional int32 coinMoneyUse = 5;
+      private int coinMoneyUse_ ;
+      /**
+       * <code>optional int32 coinMoneyUse = 5;</code>
+       *
+       * <pre>
+       *	红警币支付直购开关
+       * </pre>
+       */
+      public boolean hasCoinMoneyUse() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional int32 coinMoneyUse = 5;</code>
+       *
+       * <pre>
+       *	红警币支付直购开关
+       * </pre>
+       */
+      public int getCoinMoneyUse() {
+        return coinMoneyUse_;
+      }
+      /**
+       * <code>optional int32 coinMoneyUse = 5;</code>
+       *
+       * <pre>
+       *	红警币支付直购开关
+       * </pre>
+       */
+      public Builder setCoinMoneyUse(int value) {
+        bitField0_ |= 0x00000010;
+        coinMoneyUse_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 coinMoneyUse = 5;</code>
+       *
+       * <pre>
+       *	红警币支付直购开关
+       * </pre>
+       */
+      public Builder clearCoinMoneyUse() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        coinMoneyUse_ = 0;
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:RechargeInfoSync)
@@ -4392,6 +5104,60 @@ public final class Recharge {
      */
     com.google.protobuf.ByteString
         getGoodsIdBytes();
+
+    // optional string redCoinToken = 3;
+    /**
+     * <code>optional string redCoinToken = 3;</code>
+     *
+     * <pre>
+     * 红警币支付token
+     * </pre>
+     */
+    boolean hasRedCoinToken();
+    /**
+     * <code>optional string redCoinToken = 3;</code>
+     *
+     * <pre>
+     * 红警币支付token
+     * </pre>
+     */
+    java.lang.String getRedCoinToken();
+    /**
+     * <code>optional string redCoinToken = 3;</code>
+     *
+     * <pre>
+     * 红警币支付token
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getRedCoinTokenBytes();
+
+    // optional string redCoinTokenUrl = 4;
+    /**
+     * <code>optional string redCoinTokenUrl = 4;</code>
+     *
+     * <pre>
+     * 红警币支付tokenUrl
+     * </pre>
+     */
+    boolean hasRedCoinTokenUrl();
+    /**
+     * <code>optional string redCoinTokenUrl = 4;</code>
+     *
+     * <pre>
+     * 红警币支付tokenUrl
+     * </pre>
+     */
+    java.lang.String getRedCoinTokenUrl();
+    /**
+     * <code>optional string redCoinTokenUrl = 4;</code>
+     *
+     * <pre>
+     * 红警币支付tokenUrl
+     * </pre>
+     */
+    com.google.protobuf.ByteString
+        getRedCoinTokenUrlBytes();
   }
   /**
    * Protobuf type {@code RechargeResp}
@@ -4456,6 +5222,16 @@ public final class Recharge {
             case 18: {
               bitField0_ |= 0x00000002;
               goodsId_ = input.readBytes();
+              break;
+            }
+            case 26: {
+              bitField0_ |= 0x00000004;
+              redCoinToken_ = input.readBytes();
+              break;
+            }
+            case 34: {
+              bitField0_ |= 0x00000008;
+              redCoinTokenUrl_ = input.readBytes();
               break;
             }
           }
@@ -4608,9 +5384,121 @@ public final class Recharge {
       }
     }
 
+    // optional string redCoinToken = 3;
+    public static final int REDCOINTOKEN_FIELD_NUMBER = 3;
+    private java.lang.Object redCoinToken_;
+    /**
+     * <code>optional string redCoinToken = 3;</code>
+     *
+     * <pre>
+     * 红警币支付token
+     * </pre>
+     */
+    public boolean hasRedCoinToken() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional string redCoinToken = 3;</code>
+     *
+     * <pre>
+     * 红警币支付token
+     * </pre>
+     */
+    public java.lang.String getRedCoinToken() {
+      java.lang.Object ref = redCoinToken_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          redCoinToken_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string redCoinToken = 3;</code>
+     *
+     * <pre>
+     * 红警币支付token
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getRedCoinTokenBytes() {
+      java.lang.Object ref = redCoinToken_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        redCoinToken_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // optional string redCoinTokenUrl = 4;
+    public static final int REDCOINTOKENURL_FIELD_NUMBER = 4;
+    private java.lang.Object redCoinTokenUrl_;
+    /**
+     * <code>optional string redCoinTokenUrl = 4;</code>
+     *
+     * <pre>
+     * 红警币支付tokenUrl
+     * </pre>
+     */
+    public boolean hasRedCoinTokenUrl() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional string redCoinTokenUrl = 4;</code>
+     *
+     * <pre>
+     * 红警币支付tokenUrl
+     * </pre>
+     */
+    public java.lang.String getRedCoinTokenUrl() {
+      java.lang.Object ref = redCoinTokenUrl_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          redCoinTokenUrl_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string redCoinTokenUrl = 4;</code>
+     *
+     * <pre>
+     * 红警币支付tokenUrl
+     * </pre>
+     */
+    public com.google.protobuf.ByteString
+        getRedCoinTokenUrlBytes() {
+      java.lang.Object ref = redCoinTokenUrl_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        redCoinTokenUrl_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       rechargeId_ = "";
       goodsId_ = "";
+      redCoinToken_ = "";
+      redCoinTokenUrl_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -4638,6 +5526,12 @@ public final class Recharge {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeBytes(2, getGoodsIdBytes());
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getRedCoinTokenBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeBytes(4, getRedCoinTokenUrlBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -4654,6 +5548,14 @@ public final class Recharge {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(2, getGoodsIdBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getRedCoinTokenBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(4, getRedCoinTokenUrlBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -4779,6 +5681,10 @@ public final class Recharge {
         bitField0_ = (bitField0_ & ~0x00000001);
         goodsId_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
+        redCoinToken_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
+        redCoinTokenUrl_ = "";
+        bitField0_ = (bitField0_ & ~0x00000008);
         return this;
       }
 
@@ -4815,6 +5721,14 @@ public final class Recharge {
           to_bitField0_ |= 0x00000002;
         }
         result.goodsId_ = goodsId_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.redCoinToken_ = redCoinToken_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.redCoinTokenUrl_ = redCoinTokenUrl_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -4839,6 +5753,16 @@ public final class Recharge {
         if (other.hasGoodsId()) {
           bitField0_ |= 0x00000002;
           goodsId_ = other.goodsId_;
+          onChanged();
+        }
+        if (other.hasRedCoinToken()) {
+          bitField0_ |= 0x00000004;
+          redCoinToken_ = other.redCoinToken_;
+          onChanged();
+        }
+        if (other.hasRedCoinTokenUrl()) {
+          bitField0_ |= 0x00000008;
+          redCoinTokenUrl_ = other.redCoinTokenUrl_;
           onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
@@ -5068,6 +5992,202 @@ public final class Recharge {
   }
   bitField0_ |= 0x00000002;
         goodsId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // optional string redCoinToken = 3;
+      private java.lang.Object redCoinToken_ = "";
+      /**
+       * <code>optional string redCoinToken = 3;</code>
+       *
+       * <pre>
+       * 红警币支付token
+       * </pre>
+       */
+      public boolean hasRedCoinToken() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional string redCoinToken = 3;</code>
+       *
+       * <pre>
+       * 红警币支付token
+       * </pre>
+       */
+      public java.lang.String getRedCoinToken() {
+        java.lang.Object ref = redCoinToken_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          redCoinToken_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string redCoinToken = 3;</code>
+       *
+       * <pre>
+       * 红警币支付token
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getRedCoinTokenBytes() {
+        java.lang.Object ref = redCoinToken_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          redCoinToken_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string redCoinToken = 3;</code>
+       *
+       * <pre>
+       * 红警币支付token
+       * </pre>
+       */
+      public Builder setRedCoinToken(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        redCoinToken_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string redCoinToken = 3;</code>
+       *
+       * <pre>
+       * 红警币支付token
+       * </pre>
+       */
+      public Builder clearRedCoinToken() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        redCoinToken_ = getDefaultInstance().getRedCoinToken();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string redCoinToken = 3;</code>
+       *
+       * <pre>
+       * 红警币支付token
+       * </pre>
+       */
+      public Builder setRedCoinTokenBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        redCoinToken_ = value;
+        onChanged();
+        return this;
+      }
+
+      // optional string redCoinTokenUrl = 4;
+      private java.lang.Object redCoinTokenUrl_ = "";
+      /**
+       * <code>optional string redCoinTokenUrl = 4;</code>
+       *
+       * <pre>
+       * 红警币支付tokenUrl
+       * </pre>
+       */
+      public boolean hasRedCoinTokenUrl() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional string redCoinTokenUrl = 4;</code>
+       *
+       * <pre>
+       * 红警币支付tokenUrl
+       * </pre>
+       */
+      public java.lang.String getRedCoinTokenUrl() {
+        java.lang.Object ref = redCoinTokenUrl_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          redCoinTokenUrl_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string redCoinTokenUrl = 4;</code>
+       *
+       * <pre>
+       * 红警币支付tokenUrl
+       * </pre>
+       */
+      public com.google.protobuf.ByteString
+          getRedCoinTokenUrlBytes() {
+        java.lang.Object ref = redCoinTokenUrl_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          redCoinTokenUrl_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string redCoinTokenUrl = 4;</code>
+       *
+       * <pre>
+       * 红警币支付tokenUrl
+       * </pre>
+       */
+      public Builder setRedCoinTokenUrl(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        redCoinTokenUrl_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string redCoinTokenUrl = 4;</code>
+       *
+       * <pre>
+       * 红警币支付tokenUrl
+       * </pre>
+       */
+      public Builder clearRedCoinTokenUrl() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        redCoinTokenUrl_ = getDefaultInstance().getRedCoinTokenUrl();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string redCoinTokenUrl = 4;</code>
+       *
+       * <pre>
+       * 红警币支付tokenUrl
+       * </pre>
+       */
+      public Builder setRedCoinTokenUrlBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        redCoinTokenUrl_ = value;
         onChanged();
         return this;
       }
@@ -23195,65 +24315,69 @@ public final class Recharge {
       "\010payOrNot\030\003 \001(\005\022\021\n\tpayDollar\030\004 \001(\005\022\016\n\006pa" +
       "yRMB\030\005 \001(\005\022\017\n\007gainDia\030\006 \001(\005\022\013\n\003hot\030\007 \001(\005" +
       "\022\020\n\010showIcon\030\010 \001(\t\022\r\n\005group\030\t \001(\005\022\017\n\007pre" +
-      "sent\030\n \001(\005\022\025\n\rfirstRecharge\030\013 \001(\010\"@\n\020Rec" +
-      "hargeInfoSync\022\021\n\tpriceType\030\001 \002(\005\022\031\n\005item" +
-      "s\030\002 \003(\0132\n.GoodsItem\"E\n\023RechargeSuccessSy" +
-      "nc\022\017\n\007success\030\001 \002(\010\022\017\n\007orderId\030\002 \002(\t\022\014\n\004" +
-      "gold\030\003 \002(\005\"\036\n\013RechargeReq\022\017\n\007goodsId\030\001 \002",
-      "(\t\"3\n\014RechargeResp\022\022\n\nrechargeId\030\001 \002(\t\022\017" +
-      "\n\007goodsId\030\002 \002(\t\"P\n\023RechargeSuccRequest\022\022" +
-      "\n\nrechargeId\030\001 \002(\t\022\017\n\007goodsId\030\002 \002(\t\022\024\n\014r" +
-      "echargeInfo\030\003 \001(\t\"K\n\024RechargeSuccRespons" +
-      "e\022\016\n\006result\030\001 \002(\005\022\017\n\007goodsId\030\002 \001(\t\022\022\n\nre" +
-      "chargeId\030\003 \001(\t\",\n\025RecievePayAddAwardReq\022" +
-      "\023\n\013payAddLevel\030\001 \002(\005\"F\n\026ExchangeDiamonds" +
-      "ToGold\022\025\n\rexchangeTimes\030\001 \002(\005\022\025\n\rexchang" +
-      "eCount\030\002 \001(\005\"\274\001\n\010GiftItem\022\017\n\007goodsId\030\001 \002" +
-      "(\t\022\016\n\006saleId\030\002 \002(\t\022\020\n\010payOrNot\030\003 \001(\005\022\016\n\006",
-      "payRMB\030\004 \001(\005\022\017\n\007gainDia\030\005 \001(\005\022\020\n\010showIco" +
-      "n\030\006 \001(\t\022\024\n\014alreadyTimes\030\007 \001(\005\022\r\n\005award\030\010" +
-      " \001(\t\022\021\n\tshowPrice\030\t \001(\t\022\022\n\ntimesLimit\030\n " +
-      "\001(\005\"i\n\rMonthCardItem\022\017\n\007goodsId\030\001 \002(\t\022\020\n" +
-      "\010payOrNot\030\002 \001(\005\022\016\n\006payRMB\030\003 \002(\005\022\025\n\rmonth" +
-      "CardType\030\004 \002(\005\022\016\n\006saleId\030\005 \001(\t\"B\n\030MonthC" +
-      "ardPuchaseInfoSync\022&\n\016monthCardItems\030\001 \003" +
-      "(\0132\016.MonthCardItem\";\n\014GiftInfoSync\022\021\n\tpr" +
-      "iceType\030\001 \002(\005\022\030\n\005items\030\002 \003(\0132\t.GiftItem\"" +
-      "<\n\026RechargeBuyItemRequest\022\016\n\006giftId\030\001 \002(",
-      "\t\022\022\n\nresultCode\030\002 \001(\005\"K\n\023RechargeBuyItem" +
-      "Resp\022\022\n\nresultInfo\030\001 \002(\t\022\017\n\007goodsId\030\002 \001(" +
-      "\t\022\017\n\007freeBox\030\003 \001(\010\"0\n\024HasFirstRechargeSy" +
-      "nc\022\030\n\020hasFirstRecharge\030\001 \002(\010\"2\n\026Recharge" +
-      "ItemInfoClient\022\030\n\020rechargeItemInfo\030\001 \002(\t" +
-      "\"Z\n\016CouponItemSync\022!\n\ncouponItem\030\001 \003(\0132\r" +
-      ".HPCouponItem\022%\n\016userCouponItem\030\002 \003(\0132\r." +
-      "HPCouponItem\"\313\003\n\014HPCouponItem\022\r\n\005title\030\001" +
-      " \001(\t\022\023\n\013couponValue\030\002 \001(\005\022\027\n\017couponThres" +
-      "hold\030\003 \001(\005\022\026\n\016expiryTimeType\030\004 \001(\t\022\026\n\016fl",
-      "oatTimeValue\030\005 \001(\005\022\025\n\rfloatTimeUnit\030\006 \001(" +
-      "\t\022\032\n\022fixExpiryTimeBegin\030\007 \001(\005\022\030\n\020fixExpi" +
-      "ryTimeEnd\030\010 \001(\005\022\020\n\010couponId\030\t \001(\t\022\r\n\005act" +
-      "Id\030\n \001(\t\022\017\n\007batchId\030\013 \001(\t\022\016\n\006status\030\014 \001(" +
-      "\005\022\r\n\005order\030\r \001(\005\022\014\n\004hide\030\016 \001(\010\022\014\n\004pool\030\017" +
-      " \001(\005\022\021\n\tshowRange\030\020 \001(\005\022\021\n\tbegintime\030\021 \001" +
-      "(\005\022\017\n\007endtime\030\022 \001(\005\022\023\n\013presentTime\030\023 \001(\005" +
-      "\022%\n\tcondition\030\024 \003(\0132\022.HPCouponCondition\022" +
-      "!\n\007appInfo\030\025 \001(\0132\020.HPCouponAppInfo\"!\n\021HP" +
-      "CouponCondition\022\014\n\004type\030\001 \001(\005\"R\n\017HPCoupo",
-      "nAppInfo\022\r\n\005appid\030\001 \001(\t\022\016\n\006appuin\030\002 \001(\t\022" +
-      "\017\n\007appname\030\003 \001(\t\022\017\n\007appicon\030\004 \001(\t\"5\n\017HPT" +
-      "akeCouponReq\022\"\n\006coupon\030\001 \003(\0132\022.HPTakeCou" +
-      "ponParam\"4\n\021HPTakeCouponParam\022\020\n\010couponI" +
-      "d\030\t \002(\t\022\r\n\005actId\030\n \002(\t*%\n\021RechargePriceT" +
-      "ype\022\007\n\003RMB\020\001\022\007\n\003USD\020\002*\233\001\n\024RechargeSuccRe" +
-      "spCode\022\031\n\025RECHARGE_DEAL_SUCCESS\020\000\022!\n\024REC" +
-      "HARGE_DEAL_FAILED\020\377\377\377\377\377\377\377\377\377\001\022#\n\026RECHARGE" +
-      "_INVALID_ORDER\020\376\377\377\377\377\377\377\377\377\001\022 \n\023RECHARGE_PR" +
-      "OCESSING\020\375\377\377\377\377\377\377\377\377\001*\215\001\n\023RechargeBuyItemC",
-      "ode\022\034\n\017PAYRESULT_ERROR\020\377\377\377\377\377\377\377\377\377\001\022\022\n\016PAY" +
-      "RESULT_SUCC\020\000\022\024\n\020PAYRESULT_CANCEL\020\002\022\030\n\024P" +
-      "AYRESULT_PARAMERROR\020\003\022\024\n\020PAYRESULT_ORTHE" +
-      "R\020\004B\030\n\026com.hawk.game.protocol"
+      "sent\030\n \001(\005\022\025\n\rfirstRecharge\030\013 \001(\010\"\224\001\n\020Re" +
+      "chargeInfoSync\022\021\n\tpriceType\030\001 \002(\005\022\031\n\005ite" +
+      "ms\030\002 \003(\0132\n.GoodsItem\022\"\n\016coinMoneyItems\030\003" +
+      " \003(\0132\n.GoodsItem\022\030\n\020coinMoneyDisplay\030\004 \001" +
+      "(\005\022\024\n\014coinMoneyUse\030\005 \001(\005\"E\n\023RechargeSucc",
+      "essSync\022\017\n\007success\030\001 \002(\010\022\017\n\007orderId\030\002 \002(" +
+      "\t\022\014\n\004gold\030\003 \002(\005\"\036\n\013RechargeReq\022\017\n\007goodsI" +
+      "d\030\001 \002(\t\"b\n\014RechargeResp\022\022\n\nrechargeId\030\001 " +
+      "\002(\t\022\017\n\007goodsId\030\002 \002(\t\022\024\n\014redCoinToken\030\003 \001" +
+      "(\t\022\027\n\017redCoinTokenUrl\030\004 \001(\t\"P\n\023RechargeS" +
+      "uccRequest\022\022\n\nrechargeId\030\001 \002(\t\022\017\n\007goodsI" +
+      "d\030\002 \002(\t\022\024\n\014rechargeInfo\030\003 \001(\t\"K\n\024Recharg" +
+      "eSuccResponse\022\016\n\006result\030\001 \002(\005\022\017\n\007goodsId" +
+      "\030\002 \001(\t\022\022\n\nrechargeId\030\003 \001(\t\",\n\025RecievePay" +
+      "AddAwardReq\022\023\n\013payAddLevel\030\001 \002(\005\"F\n\026Exch",
+      "angeDiamondsToGold\022\025\n\rexchangeTimes\030\001 \002(" +
+      "\005\022\025\n\rexchangeCount\030\002 \001(\005\"\274\001\n\010GiftItem\022\017\n" +
+      "\007goodsId\030\001 \002(\t\022\016\n\006saleId\030\002 \002(\t\022\020\n\010payOrN" +
+      "ot\030\003 \001(\005\022\016\n\006payRMB\030\004 \001(\005\022\017\n\007gainDia\030\005 \001(" +
+      "\005\022\020\n\010showIcon\030\006 \001(\t\022\024\n\014alreadyTimes\030\007 \001(" +
+      "\005\022\r\n\005award\030\010 \001(\t\022\021\n\tshowPrice\030\t \001(\t\022\022\n\nt" +
+      "imesLimit\030\n \001(\005\"i\n\rMonthCardItem\022\017\n\007good" +
+      "sId\030\001 \002(\t\022\020\n\010payOrNot\030\002 \001(\005\022\016\n\006payRMB\030\003 " +
+      "\002(\005\022\025\n\rmonthCardType\030\004 \002(\005\022\016\n\006saleId\030\005 \001" +
+      "(\t\"B\n\030MonthCardPuchaseInfoSync\022&\n\016monthC",
+      "ardItems\030\001 \003(\0132\016.MonthCardItem\";\n\014GiftIn" +
+      "foSync\022\021\n\tpriceType\030\001 \002(\005\022\030\n\005items\030\002 \003(\013" +
+      "2\t.GiftItem\"<\n\026RechargeBuyItemRequest\022\016\n" +
+      "\006giftId\030\001 \002(\t\022\022\n\nresultCode\030\002 \001(\005\"K\n\023Rec" +
+      "hargeBuyItemResp\022\022\n\nresultInfo\030\001 \002(\t\022\017\n\007" +
+      "goodsId\030\002 \001(\t\022\017\n\007freeBox\030\003 \001(\010\"0\n\024HasFir" +
+      "stRechargeSync\022\030\n\020hasFirstRecharge\030\001 \002(\010" +
+      "\"2\n\026RechargeItemInfoClient\022\030\n\020rechargeIt" +
+      "emInfo\030\001 \002(\t\"Z\n\016CouponItemSync\022!\n\ncoupon" +
+      "Item\030\001 \003(\0132\r.HPCouponItem\022%\n\016userCouponI",
+      "tem\030\002 \003(\0132\r.HPCouponItem\"\313\003\n\014HPCouponIte" +
+      "m\022\r\n\005title\030\001 \001(\t\022\023\n\013couponValue\030\002 \001(\005\022\027\n" +
+      "\017couponThreshold\030\003 \001(\005\022\026\n\016expiryTimeType" +
+      "\030\004 \001(\t\022\026\n\016floatTimeValue\030\005 \001(\005\022\025\n\rfloatT" +
+      "imeUnit\030\006 \001(\t\022\032\n\022fixExpiryTimeBegin\030\007 \001(" +
+      "\005\022\030\n\020fixExpiryTimeEnd\030\010 \001(\005\022\020\n\010couponId\030" +
+      "\t \001(\t\022\r\n\005actId\030\n \001(\t\022\017\n\007batchId\030\013 \001(\t\022\016\n" +
+      "\006status\030\014 \001(\005\022\r\n\005order\030\r \001(\005\022\014\n\004hide\030\016 \001" +
+      "(\010\022\014\n\004pool\030\017 \001(\005\022\021\n\tshowRange\030\020 \001(\005\022\021\n\tb" +
+      "egintime\030\021 \001(\005\022\017\n\007endtime\030\022 \001(\005\022\023\n\013prese",
+      "ntTime\030\023 \001(\005\022%\n\tcondition\030\024 \003(\0132\022.HPCoup" +
+      "onCondition\022!\n\007appInfo\030\025 \001(\0132\020.HPCouponA" +
+      "ppInfo\"!\n\021HPCouponCondition\022\014\n\004type\030\001 \001(" +
+      "\005\"R\n\017HPCouponAppInfo\022\r\n\005appid\030\001 \001(\t\022\016\n\006a" +
+      "ppuin\030\002 \001(\t\022\017\n\007appname\030\003 \001(\t\022\017\n\007appicon\030" +
+      "\004 \001(\t\"5\n\017HPTakeCouponReq\022\"\n\006coupon\030\001 \003(\013" +
+      "2\022.HPTakeCouponParam\"4\n\021HPTakeCouponPara" +
+      "m\022\020\n\010couponId\030\t \002(\t\022\r\n\005actId\030\n \002(\t*%\n\021Re" +
+      "chargePriceType\022\007\n\003RMB\020\001\022\007\n\003USD\020\002*\233\001\n\024Re" +
+      "chargeSuccRespCode\022\031\n\025RECHARGE_DEAL_SUCC",
+      "ESS\020\000\022!\n\024RECHARGE_DEAL_FAILED\020\377\377\377\377\377\377\377\377\377\001" +
+      "\022#\n\026RECHARGE_INVALID_ORDER\020\376\377\377\377\377\377\377\377\377\001\022 \n" +
+      "\023RECHARGE_PROCESSING\020\375\377\377\377\377\377\377\377\377\001*\215\001\n\023Rech" +
+      "argeBuyItemCode\022\034\n\017PAYRESULT_ERROR\020\377\377\377\377\377" +
+      "\377\377\377\377\001\022\022\n\016PAYRESULT_SUCC\020\000\022\024\n\020PAYRESULT_C" +
+      "ANCEL\020\002\022\030\n\024PAYRESULT_PARAMERROR\020\003\022\024\n\020PAY" +
+      "RESULT_ORTHER\020\004B\030\n\026com.hawk.game.protoco" +
+      "l"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -23271,7 +24395,7 @@ public final class Recharge {
           internal_static_RechargeInfoSync_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_RechargeInfoSync_descriptor,
-              new java.lang.String[] { "PriceType", "Items", });
+              new java.lang.String[] { "PriceType", "Items", "CoinMoneyItems", "CoinMoneyDisplay", "CoinMoneyUse", });
           internal_static_RechargeSuccessSync_descriptor =
             getDescriptor().getMessageTypes().get(2);
           internal_static_RechargeSuccessSync_fieldAccessorTable = new
@@ -23289,7 +24413,7 @@ public final class Recharge {
           internal_static_RechargeResp_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_RechargeResp_descriptor,
-              new java.lang.String[] { "RechargeId", "GoodsId", });
+              new java.lang.String[] { "RechargeId", "GoodsId", "RedCoinToken", "RedCoinTokenUrl", });
           internal_static_RechargeSuccRequest_descriptor =
             getDescriptor().getMessageTypes().get(5);
           internal_static_RechargeSuccRequest_fieldAccessorTable = new

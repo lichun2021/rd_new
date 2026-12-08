@@ -30,6 +30,20 @@ public final class SoldierExchange {
      * <code>optional .SoldierType toType = 2;</code>
      */
     com.hawk.game.protocol.Const.SoldierType getToType();
+
+    // optional .PBSECheckInfo checkInfo = 3;
+    /**
+     * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+     */
+    boolean hasCheckInfo();
+    /**
+     * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+     */
+    com.hawk.game.protocol.SoldierExchange.PBSECheckInfo getCheckInfo();
+    /**
+     * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+     */
+    com.hawk.game.protocol.SoldierExchange.PBSECheckInfoOrBuilder getCheckInfoOrBuilder();
   }
   /**
    * Protobuf type {@code PBSEReq}
@@ -108,6 +122,19 @@ public final class SoldierExchange {
               }
               break;
             }
+            case 26: {
+              com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000004) == 0x00000004)) {
+                subBuilder = checkInfo_.toBuilder();
+              }
+              checkInfo_ = input.readMessage(com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(checkInfo_);
+                checkInfo_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000004;
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -180,9 +207,32 @@ public final class SoldierExchange {
       return toType_;
     }
 
+    // optional .PBSECheckInfo checkInfo = 3;
+    public static final int CHECKINFO_FIELD_NUMBER = 3;
+    private com.hawk.game.protocol.SoldierExchange.PBSECheckInfo checkInfo_;
+    /**
+     * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+     */
+    public boolean hasCheckInfo() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+     */
+    public com.hawk.game.protocol.SoldierExchange.PBSECheckInfo getCheckInfo() {
+      return checkInfo_;
+    }
+    /**
+     * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+     */
+    public com.hawk.game.protocol.SoldierExchange.PBSECheckInfoOrBuilder getCheckInfoOrBuilder() {
+      return checkInfo_;
+    }
+
     private void initFields() {
       fromType_ = com.hawk.game.protocol.Const.SoldierType.XXXXXXXXXXXMAN;
       toType_ = com.hawk.game.protocol.Const.SoldierType.XXXXXXXXXXXMAN;
+      checkInfo_ = com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -202,6 +252,9 @@ public final class SoldierExchange {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeEnum(2, toType_.getNumber());
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeMessage(3, checkInfo_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -218,6 +271,10 @@ public final class SoldierExchange {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(2, toType_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, checkInfo_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -331,6 +388,7 @@ public final class SoldierExchange {
       }
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getCheckInfoFieldBuilder();
         }
       }
       private static Builder create() {
@@ -343,6 +401,12 @@ public final class SoldierExchange {
         bitField0_ = (bitField0_ & ~0x00000001);
         toType_ = com.hawk.game.protocol.Const.SoldierType.XXXXXXXXXXXMAN;
         bitField0_ = (bitField0_ & ~0x00000002);
+        if (checkInfoBuilder_ == null) {
+          checkInfo_ = com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.getDefaultInstance();
+        } else {
+          checkInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -379,6 +443,14 @@ public final class SoldierExchange {
           to_bitField0_ |= 0x00000002;
         }
         result.toType_ = toType_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        if (checkInfoBuilder_ == null) {
+          result.checkInfo_ = checkInfo_;
+        } else {
+          result.checkInfo_ = checkInfoBuilder_.build();
+        }
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -400,6 +472,9 @@ public final class SoldierExchange {
         }
         if (other.hasToType()) {
           setToType(other.getToType());
+        }
+        if (other.hasCheckInfo()) {
+          mergeCheckInfo(other.getCheckInfo());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -498,6 +573,123 @@ public final class SoldierExchange {
         toType_ = com.hawk.game.protocol.Const.SoldierType.XXXXXXXXXXXMAN;
         onChanged();
         return this;
+      }
+
+      // optional .PBSECheckInfo checkInfo = 3;
+      private com.hawk.game.protocol.SoldierExchange.PBSECheckInfo checkInfo_ = com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.SoldierExchange.PBSECheckInfo, com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder, com.hawk.game.protocol.SoldierExchange.PBSECheckInfoOrBuilder> checkInfoBuilder_;
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+       */
+      public boolean hasCheckInfo() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+       */
+      public com.hawk.game.protocol.SoldierExchange.PBSECheckInfo getCheckInfo() {
+        if (checkInfoBuilder_ == null) {
+          return checkInfo_;
+        } else {
+          return checkInfoBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+       */
+      public Builder setCheckInfo(com.hawk.game.protocol.SoldierExchange.PBSECheckInfo value) {
+        if (checkInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkInfo_ = value;
+          onChanged();
+        } else {
+          checkInfoBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+       */
+      public Builder setCheckInfo(
+          com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder builderForValue) {
+        if (checkInfoBuilder_ == null) {
+          checkInfo_ = builderForValue.build();
+          onChanged();
+        } else {
+          checkInfoBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+       */
+      public Builder mergeCheckInfo(com.hawk.game.protocol.SoldierExchange.PBSECheckInfo value) {
+        if (checkInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004) &&
+              checkInfo_ != com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.getDefaultInstance()) {
+            checkInfo_ =
+              com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.newBuilder(checkInfo_).mergeFrom(value).buildPartial();
+          } else {
+            checkInfo_ = value;
+          }
+          onChanged();
+        } else {
+          checkInfoBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+       */
+      public Builder clearCheckInfo() {
+        if (checkInfoBuilder_ == null) {
+          checkInfo_ = com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.getDefaultInstance();
+          onChanged();
+        } else {
+          checkInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+       */
+      public com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder getCheckInfoBuilder() {
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return getCheckInfoFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+       */
+      public com.hawk.game.protocol.SoldierExchange.PBSECheckInfoOrBuilder getCheckInfoOrBuilder() {
+        if (checkInfoBuilder_ != null) {
+          return checkInfoBuilder_.getMessageOrBuilder();
+        } else {
+          return checkInfo_;
+        }
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 3;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.SoldierExchange.PBSECheckInfo, com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder, com.hawk.game.protocol.SoldierExchange.PBSECheckInfoOrBuilder> 
+          getCheckInfoFieldBuilder() {
+        if (checkInfoBuilder_ == null) {
+          checkInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.SoldierExchange.PBSECheckInfo, com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder, com.hawk.game.protocol.SoldierExchange.PBSECheckInfoOrBuilder>(
+                  checkInfo_,
+                  getParentForChildren(),
+                  isClean());
+          checkInfo_ = null;
+        }
+        return checkInfoBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:PBSEReq)
@@ -629,6 +821,20 @@ public final class SoldierExchange {
      * </pre>
      */
     int getCheckErr(int index);
+
+    // optional .PBSECheckInfo checkInfo = 10;
+    /**
+     * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+     */
+    boolean hasCheckInfo();
+    /**
+     * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+     */
+    com.hawk.game.protocol.SoldierExchange.PBSECheckInfo getCheckInfo();
+    /**
+     * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+     */
+    com.hawk.game.protocol.SoldierExchange.PBSECheckInfoOrBuilder getCheckInfoOrBuilder();
   }
   /**
    * Protobuf type {@code PBSEResp}
@@ -757,6 +963,19 @@ public final class SoldierExchange {
                 checkErr_.add(input.readInt32());
               }
               input.popLimit(limit);
+              break;
+            }
+            case 82: {
+              com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000020) == 0x00000020)) {
+                subBuilder = checkInfo_.toBuilder();
+              }
+              checkInfo_ = input.readMessage(com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(checkInfo_);
+                checkInfo_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000020;
               break;
             }
           }
@@ -961,6 +1180,28 @@ public final class SoldierExchange {
       return checkErr_.get(index);
     }
 
+    // optional .PBSECheckInfo checkInfo = 10;
+    public static final int CHECKINFO_FIELD_NUMBER = 10;
+    private com.hawk.game.protocol.SoldierExchange.PBSECheckInfo checkInfo_;
+    /**
+     * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+     */
+    public boolean hasCheckInfo() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+     */
+    public com.hawk.game.protocol.SoldierExchange.PBSECheckInfo getCheckInfo() {
+      return checkInfo_;
+    }
+    /**
+     * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+     */
+    public com.hawk.game.protocol.SoldierExchange.PBSECheckInfoOrBuilder getCheckInfoOrBuilder() {
+      return checkInfo_;
+    }
+
     private void initFields() {
       fromType_ = com.hawk.game.protocol.Const.SoldierType.XXXXXXXXXXXMAN;
       toType_ = com.hawk.game.protocol.Const.SoldierType.XXXXXXXXXXXMAN;
@@ -968,6 +1209,7 @@ public final class SoldierExchange {
       toInfo_ = com.hawk.game.protocol.SoldierExchange.PBSEInfo.getDefaultInstance();
       createTime_ = 0L;
       checkErr_ = java.util.Collections.emptyList();
+      checkInfo_ = com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -1011,6 +1253,9 @@ public final class SoldierExchange {
       for (int i = 0; i < checkErr_.size(); i++) {
         output.writeInt32(9, checkErr_.get(i));
       }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeMessage(10, checkInfo_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -1048,6 +1293,10 @@ public final class SoldierExchange {
         }
         size += dataSize;
         size += 1 * getCheckErrList().size();
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(10, checkInfo_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -1163,6 +1412,7 @@ public final class SoldierExchange {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           getFromInfoFieldBuilder();
           getToInfoFieldBuilder();
+          getCheckInfoFieldBuilder();
         }
       }
       private static Builder create() {
@@ -1191,6 +1441,12 @@ public final class SoldierExchange {
         bitField0_ = (bitField0_ & ~0x00000010);
         checkErr_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00000020);
+        if (checkInfoBuilder_ == null) {
+          checkInfo_ = com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.getDefaultInstance();
+        } else {
+          checkInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000040);
         return this;
       }
 
@@ -1252,6 +1508,14 @@ public final class SoldierExchange {
           bitField0_ = (bitField0_ & ~0x00000020);
         }
         result.checkErr_ = checkErr_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        if (checkInfoBuilder_ == null) {
+          result.checkInfo_ = checkInfo_;
+        } else {
+          result.checkInfo_ = checkInfoBuilder_.build();
+        }
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -1292,6 +1556,9 @@ public final class SoldierExchange {
             checkErr_.addAll(other.checkErr_);
           }
           onChanged();
+        }
+        if (other.hasCheckInfo()) {
+          mergeCheckInfo(other.getCheckInfo());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -1853,6 +2120,123 @@ public final class SoldierExchange {
         return this;
       }
 
+      // optional .PBSECheckInfo checkInfo = 10;
+      private com.hawk.game.protocol.SoldierExchange.PBSECheckInfo checkInfo_ = com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.SoldierExchange.PBSECheckInfo, com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder, com.hawk.game.protocol.SoldierExchange.PBSECheckInfoOrBuilder> checkInfoBuilder_;
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+       */
+      public boolean hasCheckInfo() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+       */
+      public com.hawk.game.protocol.SoldierExchange.PBSECheckInfo getCheckInfo() {
+        if (checkInfoBuilder_ == null) {
+          return checkInfo_;
+        } else {
+          return checkInfoBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+       */
+      public Builder setCheckInfo(com.hawk.game.protocol.SoldierExchange.PBSECheckInfo value) {
+        if (checkInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkInfo_ = value;
+          onChanged();
+        } else {
+          checkInfoBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000040;
+        return this;
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+       */
+      public Builder setCheckInfo(
+          com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder builderForValue) {
+        if (checkInfoBuilder_ == null) {
+          checkInfo_ = builderForValue.build();
+          onChanged();
+        } else {
+          checkInfoBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000040;
+        return this;
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+       */
+      public Builder mergeCheckInfo(com.hawk.game.protocol.SoldierExchange.PBSECheckInfo value) {
+        if (checkInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00000040) == 0x00000040) &&
+              checkInfo_ != com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.getDefaultInstance()) {
+            checkInfo_ =
+              com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.newBuilder(checkInfo_).mergeFrom(value).buildPartial();
+          } else {
+            checkInfo_ = value;
+          }
+          onChanged();
+        } else {
+          checkInfoBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000040;
+        return this;
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+       */
+      public Builder clearCheckInfo() {
+        if (checkInfoBuilder_ == null) {
+          checkInfo_ = com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.getDefaultInstance();
+          onChanged();
+        } else {
+          checkInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000040);
+        return this;
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+       */
+      public com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder getCheckInfoBuilder() {
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return getCheckInfoFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+       */
+      public com.hawk.game.protocol.SoldierExchange.PBSECheckInfoOrBuilder getCheckInfoOrBuilder() {
+        if (checkInfoBuilder_ != null) {
+          return checkInfoBuilder_.getMessageOrBuilder();
+        } else {
+          return checkInfo_;
+        }
+      }
+      /**
+       * <code>optional .PBSECheckInfo checkInfo = 10;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.SoldierExchange.PBSECheckInfo, com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder, com.hawk.game.protocol.SoldierExchange.PBSECheckInfoOrBuilder> 
+          getCheckInfoFieldBuilder() {
+        if (checkInfoBuilder_ == null) {
+          checkInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.SoldierExchange.PBSECheckInfo, com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder, com.hawk.game.protocol.SoldierExchange.PBSECheckInfoOrBuilder>(
+                  checkInfo_,
+                  getParentForChildren(),
+                  isClean());
+          checkInfo_ = null;
+        }
+        return checkInfoBuilder_;
+      }
+
       // @@protoc_insertion_point(builder_scope:PBSEResp)
     }
 
@@ -2214,6 +2598,45 @@ public final class SoldierExchange {
      */
     com.hawk.game.protocol.SoldierExchange.NationHospitalArmyOrBuilder getNhArmyInfoOrBuilder(
         int index);
+
+    // repeated int32 superTechnology = 11;
+    /**
+     * <code>repeated int32 superTechnology = 11;</code>
+     */
+    java.util.List<java.lang.Integer> getSuperTechnologyList();
+    /**
+     * <code>repeated int32 superTechnology = 11;</code>
+     */
+    int getSuperTechnologyCount();
+    /**
+     * <code>repeated int32 superTechnology = 11;</code>
+     */
+    int getSuperTechnology(int index);
+
+    // repeated .ArmourOtherInfo otherInfo = 12;
+    /**
+     * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+     */
+    java.util.List<com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo> 
+        getOtherInfoList();
+    /**
+     * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+     */
+    com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo getOtherInfo(int index);
+    /**
+     * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+     */
+    int getOtherInfoCount();
+    /**
+     * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+     */
+    java.util.List<? extends com.hawk.game.protocol.SoldierExchange.ArmourOtherInfoOrBuilder> 
+        getOtherInfoOrBuilderList();
+    /**
+     * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+     */
+    com.hawk.game.protocol.SoldierExchange.ArmourOtherInfoOrBuilder getOtherInfoOrBuilder(
+        int index);
   }
   /**
    * Protobuf type {@code PBSEInfo}
@@ -2357,6 +2780,35 @@ public final class SoldierExchange {
               nhArmyInfo_.add(input.readMessage(com.hawk.game.protocol.SoldierExchange.NationHospitalArmy.PARSER, extensionRegistry));
               break;
             }
+            case 88: {
+              if (!((mutable_bitField0_ & 0x00000200) == 0x00000200)) {
+                superTechnology_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000200;
+              }
+              superTechnology_.add(input.readInt32());
+              break;
+            }
+            case 90: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000200) == 0x00000200) && input.getBytesUntilLimit() > 0) {
+                superTechnology_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000200;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                superTechnology_.add(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 98: {
+              if (!((mutable_bitField0_ & 0x00000400) == 0x00000400)) {
+                otherInfo_ = new java.util.ArrayList<com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo>();
+                mutable_bitField0_ |= 0x00000400;
+              }
+              otherInfo_.add(input.readMessage(com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.PARSER, extensionRegistry));
+              break;
+            }
           }
         }
       } catch (com.google.protobuf.InvalidProtocolBufferException e) {
@@ -2382,6 +2834,12 @@ public final class SoldierExchange {
         }
         if (((mutable_bitField0_ & 0x00000100) == 0x00000100)) {
           nhArmyInfo_ = java.util.Collections.unmodifiableList(nhArmyInfo_);
+        }
+        if (((mutable_bitField0_ & 0x00000200) == 0x00000200)) {
+          superTechnology_ = java.util.Collections.unmodifiableList(superTechnology_);
+        }
+        if (((mutable_bitField0_ & 0x00000400) == 0x00000400)) {
+          otherInfo_ = java.util.Collections.unmodifiableList(otherInfo_);
         }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
@@ -2853,6 +3311,65 @@ public final class SoldierExchange {
       return nhArmyInfo_.get(index);
     }
 
+    // repeated int32 superTechnology = 11;
+    public static final int SUPERTECHNOLOGY_FIELD_NUMBER = 11;
+    private java.util.List<java.lang.Integer> superTechnology_;
+    /**
+     * <code>repeated int32 superTechnology = 11;</code>
+     */
+    public java.util.List<java.lang.Integer>
+        getSuperTechnologyList() {
+      return superTechnology_;
+    }
+    /**
+     * <code>repeated int32 superTechnology = 11;</code>
+     */
+    public int getSuperTechnologyCount() {
+      return superTechnology_.size();
+    }
+    /**
+     * <code>repeated int32 superTechnology = 11;</code>
+     */
+    public int getSuperTechnology(int index) {
+      return superTechnology_.get(index);
+    }
+
+    // repeated .ArmourOtherInfo otherInfo = 12;
+    public static final int OTHERINFO_FIELD_NUMBER = 12;
+    private java.util.List<com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo> otherInfo_;
+    /**
+     * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+     */
+    public java.util.List<com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo> getOtherInfoList() {
+      return otherInfo_;
+    }
+    /**
+     * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+     */
+    public java.util.List<? extends com.hawk.game.protocol.SoldierExchange.ArmourOtherInfoOrBuilder> 
+        getOtherInfoOrBuilderList() {
+      return otherInfo_;
+    }
+    /**
+     * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+     */
+    public int getOtherInfoCount() {
+      return otherInfo_.size();
+    }
+    /**
+     * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+     */
+    public com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo getOtherInfo(int index) {
+      return otherInfo_.get(index);
+    }
+    /**
+     * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+     */
+    public com.hawk.game.protocol.SoldierExchange.ArmourOtherInfoOrBuilder getOtherInfoOrBuilder(
+        int index) {
+      return otherInfo_.get(index);
+    }
+
     private void initFields() {
       effects_ = java.util.Collections.emptyList();
       superSoldiers_ = java.util.Collections.emptyList();
@@ -2863,6 +3380,8 @@ public final class SoldierExchange {
       plantTechs_ = java.util.Collections.emptyList();
       mechaCore_ = com.hawk.game.protocol.MechaCore.MechaCoreInfoSync.getDefaultInstance();
       nhArmyInfo_ = java.util.Collections.emptyList();
+      superTechnology_ = java.util.Collections.emptyList();
+      otherInfo_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2905,6 +3424,12 @@ public final class SoldierExchange {
           return false;
         }
       }
+      for (int i = 0; i < getOtherInfoCount(); i++) {
+        if (!getOtherInfo(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -2938,6 +3463,12 @@ public final class SoldierExchange {
       }
       for (int i = 0; i < nhArmyInfo_.size(); i++) {
         output.writeMessage(10, nhArmyInfo_.get(i));
+      }
+      for (int i = 0; i < superTechnology_.size(); i++) {
+        output.writeInt32(11, superTechnology_.get(i));
+      }
+      for (int i = 0; i < otherInfo_.size(); i++) {
+        output.writeMessage(12, otherInfo_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -2983,6 +3514,19 @@ public final class SoldierExchange {
       for (int i = 0; i < nhArmyInfo_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(10, nhArmyInfo_.get(i));
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < superTechnology_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(superTechnology_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getSuperTechnologyList().size();
+      }
+      for (int i = 0; i < otherInfo_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(12, otherInfo_.get(i));
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -3105,6 +3649,7 @@ public final class SoldierExchange {
           getPlantTechsFieldBuilder();
           getMechaCoreFieldBuilder();
           getNhArmyInfoFieldBuilder();
+          getOtherInfoFieldBuilder();
         }
       }
       private static Builder create() {
@@ -3166,6 +3711,14 @@ public final class SoldierExchange {
           bitField0_ = (bitField0_ & ~0x00000100);
         } else {
           nhArmyInfoBuilder_.clear();
+        }
+        superTechnology_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000200);
+        if (otherInfoBuilder_ == null) {
+          otherInfo_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000400);
+        } else {
+          otherInfoBuilder_.clear();
         }
         return this;
       }
@@ -3272,6 +3825,20 @@ public final class SoldierExchange {
           result.nhArmyInfo_ = nhArmyInfo_;
         } else {
           result.nhArmyInfo_ = nhArmyInfoBuilder_.build();
+        }
+        if (((bitField0_ & 0x00000200) == 0x00000200)) {
+          superTechnology_ = java.util.Collections.unmodifiableList(superTechnology_);
+          bitField0_ = (bitField0_ & ~0x00000200);
+        }
+        result.superTechnology_ = superTechnology_;
+        if (otherInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00000400) == 0x00000400)) {
+            otherInfo_ = java.util.Collections.unmodifiableList(otherInfo_);
+            bitField0_ = (bitField0_ & ~0x00000400);
+          }
+          result.otherInfo_ = otherInfo_;
+        } else {
+          result.otherInfo_ = otherInfoBuilder_.build();
         }
         result.bitField0_ = to_bitField0_;
         onBuilt();
@@ -3454,6 +4021,42 @@ public final class SoldierExchange {
             }
           }
         }
+        if (!other.superTechnology_.isEmpty()) {
+          if (superTechnology_.isEmpty()) {
+            superTechnology_ = other.superTechnology_;
+            bitField0_ = (bitField0_ & ~0x00000200);
+          } else {
+            ensureSuperTechnologyIsMutable();
+            superTechnology_.addAll(other.superTechnology_);
+          }
+          onChanged();
+        }
+        if (otherInfoBuilder_ == null) {
+          if (!other.otherInfo_.isEmpty()) {
+            if (otherInfo_.isEmpty()) {
+              otherInfo_ = other.otherInfo_;
+              bitField0_ = (bitField0_ & ~0x00000400);
+            } else {
+              ensureOtherInfoIsMutable();
+              otherInfo_.addAll(other.otherInfo_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.otherInfo_.isEmpty()) {
+            if (otherInfoBuilder_.isEmpty()) {
+              otherInfoBuilder_.dispose();
+              otherInfoBuilder_ = null;
+              otherInfo_ = other.otherInfo_;
+              bitField0_ = (bitField0_ & ~0x00000400);
+              otherInfoBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getOtherInfoFieldBuilder() : null;
+            } else {
+              otherInfoBuilder_.addAllMessages(other.otherInfo_);
+            }
+          }
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -3491,6 +4094,12 @@ public final class SoldierExchange {
         }
         for (int i = 0; i < getNhArmyInfoCount(); i++) {
           if (!getNhArmyInfo(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        for (int i = 0; i < getOtherInfoCount(); i++) {
+          if (!getOtherInfo(i).isInitialized()) {
             
             return false;
           }
@@ -5848,6 +6457,312 @@ public final class SoldierExchange {
         return nhArmyInfoBuilder_;
       }
 
+      // repeated int32 superTechnology = 11;
+      private java.util.List<java.lang.Integer> superTechnology_ = java.util.Collections.emptyList();
+      private void ensureSuperTechnologyIsMutable() {
+        if (!((bitField0_ & 0x00000200) == 0x00000200)) {
+          superTechnology_ = new java.util.ArrayList<java.lang.Integer>(superTechnology_);
+          bitField0_ |= 0x00000200;
+         }
+      }
+      /**
+       * <code>repeated int32 superTechnology = 11;</code>
+       */
+      public java.util.List<java.lang.Integer>
+          getSuperTechnologyList() {
+        return java.util.Collections.unmodifiableList(superTechnology_);
+      }
+      /**
+       * <code>repeated int32 superTechnology = 11;</code>
+       */
+      public int getSuperTechnologyCount() {
+        return superTechnology_.size();
+      }
+      /**
+       * <code>repeated int32 superTechnology = 11;</code>
+       */
+      public int getSuperTechnology(int index) {
+        return superTechnology_.get(index);
+      }
+      /**
+       * <code>repeated int32 superTechnology = 11;</code>
+       */
+      public Builder setSuperTechnology(
+          int index, int value) {
+        ensureSuperTechnologyIsMutable();
+        superTechnology_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 superTechnology = 11;</code>
+       */
+      public Builder addSuperTechnology(int value) {
+        ensureSuperTechnologyIsMutable();
+        superTechnology_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 superTechnology = 11;</code>
+       */
+      public Builder addAllSuperTechnology(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureSuperTechnologyIsMutable();
+        super.addAll(values, superTechnology_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 superTechnology = 11;</code>
+       */
+      public Builder clearSuperTechnology() {
+        superTechnology_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000200);
+        onChanged();
+        return this;
+      }
+
+      // repeated .ArmourOtherInfo otherInfo = 12;
+      private java.util.List<com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo> otherInfo_ =
+        java.util.Collections.emptyList();
+      private void ensureOtherInfoIsMutable() {
+        if (!((bitField0_ & 0x00000400) == 0x00000400)) {
+          otherInfo_ = new java.util.ArrayList<com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo>(otherInfo_);
+          bitField0_ |= 0x00000400;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo, com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.Builder, com.hawk.game.protocol.SoldierExchange.ArmourOtherInfoOrBuilder> otherInfoBuilder_;
+
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo> getOtherInfoList() {
+        if (otherInfoBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(otherInfo_);
+        } else {
+          return otherInfoBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public int getOtherInfoCount() {
+        if (otherInfoBuilder_ == null) {
+          return otherInfo_.size();
+        } else {
+          return otherInfoBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo getOtherInfo(int index) {
+        if (otherInfoBuilder_ == null) {
+          return otherInfo_.get(index);
+        } else {
+          return otherInfoBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public Builder setOtherInfo(
+          int index, com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo value) {
+        if (otherInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureOtherInfoIsMutable();
+          otherInfo_.set(index, value);
+          onChanged();
+        } else {
+          otherInfoBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public Builder setOtherInfo(
+          int index, com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.Builder builderForValue) {
+        if (otherInfoBuilder_ == null) {
+          ensureOtherInfoIsMutable();
+          otherInfo_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          otherInfoBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public Builder addOtherInfo(com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo value) {
+        if (otherInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureOtherInfoIsMutable();
+          otherInfo_.add(value);
+          onChanged();
+        } else {
+          otherInfoBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public Builder addOtherInfo(
+          int index, com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo value) {
+        if (otherInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureOtherInfoIsMutable();
+          otherInfo_.add(index, value);
+          onChanged();
+        } else {
+          otherInfoBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public Builder addOtherInfo(
+          com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.Builder builderForValue) {
+        if (otherInfoBuilder_ == null) {
+          ensureOtherInfoIsMutable();
+          otherInfo_.add(builderForValue.build());
+          onChanged();
+        } else {
+          otherInfoBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public Builder addOtherInfo(
+          int index, com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.Builder builderForValue) {
+        if (otherInfoBuilder_ == null) {
+          ensureOtherInfoIsMutable();
+          otherInfo_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          otherInfoBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public Builder addAllOtherInfo(
+          java.lang.Iterable<? extends com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo> values) {
+        if (otherInfoBuilder_ == null) {
+          ensureOtherInfoIsMutable();
+          super.addAll(values, otherInfo_);
+          onChanged();
+        } else {
+          otherInfoBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public Builder clearOtherInfo() {
+        if (otherInfoBuilder_ == null) {
+          otherInfo_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000400);
+          onChanged();
+        } else {
+          otherInfoBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public Builder removeOtherInfo(int index) {
+        if (otherInfoBuilder_ == null) {
+          ensureOtherInfoIsMutable();
+          otherInfo_.remove(index);
+          onChanged();
+        } else {
+          otherInfoBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.Builder getOtherInfoBuilder(
+          int index) {
+        return getOtherInfoFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public com.hawk.game.protocol.SoldierExchange.ArmourOtherInfoOrBuilder getOtherInfoOrBuilder(
+          int index) {
+        if (otherInfoBuilder_ == null) {
+          return otherInfo_.get(index);  } else {
+          return otherInfoBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public java.util.List<? extends com.hawk.game.protocol.SoldierExchange.ArmourOtherInfoOrBuilder> 
+           getOtherInfoOrBuilderList() {
+        if (otherInfoBuilder_ != null) {
+          return otherInfoBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(otherInfo_);
+        }
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.Builder addOtherInfoBuilder() {
+        return getOtherInfoFieldBuilder().addBuilder(
+            com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.Builder addOtherInfoBuilder(
+          int index) {
+        return getOtherInfoFieldBuilder().addBuilder(
+            index, com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .ArmourOtherInfo otherInfo = 12;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.Builder> 
+           getOtherInfoBuilderList() {
+        return getOtherInfoFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo, com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.Builder, com.hawk.game.protocol.SoldierExchange.ArmourOtherInfoOrBuilder> 
+          getOtherInfoFieldBuilder() {
+        if (otherInfoBuilder_ == null) {
+          otherInfoBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo, com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.Builder, com.hawk.game.protocol.SoldierExchange.ArmourOtherInfoOrBuilder>(
+                  otherInfo_,
+                  ((bitField0_ & 0x00000400) == 0x00000400),
+                  getParentForChildren(),
+                  isClean());
+          otherInfo_ = null;
+        }
+        return otherInfoBuilder_;
+      }
+
       // @@protoc_insertion_point(builder_scope:PBSEInfo)
     }
 
@@ -7537,6 +8452,26 @@ public final class SoldierExchange {
      * </pre>
      */
     long getCd();
+
+    // optional int64 techBattlePoint = 7;
+    /**
+     * <code>optional int64 techBattlePoint = 7;</code>
+     */
+    boolean hasTechBattlePoint();
+    /**
+     * <code>optional int64 techBattlePoint = 7;</code>
+     */
+    long getTechBattlePoint();
+
+    // optional int32 plantScienceBattlePoint = 8;
+    /**
+     * <code>optional int32 plantScienceBattlePoint = 8;</code>
+     */
+    boolean hasPlantScienceBattlePoint();
+    /**
+     * <code>optional int32 plantScienceBattlePoint = 8;</code>
+     */
+    int getPlantScienceBattlePoint();
   }
   /**
    * Protobuf type {@code PBSEActivitySync}
@@ -7636,6 +8571,16 @@ public final class SoldierExchange {
             case 48: {
               bitField0_ |= 0x00000004;
               cd_ = input.readInt64();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000008;
+              techBattlePoint_ = input.readInt64();
+              break;
+            }
+            case 64: {
+              bitField0_ |= 0x00000010;
+              plantScienceBattlePoint_ = input.readInt32();
               break;
             }
           }
@@ -7897,6 +8842,38 @@ public final class SoldierExchange {
       return cd_;
     }
 
+    // optional int64 techBattlePoint = 7;
+    public static final int TECHBATTLEPOINT_FIELD_NUMBER = 7;
+    private long techBattlePoint_;
+    /**
+     * <code>optional int64 techBattlePoint = 7;</code>
+     */
+    public boolean hasTechBattlePoint() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int64 techBattlePoint = 7;</code>
+     */
+    public long getTechBattlePoint() {
+      return techBattlePoint_;
+    }
+
+    // optional int32 plantScienceBattlePoint = 8;
+    public static final int PLANTSCIENCEBATTLEPOINT_FIELD_NUMBER = 8;
+    private int plantScienceBattlePoint_;
+    /**
+     * <code>optional int32 plantScienceBattlePoint = 8;</code>
+     */
+    public boolean hasPlantScienceBattlePoint() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int32 plantScienceBattlePoint = 8;</code>
+     */
+    public int getPlantScienceBattlePoint() {
+      return plantScienceBattlePoint_;
+    }
+
     private void initFields() {
       exchangeTimes_ = 0;
       lastExchangeType_ = com.hawk.game.protocol.Const.SoldierType.XXXXXXXXXXXMAN;
@@ -7904,6 +8881,8 @@ public final class SoldierExchange {
       histroyId_ = com.google.protobuf.LazyStringArrayList.EMPTY;
       histroyDetail_ = java.util.Collections.emptyList();
       cd_ = 0L;
+      techBattlePoint_ = 0L;
+      plantScienceBattlePoint_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -7940,6 +8919,12 @@ public final class SoldierExchange {
       }
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         output.writeInt64(6, cd_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(7, techBattlePoint_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt32(8, plantScienceBattlePoint_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -7978,6 +8963,14 @@ public final class SoldierExchange {
       if (((bitField0_ & 0x00000004) == 0x00000004)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt64Size(6, cd_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(7, techBattlePoint_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(8, plantScienceBattlePoint_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -8121,6 +9114,10 @@ public final class SoldierExchange {
         }
         cd_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000020);
+        techBattlePoint_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000040);
+        plantScienceBattlePoint_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000080);
         return this;
       }
 
@@ -8185,6 +9182,14 @@ public final class SoldierExchange {
           to_bitField0_ |= 0x00000004;
         }
         result.cd_ = cd_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.techBattlePoint_ = techBattlePoint_;
+        if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.plantScienceBattlePoint_ = plantScienceBattlePoint_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -8271,6 +9276,12 @@ public final class SoldierExchange {
         }
         if (other.hasCd()) {
           setCd(other.getCd());
+        }
+        if (other.hasTechBattlePoint()) {
+          setTechBattlePoint(other.getTechBattlePoint());
+        }
+        if (other.hasPlantScienceBattlePoint()) {
+          setPlantScienceBattlePoint(other.getPlantScienceBattlePoint());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -9132,6 +10143,72 @@ public final class SoldierExchange {
       public Builder clearCd() {
         bitField0_ = (bitField0_ & ~0x00000020);
         cd_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // optional int64 techBattlePoint = 7;
+      private long techBattlePoint_ ;
+      /**
+       * <code>optional int64 techBattlePoint = 7;</code>
+       */
+      public boolean hasTechBattlePoint() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional int64 techBattlePoint = 7;</code>
+       */
+      public long getTechBattlePoint() {
+        return techBattlePoint_;
+      }
+      /**
+       * <code>optional int64 techBattlePoint = 7;</code>
+       */
+      public Builder setTechBattlePoint(long value) {
+        bitField0_ |= 0x00000040;
+        techBattlePoint_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 techBattlePoint = 7;</code>
+       */
+      public Builder clearTechBattlePoint() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        techBattlePoint_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // optional int32 plantScienceBattlePoint = 8;
+      private int plantScienceBattlePoint_ ;
+      /**
+       * <code>optional int32 plantScienceBattlePoint = 8;</code>
+       */
+      public boolean hasPlantScienceBattlePoint() {
+        return ((bitField0_ & 0x00000080) == 0x00000080);
+      }
+      /**
+       * <code>optional int32 plantScienceBattlePoint = 8;</code>
+       */
+      public int getPlantScienceBattlePoint() {
+        return plantScienceBattlePoint_;
+      }
+      /**
+       * <code>optional int32 plantScienceBattlePoint = 8;</code>
+       */
+      public Builder setPlantScienceBattlePoint(int value) {
+        bitField0_ |= 0x00000080;
+        plantScienceBattlePoint_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 plantScienceBattlePoint = 8;</code>
+       */
+      public Builder clearPlantScienceBattlePoint() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        plantScienceBattlePoint_ = 0;
         onChanged();
         return this;
       }
@@ -10587,6 +11664,976 @@ public final class SoldierExchange {
     // @@protoc_insertion_point(class_scope:PBSEOpenPageReq)
   }
 
+  public interface PBSECheckInfoOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // optional bool exchangeSuperTech = 1;
+    /**
+     * <code>optional bool exchangeSuperTech = 1;</code>
+     */
+    boolean hasExchangeSuperTech();
+    /**
+     * <code>optional bool exchangeSuperTech = 1;</code>
+     */
+    boolean getExchangeSuperTech();
+  }
+  /**
+   * Protobuf type {@code PBSECheckInfo}
+   */
+  public static final class PBSECheckInfo extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSECheckInfoOrBuilder {
+    // Use PBSECheckInfo.newBuilder() to construct.
+    private PBSECheckInfo(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSECheckInfo(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSECheckInfo defaultInstance;
+    public static PBSECheckInfo getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSECheckInfo getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSECheckInfo(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              exchangeSuperTech_ = input.readBool();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.SoldierExchange.internal_static_PBSECheckInfo_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.SoldierExchange.internal_static_PBSECheckInfo_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.class, com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSECheckInfo> PARSER =
+        new com.google.protobuf.AbstractParser<PBSECheckInfo>() {
+      public PBSECheckInfo parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSECheckInfo(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSECheckInfo> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // optional bool exchangeSuperTech = 1;
+    public static final int EXCHANGESUPERTECH_FIELD_NUMBER = 1;
+    private boolean exchangeSuperTech_;
+    /**
+     * <code>optional bool exchangeSuperTech = 1;</code>
+     */
+    public boolean hasExchangeSuperTech() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional bool exchangeSuperTech = 1;</code>
+     */
+    public boolean getExchangeSuperTech() {
+      return exchangeSuperTech_;
+    }
+
+    private void initFields() {
+      exchangeSuperTech_ = false;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBool(1, exchangeSuperTech_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(1, exchangeSuperTech_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.SoldierExchange.PBSECheckInfo parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.PBSECheckInfo parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.PBSECheckInfo parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.PBSECheckInfo parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.PBSECheckInfo parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.PBSECheckInfo parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.PBSECheckInfo parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.PBSECheckInfo parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.PBSECheckInfo parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.PBSECheckInfo parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.SoldierExchange.PBSECheckInfo prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSECheckInfo}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.SoldierExchange.PBSECheckInfoOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.SoldierExchange.internal_static_PBSECheckInfo_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.SoldierExchange.internal_static_PBSECheckInfo_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.class, com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        exchangeSuperTech_ = false;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.SoldierExchange.internal_static_PBSECheckInfo_descriptor;
+      }
+
+      public com.hawk.game.protocol.SoldierExchange.PBSECheckInfo getDefaultInstanceForType() {
+        return com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.SoldierExchange.PBSECheckInfo build() {
+        com.hawk.game.protocol.SoldierExchange.PBSECheckInfo result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.SoldierExchange.PBSECheckInfo buildPartial() {
+        com.hawk.game.protocol.SoldierExchange.PBSECheckInfo result = new com.hawk.game.protocol.SoldierExchange.PBSECheckInfo(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.exchangeSuperTech_ = exchangeSuperTech_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.SoldierExchange.PBSECheckInfo) {
+          return mergeFrom((com.hawk.game.protocol.SoldierExchange.PBSECheckInfo)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.SoldierExchange.PBSECheckInfo other) {
+        if (other == com.hawk.game.protocol.SoldierExchange.PBSECheckInfo.getDefaultInstance()) return this;
+        if (other.hasExchangeSuperTech()) {
+          setExchangeSuperTech(other.getExchangeSuperTech());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.SoldierExchange.PBSECheckInfo parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.SoldierExchange.PBSECheckInfo) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // optional bool exchangeSuperTech = 1;
+      private boolean exchangeSuperTech_ ;
+      /**
+       * <code>optional bool exchangeSuperTech = 1;</code>
+       */
+      public boolean hasExchangeSuperTech() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional bool exchangeSuperTech = 1;</code>
+       */
+      public boolean getExchangeSuperTech() {
+        return exchangeSuperTech_;
+      }
+      /**
+       * <code>optional bool exchangeSuperTech = 1;</code>
+       */
+      public Builder setExchangeSuperTech(boolean value) {
+        bitField0_ |= 0x00000001;
+        exchangeSuperTech_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool exchangeSuperTech = 1;</code>
+       */
+      public Builder clearExchangeSuperTech() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        exchangeSuperTech_ = false;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSECheckInfo)
+    }
+
+    static {
+      defaultInstance = new PBSECheckInfo(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSECheckInfo)
+  }
+
+  public interface ArmourOtherInfoOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required int32 cfgId = 1;
+    /**
+     * <code>required int32 cfgId = 1;</code>
+     */
+    boolean hasCfgId();
+    /**
+     * <code>required int32 cfgId = 1;</code>
+     */
+    int getCfgId();
+
+    // required int32 count = 2;
+    /**
+     * <code>required int32 count = 2;</code>
+     */
+    boolean hasCount();
+    /**
+     * <code>required int32 count = 2;</code>
+     */
+    int getCount();
+
+    // optional int32 echoId = 3;
+    /**
+     * <code>optional int32 echoId = 3;</code>
+     */
+    boolean hasEchoId();
+    /**
+     * <code>optional int32 echoId = 3;</code>
+     */
+    int getEchoId();
+  }
+  /**
+   * Protobuf type {@code ArmourOtherInfo}
+   */
+  public static final class ArmourOtherInfo extends
+      com.google.protobuf.GeneratedMessage
+      implements ArmourOtherInfoOrBuilder {
+    // Use ArmourOtherInfo.newBuilder() to construct.
+    private ArmourOtherInfo(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private ArmourOtherInfo(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final ArmourOtherInfo defaultInstance;
+    public static ArmourOtherInfo getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public ArmourOtherInfo getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ArmourOtherInfo(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              cfgId_ = input.readInt32();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              count_ = input.readInt32();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              echoId_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.SoldierExchange.internal_static_ArmourOtherInfo_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.SoldierExchange.internal_static_ArmourOtherInfo_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.class, com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<ArmourOtherInfo> PARSER =
+        new com.google.protobuf.AbstractParser<ArmourOtherInfo>() {
+      public ArmourOtherInfo parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ArmourOtherInfo(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ArmourOtherInfo> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required int32 cfgId = 1;
+    public static final int CFGID_FIELD_NUMBER = 1;
+    private int cfgId_;
+    /**
+     * <code>required int32 cfgId = 1;</code>
+     */
+    public boolean hasCfgId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 cfgId = 1;</code>
+     */
+    public int getCfgId() {
+      return cfgId_;
+    }
+
+    // required int32 count = 2;
+    public static final int COUNT_FIELD_NUMBER = 2;
+    private int count_;
+    /**
+     * <code>required int32 count = 2;</code>
+     */
+    public boolean hasCount() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int32 count = 2;</code>
+     */
+    public int getCount() {
+      return count_;
+    }
+
+    // optional int32 echoId = 3;
+    public static final int ECHOID_FIELD_NUMBER = 3;
+    private int echoId_;
+    /**
+     * <code>optional int32 echoId = 3;</code>
+     */
+    public boolean hasEchoId() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 echoId = 3;</code>
+     */
+    public int getEchoId() {
+      return echoId_;
+    }
+
+    private void initFields() {
+      cfgId_ = 0;
+      count_ = 0;
+      echoId_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasCfgId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasCount()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, cfgId_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, count_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, echoId_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, cfgId_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, count_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, echoId_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code ArmourOtherInfo}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.SoldierExchange.ArmourOtherInfoOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.SoldierExchange.internal_static_ArmourOtherInfo_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.SoldierExchange.internal_static_ArmourOtherInfo_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.class, com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        cfgId_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        count_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        echoId_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.SoldierExchange.internal_static_ArmourOtherInfo_descriptor;
+      }
+
+      public com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo getDefaultInstanceForType() {
+        return com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo build() {
+        com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo buildPartial() {
+        com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo result = new com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.cfgId_ = cfgId_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.count_ = count_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.echoId_ = echoId_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo) {
+          return mergeFrom((com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo other) {
+        if (other == com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo.getDefaultInstance()) return this;
+        if (other.hasCfgId()) {
+          setCfgId(other.getCfgId());
+        }
+        if (other.hasCount()) {
+          setCount(other.getCount());
+        }
+        if (other.hasEchoId()) {
+          setEchoId(other.getEchoId());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasCfgId()) {
+          
+          return false;
+        }
+        if (!hasCount()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.SoldierExchange.ArmourOtherInfo) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required int32 cfgId = 1;
+      private int cfgId_ ;
+      /**
+       * <code>required int32 cfgId = 1;</code>
+       */
+      public boolean hasCfgId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 cfgId = 1;</code>
+       */
+      public int getCfgId() {
+        return cfgId_;
+      }
+      /**
+       * <code>required int32 cfgId = 1;</code>
+       */
+      public Builder setCfgId(int value) {
+        bitField0_ |= 0x00000001;
+        cfgId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 cfgId = 1;</code>
+       */
+      public Builder clearCfgId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        cfgId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required int32 count = 2;
+      private int count_ ;
+      /**
+       * <code>required int32 count = 2;</code>
+       */
+      public boolean hasCount() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int32 count = 2;</code>
+       */
+      public int getCount() {
+        return count_;
+      }
+      /**
+       * <code>required int32 count = 2;</code>
+       */
+      public Builder setCount(int value) {
+        bitField0_ |= 0x00000002;
+        count_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 count = 2;</code>
+       */
+      public Builder clearCount() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        count_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // optional int32 echoId = 3;
+      private int echoId_ ;
+      /**
+       * <code>optional int32 echoId = 3;</code>
+       */
+      public boolean hasEchoId() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 echoId = 3;</code>
+       */
+      public int getEchoId() {
+        return echoId_;
+      }
+      /**
+       * <code>optional int32 echoId = 3;</code>
+       */
+      public Builder setEchoId(int value) {
+        bitField0_ |= 0x00000004;
+        echoId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 echoId = 3;</code>
+       */
+      public Builder clearEchoId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        echoId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:ArmourOtherInfo)
+    }
+
+    static {
+      defaultInstance = new ArmourOtherInfo(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:ArmourOtherInfo)
+  }
+
   private static com.google.protobuf.Descriptors.Descriptor
     internal_static_PBSEReq_descriptor;
   private static
@@ -10632,6 +12679,16 @@ public final class SoldierExchange {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_PBSEOpenPageReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSECheckInfo_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSECheckInfo_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_ArmourOtherInfo_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_ArmourOtherInfo_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -10645,36 +12702,43 @@ public final class SoldierExchange {
       "perSoldier.proto\032\030PlantSoldierSchool.pro" +
       "to\032\016Building.proto\032\nArmy.proto\032\014Armour.p" +
       "roto\032\014Player.proto\032\022PlantFactory.proto\032\n" +
-      "Mail.proto\032\017MechaCore.proto\"G\n\007PBSEReq\022\036" +
+      "Mail.proto\032\017MechaCore.proto\"j\n\007PBSEReq\022\036" +
       "\n\010fromType\030\001 \001(\0162\014.SoldierType\022\034\n\006toType" +
-      "\030\002 \001(\0162\014.SoldierType\"\246\001\n\010PBSEResp\022\036\n\010fro" +
-      "mType\030\001 \001(\0162\014.SoldierType\022\034\n\006toType\030\002 \001(" +
-      "\0162\014.SoldierType\022\033\n\010fromInfo\030\003 \001(\0132\t.PBSE" +
-      "Info\022\031\n\006toInfo\030\004 \001(\0132\t.PBSEInfo\022\022\n\ncreat",
-      "eTime\030\005 \001(\003\022\020\n\010checkErr\030\t \003(\005\"\324\002\n\010PBSEIn" +
-      "fo\022\032\n\007effects\030\002 \003(\0132\t.EffectPB\022*\n\rsuperS" +
-      "oldiers\030\003 \003(\0132\023.PBSuperSoldierInfo\022)\n\014pl" +
-      "antSoldier\030\004 \001(\0132\023.PBPlantSodlierSync\022\035\n" +
-      "\010building\030\005 \003(\0132\013.BuildingPB\022!\n\tarmyInfo" +
-      "s\030\006 \003(\0132\016.MailSoldierPB\022!\n\007armours\030\007 \001(\013" +
-      "2\020.ArmourBriefInfo\022 \n\nplantTechs\030\010 \003(\0132\014" +
-      ".PBPlantTech\022%\n\tmechaCore\030\t \001(\0132\022.MechaC" +
-      "oreInfoSync\022\'\n\nnhArmyInfo\030\n \003(\0132\023.Nation" +
-      "HospitalArmy\"\253\001\n\022NationHospitalArmy\022!\n\ta",
-      "rmyInfos\030\001 \001(\0132\016.MailSoldierPB\022\033\n\023nation" +
-      "HospitalComm1\030\002 \001(\005\022\033\n\023nationHospitalCom" +
-      "m2\030\003 \001(\005\022\033\n\023nationHospitalTSZZ1\030\004 \001(\005\022\033\n" +
-      "\023nationHospitalTSZZ2\030\005 \001(\005\"-\n\016PBSEShopBu" +
-      "yReq\022\016\n\006shopId\030\001 \001(\005\022\013\n\003cnt\030\002 \001(\005\"\267\001\n\020PB" +
-      "SEActivitySync\022\025\n\rexchangeTimes\030\001 \001(\005\022&\n" +
-      "\020lastExchangeType\030\002 \001(\0162\014.SoldierType\022#\n" +
-      "\nshopBuycnt\030\003 \003(\0132\017.PBSEShopBuyCnt\022\021\n\thi" +
-      "stroyId\030\004 \003(\t\022 \n\rhistroyDetail\030\005 \003(\0132\t.P" +
-      "BSEResp\022\n\n\002cd\030\006 \001(\003\"0\n\016PBSEShopBuyCnt\022\016\n",
-      "\006shopId\030\001 \001(\005\022\016\n\006buyCnt\030\002 \001(\005\"$\n\016PBSEHis" +
-      "toryReq\022\022\n\nexchangeId\030\001 \001(\t\"\037\n\017PBSEOpenP" +
-      "ageReq\022\014\n\004page\030\001 \001(\005B\030\n\026com.hawk.game.pr" +
-      "otocol"
+      "\030\002 \001(\0162\014.SoldierType\022!\n\tcheckInfo\030\003 \001(\0132" +
+      "\016.PBSECheckInfo\"\311\001\n\010PBSEResp\022\036\n\010fromType" +
+      "\030\001 \001(\0162\014.SoldierType\022\034\n\006toType\030\002 \001(\0162\014.S" +
+      "oldierType\022\033\n\010fromInfo\030\003 \001(\0132\t.PBSEInfo\022",
+      "\031\n\006toInfo\030\004 \001(\0132\t.PBSEInfo\022\022\n\ncreateTime" +
+      "\030\005 \001(\003\022\020\n\010checkErr\030\t \003(\005\022!\n\tcheckInfo\030\n " +
+      "\001(\0132\016.PBSECheckInfo\"\222\003\n\010PBSEInfo\022\032\n\007effe" +
+      "cts\030\002 \003(\0132\t.EffectPB\022*\n\rsuperSoldiers\030\003 " +
+      "\003(\0132\023.PBSuperSoldierInfo\022)\n\014plantSoldier" +
+      "\030\004 \001(\0132\023.PBPlantSodlierSync\022\035\n\010building\030" +
+      "\005 \003(\0132\013.BuildingPB\022!\n\tarmyInfos\030\006 \003(\0132\016." +
+      "MailSoldierPB\022!\n\007armours\030\007 \001(\0132\020.ArmourB" +
+      "riefInfo\022 \n\nplantTechs\030\010 \003(\0132\014.PBPlantTe" +
+      "ch\022%\n\tmechaCore\030\t \001(\0132\022.MechaCoreInfoSyn",
+      "c\022\'\n\nnhArmyInfo\030\n \003(\0132\023.NationHospitalAr" +
+      "my\022\027\n\017superTechnology\030\013 \003(\005\022#\n\totherInfo" +
+      "\030\014 \003(\0132\020.ArmourOtherInfo\"\253\001\n\022NationHospi" +
+      "talArmy\022!\n\tarmyInfos\030\001 \001(\0132\016.MailSoldier" +
+      "PB\022\033\n\023nationHospitalComm1\030\002 \001(\005\022\033\n\023natio" +
+      "nHospitalComm2\030\003 \001(\005\022\033\n\023nationHospitalTS" +
+      "ZZ1\030\004 \001(\005\022\033\n\023nationHospitalTSZZ2\030\005 \001(\005\"-" +
+      "\n\016PBSEShopBuyReq\022\016\n\006shopId\030\001 \001(\005\022\013\n\003cnt\030" +
+      "\002 \001(\005\"\361\001\n\020PBSEActivitySync\022\025\n\rexchangeTi" +
+      "mes\030\001 \001(\005\022&\n\020lastExchangeType\030\002 \001(\0162\014.So",
+      "ldierType\022#\n\nshopBuycnt\030\003 \003(\0132\017.PBSEShop" +
+      "BuyCnt\022\021\n\thistroyId\030\004 \003(\t\022 \n\rhistroyDeta" +
+      "il\030\005 \003(\0132\t.PBSEResp\022\n\n\002cd\030\006 \001(\003\022\027\n\017techB" +
+      "attlePoint\030\007 \001(\003\022\037\n\027plantScienceBattlePo" +
+      "int\030\010 \001(\005\"0\n\016PBSEShopBuyCnt\022\016\n\006shopId\030\001 " +
+      "\001(\005\022\016\n\006buyCnt\030\002 \001(\005\"$\n\016PBSEHistoryReq\022\022\n" +
+      "\nexchangeId\030\001 \001(\t\"\037\n\017PBSEOpenPageReq\022\014\n\004" +
+      "page\030\001 \001(\005\"*\n\rPBSECheckInfo\022\031\n\021exchangeS" +
+      "uperTech\030\001 \001(\010\"?\n\017ArmourOtherInfo\022\r\n\005cfg" +
+      "Id\030\001 \002(\005\022\r\n\005count\030\002 \002(\005\022\016\n\006echoId\030\003 \001(\005B",
+      "\030\n\026com.hawk.game.protocol"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -10686,19 +12750,19 @@ public final class SoldierExchange {
           internal_static_PBSEReq_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_PBSEReq_descriptor,
-              new java.lang.String[] { "FromType", "ToType", });
+              new java.lang.String[] { "FromType", "ToType", "CheckInfo", });
           internal_static_PBSEResp_descriptor =
             getDescriptor().getMessageTypes().get(1);
           internal_static_PBSEResp_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_PBSEResp_descriptor,
-              new java.lang.String[] { "FromType", "ToType", "FromInfo", "ToInfo", "CreateTime", "CheckErr", });
+              new java.lang.String[] { "FromType", "ToType", "FromInfo", "ToInfo", "CreateTime", "CheckErr", "CheckInfo", });
           internal_static_PBSEInfo_descriptor =
             getDescriptor().getMessageTypes().get(2);
           internal_static_PBSEInfo_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_PBSEInfo_descriptor,
-              new java.lang.String[] { "Effects", "SuperSoldiers", "PlantSoldier", "Building", "ArmyInfos", "Armours", "PlantTechs", "MechaCore", "NhArmyInfo", });
+              new java.lang.String[] { "Effects", "SuperSoldiers", "PlantSoldier", "Building", "ArmyInfos", "Armours", "PlantTechs", "MechaCore", "NhArmyInfo", "SuperTechnology", "OtherInfo", });
           internal_static_NationHospitalArmy_descriptor =
             getDescriptor().getMessageTypes().get(3);
           internal_static_NationHospitalArmy_fieldAccessorTable = new
@@ -10716,7 +12780,7 @@ public final class SoldierExchange {
           internal_static_PBSEActivitySync_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_PBSEActivitySync_descriptor,
-              new java.lang.String[] { "ExchangeTimes", "LastExchangeType", "ShopBuycnt", "HistroyId", "HistroyDetail", "Cd", });
+              new java.lang.String[] { "ExchangeTimes", "LastExchangeType", "ShopBuycnt", "HistroyId", "HistroyDetail", "Cd", "TechBattlePoint", "PlantScienceBattlePoint", });
           internal_static_PBSEShopBuyCnt_descriptor =
             getDescriptor().getMessageTypes().get(6);
           internal_static_PBSEShopBuyCnt_fieldAccessorTable = new
@@ -10735,6 +12799,18 @@ public final class SoldierExchange {
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_PBSEOpenPageReq_descriptor,
               new java.lang.String[] { "Page", });
+          internal_static_PBSECheckInfo_descriptor =
+            getDescriptor().getMessageTypes().get(9);
+          internal_static_PBSECheckInfo_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSECheckInfo_descriptor,
+              new java.lang.String[] { "ExchangeSuperTech", });
+          internal_static_ArmourOtherInfo_descriptor =
+            getDescriptor().getMessageTypes().get(10);
+          internal_static_ArmourOtherInfo_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_ArmourOtherInfo_descriptor,
+              new java.lang.String[] { "CfgId", "Count", "EchoId", });
           return null;
         }
       };

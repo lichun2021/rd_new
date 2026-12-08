@@ -1,0 +1,71 @@
+option java_package = "com.hawk.game.protocol";
+
+import "Activity.proto";
+
+enum CoinFestivalRankType
+{
+	COIN_FESTIVAL_RANK_RECHARGE = 1;
+	COIN_FESTIVAL_RANK_CONSUME = 2;
+	COIN_FESTIVAL_RANK_TOTAL = 3;
+}
+
+message CoinFestivalBattlePassLevel
+{
+	required int32 level = 1;
+	required int64 exp = 2;
+	optional int32 authorityId = 3;
+	repeated int32 buyExpId = 4;
+	repeated int32 rewardLevel = 5;
+	repeated int32 rewardNormalLevel = 6;
+	repeated int32 rewardAdvancedLevel = 7;
+}
+
+message CoinFestivalShopItem
+{
+	required int32 cfgId = 1;
+	required int32 boughtCount = 2;
+}
+
+message CoinFestivalPageInfoResp
+{
+	optional CoinFestivalBattlePassLevel battlePassLevels = 1;
+	repeated CoinFestivalShopItem shopItems = 2;
+	optional string serverList = 3;
+	repeated GeneralExchangeTip tips = 4;
+}
+
+message CoinFestivalBattlePassRewardReq
+{
+	required int32 level = 1;
+}
+
+message CoinFestivalShopBuyReq
+{
+	required int32 cfgId = 1;
+	required int32 count = 2;
+}
+
+message CoinFestivalRankReq
+{
+	required CoinFestivalRankType rankType = 1;
+}
+
+message CoinFestivalRankPlayer
+{
+	required int32 rank = 1;
+	required string playerId = 2;
+	required string playerName = 3;
+	optional string guildName = 4;
+	required int64 score = 5;
+	optional int32 icon = 6;
+	optional string pfIcon = 7;
+	optional string serverId = 8;
+}
+
+message CoinFestivalRankResp
+{
+	required CoinFestivalRankType rankType = 1;
+	required int64 myScore = 2;
+	required int32 myRank = 3;
+	repeated CoinFestivalRankPlayer rankList = 4;
+}

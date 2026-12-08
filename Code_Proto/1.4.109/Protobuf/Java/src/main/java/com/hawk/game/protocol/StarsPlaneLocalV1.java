@@ -4900,6 +4900,692 @@ public final class StarsPlaneLocalV1 {
     // @@protoc_insertion_point(class_scope:StarsPlaneLocalV1.Command)
   }
 
+  public interface CombatCapabilitiesOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // optional uint32 contractVersion = 1 [default = 1];
+    /**
+     * <code>optional uint32 contractVersion = 1 [default = 1];</code>
+     */
+    boolean hasContractVersion();
+    /**
+     * <code>optional uint32 contractVersion = 1 [default = 1];</code>
+     */
+    int getContractVersion();
+
+    // repeated uint32 allowedMarchTypes = 2;
+    /**
+     * <code>repeated uint32 allowedMarchTypes = 2;</code>
+     *
+     * <pre>
+     * WorldMarchType numbers, no cyclic import.
+     * </pre>
+     */
+    java.util.List<java.lang.Integer> getAllowedMarchTypesList();
+    /**
+     * <code>repeated uint32 allowedMarchTypes = 2;</code>
+     *
+     * <pre>
+     * WorldMarchType numbers, no cyclic import.
+     * </pre>
+     */
+    int getAllowedMarchTypesCount();
+    /**
+     * <code>repeated uint32 allowedMarchTypes = 2;</code>
+     *
+     * <pre>
+     * WorldMarchType numbers, no cyclic import.
+     * </pre>
+     */
+    int getAllowedMarchTypes(int index);
+
+    // optional bool marchAvailable = 3 [default = false];
+    /**
+     * <code>optional bool marchAvailable = 3 [default = false];</code>
+     */
+    boolean hasMarchAvailable();
+    /**
+     * <code>optional bool marchAvailable = 3 [default = false];</code>
+     */
+    boolean getMarchAvailable();
+  }
+  /**
+   * Protobuf type {@code StarsPlaneLocalV1.CombatCapabilities}
+   */
+  public static final class CombatCapabilities extends
+      com.google.protobuf.GeneratedMessage
+      implements CombatCapabilitiesOrBuilder {
+    // Use CombatCapabilities.newBuilder() to construct.
+    private CombatCapabilities(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CombatCapabilities(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CombatCapabilities defaultInstance;
+    public static CombatCapabilities getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CombatCapabilities getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CombatCapabilities(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              contractVersion_ = input.readUInt32();
+              break;
+            }
+            case 16: {
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                allowedMarchTypes_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              allowedMarchTypes_.add(input.readUInt32());
+              break;
+            }
+            case 18: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002) && input.getBytesUntilLimit() > 0) {
+                allowedMarchTypes_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                allowedMarchTypes_.add(input.readUInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000002;
+              marchAvailable_ = input.readBool();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+          allowedMarchTypes_ = java.util.Collections.unmodifiableList(allowedMarchTypes_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_CombatCapabilities_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_CombatCapabilities_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.class, com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<CombatCapabilities> PARSER =
+        new com.google.protobuf.AbstractParser<CombatCapabilities>() {
+      public CombatCapabilities parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new CombatCapabilities(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CombatCapabilities> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // optional uint32 contractVersion = 1 [default = 1];
+    public static final int CONTRACTVERSION_FIELD_NUMBER = 1;
+    private int contractVersion_;
+    /**
+     * <code>optional uint32 contractVersion = 1 [default = 1];</code>
+     */
+    public boolean hasContractVersion() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional uint32 contractVersion = 1 [default = 1];</code>
+     */
+    public int getContractVersion() {
+      return contractVersion_;
+    }
+
+    // repeated uint32 allowedMarchTypes = 2;
+    public static final int ALLOWEDMARCHTYPES_FIELD_NUMBER = 2;
+    private java.util.List<java.lang.Integer> allowedMarchTypes_;
+    /**
+     * <code>repeated uint32 allowedMarchTypes = 2;</code>
+     *
+     * <pre>
+     * WorldMarchType numbers, no cyclic import.
+     * </pre>
+     */
+    public java.util.List<java.lang.Integer>
+        getAllowedMarchTypesList() {
+      return allowedMarchTypes_;
+    }
+    /**
+     * <code>repeated uint32 allowedMarchTypes = 2;</code>
+     *
+     * <pre>
+     * WorldMarchType numbers, no cyclic import.
+     * </pre>
+     */
+    public int getAllowedMarchTypesCount() {
+      return allowedMarchTypes_.size();
+    }
+    /**
+     * <code>repeated uint32 allowedMarchTypes = 2;</code>
+     *
+     * <pre>
+     * WorldMarchType numbers, no cyclic import.
+     * </pre>
+     */
+    public int getAllowedMarchTypes(int index) {
+      return allowedMarchTypes_.get(index);
+    }
+
+    // optional bool marchAvailable = 3 [default = false];
+    public static final int MARCHAVAILABLE_FIELD_NUMBER = 3;
+    private boolean marchAvailable_;
+    /**
+     * <code>optional bool marchAvailable = 3 [default = false];</code>
+     */
+    public boolean hasMarchAvailable() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional bool marchAvailable = 3 [default = false];</code>
+     */
+    public boolean getMarchAvailable() {
+      return marchAvailable_;
+    }
+
+    private void initFields() {
+      contractVersion_ = 1;
+      allowedMarchTypes_ = java.util.Collections.emptyList();
+      marchAvailable_ = false;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeUInt32(1, contractVersion_);
+      }
+      for (int i = 0; i < allowedMarchTypes_.size(); i++) {
+        output.writeUInt32(2, allowedMarchTypes_.get(i));
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeBool(3, marchAvailable_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(1, contractVersion_);
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < allowedMarchTypes_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeUInt32SizeNoTag(allowedMarchTypes_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getAllowedMarchTypesList().size();
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(3, marchAvailable_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code StarsPlaneLocalV1.CombatCapabilities}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilitiesOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_CombatCapabilities_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_CombatCapabilities_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.class, com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        contractVersion_ = 1;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        allowedMarchTypes_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        marchAvailable_ = false;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_CombatCapabilities_descriptor;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities getDefaultInstanceForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities build() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities buildPartial() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities result = new com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.contractVersion_ = contractVersion_;
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          allowedMarchTypes_ = java.util.Collections.unmodifiableList(allowedMarchTypes_);
+          bitField0_ = (bitField0_ & ~0x00000002);
+        }
+        result.allowedMarchTypes_ = allowedMarchTypes_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.marchAvailable_ = marchAvailable_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities) {
+          return mergeFrom((com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities other) {
+        if (other == com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.getDefaultInstance()) return this;
+        if (other.hasContractVersion()) {
+          setContractVersion(other.getContractVersion());
+        }
+        if (!other.allowedMarchTypes_.isEmpty()) {
+          if (allowedMarchTypes_.isEmpty()) {
+            allowedMarchTypes_ = other.allowedMarchTypes_;
+            bitField0_ = (bitField0_ & ~0x00000002);
+          } else {
+            ensureAllowedMarchTypesIsMutable();
+            allowedMarchTypes_.addAll(other.allowedMarchTypes_);
+          }
+          onChanged();
+        }
+        if (other.hasMarchAvailable()) {
+          setMarchAvailable(other.getMarchAvailable());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // optional uint32 contractVersion = 1 [default = 1];
+      private int contractVersion_ = 1;
+      /**
+       * <code>optional uint32 contractVersion = 1 [default = 1];</code>
+       */
+      public boolean hasContractVersion() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional uint32 contractVersion = 1 [default = 1];</code>
+       */
+      public int getContractVersion() {
+        return contractVersion_;
+      }
+      /**
+       * <code>optional uint32 contractVersion = 1 [default = 1];</code>
+       */
+      public Builder setContractVersion(int value) {
+        bitField0_ |= 0x00000001;
+        contractVersion_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 contractVersion = 1 [default = 1];</code>
+       */
+      public Builder clearContractVersion() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        contractVersion_ = 1;
+        onChanged();
+        return this;
+      }
+
+      // repeated uint32 allowedMarchTypes = 2;
+      private java.util.List<java.lang.Integer> allowedMarchTypes_ = java.util.Collections.emptyList();
+      private void ensureAllowedMarchTypesIsMutable() {
+        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+          allowedMarchTypes_ = new java.util.ArrayList<java.lang.Integer>(allowedMarchTypes_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+      /**
+       * <code>repeated uint32 allowedMarchTypes = 2;</code>
+       *
+       * <pre>
+       * WorldMarchType numbers, no cyclic import.
+       * </pre>
+       */
+      public java.util.List<java.lang.Integer>
+          getAllowedMarchTypesList() {
+        return java.util.Collections.unmodifiableList(allowedMarchTypes_);
+      }
+      /**
+       * <code>repeated uint32 allowedMarchTypes = 2;</code>
+       *
+       * <pre>
+       * WorldMarchType numbers, no cyclic import.
+       * </pre>
+       */
+      public int getAllowedMarchTypesCount() {
+        return allowedMarchTypes_.size();
+      }
+      /**
+       * <code>repeated uint32 allowedMarchTypes = 2;</code>
+       *
+       * <pre>
+       * WorldMarchType numbers, no cyclic import.
+       * </pre>
+       */
+      public int getAllowedMarchTypes(int index) {
+        return allowedMarchTypes_.get(index);
+      }
+      /**
+       * <code>repeated uint32 allowedMarchTypes = 2;</code>
+       *
+       * <pre>
+       * WorldMarchType numbers, no cyclic import.
+       * </pre>
+       */
+      public Builder setAllowedMarchTypes(
+          int index, int value) {
+        ensureAllowedMarchTypesIsMutable();
+        allowedMarchTypes_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint32 allowedMarchTypes = 2;</code>
+       *
+       * <pre>
+       * WorldMarchType numbers, no cyclic import.
+       * </pre>
+       */
+      public Builder addAllowedMarchTypes(int value) {
+        ensureAllowedMarchTypesIsMutable();
+        allowedMarchTypes_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint32 allowedMarchTypes = 2;</code>
+       *
+       * <pre>
+       * WorldMarchType numbers, no cyclic import.
+       * </pre>
+       */
+      public Builder addAllAllowedMarchTypes(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureAllowedMarchTypesIsMutable();
+        super.addAll(values, allowedMarchTypes_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint32 allowedMarchTypes = 2;</code>
+       *
+       * <pre>
+       * WorldMarchType numbers, no cyclic import.
+       * </pre>
+       */
+      public Builder clearAllowedMarchTypes() {
+        allowedMarchTypes_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+
+      // optional bool marchAvailable = 3 [default = false];
+      private boolean marchAvailable_ ;
+      /**
+       * <code>optional bool marchAvailable = 3 [default = false];</code>
+       */
+      public boolean hasMarchAvailable() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional bool marchAvailable = 3 [default = false];</code>
+       */
+      public boolean getMarchAvailable() {
+        return marchAvailable_;
+      }
+      /**
+       * <code>optional bool marchAvailable = 3 [default = false];</code>
+       */
+      public Builder setMarchAvailable(boolean value) {
+        bitField0_ |= 0x00000004;
+        marchAvailable_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool marchAvailable = 3 [default = false];</code>
+       */
+      public Builder clearMarchAvailable() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        marchAvailable_ = false;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:StarsPlaneLocalV1.CombatCapabilities)
+    }
+
+    static {
+      defaultInstance = new CombatCapabilities(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:StarsPlaneLocalV1.CombatCapabilities)
+  }
+
   public interface SyncOrBuilder
       extends com.google.protobuf.MessageOrBuilder {
 
@@ -4979,6 +5665,20 @@ public final class StarsPlaneLocalV1 {
      * <code>optional .StarsPlaneLocalV1.State state = 6;</code>
      */
     com.hawk.game.protocol.StarsPlaneLocalV1.StateOrBuilder getStateOrBuilder();
+
+    // optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;
+    /**
+     * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+     */
+    boolean hasCombatCapabilities();
+    /**
+     * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities getCombatCapabilities();
+    /**
+     * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilitiesOrBuilder getCombatCapabilitiesOrBuilder();
   }
   /**
    * Protobuf type {@code StarsPlaneLocalV1.Sync}
@@ -5073,6 +5773,19 @@ public final class StarsPlaneLocalV1 {
                 state_ = subBuilder.buildPartial();
               }
               bitField0_ |= 0x00000020;
+              break;
+            }
+            case 58: {
+              com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000040) == 0x00000040)) {
+                subBuilder = combatCapabilities_.toBuilder();
+              }
+              combatCapabilities_ = input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(combatCapabilities_);
+                combatCapabilities_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000040;
               break;
             }
           }
@@ -5252,6 +5965,28 @@ public final class StarsPlaneLocalV1 {
       return state_;
     }
 
+    // optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;
+    public static final int COMBATCAPABILITIES_FIELD_NUMBER = 7;
+    private com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities combatCapabilities_;
+    /**
+     * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+     */
+    public boolean hasCombatCapabilities() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities getCombatCapabilities() {
+      return combatCapabilities_;
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilitiesOrBuilder getCombatCapabilitiesOrBuilder() {
+      return combatCapabilities_;
+    }
+
     private void initFields() {
       schemaVersion_ = 0;
       result_ = com.hawk.game.protocol.StarsPlaneLocalV1.Result.OK;
@@ -5259,6 +5994,7 @@ public final class StarsPlaneLocalV1 {
       baseUnlocked_ = false;
       requestId_ = "";
       state_ = com.hawk.game.protocol.StarsPlaneLocalV1.State.getDefaultInstance();
+      combatCapabilities_ = com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -5312,6 +6048,9 @@ public final class StarsPlaneLocalV1 {
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         output.writeMessage(6, state_);
       }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeMessage(7, combatCapabilities_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -5344,6 +6083,10 @@ public final class StarsPlaneLocalV1 {
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(6, state_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(7, combatCapabilities_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -5454,6 +6197,7 @@ public final class StarsPlaneLocalV1 {
       private void maybeForceBuilderInitialization() {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           getStateFieldBuilder();
+          getCombatCapabilitiesFieldBuilder();
         }
       }
       private static Builder create() {
@@ -5478,6 +6222,12 @@ public final class StarsPlaneLocalV1 {
           stateBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000020);
+        if (combatCapabilitiesBuilder_ == null) {
+          combatCapabilities_ = com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.getDefaultInstance();
+        } else {
+          combatCapabilitiesBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000040);
         return this;
       }
 
@@ -5534,6 +6284,14 @@ public final class StarsPlaneLocalV1 {
         } else {
           result.state_ = stateBuilder_.build();
         }
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        if (combatCapabilitiesBuilder_ == null) {
+          result.combatCapabilities_ = combatCapabilities_;
+        } else {
+          result.combatCapabilities_ = combatCapabilitiesBuilder_.build();
+        }
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -5569,6 +6327,9 @@ public final class StarsPlaneLocalV1 {
         }
         if (other.hasState()) {
           mergeState(other.getState());
+        }
+        if (other.hasCombatCapabilities()) {
+          mergeCombatCapabilities(other.getCombatCapabilities());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -5959,6 +6720,123 @@ public final class StarsPlaneLocalV1 {
           state_ = null;
         }
         return stateBuilder_;
+      }
+
+      // optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;
+      private com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities combatCapabilities_ = com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities, com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilitiesOrBuilder> combatCapabilitiesBuilder_;
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+       */
+      public boolean hasCombatCapabilities() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities getCombatCapabilities() {
+        if (combatCapabilitiesBuilder_ == null) {
+          return combatCapabilities_;
+        } else {
+          return combatCapabilitiesBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+       */
+      public Builder setCombatCapabilities(com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities value) {
+        if (combatCapabilitiesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          combatCapabilities_ = value;
+          onChanged();
+        } else {
+          combatCapabilitiesBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000040;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+       */
+      public Builder setCombatCapabilities(
+          com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.Builder builderForValue) {
+        if (combatCapabilitiesBuilder_ == null) {
+          combatCapabilities_ = builderForValue.build();
+          onChanged();
+        } else {
+          combatCapabilitiesBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000040;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+       */
+      public Builder mergeCombatCapabilities(com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities value) {
+        if (combatCapabilitiesBuilder_ == null) {
+          if (((bitField0_ & 0x00000040) == 0x00000040) &&
+              combatCapabilities_ != com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.getDefaultInstance()) {
+            combatCapabilities_ =
+              com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.newBuilder(combatCapabilities_).mergeFrom(value).buildPartial();
+          } else {
+            combatCapabilities_ = value;
+          }
+          onChanged();
+        } else {
+          combatCapabilitiesBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000040;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+       */
+      public Builder clearCombatCapabilities() {
+        if (combatCapabilitiesBuilder_ == null) {
+          combatCapabilities_ = com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.getDefaultInstance();
+          onChanged();
+        } else {
+          combatCapabilitiesBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000040);
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.Builder getCombatCapabilitiesBuilder() {
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return getCombatCapabilitiesFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilitiesOrBuilder getCombatCapabilitiesOrBuilder() {
+        if (combatCapabilitiesBuilder_ != null) {
+          return combatCapabilitiesBuilder_.getMessageOrBuilder();
+        } else {
+          return combatCapabilities_;
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.CombatCapabilities combatCapabilities = 7;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities, com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilitiesOrBuilder> 
+          getCombatCapabilitiesFieldBuilder() {
+        if (combatCapabilitiesBuilder_ == null) {
+          combatCapabilitiesBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities, com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilities.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.CombatCapabilitiesOrBuilder>(
+                  combatCapabilities_,
+                  getParentForChildren(),
+                  isClean());
+          combatCapabilities_ = null;
+        }
+        return combatCapabilitiesBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:StarsPlaneLocalV1.Sync)
@@ -7626,6 +8504,6370 @@ public final class StarsPlaneLocalV1 {
     // @@protoc_insertion_point(class_scope:StarsPlaneLocalV1.StoredState)
   }
 
+  public interface MarchSelectionOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required uint32 contractVersion = 1;
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    boolean hasContractVersion();
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    int getContractVersion();
+
+    // required uint32 planId = 2;
+    /**
+     * <code>required uint32 planId = 2;</code>
+     */
+    boolean hasPlanId();
+    /**
+     * <code>required uint32 planId = 2;</code>
+     */
+    int getPlanId();
+
+    // required uint32 expectedRevision = 3;
+    /**
+     * <code>required uint32 expectedRevision = 3;</code>
+     */
+    boolean hasExpectedRevision();
+    /**
+     * <code>required uint32 expectedRevision = 3;</code>
+     */
+    int getExpectedRevision();
+  }
+  /**
+   * Protobuf type {@code StarsPlaneLocalV1.MarchSelection}
+   */
+  public static final class MarchSelection extends
+      com.google.protobuf.GeneratedMessage
+      implements MarchSelectionOrBuilder {
+    // Use MarchSelection.newBuilder() to construct.
+    private MarchSelection(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private MarchSelection(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final MarchSelection defaultInstance;
+    public static MarchSelection getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public MarchSelection getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private MarchSelection(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              contractVersion_ = input.readUInt32();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              planId_ = input.readUInt32();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              expectedRevision_ = input.readUInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_MarchSelection_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_MarchSelection_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.class, com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<MarchSelection> PARSER =
+        new com.google.protobuf.AbstractParser<MarchSelection>() {
+      public MarchSelection parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new MarchSelection(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<MarchSelection> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required uint32 contractVersion = 1;
+    public static final int CONTRACTVERSION_FIELD_NUMBER = 1;
+    private int contractVersion_;
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    public boolean hasContractVersion() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    public int getContractVersion() {
+      return contractVersion_;
+    }
+
+    // required uint32 planId = 2;
+    public static final int PLANID_FIELD_NUMBER = 2;
+    private int planId_;
+    /**
+     * <code>required uint32 planId = 2;</code>
+     */
+    public boolean hasPlanId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required uint32 planId = 2;</code>
+     */
+    public int getPlanId() {
+      return planId_;
+    }
+
+    // required uint32 expectedRevision = 3;
+    public static final int EXPECTEDREVISION_FIELD_NUMBER = 3;
+    private int expectedRevision_;
+    /**
+     * <code>required uint32 expectedRevision = 3;</code>
+     */
+    public boolean hasExpectedRevision() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required uint32 expectedRevision = 3;</code>
+     */
+    public int getExpectedRevision() {
+      return expectedRevision_;
+    }
+
+    private void initFields() {
+      contractVersion_ = 0;
+      planId_ = 0;
+      expectedRevision_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasContractVersion()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasPlanId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasExpectedRevision()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeUInt32(1, contractVersion_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeUInt32(2, planId_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeUInt32(3, expectedRevision_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(1, contractVersion_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(2, planId_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(3, expectedRevision_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code StarsPlaneLocalV1.MarchSelection}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelectionOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_MarchSelection_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_MarchSelection_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.class, com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        contractVersion_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        planId_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        expectedRevision_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_MarchSelection_descriptor;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection getDefaultInstanceForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection build() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection buildPartial() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection result = new com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.contractVersion_ = contractVersion_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.planId_ = planId_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.expectedRevision_ = expectedRevision_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection) {
+          return mergeFrom((com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection other) {
+        if (other == com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection.getDefaultInstance()) return this;
+        if (other.hasContractVersion()) {
+          setContractVersion(other.getContractVersion());
+        }
+        if (other.hasPlanId()) {
+          setPlanId(other.getPlanId());
+        }
+        if (other.hasExpectedRevision()) {
+          setExpectedRevision(other.getExpectedRevision());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasContractVersion()) {
+          
+          return false;
+        }
+        if (!hasPlanId()) {
+          
+          return false;
+        }
+        if (!hasExpectedRevision()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.StarsPlaneLocalV1.MarchSelection) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required uint32 contractVersion = 1;
+      private int contractVersion_ ;
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public boolean hasContractVersion() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public int getContractVersion() {
+        return contractVersion_;
+      }
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public Builder setContractVersion(int value) {
+        bitField0_ |= 0x00000001;
+        contractVersion_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public Builder clearContractVersion() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        contractVersion_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required uint32 planId = 2;
+      private int planId_ ;
+      /**
+       * <code>required uint32 planId = 2;</code>
+       */
+      public boolean hasPlanId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required uint32 planId = 2;</code>
+       */
+      public int getPlanId() {
+        return planId_;
+      }
+      /**
+       * <code>required uint32 planId = 2;</code>
+       */
+      public Builder setPlanId(int value) {
+        bitField0_ |= 0x00000002;
+        planId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 planId = 2;</code>
+       */
+      public Builder clearPlanId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        planId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required uint32 expectedRevision = 3;
+      private int expectedRevision_ ;
+      /**
+       * <code>required uint32 expectedRevision = 3;</code>
+       */
+      public boolean hasExpectedRevision() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required uint32 expectedRevision = 3;</code>
+       */
+      public int getExpectedRevision() {
+        return expectedRevision_;
+      }
+      /**
+       * <code>required uint32 expectedRevision = 3;</code>
+       */
+      public Builder setExpectedRevision(int value) {
+        bitField0_ |= 0x00000004;
+        expectedRevision_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 expectedRevision = 3;</code>
+       */
+      public Builder clearExpectedRevision() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        expectedRevision_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:StarsPlaneLocalV1.MarchSelection)
+    }
+
+    static {
+      defaultInstance = new MarchSelection(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:StarsPlaneLocalV1.MarchSelection)
+  }
+
+  public interface EffectValueOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required uint32 effectId = 1;
+    /**
+     * <code>required uint32 effectId = 1;</code>
+     */
+    boolean hasEffectId();
+    /**
+     * <code>required uint32 effectId = 1;</code>
+     */
+    int getEffectId();
+
+    // required int32 value = 2;
+    /**
+     * <code>required int32 value = 2;</code>
+     *
+     * <pre>
+     * Authoritative raw effect units, never recomputed by client.
+     * </pre>
+     */
+    boolean hasValue();
+    /**
+     * <code>required int32 value = 2;</code>
+     *
+     * <pre>
+     * Authoritative raw effect units, never recomputed by client.
+     * </pre>
+     */
+    int getValue();
+  }
+  /**
+   * Protobuf type {@code StarsPlaneLocalV1.EffectValue}
+   */
+  public static final class EffectValue extends
+      com.google.protobuf.GeneratedMessage
+      implements EffectValueOrBuilder {
+    // Use EffectValue.newBuilder() to construct.
+    private EffectValue(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private EffectValue(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final EffectValue defaultInstance;
+    public static EffectValue getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public EffectValue getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private EffectValue(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              effectId_ = input.readUInt32();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              value_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_EffectValue_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_EffectValue_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.class, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<EffectValue> PARSER =
+        new com.google.protobuf.AbstractParser<EffectValue>() {
+      public EffectValue parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new EffectValue(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<EffectValue> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required uint32 effectId = 1;
+    public static final int EFFECTID_FIELD_NUMBER = 1;
+    private int effectId_;
+    /**
+     * <code>required uint32 effectId = 1;</code>
+     */
+    public boolean hasEffectId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required uint32 effectId = 1;</code>
+     */
+    public int getEffectId() {
+      return effectId_;
+    }
+
+    // required int32 value = 2;
+    public static final int VALUE_FIELD_NUMBER = 2;
+    private int value_;
+    /**
+     * <code>required int32 value = 2;</code>
+     *
+     * <pre>
+     * Authoritative raw effect units, never recomputed by client.
+     * </pre>
+     */
+    public boolean hasValue() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int32 value = 2;</code>
+     *
+     * <pre>
+     * Authoritative raw effect units, never recomputed by client.
+     * </pre>
+     */
+    public int getValue() {
+      return value_;
+    }
+
+    private void initFields() {
+      effectId_ = 0;
+      value_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasEffectId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasValue()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeUInt32(1, effectId_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, value_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(1, effectId_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, value_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code StarsPlaneLocalV1.EffectValue}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_EffectValue_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_EffectValue_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.class, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        effectId_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        value_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_EffectValue_descriptor;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue getDefaultInstanceForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue build() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue buildPartial() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue result = new com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.effectId_ = effectId_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.value_ = value_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue) {
+          return mergeFrom((com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue other) {
+        if (other == com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.getDefaultInstance()) return this;
+        if (other.hasEffectId()) {
+          setEffectId(other.getEffectId());
+        }
+        if (other.hasValue()) {
+          setValue(other.getValue());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasEffectId()) {
+          
+          return false;
+        }
+        if (!hasValue()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required uint32 effectId = 1;
+      private int effectId_ ;
+      /**
+       * <code>required uint32 effectId = 1;</code>
+       */
+      public boolean hasEffectId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required uint32 effectId = 1;</code>
+       */
+      public int getEffectId() {
+        return effectId_;
+      }
+      /**
+       * <code>required uint32 effectId = 1;</code>
+       */
+      public Builder setEffectId(int value) {
+        bitField0_ |= 0x00000001;
+        effectId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 effectId = 1;</code>
+       */
+      public Builder clearEffectId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        effectId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required int32 value = 2;
+      private int value_ ;
+      /**
+       * <code>required int32 value = 2;</code>
+       *
+       * <pre>
+       * Authoritative raw effect units, never recomputed by client.
+       * </pre>
+       */
+      public boolean hasValue() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int32 value = 2;</code>
+       *
+       * <pre>
+       * Authoritative raw effect units, never recomputed by client.
+       * </pre>
+       */
+      public int getValue() {
+        return value_;
+      }
+      /**
+       * <code>required int32 value = 2;</code>
+       *
+       * <pre>
+       * Authoritative raw effect units, never recomputed by client.
+       * </pre>
+       */
+      public Builder setValue(int value) {
+        bitField0_ |= 0x00000002;
+        value_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 value = 2;</code>
+       *
+       * <pre>
+       * Authoritative raw effect units, never recomputed by client.
+       * </pre>
+       */
+      public Builder clearValue() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        value_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:StarsPlaneLocalV1.EffectValue)
+    }
+
+    static {
+      defaultInstance = new EffectValue(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:StarsPlaneLocalV1.EffectValue)
+  }
+
+  public interface FighterSnapshotOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required uint32 slot = 1;
+    /**
+     * <code>required uint32 slot = 1;</code>
+     *
+     * <pre>
+     * 1..3
+     * </pre>
+     */
+    boolean hasSlot();
+    /**
+     * <code>required uint32 slot = 1;</code>
+     *
+     * <pre>
+     * 1..3
+     * </pre>
+     */
+    int getSlot();
+
+    // required .StarsPlaneLocalV1.Fighter fighter = 2;
+    /**
+     * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+     */
+    boolean hasFighter();
+    /**
+     * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.Fighter getFighter();
+    /**
+     * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.FighterOrBuilder getFighterOrBuilder();
+
+    // required uint32 skillLevel = 3;
+    /**
+     * <code>required uint32 skillLevel = 3;</code>
+     */
+    boolean hasSkillLevel();
+    /**
+     * <code>required uint32 skillLevel = 3;</code>
+     */
+    int getSkillLevel();
+  }
+  /**
+   * Protobuf type {@code StarsPlaneLocalV1.FighterSnapshot}
+   */
+  public static final class FighterSnapshot extends
+      com.google.protobuf.GeneratedMessage
+      implements FighterSnapshotOrBuilder {
+    // Use FighterSnapshot.newBuilder() to construct.
+    private FighterSnapshot(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private FighterSnapshot(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final FighterSnapshot defaultInstance;
+    public static FighterSnapshot getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public FighterSnapshot getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private FighterSnapshot(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              slot_ = input.readUInt32();
+              break;
+            }
+            case 18: {
+              com.hawk.game.protocol.StarsPlaneLocalV1.Fighter.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000002) == 0x00000002)) {
+                subBuilder = fighter_.toBuilder();
+              }
+              fighter_ = input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.Fighter.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(fighter_);
+                fighter_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000002;
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              skillLevel_ = input.readUInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_FighterSnapshot_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_FighterSnapshot_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.class, com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<FighterSnapshot> PARSER =
+        new com.google.protobuf.AbstractParser<FighterSnapshot>() {
+      public FighterSnapshot parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new FighterSnapshot(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<FighterSnapshot> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required uint32 slot = 1;
+    public static final int SLOT_FIELD_NUMBER = 1;
+    private int slot_;
+    /**
+     * <code>required uint32 slot = 1;</code>
+     *
+     * <pre>
+     * 1..3
+     * </pre>
+     */
+    public boolean hasSlot() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required uint32 slot = 1;</code>
+     *
+     * <pre>
+     * 1..3
+     * </pre>
+     */
+    public int getSlot() {
+      return slot_;
+    }
+
+    // required .StarsPlaneLocalV1.Fighter fighter = 2;
+    public static final int FIGHTER_FIELD_NUMBER = 2;
+    private com.hawk.game.protocol.StarsPlaneLocalV1.Fighter fighter_;
+    /**
+     * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+     */
+    public boolean hasFighter() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.Fighter getFighter() {
+      return fighter_;
+    }
+    /**
+     * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.FighterOrBuilder getFighterOrBuilder() {
+      return fighter_;
+    }
+
+    // required uint32 skillLevel = 3;
+    public static final int SKILLLEVEL_FIELD_NUMBER = 3;
+    private int skillLevel_;
+    /**
+     * <code>required uint32 skillLevel = 3;</code>
+     */
+    public boolean hasSkillLevel() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required uint32 skillLevel = 3;</code>
+     */
+    public int getSkillLevel() {
+      return skillLevel_;
+    }
+
+    private void initFields() {
+      slot_ = 0;
+      fighter_ = com.hawk.game.protocol.StarsPlaneLocalV1.Fighter.getDefaultInstance();
+      skillLevel_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasSlot()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasFighter()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasSkillLevel()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!getFighter().isInitialized()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeUInt32(1, slot_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeMessage(2, fighter_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeUInt32(3, skillLevel_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(1, slot_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, fighter_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(3, skillLevel_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code StarsPlaneLocalV1.FighterSnapshot}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshotOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_FighterSnapshot_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_FighterSnapshot_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.class, com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getFighterFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        slot_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        if (fighterBuilder_ == null) {
+          fighter_ = com.hawk.game.protocol.StarsPlaneLocalV1.Fighter.getDefaultInstance();
+        } else {
+          fighterBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        skillLevel_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_FighterSnapshot_descriptor;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot getDefaultInstanceForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot build() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot buildPartial() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot result = new com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.slot_ = slot_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        if (fighterBuilder_ == null) {
+          result.fighter_ = fighter_;
+        } else {
+          result.fighter_ = fighterBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.skillLevel_ = skillLevel_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot) {
+          return mergeFrom((com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot other) {
+        if (other == com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.getDefaultInstance()) return this;
+        if (other.hasSlot()) {
+          setSlot(other.getSlot());
+        }
+        if (other.hasFighter()) {
+          mergeFighter(other.getFighter());
+        }
+        if (other.hasSkillLevel()) {
+          setSkillLevel(other.getSkillLevel());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasSlot()) {
+          
+          return false;
+        }
+        if (!hasFighter()) {
+          
+          return false;
+        }
+        if (!hasSkillLevel()) {
+          
+          return false;
+        }
+        if (!getFighter().isInitialized()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required uint32 slot = 1;
+      private int slot_ ;
+      /**
+       * <code>required uint32 slot = 1;</code>
+       *
+       * <pre>
+       * 1..3
+       * </pre>
+       */
+      public boolean hasSlot() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required uint32 slot = 1;</code>
+       *
+       * <pre>
+       * 1..3
+       * </pre>
+       */
+      public int getSlot() {
+        return slot_;
+      }
+      /**
+       * <code>required uint32 slot = 1;</code>
+       *
+       * <pre>
+       * 1..3
+       * </pre>
+       */
+      public Builder setSlot(int value) {
+        bitField0_ |= 0x00000001;
+        slot_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 slot = 1;</code>
+       *
+       * <pre>
+       * 1..3
+       * </pre>
+       */
+      public Builder clearSlot() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        slot_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required .StarsPlaneLocalV1.Fighter fighter = 2;
+      private com.hawk.game.protocol.StarsPlaneLocalV1.Fighter fighter_ = com.hawk.game.protocol.StarsPlaneLocalV1.Fighter.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.Fighter, com.hawk.game.protocol.StarsPlaneLocalV1.Fighter.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.FighterOrBuilder> fighterBuilder_;
+      /**
+       * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+       */
+      public boolean hasFighter() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.Fighter getFighter() {
+        if (fighterBuilder_ == null) {
+          return fighter_;
+        } else {
+          return fighterBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+       */
+      public Builder setFighter(com.hawk.game.protocol.StarsPlaneLocalV1.Fighter value) {
+        if (fighterBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          fighter_ = value;
+          onChanged();
+        } else {
+          fighterBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+       */
+      public Builder setFighter(
+          com.hawk.game.protocol.StarsPlaneLocalV1.Fighter.Builder builderForValue) {
+        if (fighterBuilder_ == null) {
+          fighter_ = builderForValue.build();
+          onChanged();
+        } else {
+          fighterBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+       */
+      public Builder mergeFighter(com.hawk.game.protocol.StarsPlaneLocalV1.Fighter value) {
+        if (fighterBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) == 0x00000002) &&
+              fighter_ != com.hawk.game.protocol.StarsPlaneLocalV1.Fighter.getDefaultInstance()) {
+            fighter_ =
+              com.hawk.game.protocol.StarsPlaneLocalV1.Fighter.newBuilder(fighter_).mergeFrom(value).buildPartial();
+          } else {
+            fighter_ = value;
+          }
+          onChanged();
+        } else {
+          fighterBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+       */
+      public Builder clearFighter() {
+        if (fighterBuilder_ == null) {
+          fighter_ = com.hawk.game.protocol.StarsPlaneLocalV1.Fighter.getDefaultInstance();
+          onChanged();
+        } else {
+          fighterBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+      /**
+       * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.Fighter.Builder getFighterBuilder() {
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return getFighterFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.FighterOrBuilder getFighterOrBuilder() {
+        if (fighterBuilder_ != null) {
+          return fighterBuilder_.getMessageOrBuilder();
+        } else {
+          return fighter_;
+        }
+      }
+      /**
+       * <code>required .StarsPlaneLocalV1.Fighter fighter = 2;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.Fighter, com.hawk.game.protocol.StarsPlaneLocalV1.Fighter.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.FighterOrBuilder> 
+          getFighterFieldBuilder() {
+        if (fighterBuilder_ == null) {
+          fighterBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.Fighter, com.hawk.game.protocol.StarsPlaneLocalV1.Fighter.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.FighterOrBuilder>(
+                  fighter_,
+                  getParentForChildren(),
+                  isClean());
+          fighter_ = null;
+        }
+        return fighterBuilder_;
+      }
+
+      // required uint32 skillLevel = 3;
+      private int skillLevel_ ;
+      /**
+       * <code>required uint32 skillLevel = 3;</code>
+       */
+      public boolean hasSkillLevel() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required uint32 skillLevel = 3;</code>
+       */
+      public int getSkillLevel() {
+        return skillLevel_;
+      }
+      /**
+       * <code>required uint32 skillLevel = 3;</code>
+       */
+      public Builder setSkillLevel(int value) {
+        bitField0_ |= 0x00000004;
+        skillLevel_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 skillLevel = 3;</code>
+       */
+      public Builder clearSkillLevel() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        skillLevel_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:StarsPlaneLocalV1.FighterSnapshot)
+    }
+
+    static {
+      defaultInstance = new FighterSnapshot(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:StarsPlaneLocalV1.FighterSnapshot)
+  }
+
+  public interface MemberSnapshotOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required uint32 contractVersion = 1;
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    boolean hasContractVersion();
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    int getContractVersion();
+
+    // required string playerId = 2;
+    /**
+     * <code>required string playerId = 2;</code>
+     */
+    boolean hasPlayerId();
+    /**
+     * <code>required string playerId = 2;</code>
+     */
+    java.lang.String getPlayerId();
+    /**
+     * <code>required string playerId = 2;</code>
+     */
+    com.google.protobuf.ByteString
+        getPlayerIdBytes();
+
+    // required uint32 planId = 3;
+    /**
+     * <code>required uint32 planId = 3;</code>
+     */
+    boolean hasPlanId();
+    /**
+     * <code>required uint32 planId = 3;</code>
+     */
+    int getPlanId();
+
+    // required uint32 revision = 4;
+    /**
+     * <code>required uint32 revision = 4;</code>
+     */
+    boolean hasRevision();
+    /**
+     * <code>required uint32 revision = 4;</code>
+     */
+    int getRevision();
+
+    // repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;
+    /**
+     * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+     */
+    java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot> 
+        getFightersList();
+    /**
+     * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot getFighters(int index);
+    /**
+     * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+     */
+    int getFightersCount();
+    /**
+     * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+     */
+    java.util.List<? extends com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshotOrBuilder> 
+        getFightersOrBuilderList();
+    /**
+     * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshotOrBuilder getFightersOrBuilder(
+        int index);
+
+    // required bool active = 6;
+    /**
+     * <code>required bool active = 6;</code>
+     */
+    boolean hasActive();
+    /**
+     * <code>required bool active = 6;</code>
+     */
+    boolean getActive();
+
+    // required uint32 control = 7;
+    /**
+     * <code>required uint32 control = 7;</code>
+     */
+    boolean hasControl();
+    /**
+     * <code>required uint32 control = 7;</code>
+     */
+    int getControl();
+
+    // required uint32 mastery = 8;
+    /**
+     * <code>required uint32 mastery = 8;</code>
+     */
+    boolean hasMastery();
+    /**
+     * <code>required uint32 mastery = 8;</code>
+     */
+    int getMastery();
+
+    // required uint32 activationPpm = 9;
+    /**
+     * <code>required uint32 activationPpm = 9;</code>
+     *
+     * <pre>
+     * Millionths: 125000 = 12.5%, 0..1000000.
+     * </pre>
+     */
+    boolean hasActivationPpm();
+    /**
+     * <code>required uint32 activationPpm = 9;</code>
+     *
+     * <pre>
+     * Millionths: 125000 = 12.5%, 0..1000000.
+     * </pre>
+     */
+    int getActivationPpm();
+
+    // repeated .StarsPlaneLocalV1.EffectValue effects = 10;
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+     */
+    java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue> 
+        getEffectsList();
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue getEffects(int index);
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+     */
+    int getEffectsCount();
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+     */
+    java.util.List<? extends com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder> 
+        getEffectsOrBuilderList();
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder getEffectsOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code StarsPlaneLocalV1.MemberSnapshot}
+   */
+  public static final class MemberSnapshot extends
+      com.google.protobuf.GeneratedMessage
+      implements MemberSnapshotOrBuilder {
+    // Use MemberSnapshot.newBuilder() to construct.
+    private MemberSnapshot(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private MemberSnapshot(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final MemberSnapshot defaultInstance;
+    public static MemberSnapshot getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public MemberSnapshot getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private MemberSnapshot(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              contractVersion_ = input.readUInt32();
+              break;
+            }
+            case 18: {
+              bitField0_ |= 0x00000002;
+              playerId_ = input.readBytes();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              planId_ = input.readUInt32();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              revision_ = input.readUInt32();
+              break;
+            }
+            case 42: {
+              if (!((mutable_bitField0_ & 0x00000010) == 0x00000010)) {
+                fighters_ = new java.util.ArrayList<com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot>();
+                mutable_bitField0_ |= 0x00000010;
+              }
+              fighters_.add(input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.PARSER, extensionRegistry));
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000010;
+              active_ = input.readBool();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000020;
+              control_ = input.readUInt32();
+              break;
+            }
+            case 64: {
+              bitField0_ |= 0x00000040;
+              mastery_ = input.readUInt32();
+              break;
+            }
+            case 72: {
+              bitField0_ |= 0x00000080;
+              activationPpm_ = input.readUInt32();
+              break;
+            }
+            case 82: {
+              if (!((mutable_bitField0_ & 0x00000200) == 0x00000200)) {
+                effects_ = new java.util.ArrayList<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue>();
+                mutable_bitField0_ |= 0x00000200;
+              }
+              effects_.add(input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000010) == 0x00000010)) {
+          fighters_ = java.util.Collections.unmodifiableList(fighters_);
+        }
+        if (((mutable_bitField0_ & 0x00000200) == 0x00000200)) {
+          effects_ = java.util.Collections.unmodifiableList(effects_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_MemberSnapshot_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_MemberSnapshot_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.class, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<MemberSnapshot> PARSER =
+        new com.google.protobuf.AbstractParser<MemberSnapshot>() {
+      public MemberSnapshot parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new MemberSnapshot(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<MemberSnapshot> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required uint32 contractVersion = 1;
+    public static final int CONTRACTVERSION_FIELD_NUMBER = 1;
+    private int contractVersion_;
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    public boolean hasContractVersion() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    public int getContractVersion() {
+      return contractVersion_;
+    }
+
+    // required string playerId = 2;
+    public static final int PLAYERID_FIELD_NUMBER = 2;
+    private java.lang.Object playerId_;
+    /**
+     * <code>required string playerId = 2;</code>
+     */
+    public boolean hasPlayerId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required string playerId = 2;</code>
+     */
+    public java.lang.String getPlayerId() {
+      java.lang.Object ref = playerId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          playerId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string playerId = 2;</code>
+     */
+    public com.google.protobuf.ByteString
+        getPlayerIdBytes() {
+      java.lang.Object ref = playerId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        playerId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required uint32 planId = 3;
+    public static final int PLANID_FIELD_NUMBER = 3;
+    private int planId_;
+    /**
+     * <code>required uint32 planId = 3;</code>
+     */
+    public boolean hasPlanId() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required uint32 planId = 3;</code>
+     */
+    public int getPlanId() {
+      return planId_;
+    }
+
+    // required uint32 revision = 4;
+    public static final int REVISION_FIELD_NUMBER = 4;
+    private int revision_;
+    /**
+     * <code>required uint32 revision = 4;</code>
+     */
+    public boolean hasRevision() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>required uint32 revision = 4;</code>
+     */
+    public int getRevision() {
+      return revision_;
+    }
+
+    // repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;
+    public static final int FIGHTERS_FIELD_NUMBER = 5;
+    private java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot> fighters_;
+    /**
+     * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+     */
+    public java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot> getFightersList() {
+      return fighters_;
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+     */
+    public java.util.List<? extends com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshotOrBuilder> 
+        getFightersOrBuilderList() {
+      return fighters_;
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+     */
+    public int getFightersCount() {
+      return fighters_.size();
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot getFighters(int index) {
+      return fighters_.get(index);
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshotOrBuilder getFightersOrBuilder(
+        int index) {
+      return fighters_.get(index);
+    }
+
+    // required bool active = 6;
+    public static final int ACTIVE_FIELD_NUMBER = 6;
+    private boolean active_;
+    /**
+     * <code>required bool active = 6;</code>
+     */
+    public boolean hasActive() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>required bool active = 6;</code>
+     */
+    public boolean getActive() {
+      return active_;
+    }
+
+    // required uint32 control = 7;
+    public static final int CONTROL_FIELD_NUMBER = 7;
+    private int control_;
+    /**
+     * <code>required uint32 control = 7;</code>
+     */
+    public boolean hasControl() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>required uint32 control = 7;</code>
+     */
+    public int getControl() {
+      return control_;
+    }
+
+    // required uint32 mastery = 8;
+    public static final int MASTERY_FIELD_NUMBER = 8;
+    private int mastery_;
+    /**
+     * <code>required uint32 mastery = 8;</code>
+     */
+    public boolean hasMastery() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>required uint32 mastery = 8;</code>
+     */
+    public int getMastery() {
+      return mastery_;
+    }
+
+    // required uint32 activationPpm = 9;
+    public static final int ACTIVATIONPPM_FIELD_NUMBER = 9;
+    private int activationPpm_;
+    /**
+     * <code>required uint32 activationPpm = 9;</code>
+     *
+     * <pre>
+     * Millionths: 125000 = 12.5%, 0..1000000.
+     * </pre>
+     */
+    public boolean hasActivationPpm() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>required uint32 activationPpm = 9;</code>
+     *
+     * <pre>
+     * Millionths: 125000 = 12.5%, 0..1000000.
+     * </pre>
+     */
+    public int getActivationPpm() {
+      return activationPpm_;
+    }
+
+    // repeated .StarsPlaneLocalV1.EffectValue effects = 10;
+    public static final int EFFECTS_FIELD_NUMBER = 10;
+    private java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue> effects_;
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+     */
+    public java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue> getEffectsList() {
+      return effects_;
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+     */
+    public java.util.List<? extends com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder> 
+        getEffectsOrBuilderList() {
+      return effects_;
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+     */
+    public int getEffectsCount() {
+      return effects_.size();
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue getEffects(int index) {
+      return effects_.get(index);
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder getEffectsOrBuilder(
+        int index) {
+      return effects_.get(index);
+    }
+
+    private void initFields() {
+      contractVersion_ = 0;
+      playerId_ = "";
+      planId_ = 0;
+      revision_ = 0;
+      fighters_ = java.util.Collections.emptyList();
+      active_ = false;
+      control_ = 0;
+      mastery_ = 0;
+      activationPpm_ = 0;
+      effects_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasContractVersion()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasPlayerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasPlanId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasRevision()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasActive()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasControl()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasMastery()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasActivationPpm()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      for (int i = 0; i < getFightersCount(); i++) {
+        if (!getFighters(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      for (int i = 0; i < getEffectsCount(); i++) {
+        if (!getEffects(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeUInt32(1, contractVersion_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeBytes(2, getPlayerIdBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeUInt32(3, planId_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeUInt32(4, revision_);
+      }
+      for (int i = 0; i < fighters_.size(); i++) {
+        output.writeMessage(5, fighters_.get(i));
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeBool(6, active_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeUInt32(7, control_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeUInt32(8, mastery_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        output.writeUInt32(9, activationPpm_);
+      }
+      for (int i = 0; i < effects_.size(); i++) {
+        output.writeMessage(10, effects_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(1, contractVersion_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, getPlayerIdBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(3, planId_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(4, revision_);
+      }
+      for (int i = 0; i < fighters_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(5, fighters_.get(i));
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(6, active_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(7, control_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(8, mastery_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(9, activationPpm_);
+      }
+      for (int i = 0; i < effects_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(10, effects_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code StarsPlaneLocalV1.MemberSnapshot}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_MemberSnapshot_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_MemberSnapshot_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.class, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getFightersFieldBuilder();
+          getEffectsFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        contractVersion_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        playerId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000002);
+        planId_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        revision_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        if (fightersBuilder_ == null) {
+          fighters_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000010);
+        } else {
+          fightersBuilder_.clear();
+        }
+        active_ = false;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        control_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000040);
+        mastery_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000080);
+        activationPpm_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000100);
+        if (effectsBuilder_ == null) {
+          effects_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000200);
+        } else {
+          effectsBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_MemberSnapshot_descriptor;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot getDefaultInstanceForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot build() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot buildPartial() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot result = new com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.contractVersion_ = contractVersion_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.playerId_ = playerId_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.planId_ = planId_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.revision_ = revision_;
+        if (fightersBuilder_ == null) {
+          if (((bitField0_ & 0x00000010) == 0x00000010)) {
+            fighters_ = java.util.Collections.unmodifiableList(fighters_);
+            bitField0_ = (bitField0_ & ~0x00000010);
+          }
+          result.fighters_ = fighters_;
+        } else {
+          result.fighters_ = fightersBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.active_ = active_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.control_ = control_;
+        if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.mastery_ = mastery_;
+        if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
+          to_bitField0_ |= 0x00000080;
+        }
+        result.activationPpm_ = activationPpm_;
+        if (effectsBuilder_ == null) {
+          if (((bitField0_ & 0x00000200) == 0x00000200)) {
+            effects_ = java.util.Collections.unmodifiableList(effects_);
+            bitField0_ = (bitField0_ & ~0x00000200);
+          }
+          result.effects_ = effects_;
+        } else {
+          result.effects_ = effectsBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot) {
+          return mergeFrom((com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot other) {
+        if (other == com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance()) return this;
+        if (other.hasContractVersion()) {
+          setContractVersion(other.getContractVersion());
+        }
+        if (other.hasPlayerId()) {
+          bitField0_ |= 0x00000002;
+          playerId_ = other.playerId_;
+          onChanged();
+        }
+        if (other.hasPlanId()) {
+          setPlanId(other.getPlanId());
+        }
+        if (other.hasRevision()) {
+          setRevision(other.getRevision());
+        }
+        if (fightersBuilder_ == null) {
+          if (!other.fighters_.isEmpty()) {
+            if (fighters_.isEmpty()) {
+              fighters_ = other.fighters_;
+              bitField0_ = (bitField0_ & ~0x00000010);
+            } else {
+              ensureFightersIsMutable();
+              fighters_.addAll(other.fighters_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.fighters_.isEmpty()) {
+            if (fightersBuilder_.isEmpty()) {
+              fightersBuilder_.dispose();
+              fightersBuilder_ = null;
+              fighters_ = other.fighters_;
+              bitField0_ = (bitField0_ & ~0x00000010);
+              fightersBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getFightersFieldBuilder() : null;
+            } else {
+              fightersBuilder_.addAllMessages(other.fighters_);
+            }
+          }
+        }
+        if (other.hasActive()) {
+          setActive(other.getActive());
+        }
+        if (other.hasControl()) {
+          setControl(other.getControl());
+        }
+        if (other.hasMastery()) {
+          setMastery(other.getMastery());
+        }
+        if (other.hasActivationPpm()) {
+          setActivationPpm(other.getActivationPpm());
+        }
+        if (effectsBuilder_ == null) {
+          if (!other.effects_.isEmpty()) {
+            if (effects_.isEmpty()) {
+              effects_ = other.effects_;
+              bitField0_ = (bitField0_ & ~0x00000200);
+            } else {
+              ensureEffectsIsMutable();
+              effects_.addAll(other.effects_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.effects_.isEmpty()) {
+            if (effectsBuilder_.isEmpty()) {
+              effectsBuilder_.dispose();
+              effectsBuilder_ = null;
+              effects_ = other.effects_;
+              bitField0_ = (bitField0_ & ~0x00000200);
+              effectsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getEffectsFieldBuilder() : null;
+            } else {
+              effectsBuilder_.addAllMessages(other.effects_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasContractVersion()) {
+          
+          return false;
+        }
+        if (!hasPlayerId()) {
+          
+          return false;
+        }
+        if (!hasPlanId()) {
+          
+          return false;
+        }
+        if (!hasRevision()) {
+          
+          return false;
+        }
+        if (!hasActive()) {
+          
+          return false;
+        }
+        if (!hasControl()) {
+          
+          return false;
+        }
+        if (!hasMastery()) {
+          
+          return false;
+        }
+        if (!hasActivationPpm()) {
+          
+          return false;
+        }
+        for (int i = 0; i < getFightersCount(); i++) {
+          if (!getFighters(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        for (int i = 0; i < getEffectsCount(); i++) {
+          if (!getEffects(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required uint32 contractVersion = 1;
+      private int contractVersion_ ;
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public boolean hasContractVersion() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public int getContractVersion() {
+        return contractVersion_;
+      }
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public Builder setContractVersion(int value) {
+        bitField0_ |= 0x00000001;
+        contractVersion_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public Builder clearContractVersion() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        contractVersion_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required string playerId = 2;
+      private java.lang.Object playerId_ = "";
+      /**
+       * <code>required string playerId = 2;</code>
+       */
+      public boolean hasPlayerId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required string playerId = 2;</code>
+       */
+      public java.lang.String getPlayerId() {
+        java.lang.Object ref = playerId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          playerId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string playerId = 2;</code>
+       */
+      public com.google.protobuf.ByteString
+          getPlayerIdBytes() {
+        java.lang.Object ref = playerId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          playerId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string playerId = 2;</code>
+       */
+      public Builder setPlayerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        playerId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerId = 2;</code>
+       */
+      public Builder clearPlayerId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        playerId_ = getDefaultInstance().getPlayerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerId = 2;</code>
+       */
+      public Builder setPlayerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        playerId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required uint32 planId = 3;
+      private int planId_ ;
+      /**
+       * <code>required uint32 planId = 3;</code>
+       */
+      public boolean hasPlanId() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required uint32 planId = 3;</code>
+       */
+      public int getPlanId() {
+        return planId_;
+      }
+      /**
+       * <code>required uint32 planId = 3;</code>
+       */
+      public Builder setPlanId(int value) {
+        bitField0_ |= 0x00000004;
+        planId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 planId = 3;</code>
+       */
+      public Builder clearPlanId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        planId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required uint32 revision = 4;
+      private int revision_ ;
+      /**
+       * <code>required uint32 revision = 4;</code>
+       */
+      public boolean hasRevision() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>required uint32 revision = 4;</code>
+       */
+      public int getRevision() {
+        return revision_;
+      }
+      /**
+       * <code>required uint32 revision = 4;</code>
+       */
+      public Builder setRevision(int value) {
+        bitField0_ |= 0x00000008;
+        revision_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 revision = 4;</code>
+       */
+      public Builder clearRevision() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        revision_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;
+      private java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot> fighters_ =
+        java.util.Collections.emptyList();
+      private void ensureFightersIsMutable() {
+        if (!((bitField0_ & 0x00000010) == 0x00000010)) {
+          fighters_ = new java.util.ArrayList<com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot>(fighters_);
+          bitField0_ |= 0x00000010;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshotOrBuilder> fightersBuilder_;
+
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot> getFightersList() {
+        if (fightersBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(fighters_);
+        } else {
+          return fightersBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public int getFightersCount() {
+        if (fightersBuilder_ == null) {
+          return fighters_.size();
+        } else {
+          return fightersBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot getFighters(int index) {
+        if (fightersBuilder_ == null) {
+          return fighters_.get(index);
+        } else {
+          return fightersBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public Builder setFighters(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot value) {
+        if (fightersBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureFightersIsMutable();
+          fighters_.set(index, value);
+          onChanged();
+        } else {
+          fightersBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public Builder setFighters(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.Builder builderForValue) {
+        if (fightersBuilder_ == null) {
+          ensureFightersIsMutable();
+          fighters_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          fightersBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public Builder addFighters(com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot value) {
+        if (fightersBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureFightersIsMutable();
+          fighters_.add(value);
+          onChanged();
+        } else {
+          fightersBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public Builder addFighters(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot value) {
+        if (fightersBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureFightersIsMutable();
+          fighters_.add(index, value);
+          onChanged();
+        } else {
+          fightersBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public Builder addFighters(
+          com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.Builder builderForValue) {
+        if (fightersBuilder_ == null) {
+          ensureFightersIsMutable();
+          fighters_.add(builderForValue.build());
+          onChanged();
+        } else {
+          fightersBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public Builder addFighters(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.Builder builderForValue) {
+        if (fightersBuilder_ == null) {
+          ensureFightersIsMutable();
+          fighters_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          fightersBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public Builder addAllFighters(
+          java.lang.Iterable<? extends com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot> values) {
+        if (fightersBuilder_ == null) {
+          ensureFightersIsMutable();
+          super.addAll(values, fighters_);
+          onChanged();
+        } else {
+          fightersBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public Builder clearFighters() {
+        if (fightersBuilder_ == null) {
+          fighters_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000010);
+          onChanged();
+        } else {
+          fightersBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public Builder removeFighters(int index) {
+        if (fightersBuilder_ == null) {
+          ensureFightersIsMutable();
+          fighters_.remove(index);
+          onChanged();
+        } else {
+          fightersBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.Builder getFightersBuilder(
+          int index) {
+        return getFightersFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshotOrBuilder getFightersOrBuilder(
+          int index) {
+        if (fightersBuilder_ == null) {
+          return fighters_.get(index);  } else {
+          return fightersBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public java.util.List<? extends com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshotOrBuilder> 
+           getFightersOrBuilderList() {
+        if (fightersBuilder_ != null) {
+          return fightersBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(fighters_);
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.Builder addFightersBuilder() {
+        return getFightersFieldBuilder().addBuilder(
+            com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.Builder addFightersBuilder(
+          int index) {
+        return getFightersFieldBuilder().addBuilder(
+            index, com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.FighterSnapshot fighters = 5;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.Builder> 
+           getFightersBuilderList() {
+        return getFightersFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshotOrBuilder> 
+          getFightersFieldBuilder() {
+        if (fightersBuilder_ == null) {
+          fightersBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.FighterSnapshotOrBuilder>(
+                  fighters_,
+                  ((bitField0_ & 0x00000010) == 0x00000010),
+                  getParentForChildren(),
+                  isClean());
+          fighters_ = null;
+        }
+        return fightersBuilder_;
+      }
+
+      // required bool active = 6;
+      private boolean active_ ;
+      /**
+       * <code>required bool active = 6;</code>
+       */
+      public boolean hasActive() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>required bool active = 6;</code>
+       */
+      public boolean getActive() {
+        return active_;
+      }
+      /**
+       * <code>required bool active = 6;</code>
+       */
+      public Builder setActive(boolean value) {
+        bitField0_ |= 0x00000020;
+        active_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required bool active = 6;</code>
+       */
+      public Builder clearActive() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        active_ = false;
+        onChanged();
+        return this;
+      }
+
+      // required uint32 control = 7;
+      private int control_ ;
+      /**
+       * <code>required uint32 control = 7;</code>
+       */
+      public boolean hasControl() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>required uint32 control = 7;</code>
+       */
+      public int getControl() {
+        return control_;
+      }
+      /**
+       * <code>required uint32 control = 7;</code>
+       */
+      public Builder setControl(int value) {
+        bitField0_ |= 0x00000040;
+        control_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 control = 7;</code>
+       */
+      public Builder clearControl() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        control_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required uint32 mastery = 8;
+      private int mastery_ ;
+      /**
+       * <code>required uint32 mastery = 8;</code>
+       */
+      public boolean hasMastery() {
+        return ((bitField0_ & 0x00000080) == 0x00000080);
+      }
+      /**
+       * <code>required uint32 mastery = 8;</code>
+       */
+      public int getMastery() {
+        return mastery_;
+      }
+      /**
+       * <code>required uint32 mastery = 8;</code>
+       */
+      public Builder setMastery(int value) {
+        bitField0_ |= 0x00000080;
+        mastery_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 mastery = 8;</code>
+       */
+      public Builder clearMastery() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        mastery_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required uint32 activationPpm = 9;
+      private int activationPpm_ ;
+      /**
+       * <code>required uint32 activationPpm = 9;</code>
+       *
+       * <pre>
+       * Millionths: 125000 = 12.5%, 0..1000000.
+       * </pre>
+       */
+      public boolean hasActivationPpm() {
+        return ((bitField0_ & 0x00000100) == 0x00000100);
+      }
+      /**
+       * <code>required uint32 activationPpm = 9;</code>
+       *
+       * <pre>
+       * Millionths: 125000 = 12.5%, 0..1000000.
+       * </pre>
+       */
+      public int getActivationPpm() {
+        return activationPpm_;
+      }
+      /**
+       * <code>required uint32 activationPpm = 9;</code>
+       *
+       * <pre>
+       * Millionths: 125000 = 12.5%, 0..1000000.
+       * </pre>
+       */
+      public Builder setActivationPpm(int value) {
+        bitField0_ |= 0x00000100;
+        activationPpm_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 activationPpm = 9;</code>
+       *
+       * <pre>
+       * Millionths: 125000 = 12.5%, 0..1000000.
+       * </pre>
+       */
+      public Builder clearActivationPpm() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        activationPpm_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // repeated .StarsPlaneLocalV1.EffectValue effects = 10;
+      private java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue> effects_ =
+        java.util.Collections.emptyList();
+      private void ensureEffectsIsMutable() {
+        if (!((bitField0_ & 0x00000200) == 0x00000200)) {
+          effects_ = new java.util.ArrayList<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue>(effects_);
+          bitField0_ |= 0x00000200;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder> effectsBuilder_;
+
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue> getEffectsList() {
+        if (effectsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(effects_);
+        } else {
+          return effectsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public int getEffectsCount() {
+        if (effectsBuilder_ == null) {
+          return effects_.size();
+        } else {
+          return effectsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue getEffects(int index) {
+        if (effectsBuilder_ == null) {
+          return effects_.get(index);
+        } else {
+          return effectsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public Builder setEffects(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue value) {
+        if (effectsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEffectsIsMutable();
+          effects_.set(index, value);
+          onChanged();
+        } else {
+          effectsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public Builder setEffects(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder builderForValue) {
+        if (effectsBuilder_ == null) {
+          ensureEffectsIsMutable();
+          effects_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          effectsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public Builder addEffects(com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue value) {
+        if (effectsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEffectsIsMutable();
+          effects_.add(value);
+          onChanged();
+        } else {
+          effectsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public Builder addEffects(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue value) {
+        if (effectsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEffectsIsMutable();
+          effects_.add(index, value);
+          onChanged();
+        } else {
+          effectsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public Builder addEffects(
+          com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder builderForValue) {
+        if (effectsBuilder_ == null) {
+          ensureEffectsIsMutable();
+          effects_.add(builderForValue.build());
+          onChanged();
+        } else {
+          effectsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public Builder addEffects(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder builderForValue) {
+        if (effectsBuilder_ == null) {
+          ensureEffectsIsMutable();
+          effects_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          effectsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public Builder addAllEffects(
+          java.lang.Iterable<? extends com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue> values) {
+        if (effectsBuilder_ == null) {
+          ensureEffectsIsMutable();
+          super.addAll(values, effects_);
+          onChanged();
+        } else {
+          effectsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public Builder clearEffects() {
+        if (effectsBuilder_ == null) {
+          effects_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000200);
+          onChanged();
+        } else {
+          effectsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public Builder removeEffects(int index) {
+        if (effectsBuilder_ == null) {
+          ensureEffectsIsMutable();
+          effects_.remove(index);
+          onChanged();
+        } else {
+          effectsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder getEffectsBuilder(
+          int index) {
+        return getEffectsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder getEffectsOrBuilder(
+          int index) {
+        if (effectsBuilder_ == null) {
+          return effects_.get(index);  } else {
+          return effectsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public java.util.List<? extends com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder> 
+           getEffectsOrBuilderList() {
+        if (effectsBuilder_ != null) {
+          return effectsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(effects_);
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder addEffectsBuilder() {
+        return getEffectsFieldBuilder().addBuilder(
+            com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder addEffectsBuilder(
+          int index) {
+        return getEffectsFieldBuilder().addBuilder(
+            index, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 10;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder> 
+           getEffectsBuilderList() {
+        return getEffectsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder> 
+          getEffectsFieldBuilder() {
+        if (effectsBuilder_ == null) {
+          effectsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder>(
+                  effects_,
+                  ((bitField0_ & 0x00000200) == 0x00000200),
+                  getParentForChildren(),
+                  isClean());
+          effects_ = null;
+        }
+        return effectsBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:StarsPlaneLocalV1.MemberSnapshot)
+    }
+
+    static {
+      defaultInstance = new MemberSnapshot(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:StarsPlaneLocalV1.MemberSnapshot)
+  }
+
+  public interface TeamSnapshotOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required uint32 contractVersion = 1;
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    boolean hasContractVersion();
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    int getContractVersion();
+
+    // required uint32 totalCommanders = 2;
+    /**
+     * <code>required uint32 totalCommanders = 2;</code>
+     */
+    boolean hasTotalCommanders();
+    /**
+     * <code>required uint32 totalCommanders = 2;</code>
+     */
+    int getTotalCommanders();
+
+    // required uint32 activeCommanders = 3;
+    /**
+     * <code>required uint32 activeCommanders = 3;</code>
+     */
+    boolean hasActiveCommanders();
+    /**
+     * <code>required uint32 activeCommanders = 3;</code>
+     */
+    int getActiveCommanders();
+
+    // required uint32 commanderLimit = 4;
+    /**
+     * <code>required uint32 commanderLimit = 4;</code>
+     *
+     * <pre>
+     * v1 exactly 16
+     * </pre>
+     */
+    boolean hasCommanderLimit();
+    /**
+     * <code>required uint32 commanderLimit = 4;</code>
+     *
+     * <pre>
+     * v1 exactly 16
+     * </pre>
+     */
+    int getCommanderLimit();
+
+    // required uint32 control = 5;
+    /**
+     * <code>required uint32 control = 5;</code>
+     */
+    boolean hasControl();
+    /**
+     * <code>required uint32 control = 5;</code>
+     */
+    int getControl();
+
+    // required uint32 mastery = 6;
+    /**
+     * <code>required uint32 mastery = 6;</code>
+     */
+    boolean hasMastery();
+    /**
+     * <code>required uint32 mastery = 6;</code>
+     */
+    int getMastery();
+
+    // required uint32 activationPpm = 7;
+    /**
+     * <code>required uint32 activationPpm = 7;</code>
+     */
+    boolean hasActivationPpm();
+    /**
+     * <code>required uint32 activationPpm = 7;</code>
+     */
+    int getActivationPpm();
+
+    // repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;
+    /**
+     * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+     *
+     * <pre>
+     * Server-selected, at most 16.
+     * </pre>
+     */
+    java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot> 
+        getContributorsList();
+    /**
+     * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+     *
+     * <pre>
+     * Server-selected, at most 16.
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot getContributors(int index);
+    /**
+     * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+     *
+     * <pre>
+     * Server-selected, at most 16.
+     * </pre>
+     */
+    int getContributorsCount();
+    /**
+     * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+     *
+     * <pre>
+     * Server-selected, at most 16.
+     * </pre>
+     */
+    java.util.List<? extends com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder> 
+        getContributorsOrBuilderList();
+    /**
+     * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+     *
+     * <pre>
+     * Server-selected, at most 16.
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder getContributorsOrBuilder(
+        int index);
+
+    // repeated .StarsPlaneLocalV1.EffectValue effects = 9;
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+     */
+    java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue> 
+        getEffectsList();
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue getEffects(int index);
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+     */
+    int getEffectsCount();
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+     */
+    java.util.List<? extends com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder> 
+        getEffectsOrBuilderList();
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder getEffectsOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code StarsPlaneLocalV1.TeamSnapshot}
+   */
+  public static final class TeamSnapshot extends
+      com.google.protobuf.GeneratedMessage
+      implements TeamSnapshotOrBuilder {
+    // Use TeamSnapshot.newBuilder() to construct.
+    private TeamSnapshot(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private TeamSnapshot(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final TeamSnapshot defaultInstance;
+    public static TeamSnapshot getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public TeamSnapshot getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private TeamSnapshot(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              contractVersion_ = input.readUInt32();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              totalCommanders_ = input.readUInt32();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              activeCommanders_ = input.readUInt32();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              commanderLimit_ = input.readUInt32();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              control_ = input.readUInt32();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              mastery_ = input.readUInt32();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              activationPpm_ = input.readUInt32();
+              break;
+            }
+            case 66: {
+              if (!((mutable_bitField0_ & 0x00000080) == 0x00000080)) {
+                contributors_ = new java.util.ArrayList<com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot>();
+                mutable_bitField0_ |= 0x00000080;
+              }
+              contributors_.add(input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.PARSER, extensionRegistry));
+              break;
+            }
+            case 74: {
+              if (!((mutable_bitField0_ & 0x00000100) == 0x00000100)) {
+                effects_ = new java.util.ArrayList<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue>();
+                mutable_bitField0_ |= 0x00000100;
+              }
+              effects_.add(input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000080) == 0x00000080)) {
+          contributors_ = java.util.Collections.unmodifiableList(contributors_);
+        }
+        if (((mutable_bitField0_ & 0x00000100) == 0x00000100)) {
+          effects_ = java.util.Collections.unmodifiableList(effects_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_TeamSnapshot_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_TeamSnapshot_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.class, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<TeamSnapshot> PARSER =
+        new com.google.protobuf.AbstractParser<TeamSnapshot>() {
+      public TeamSnapshot parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new TeamSnapshot(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<TeamSnapshot> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required uint32 contractVersion = 1;
+    public static final int CONTRACTVERSION_FIELD_NUMBER = 1;
+    private int contractVersion_;
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    public boolean hasContractVersion() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    public int getContractVersion() {
+      return contractVersion_;
+    }
+
+    // required uint32 totalCommanders = 2;
+    public static final int TOTALCOMMANDERS_FIELD_NUMBER = 2;
+    private int totalCommanders_;
+    /**
+     * <code>required uint32 totalCommanders = 2;</code>
+     */
+    public boolean hasTotalCommanders() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required uint32 totalCommanders = 2;</code>
+     */
+    public int getTotalCommanders() {
+      return totalCommanders_;
+    }
+
+    // required uint32 activeCommanders = 3;
+    public static final int ACTIVECOMMANDERS_FIELD_NUMBER = 3;
+    private int activeCommanders_;
+    /**
+     * <code>required uint32 activeCommanders = 3;</code>
+     */
+    public boolean hasActiveCommanders() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required uint32 activeCommanders = 3;</code>
+     */
+    public int getActiveCommanders() {
+      return activeCommanders_;
+    }
+
+    // required uint32 commanderLimit = 4;
+    public static final int COMMANDERLIMIT_FIELD_NUMBER = 4;
+    private int commanderLimit_;
+    /**
+     * <code>required uint32 commanderLimit = 4;</code>
+     *
+     * <pre>
+     * v1 exactly 16
+     * </pre>
+     */
+    public boolean hasCommanderLimit() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>required uint32 commanderLimit = 4;</code>
+     *
+     * <pre>
+     * v1 exactly 16
+     * </pre>
+     */
+    public int getCommanderLimit() {
+      return commanderLimit_;
+    }
+
+    // required uint32 control = 5;
+    public static final int CONTROL_FIELD_NUMBER = 5;
+    private int control_;
+    /**
+     * <code>required uint32 control = 5;</code>
+     */
+    public boolean hasControl() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>required uint32 control = 5;</code>
+     */
+    public int getControl() {
+      return control_;
+    }
+
+    // required uint32 mastery = 6;
+    public static final int MASTERY_FIELD_NUMBER = 6;
+    private int mastery_;
+    /**
+     * <code>required uint32 mastery = 6;</code>
+     */
+    public boolean hasMastery() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>required uint32 mastery = 6;</code>
+     */
+    public int getMastery() {
+      return mastery_;
+    }
+
+    // required uint32 activationPpm = 7;
+    public static final int ACTIVATIONPPM_FIELD_NUMBER = 7;
+    private int activationPpm_;
+    /**
+     * <code>required uint32 activationPpm = 7;</code>
+     */
+    public boolean hasActivationPpm() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>required uint32 activationPpm = 7;</code>
+     */
+    public int getActivationPpm() {
+      return activationPpm_;
+    }
+
+    // repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;
+    public static final int CONTRIBUTORS_FIELD_NUMBER = 8;
+    private java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot> contributors_;
+    /**
+     * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+     *
+     * <pre>
+     * Server-selected, at most 16.
+     * </pre>
+     */
+    public java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot> getContributorsList() {
+      return contributors_;
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+     *
+     * <pre>
+     * Server-selected, at most 16.
+     * </pre>
+     */
+    public java.util.List<? extends com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder> 
+        getContributorsOrBuilderList() {
+      return contributors_;
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+     *
+     * <pre>
+     * Server-selected, at most 16.
+     * </pre>
+     */
+    public int getContributorsCount() {
+      return contributors_.size();
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+     *
+     * <pre>
+     * Server-selected, at most 16.
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot getContributors(int index) {
+      return contributors_.get(index);
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+     *
+     * <pre>
+     * Server-selected, at most 16.
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder getContributorsOrBuilder(
+        int index) {
+      return contributors_.get(index);
+    }
+
+    // repeated .StarsPlaneLocalV1.EffectValue effects = 9;
+    public static final int EFFECTS_FIELD_NUMBER = 9;
+    private java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue> effects_;
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+     */
+    public java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue> getEffectsList() {
+      return effects_;
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+     */
+    public java.util.List<? extends com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder> 
+        getEffectsOrBuilderList() {
+      return effects_;
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+     */
+    public int getEffectsCount() {
+      return effects_.size();
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue getEffects(int index) {
+      return effects_.get(index);
+    }
+    /**
+     * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder getEffectsOrBuilder(
+        int index) {
+      return effects_.get(index);
+    }
+
+    private void initFields() {
+      contractVersion_ = 0;
+      totalCommanders_ = 0;
+      activeCommanders_ = 0;
+      commanderLimit_ = 0;
+      control_ = 0;
+      mastery_ = 0;
+      activationPpm_ = 0;
+      contributors_ = java.util.Collections.emptyList();
+      effects_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasContractVersion()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasTotalCommanders()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasActiveCommanders()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasCommanderLimit()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasControl()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasMastery()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasActivationPpm()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      for (int i = 0; i < getContributorsCount(); i++) {
+        if (!getContributors(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      for (int i = 0; i < getEffectsCount(); i++) {
+        if (!getEffects(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeUInt32(1, contractVersion_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeUInt32(2, totalCommanders_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeUInt32(3, activeCommanders_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeUInt32(4, commanderLimit_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeUInt32(5, control_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeUInt32(6, mastery_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeUInt32(7, activationPpm_);
+      }
+      for (int i = 0; i < contributors_.size(); i++) {
+        output.writeMessage(8, contributors_.get(i));
+      }
+      for (int i = 0; i < effects_.size(); i++) {
+        output.writeMessage(9, effects_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(1, contractVersion_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(2, totalCommanders_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(3, activeCommanders_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(4, commanderLimit_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(5, control_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(6, mastery_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(7, activationPpm_);
+      }
+      for (int i = 0; i < contributors_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(8, contributors_.get(i));
+      }
+      for (int i = 0; i < effects_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(9, effects_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code StarsPlaneLocalV1.TeamSnapshot}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_TeamSnapshot_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_TeamSnapshot_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.class, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getContributorsFieldBuilder();
+          getEffectsFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        contractVersion_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        totalCommanders_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        activeCommanders_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        commanderLimit_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        control_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        mastery_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        activationPpm_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000040);
+        if (contributorsBuilder_ == null) {
+          contributors_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000080);
+        } else {
+          contributorsBuilder_.clear();
+        }
+        if (effectsBuilder_ == null) {
+          effects_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000100);
+        } else {
+          effectsBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_TeamSnapshot_descriptor;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot getDefaultInstanceForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot build() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot buildPartial() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot result = new com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.contractVersion_ = contractVersion_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.totalCommanders_ = totalCommanders_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.activeCommanders_ = activeCommanders_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.commanderLimit_ = commanderLimit_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.control_ = control_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.mastery_ = mastery_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.activationPpm_ = activationPpm_;
+        if (contributorsBuilder_ == null) {
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            contributors_ = java.util.Collections.unmodifiableList(contributors_);
+            bitField0_ = (bitField0_ & ~0x00000080);
+          }
+          result.contributors_ = contributors_;
+        } else {
+          result.contributors_ = contributorsBuilder_.build();
+        }
+        if (effectsBuilder_ == null) {
+          if (((bitField0_ & 0x00000100) == 0x00000100)) {
+            effects_ = java.util.Collections.unmodifiableList(effects_);
+            bitField0_ = (bitField0_ & ~0x00000100);
+          }
+          result.effects_ = effects_;
+        } else {
+          result.effects_ = effectsBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot) {
+          return mergeFrom((com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot other) {
+        if (other == com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance()) return this;
+        if (other.hasContractVersion()) {
+          setContractVersion(other.getContractVersion());
+        }
+        if (other.hasTotalCommanders()) {
+          setTotalCommanders(other.getTotalCommanders());
+        }
+        if (other.hasActiveCommanders()) {
+          setActiveCommanders(other.getActiveCommanders());
+        }
+        if (other.hasCommanderLimit()) {
+          setCommanderLimit(other.getCommanderLimit());
+        }
+        if (other.hasControl()) {
+          setControl(other.getControl());
+        }
+        if (other.hasMastery()) {
+          setMastery(other.getMastery());
+        }
+        if (other.hasActivationPpm()) {
+          setActivationPpm(other.getActivationPpm());
+        }
+        if (contributorsBuilder_ == null) {
+          if (!other.contributors_.isEmpty()) {
+            if (contributors_.isEmpty()) {
+              contributors_ = other.contributors_;
+              bitField0_ = (bitField0_ & ~0x00000080);
+            } else {
+              ensureContributorsIsMutable();
+              contributors_.addAll(other.contributors_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.contributors_.isEmpty()) {
+            if (contributorsBuilder_.isEmpty()) {
+              contributorsBuilder_.dispose();
+              contributorsBuilder_ = null;
+              contributors_ = other.contributors_;
+              bitField0_ = (bitField0_ & ~0x00000080);
+              contributorsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getContributorsFieldBuilder() : null;
+            } else {
+              contributorsBuilder_.addAllMessages(other.contributors_);
+            }
+          }
+        }
+        if (effectsBuilder_ == null) {
+          if (!other.effects_.isEmpty()) {
+            if (effects_.isEmpty()) {
+              effects_ = other.effects_;
+              bitField0_ = (bitField0_ & ~0x00000100);
+            } else {
+              ensureEffectsIsMutable();
+              effects_.addAll(other.effects_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.effects_.isEmpty()) {
+            if (effectsBuilder_.isEmpty()) {
+              effectsBuilder_.dispose();
+              effectsBuilder_ = null;
+              effects_ = other.effects_;
+              bitField0_ = (bitField0_ & ~0x00000100);
+              effectsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getEffectsFieldBuilder() : null;
+            } else {
+              effectsBuilder_.addAllMessages(other.effects_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasContractVersion()) {
+          
+          return false;
+        }
+        if (!hasTotalCommanders()) {
+          
+          return false;
+        }
+        if (!hasActiveCommanders()) {
+          
+          return false;
+        }
+        if (!hasCommanderLimit()) {
+          
+          return false;
+        }
+        if (!hasControl()) {
+          
+          return false;
+        }
+        if (!hasMastery()) {
+          
+          return false;
+        }
+        if (!hasActivationPpm()) {
+          
+          return false;
+        }
+        for (int i = 0; i < getContributorsCount(); i++) {
+          if (!getContributors(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        for (int i = 0; i < getEffectsCount(); i++) {
+          if (!getEffects(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required uint32 contractVersion = 1;
+      private int contractVersion_ ;
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public boolean hasContractVersion() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public int getContractVersion() {
+        return contractVersion_;
+      }
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public Builder setContractVersion(int value) {
+        bitField0_ |= 0x00000001;
+        contractVersion_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public Builder clearContractVersion() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        contractVersion_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required uint32 totalCommanders = 2;
+      private int totalCommanders_ ;
+      /**
+       * <code>required uint32 totalCommanders = 2;</code>
+       */
+      public boolean hasTotalCommanders() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required uint32 totalCommanders = 2;</code>
+       */
+      public int getTotalCommanders() {
+        return totalCommanders_;
+      }
+      /**
+       * <code>required uint32 totalCommanders = 2;</code>
+       */
+      public Builder setTotalCommanders(int value) {
+        bitField0_ |= 0x00000002;
+        totalCommanders_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 totalCommanders = 2;</code>
+       */
+      public Builder clearTotalCommanders() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        totalCommanders_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required uint32 activeCommanders = 3;
+      private int activeCommanders_ ;
+      /**
+       * <code>required uint32 activeCommanders = 3;</code>
+       */
+      public boolean hasActiveCommanders() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required uint32 activeCommanders = 3;</code>
+       */
+      public int getActiveCommanders() {
+        return activeCommanders_;
+      }
+      /**
+       * <code>required uint32 activeCommanders = 3;</code>
+       */
+      public Builder setActiveCommanders(int value) {
+        bitField0_ |= 0x00000004;
+        activeCommanders_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 activeCommanders = 3;</code>
+       */
+      public Builder clearActiveCommanders() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        activeCommanders_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required uint32 commanderLimit = 4;
+      private int commanderLimit_ ;
+      /**
+       * <code>required uint32 commanderLimit = 4;</code>
+       *
+       * <pre>
+       * v1 exactly 16
+       * </pre>
+       */
+      public boolean hasCommanderLimit() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>required uint32 commanderLimit = 4;</code>
+       *
+       * <pre>
+       * v1 exactly 16
+       * </pre>
+       */
+      public int getCommanderLimit() {
+        return commanderLimit_;
+      }
+      /**
+       * <code>required uint32 commanderLimit = 4;</code>
+       *
+       * <pre>
+       * v1 exactly 16
+       * </pre>
+       */
+      public Builder setCommanderLimit(int value) {
+        bitField0_ |= 0x00000008;
+        commanderLimit_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 commanderLimit = 4;</code>
+       *
+       * <pre>
+       * v1 exactly 16
+       * </pre>
+       */
+      public Builder clearCommanderLimit() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        commanderLimit_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required uint32 control = 5;
+      private int control_ ;
+      /**
+       * <code>required uint32 control = 5;</code>
+       */
+      public boolean hasControl() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>required uint32 control = 5;</code>
+       */
+      public int getControl() {
+        return control_;
+      }
+      /**
+       * <code>required uint32 control = 5;</code>
+       */
+      public Builder setControl(int value) {
+        bitField0_ |= 0x00000010;
+        control_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 control = 5;</code>
+       */
+      public Builder clearControl() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        control_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required uint32 mastery = 6;
+      private int mastery_ ;
+      /**
+       * <code>required uint32 mastery = 6;</code>
+       */
+      public boolean hasMastery() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>required uint32 mastery = 6;</code>
+       */
+      public int getMastery() {
+        return mastery_;
+      }
+      /**
+       * <code>required uint32 mastery = 6;</code>
+       */
+      public Builder setMastery(int value) {
+        bitField0_ |= 0x00000020;
+        mastery_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 mastery = 6;</code>
+       */
+      public Builder clearMastery() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        mastery_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required uint32 activationPpm = 7;
+      private int activationPpm_ ;
+      /**
+       * <code>required uint32 activationPpm = 7;</code>
+       */
+      public boolean hasActivationPpm() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>required uint32 activationPpm = 7;</code>
+       */
+      public int getActivationPpm() {
+        return activationPpm_;
+      }
+      /**
+       * <code>required uint32 activationPpm = 7;</code>
+       */
+      public Builder setActivationPpm(int value) {
+        bitField0_ |= 0x00000040;
+        activationPpm_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 activationPpm = 7;</code>
+       */
+      public Builder clearActivationPpm() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        activationPpm_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;
+      private java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot> contributors_ =
+        java.util.Collections.emptyList();
+      private void ensureContributorsIsMutable() {
+        if (!((bitField0_ & 0x00000080) == 0x00000080)) {
+          contributors_ = new java.util.ArrayList<com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot>(contributors_);
+          bitField0_ |= 0x00000080;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder> contributorsBuilder_;
+
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot> getContributorsList() {
+        if (contributorsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(contributors_);
+        } else {
+          return contributorsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public int getContributorsCount() {
+        if (contributorsBuilder_ == null) {
+          return contributors_.size();
+        } else {
+          return contributorsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot getContributors(int index) {
+        if (contributorsBuilder_ == null) {
+          return contributors_.get(index);
+        } else {
+          return contributorsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public Builder setContributors(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot value) {
+        if (contributorsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureContributorsIsMutable();
+          contributors_.set(index, value);
+          onChanged();
+        } else {
+          contributorsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public Builder setContributors(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder builderForValue) {
+        if (contributorsBuilder_ == null) {
+          ensureContributorsIsMutable();
+          contributors_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          contributorsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public Builder addContributors(com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot value) {
+        if (contributorsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureContributorsIsMutable();
+          contributors_.add(value);
+          onChanged();
+        } else {
+          contributorsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public Builder addContributors(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot value) {
+        if (contributorsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureContributorsIsMutable();
+          contributors_.add(index, value);
+          onChanged();
+        } else {
+          contributorsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public Builder addContributors(
+          com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder builderForValue) {
+        if (contributorsBuilder_ == null) {
+          ensureContributorsIsMutable();
+          contributors_.add(builderForValue.build());
+          onChanged();
+        } else {
+          contributorsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public Builder addContributors(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder builderForValue) {
+        if (contributorsBuilder_ == null) {
+          ensureContributorsIsMutable();
+          contributors_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          contributorsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public Builder addAllContributors(
+          java.lang.Iterable<? extends com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot> values) {
+        if (contributorsBuilder_ == null) {
+          ensureContributorsIsMutable();
+          super.addAll(values, contributors_);
+          onChanged();
+        } else {
+          contributorsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public Builder clearContributors() {
+        if (contributorsBuilder_ == null) {
+          contributors_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000080);
+          onChanged();
+        } else {
+          contributorsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public Builder removeContributors(int index) {
+        if (contributorsBuilder_ == null) {
+          ensureContributorsIsMutable();
+          contributors_.remove(index);
+          onChanged();
+        } else {
+          contributorsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder getContributorsBuilder(
+          int index) {
+        return getContributorsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder getContributorsOrBuilder(
+          int index) {
+        if (contributorsBuilder_ == null) {
+          return contributors_.get(index);  } else {
+          return contributorsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public java.util.List<? extends com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder> 
+           getContributorsOrBuilderList() {
+        if (contributorsBuilder_ != null) {
+          return contributorsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(contributors_);
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder addContributorsBuilder() {
+        return getContributorsFieldBuilder().addBuilder(
+            com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder addContributorsBuilder(
+          int index) {
+        return getContributorsFieldBuilder().addBuilder(
+            index, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.MemberSnapshot contributors = 8;</code>
+       *
+       * <pre>
+       * Server-selected, at most 16.
+       * </pre>
+       */
+      public java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder> 
+           getContributorsBuilderList() {
+        return getContributorsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder> 
+          getContributorsFieldBuilder() {
+        if (contributorsBuilder_ == null) {
+          contributorsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder>(
+                  contributors_,
+                  ((bitField0_ & 0x00000080) == 0x00000080),
+                  getParentForChildren(),
+                  isClean());
+          contributors_ = null;
+        }
+        return contributorsBuilder_;
+      }
+
+      // repeated .StarsPlaneLocalV1.EffectValue effects = 9;
+      private java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue> effects_ =
+        java.util.Collections.emptyList();
+      private void ensureEffectsIsMutable() {
+        if (!((bitField0_ & 0x00000100) == 0x00000100)) {
+          effects_ = new java.util.ArrayList<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue>(effects_);
+          bitField0_ |= 0x00000100;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder> effectsBuilder_;
+
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue> getEffectsList() {
+        if (effectsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(effects_);
+        } else {
+          return effectsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public int getEffectsCount() {
+        if (effectsBuilder_ == null) {
+          return effects_.size();
+        } else {
+          return effectsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue getEffects(int index) {
+        if (effectsBuilder_ == null) {
+          return effects_.get(index);
+        } else {
+          return effectsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public Builder setEffects(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue value) {
+        if (effectsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEffectsIsMutable();
+          effects_.set(index, value);
+          onChanged();
+        } else {
+          effectsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public Builder setEffects(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder builderForValue) {
+        if (effectsBuilder_ == null) {
+          ensureEffectsIsMutable();
+          effects_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          effectsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public Builder addEffects(com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue value) {
+        if (effectsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEffectsIsMutable();
+          effects_.add(value);
+          onChanged();
+        } else {
+          effectsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public Builder addEffects(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue value) {
+        if (effectsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEffectsIsMutable();
+          effects_.add(index, value);
+          onChanged();
+        } else {
+          effectsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public Builder addEffects(
+          com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder builderForValue) {
+        if (effectsBuilder_ == null) {
+          ensureEffectsIsMutable();
+          effects_.add(builderForValue.build());
+          onChanged();
+        } else {
+          effectsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public Builder addEffects(
+          int index, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder builderForValue) {
+        if (effectsBuilder_ == null) {
+          ensureEffectsIsMutable();
+          effects_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          effectsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public Builder addAllEffects(
+          java.lang.Iterable<? extends com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue> values) {
+        if (effectsBuilder_ == null) {
+          ensureEffectsIsMutable();
+          super.addAll(values, effects_);
+          onChanged();
+        } else {
+          effectsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public Builder clearEffects() {
+        if (effectsBuilder_ == null) {
+          effects_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000100);
+          onChanged();
+        } else {
+          effectsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public Builder removeEffects(int index) {
+        if (effectsBuilder_ == null) {
+          ensureEffectsIsMutable();
+          effects_.remove(index);
+          onChanged();
+        } else {
+          effectsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder getEffectsBuilder(
+          int index) {
+        return getEffectsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder getEffectsOrBuilder(
+          int index) {
+        if (effectsBuilder_ == null) {
+          return effects_.get(index);  } else {
+          return effectsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public java.util.List<? extends com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder> 
+           getEffectsOrBuilderList() {
+        if (effectsBuilder_ != null) {
+          return effectsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(effects_);
+        }
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder addEffectsBuilder() {
+        return getEffectsFieldBuilder().addBuilder(
+            com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder addEffectsBuilder(
+          int index) {
+        return getEffectsFieldBuilder().addBuilder(
+            index, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .StarsPlaneLocalV1.EffectValue effects = 9;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder> 
+           getEffectsBuilderList() {
+        return getEffectsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder> 
+          getEffectsFieldBuilder() {
+        if (effectsBuilder_ == null) {
+          effectsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValue.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.EffectValueOrBuilder>(
+                  effects_,
+                  ((bitField0_ & 0x00000100) == 0x00000100),
+                  getParentForChildren(),
+                  isClean());
+          effects_ = null;
+        }
+        return effectsBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:StarsPlaneLocalV1.TeamSnapshot)
+    }
+
+    static {
+      defaultInstance = new TeamSnapshot(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:StarsPlaneLocalV1.TeamSnapshot)
+  }
+
+  public interface CombatReportOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required uint32 contractVersion = 1;
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    boolean hasContractVersion();
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    int getContractVersion();
+
+    // optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+     */
+    boolean hasSelfTeam();
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot getSelfTeam();
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder getSelfTeamOrBuilder();
+
+    // optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+     */
+    boolean hasOppTeam();
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot getOppTeam();
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder getOppTeamOrBuilder();
+  }
+  /**
+   * Protobuf type {@code StarsPlaneLocalV1.CombatReport}
+   */
+  public static final class CombatReport extends
+      com.google.protobuf.GeneratedMessage
+      implements CombatReportOrBuilder {
+    // Use CombatReport.newBuilder() to construct.
+    private CombatReport(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CombatReport(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CombatReport defaultInstance;
+    public static CombatReport getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CombatReport getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CombatReport(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              contractVersion_ = input.readUInt32();
+              break;
+            }
+            case 18: {
+              com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000002) == 0x00000002)) {
+                subBuilder = selfTeam_.toBuilder();
+              }
+              selfTeam_ = input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(selfTeam_);
+                selfTeam_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000002;
+              break;
+            }
+            case 26: {
+              com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000004) == 0x00000004)) {
+                subBuilder = oppTeam_.toBuilder();
+              }
+              oppTeam_ = input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(oppTeam_);
+                oppTeam_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000004;
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_CombatReport_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_CombatReport_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.class, com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<CombatReport> PARSER =
+        new com.google.protobuf.AbstractParser<CombatReport>() {
+      public CombatReport parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new CombatReport(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CombatReport> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required uint32 contractVersion = 1;
+    public static final int CONTRACTVERSION_FIELD_NUMBER = 1;
+    private int contractVersion_;
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    public boolean hasContractVersion() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required uint32 contractVersion = 1;</code>
+     */
+    public int getContractVersion() {
+      return contractVersion_;
+    }
+
+    // optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;
+    public static final int SELFTEAM_FIELD_NUMBER = 2;
+    private com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot selfTeam_;
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+     */
+    public boolean hasSelfTeam() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot getSelfTeam() {
+      return selfTeam_;
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder getSelfTeamOrBuilder() {
+      return selfTeam_;
+    }
+
+    // optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;
+    public static final int OPPTEAM_FIELD_NUMBER = 3;
+    private com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot oppTeam_;
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+     */
+    public boolean hasOppTeam() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot getOppTeam() {
+      return oppTeam_;
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder getOppTeamOrBuilder() {
+      return oppTeam_;
+    }
+
+    private void initFields() {
+      contractVersion_ = 0;
+      selfTeam_ = com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance();
+      oppTeam_ = com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasContractVersion()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (hasSelfTeam()) {
+        if (!getSelfTeam().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      if (hasOppTeam()) {
+        if (!getOppTeam().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeUInt32(1, contractVersion_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeMessage(2, selfTeam_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeMessage(3, oppTeam_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(1, contractVersion_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, selfTeam_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, oppTeam_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code StarsPlaneLocalV1.CombatReport}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.StarsPlaneLocalV1.CombatReportOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_CombatReport_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_CombatReport_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.class, com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getSelfTeamFieldBuilder();
+          getOppTeamFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        contractVersion_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        if (selfTeamBuilder_ == null) {
+          selfTeam_ = com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance();
+        } else {
+          selfTeamBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        if (oppTeamBuilder_ == null) {
+          oppTeam_ = com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance();
+        } else {
+          oppTeamBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.internal_static_StarsPlaneLocalV1_CombatReport_descriptor;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport getDefaultInstanceForType() {
+        return com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport build() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport buildPartial() {
+        com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport result = new com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.contractVersion_ = contractVersion_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        if (selfTeamBuilder_ == null) {
+          result.selfTeam_ = selfTeam_;
+        } else {
+          result.selfTeam_ = selfTeamBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        if (oppTeamBuilder_ == null) {
+          result.oppTeam_ = oppTeam_;
+        } else {
+          result.oppTeam_ = oppTeamBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport) {
+          return mergeFrom((com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport other) {
+        if (other == com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport.getDefaultInstance()) return this;
+        if (other.hasContractVersion()) {
+          setContractVersion(other.getContractVersion());
+        }
+        if (other.hasSelfTeam()) {
+          mergeSelfTeam(other.getSelfTeam());
+        }
+        if (other.hasOppTeam()) {
+          mergeOppTeam(other.getOppTeam());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasContractVersion()) {
+          
+          return false;
+        }
+        if (hasSelfTeam()) {
+          if (!getSelfTeam().isInitialized()) {
+            
+            return false;
+          }
+        }
+        if (hasOppTeam()) {
+          if (!getOppTeam().isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.StarsPlaneLocalV1.CombatReport) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required uint32 contractVersion = 1;
+      private int contractVersion_ ;
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public boolean hasContractVersion() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public int getContractVersion() {
+        return contractVersion_;
+      }
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public Builder setContractVersion(int value) {
+        bitField0_ |= 0x00000001;
+        contractVersion_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required uint32 contractVersion = 1;</code>
+       */
+      public Builder clearContractVersion() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        contractVersion_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;
+      private com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot selfTeam_ = com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder> selfTeamBuilder_;
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+       */
+      public boolean hasSelfTeam() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot getSelfTeam() {
+        if (selfTeamBuilder_ == null) {
+          return selfTeam_;
+        } else {
+          return selfTeamBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+       */
+      public Builder setSelfTeam(com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot value) {
+        if (selfTeamBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          selfTeam_ = value;
+          onChanged();
+        } else {
+          selfTeamBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+       */
+      public Builder setSelfTeam(
+          com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder builderForValue) {
+        if (selfTeamBuilder_ == null) {
+          selfTeam_ = builderForValue.build();
+          onChanged();
+        } else {
+          selfTeamBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+       */
+      public Builder mergeSelfTeam(com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot value) {
+        if (selfTeamBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) == 0x00000002) &&
+              selfTeam_ != com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance()) {
+            selfTeam_ =
+              com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.newBuilder(selfTeam_).mergeFrom(value).buildPartial();
+          } else {
+            selfTeam_ = value;
+          }
+          onChanged();
+        } else {
+          selfTeamBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+       */
+      public Builder clearSelfTeam() {
+        if (selfTeamBuilder_ == null) {
+          selfTeam_ = com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance();
+          onChanged();
+        } else {
+          selfTeamBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder getSelfTeamBuilder() {
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return getSelfTeamFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder getSelfTeamOrBuilder() {
+        if (selfTeamBuilder_ != null) {
+          return selfTeamBuilder_.getMessageOrBuilder();
+        } else {
+          return selfTeam_;
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot selfTeam = 2;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder> 
+          getSelfTeamFieldBuilder() {
+        if (selfTeamBuilder_ == null) {
+          selfTeamBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder>(
+                  selfTeam_,
+                  getParentForChildren(),
+                  isClean());
+          selfTeam_ = null;
+        }
+        return selfTeamBuilder_;
+      }
+
+      // optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;
+      private com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot oppTeam_ = com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder> oppTeamBuilder_;
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+       */
+      public boolean hasOppTeam() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot getOppTeam() {
+        if (oppTeamBuilder_ == null) {
+          return oppTeam_;
+        } else {
+          return oppTeamBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+       */
+      public Builder setOppTeam(com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot value) {
+        if (oppTeamBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          oppTeam_ = value;
+          onChanged();
+        } else {
+          oppTeamBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+       */
+      public Builder setOppTeam(
+          com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder builderForValue) {
+        if (oppTeamBuilder_ == null) {
+          oppTeam_ = builderForValue.build();
+          onChanged();
+        } else {
+          oppTeamBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+       */
+      public Builder mergeOppTeam(com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot value) {
+        if (oppTeamBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004) &&
+              oppTeam_ != com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance()) {
+            oppTeam_ =
+              com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.newBuilder(oppTeam_).mergeFrom(value).buildPartial();
+          } else {
+            oppTeam_ = value;
+          }
+          onChanged();
+        } else {
+          oppTeamBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+       */
+      public Builder clearOppTeam() {
+        if (oppTeamBuilder_ == null) {
+          oppTeam_ = com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance();
+          onChanged();
+        } else {
+          oppTeamBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder getOppTeamBuilder() {
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return getOppTeamFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder getOppTeamOrBuilder() {
+        if (oppTeamBuilder_ != null) {
+          return oppTeamBuilder_.getMessageOrBuilder();
+        } else {
+          return oppTeam_;
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot oppTeam = 3;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder> 
+          getOppTeamFieldBuilder() {
+        if (oppTeamBuilder_ == null) {
+          oppTeamBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder>(
+                  oppTeam_,
+                  getParentForChildren(),
+                  isClean());
+          oppTeam_ = null;
+        }
+        return oppTeamBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:StarsPlaneLocalV1.CombatReport)
+    }
+
+    static {
+      defaultInstance = new CombatReport(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:StarsPlaneLocalV1.CombatReport)
+  }
+
   private static com.google.protobuf.Descriptors.Descriptor
     internal_static_StarsPlaneLocalV1_Fighter_descriptor;
   private static
@@ -7652,6 +14894,11 @@ public final class StarsPlaneLocalV1 {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_StarsPlaneLocalV1_Command_fieldAccessorTable;
   private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_StarsPlaneLocalV1_CombatCapabilities_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_StarsPlaneLocalV1_CombatCapabilities_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
     internal_static_StarsPlaneLocalV1_Sync_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -7666,6 +14913,36 @@ public final class StarsPlaneLocalV1 {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_StarsPlaneLocalV1_StoredState_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_StarsPlaneLocalV1_MarchSelection_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_StarsPlaneLocalV1_MarchSelection_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_StarsPlaneLocalV1_EffectValue_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_StarsPlaneLocalV1_EffectValue_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_StarsPlaneLocalV1_FighterSnapshot_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_StarsPlaneLocalV1_FighterSnapshot_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_StarsPlaneLocalV1_MemberSnapshot_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_StarsPlaneLocalV1_MemberSnapshot_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_StarsPlaneLocalV1_TeamSnapshot_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_StarsPlaneLocalV1_TeamSnapshot_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_StarsPlaneLocalV1_CombatReport_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_StarsPlaneLocalV1_CombatReport_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -7689,28 +14966,55 @@ public final class StarsPlaneLocalV1 {
       "\002(\t\022\030\n\020expectedRevision\030\003 \002(\r\022/\n\toperati" +
       "on\030\004 \002(\0162\034.StarsPlaneLocalV1.Operation\022\021" +
       "\n\tfighterId\030\005 \001(\r\022\016\n\006planId\030\006 \001(\r\022\022\n\nfig" +
-      "hterIds\030\007 \003(\r\022\020\n\010planName\030\010 \001(\t\"\255\001\n\004Sync" +
-      "\022\025\n\rschemaVersion\030\001 \002(\r\022)\n\006result\030\002 \002(\0162" +
-      "\031.StarsPlaneLocalV1.Result\022\021\n\tavailable\030" +
-      "\003 \002(\010\022\024\n\014baseUnlocked\030\004 \002(\010\022\021\n\trequestId" +
-      "\030\005 \001(\t\022\'\n\005state\030\006 \001(\0132\030.StarsPlaneLocalV" +
-      "1.State\"E\n\007Receipt\022\021\n\trequestId\030\001 \002(\t\022\025\n",
-      "\rcommandSha256\030\002 \002(\014\022\020\n\010revision\030\003 \002(\r\"{" +
-      "\n\013StoredState\022\025\n\rschemaVersion\030\001 \002(\r\022\'\n\005" +
-      "state\030\002 \002(\0132\030.StarsPlaneLocalV1.State\022,\n" +
-      "\010receipts\030\003 \003(\0132\032.StarsPlaneLocalV1.Rece" +
-      "ipt*[\n\010WireCode\022\031\n\023STARS_LOCAL_QUERY_C\020\221" +
-      "\374\022\022\032\n\024STARS_LOCAL_MUTATE_C\020\222\374\022\022\030\n\022STARS_" +
-      "LOCAL_SYNC_S\020\223\374\022*\216\001\n\tOperation\022\023\n\017AIRPOR" +
-      "T_UPGRADE\020\001\022\022\n\016FIGHTER_UNLOCK\020\002\022\023\n\017FIGHT" +
-      "ER_UPGRADE\020\003\022\023\n\017FIGHTER_STAR_UP\020\004\022\014\n\010PLA" +
-      "N_SET\020\005\022\017\n\013PLAN_SWITCH\020\006\022\017\n\013PLAN_RENAME\020",
-      "\007*\252\001\n\006Result\022\006\n\002OK\020\000\022\014\n\010DISABLED\020\001\022\023\n\017IN" +
-      "VALID_REQUEST\020\002\022\025\n\021REVISION_CONFLICT\020\003\022\024" +
-      "\n\020REQUEST_CONFLICT\020\004\022\027\n\023REQUIREMENT_NOT_" +
-      "MET\020\005\022\026\n\022INSUFFICIENT_ITEMS\020\006\022\027\n\023STORAGE" +
-      "_UNAVAILABLE\020\007B+\n\026com.hawk.game.protocol" +
-      "B\021StarsPlaneLocalV1"
+      "hterIds\030\007 \003(\r\022\020\n\010planName\030\010 \001(\t\"j\n\022Comba" +
+      "tCapabilities\022\032\n\017contractVersion\030\001 \001(\r:\001" +
+      "1\022\031\n\021allowedMarchTypes\030\002 \003(\r\022\035\n\016marchAva" +
+      "ilable\030\003 \001(\010:\005false\"\360\001\n\004Sync\022\025\n\rschemaVe" +
+      "rsion\030\001 \002(\r\022)\n\006result\030\002 \002(\0162\031.StarsPlane" +
+      "LocalV1.Result\022\021\n\tavailable\030\003 \002(\010\022\024\n\014bas",
+      "eUnlocked\030\004 \002(\010\022\021\n\trequestId\030\005 \001(\t\022\'\n\005st" +
+      "ate\030\006 \001(\0132\030.StarsPlaneLocalV1.State\022A\n\022c" +
+      "ombatCapabilities\030\007 \001(\0132%.StarsPlaneLoca" +
+      "lV1.CombatCapabilities\"E\n\007Receipt\022\021\n\treq" +
+      "uestId\030\001 \002(\t\022\025\n\rcommandSha256\030\002 \002(\014\022\020\n\010r" +
+      "evision\030\003 \002(\r\"{\n\013StoredState\022\025\n\rschemaVe" +
+      "rsion\030\001 \002(\r\022\'\n\005state\030\002 \002(\0132\030.StarsPlaneL" +
+      "ocalV1.State\022,\n\010receipts\030\003 \003(\0132\032.StarsPl" +
+      "aneLocalV1.Receipt\"S\n\016MarchSelection\022\027\n\017" +
+      "contractVersion\030\001 \002(\r\022\016\n\006planId\030\002 \002(\r\022\030\n",
+      "\020expectedRevision\030\003 \002(\r\".\n\013EffectValue\022\020" +
+      "\n\010effectId\030\001 \002(\r\022\r\n\005value\030\002 \002(\005\"`\n\017Fight" +
+      "erSnapshot\022\014\n\004slot\030\001 \002(\r\022+\n\007fighter\030\002 \002(" +
+      "\0132\032.StarsPlaneLocalV1.Fighter\022\022\n\nskillLe" +
+      "vel\030\003 \002(\r\"\215\002\n\016MemberSnapshot\022\027\n\017contract" +
+      "Version\030\001 \002(\r\022\020\n\010playerId\030\002 \002(\t\022\016\n\006planI" +
+      "d\030\003 \002(\r\022\020\n\010revision\030\004 \002(\r\0224\n\010fighters\030\005 " +
+      "\003(\0132\".StarsPlaneLocalV1.FighterSnapshot\022" +
+      "\016\n\006active\030\006 \002(\010\022\017\n\007control\030\007 \002(\r\022\017\n\007mast" +
+      "ery\030\010 \002(\r\022\025\n\ractivationPpm\030\t \002(\r\022/\n\007effe",
+      "cts\030\n \003(\0132\036.StarsPlaneLocalV1.EffectValu" +
+      "e\"\225\002\n\014TeamSnapshot\022\027\n\017contractVersion\030\001 " +
+      "\002(\r\022\027\n\017totalCommanders\030\002 \002(\r\022\030\n\020activeCo" +
+      "mmanders\030\003 \002(\r\022\026\n\016commanderLimit\030\004 \002(\r\022\017" +
+      "\n\007control\030\005 \002(\r\022\017\n\007mastery\030\006 \002(\r\022\025\n\racti" +
+      "vationPpm\030\007 \002(\r\0227\n\014contributors\030\010 \003(\0132!." +
+      "StarsPlaneLocalV1.MemberSnapshot\022/\n\007effe" +
+      "cts\030\t \003(\0132\036.StarsPlaneLocalV1.EffectValu" +
+      "e\"\214\001\n\014CombatReport\022\027\n\017contractVersion\030\001 " +
+      "\002(\r\0221\n\010selfTeam\030\002 \001(\0132\037.StarsPlaneLocalV",
+      "1.TeamSnapshot\0220\n\007oppTeam\030\003 \001(\0132\037.StarsP" +
+      "laneLocalV1.TeamSnapshot*[\n\010WireCode\022\031\n\023" +
+      "STARS_LOCAL_QUERY_C\020\221\374\022\022\032\n\024STARS_LOCAL_M" +
+      "UTATE_C\020\222\374\022\022\030\n\022STARS_LOCAL_SYNC_S\020\223\374\022*\216\001" +
+      "\n\tOperation\022\023\n\017AIRPORT_UPGRADE\020\001\022\022\n\016FIGH" +
+      "TER_UNLOCK\020\002\022\023\n\017FIGHTER_UPGRADE\020\003\022\023\n\017FIG" +
+      "HTER_STAR_UP\020\004\022\014\n\010PLAN_SET\020\005\022\017\n\013PLAN_SWI" +
+      "TCH\020\006\022\017\n\013PLAN_RENAME\020\007*\252\001\n\006Result\022\006\n\002OK\020" +
+      "\000\022\014\n\010DISABLED\020\001\022\023\n\017INVALID_REQUEST\020\002\022\025\n\021" +
+      "REVISION_CONFLICT\020\003\022\024\n\020REQUEST_CONFLICT\020",
+      "\004\022\027\n\023REQUIREMENT_NOT_MET\020\005\022\026\n\022INSUFFICIE" +
+      "NT_ITEMS\020\006\022\027\n\023STORAGE_UNAVAILABLE\020\007B+\n\026c" +
+      "om.hawk.game.protocolB\021StarsPlaneLocalV1"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -7747,24 +15051,66 @@ public final class StarsPlaneLocalV1 {
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_StarsPlaneLocalV1_Command_descriptor,
               new java.lang.String[] { "SchemaVersion", "RequestId", "ExpectedRevision", "Operation", "FighterId", "PlanId", "FighterIds", "PlanName", });
-          internal_static_StarsPlaneLocalV1_Sync_descriptor =
+          internal_static_StarsPlaneLocalV1_CombatCapabilities_descriptor =
             getDescriptor().getMessageTypes().get(5);
+          internal_static_StarsPlaneLocalV1_CombatCapabilities_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_StarsPlaneLocalV1_CombatCapabilities_descriptor,
+              new java.lang.String[] { "ContractVersion", "AllowedMarchTypes", "MarchAvailable", });
+          internal_static_StarsPlaneLocalV1_Sync_descriptor =
+            getDescriptor().getMessageTypes().get(6);
           internal_static_StarsPlaneLocalV1_Sync_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_StarsPlaneLocalV1_Sync_descriptor,
-              new java.lang.String[] { "SchemaVersion", "Result", "Available", "BaseUnlocked", "RequestId", "State", });
+              new java.lang.String[] { "SchemaVersion", "Result", "Available", "BaseUnlocked", "RequestId", "State", "CombatCapabilities", });
           internal_static_StarsPlaneLocalV1_Receipt_descriptor =
-            getDescriptor().getMessageTypes().get(6);
+            getDescriptor().getMessageTypes().get(7);
           internal_static_StarsPlaneLocalV1_Receipt_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_StarsPlaneLocalV1_Receipt_descriptor,
               new java.lang.String[] { "RequestId", "CommandSha256", "Revision", });
           internal_static_StarsPlaneLocalV1_StoredState_descriptor =
-            getDescriptor().getMessageTypes().get(7);
+            getDescriptor().getMessageTypes().get(8);
           internal_static_StarsPlaneLocalV1_StoredState_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_StarsPlaneLocalV1_StoredState_descriptor,
               new java.lang.String[] { "SchemaVersion", "State", "Receipts", });
+          internal_static_StarsPlaneLocalV1_MarchSelection_descriptor =
+            getDescriptor().getMessageTypes().get(9);
+          internal_static_StarsPlaneLocalV1_MarchSelection_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_StarsPlaneLocalV1_MarchSelection_descriptor,
+              new java.lang.String[] { "ContractVersion", "PlanId", "ExpectedRevision", });
+          internal_static_StarsPlaneLocalV1_EffectValue_descriptor =
+            getDescriptor().getMessageTypes().get(10);
+          internal_static_StarsPlaneLocalV1_EffectValue_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_StarsPlaneLocalV1_EffectValue_descriptor,
+              new java.lang.String[] { "EffectId", "Value", });
+          internal_static_StarsPlaneLocalV1_FighterSnapshot_descriptor =
+            getDescriptor().getMessageTypes().get(11);
+          internal_static_StarsPlaneLocalV1_FighterSnapshot_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_StarsPlaneLocalV1_FighterSnapshot_descriptor,
+              new java.lang.String[] { "Slot", "Fighter", "SkillLevel", });
+          internal_static_StarsPlaneLocalV1_MemberSnapshot_descriptor =
+            getDescriptor().getMessageTypes().get(12);
+          internal_static_StarsPlaneLocalV1_MemberSnapshot_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_StarsPlaneLocalV1_MemberSnapshot_descriptor,
+              new java.lang.String[] { "ContractVersion", "PlayerId", "PlanId", "Revision", "Fighters", "Active", "Control", "Mastery", "ActivationPpm", "Effects", });
+          internal_static_StarsPlaneLocalV1_TeamSnapshot_descriptor =
+            getDescriptor().getMessageTypes().get(13);
+          internal_static_StarsPlaneLocalV1_TeamSnapshot_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_StarsPlaneLocalV1_TeamSnapshot_descriptor,
+              new java.lang.String[] { "ContractVersion", "TotalCommanders", "ActiveCommanders", "CommanderLimit", "Control", "Mastery", "ActivationPpm", "Contributors", "Effects", });
+          internal_static_StarsPlaneLocalV1_CombatReport_descriptor =
+            getDescriptor().getMessageTypes().get(14);
+          internal_static_StarsPlaneLocalV1_CombatReport_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_StarsPlaneLocalV1_CombatReport_descriptor,
+              new java.lang.String[] { "ContractVersion", "SelfTeam", "OppTeam", });
           return null;
         }
       };

@@ -3,6 +3,7 @@ import "Army.proto";
 import "World.proto";
 import "Hero.proto";
 import "SuperSoldier.proto";
+import "StarsPlaneLocalV1.proto";
 
 // 推送联盟战争条数
 message HPGuildWarCountPush
@@ -64,6 +65,7 @@ message	GuildWarTeamInfo
 	optional bool isCenter				    = 15; // 是否是母旗
 	optional string serverId			    = 16; // 服务器id
 	optional int32 xhjzGasline				= 17; // 集结需要燃油
+	optional StarsPlaneLocalV1.TeamSnapshot starsPlane = 18; // 星轨战机队伍汇总快照
 }
 
 // 每个条目信息
@@ -85,6 +87,7 @@ message	GuildWarSingleInfo
 	optional bool notFormation = 14; // 非集结编队的成员
 	optional bool delFormationNotice = 15; // 忽略集结提醒
 	optional int32 fgylSkill = 16;//
+	optional StarsPlaneLocalV1.MemberSnapshot starsPlane = 17; // 星轨战机成员快照
 }
 
 // 联盟战争记录响应

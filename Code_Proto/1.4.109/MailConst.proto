@@ -1283,6 +1283,13 @@ enum MailId
 	ARMOUR_IMMORT_BACK_ITEM                   = 2025101611; //不朽神迹返还道具
 	
 	LUXURY_DRESS_PURCHASE                     = 2026011401; //天奢装扮投放391活动,商店购买收据凭证
+	SEASON_IMMGRATION_ACCEPT_MAIL             = 2026090701; //赛季移民410审批通过邮件
+	SEASON_IMMGRATION_REFUSE_MAIL             = 2026090702; //赛季移民410审批拒绝邮件
+	COIN_FESTIVAL_RANK_RECHARGE               = 2026092402; //币享周年409充值榜奖励
+	COIN_FESTIVAL_RANK_CONSUME                = 2026092403; //币享周年409消耗榜奖励
+	COIN_FESTIVAL_RANK_TOTAL                  = 2026092404; //币享周年409总榜奖励
+	COIN_FESTIVAL_PASS_PURCHASE               = 2026092405; //币享周年409战令购买凭证
+	COIN_FESTIVAL_PURCHASE                    = 2026092406; //币享周年409直购凭证
 };
 
 enum SysMsgType{

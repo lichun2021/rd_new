@@ -2845,6 +2845,30 @@ public final class Activity {
      * </pre>
      */
     CFG_SHOP(338, 10003),
+    /**
+     * <code>STAR_VOYAGE_408 = 408;</code>
+     *
+     * <pre>
+     *星轨溯源
+     * </pre>
+     */
+    STAR_VOYAGE_408(339, 408),
+    /**
+     * <code>COIN_FESTIVAL_409 = 409;</code>
+     *
+     * <pre>
+     *币享周年
+     * </pre>
+     */
+    COIN_FESTIVAL_409(340, 409),
+    /**
+     * <code>SEASON_IMMGRATION = 410;</code>
+     *
+     * <pre>
+     *赛季移民
+     * </pre>
+     */
+    SEASON_IMMGRATION(341, 410),
     ;
 
     /**
@@ -5539,6 +5563,30 @@ public final class Activity {
      * </pre>
      */
     public static final int CFG_SHOP_VALUE = 10003;
+    /**
+     * <code>STAR_VOYAGE_408 = 408;</code>
+     *
+     * <pre>
+     *星轨溯源
+     * </pre>
+     */
+    public static final int STAR_VOYAGE_408_VALUE = 408;
+    /**
+     * <code>COIN_FESTIVAL_409 = 409;</code>
+     *
+     * <pre>
+     *币享周年
+     * </pre>
+     */
+    public static final int COIN_FESTIVAL_409_VALUE = 409;
+    /**
+     * <code>SEASON_IMMGRATION = 410;</code>
+     *
+     * <pre>
+     *赛季移民
+     * </pre>
+     */
+    public static final int SEASON_IMMGRATION_VALUE = 410;
 
 
     public final int getNumber() { return value; }
@@ -5884,6 +5932,9 @@ public final class Activity {
         case 10001: return CFG_GIFT;
         case 10002: return CFG_TRAVEL_SHOP;
         case 10003: return CFG_SHOP;
+        case 408: return STAR_VOYAGE_408;
+        case 409: return COIN_FESTIVAL_409;
+        case 410: return SEASON_IMMGRATION;
         default: return null;
       }
     }
@@ -16211,6 +16262,110 @@ public final class Activity {
     }
 
     // @@protoc_insertion_point(enum_scope:CallHelpType)
+  }
+
+  /**
+   * Protobuf enum {@code PBSeasonImmgrationState}
+   *
+   * <pre>
+   ************** 赛季移民活动 410 ****************
+   * </pre>
+   */
+  public enum PBSeasonImmgrationState
+      implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     * <code>SIS_NONE = 0;</code>
+     */
+    SIS_NONE(0, 0),
+    /**
+     * <code>SIS_PRE_LAUNCH = 1;</code>
+     */
+    SIS_PRE_LAUNCH(1, 1),
+    /**
+     * <code>SIS_IMMGRATION = 2;</code>
+     */
+    SIS_IMMGRATION(2, 2),
+    /**
+     * <code>SIS_END = 3;</code>
+     */
+    SIS_END(3, 3),
+    ;
+
+    /**
+     * <code>SIS_NONE = 0;</code>
+     */
+    public static final int SIS_NONE_VALUE = 0;
+    /**
+     * <code>SIS_PRE_LAUNCH = 1;</code>
+     */
+    public static final int SIS_PRE_LAUNCH_VALUE = 1;
+    /**
+     * <code>SIS_IMMGRATION = 2;</code>
+     */
+    public static final int SIS_IMMGRATION_VALUE = 2;
+    /**
+     * <code>SIS_END = 3;</code>
+     */
+    public static final int SIS_END_VALUE = 3;
+
+
+    public final int getNumber() { return value; }
+
+    public static PBSeasonImmgrationState valueOf(int value) {
+      switch (value) {
+        case 0: return SIS_NONE;
+        case 1: return SIS_PRE_LAUNCH;
+        case 2: return SIS_IMMGRATION;
+        case 3: return SIS_END;
+        default: return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<PBSeasonImmgrationState>
+        internalGetValueMap() {
+      return internalValueMap;
+    }
+    private static com.google.protobuf.Internal.EnumLiteMap<PBSeasonImmgrationState>
+        internalValueMap =
+          new com.google.protobuf.Internal.EnumLiteMap<PBSeasonImmgrationState>() {
+            public PBSeasonImmgrationState findValueByNumber(int number) {
+              return PBSeasonImmgrationState.valueOf(number);
+            }
+          };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor
+        getValueDescriptor() {
+      return getDescriptor().getValues().get(index);
+    }
+    public final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptorForType() {
+      return getDescriptor();
+    }
+    public static final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.getDescriptor().getEnumTypes().get(86);
+    }
+
+    private static final PBSeasonImmgrationState[] VALUES = values();
+
+    public static PBSeasonImmgrationState valueOf(
+        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException(
+          "EnumValueDescriptor is not for this type.");
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int index;
+    private final int value;
+
+    private PBSeasonImmgrationState(int index, int value) {
+      this.index = index;
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:PBSeasonImmgrationState)
   }
 
   public interface ConfigCheckCodePBOrBuilder
@@ -922495,6 +922650,14258 @@ public final class Activity {
     // @@protoc_insertion_point(class_scope:LuxuryDressExchangeReq)
   }
 
+  public interface StarVoyageInfoRespOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // repeated int32 drawItems = 1;
+    /**
+     * <code>repeated int32 drawItems = 1;</code>
+     */
+    java.util.List<java.lang.Integer> getDrawItemsList();
+    /**
+     * <code>repeated int32 drawItems = 1;</code>
+     */
+    int getDrawItemsCount();
+    /**
+     * <code>repeated int32 drawItems = 1;</code>
+     */
+    int getDrawItems(int index);
+
+    // required int32 finishCnt = 2;
+    /**
+     * <code>required int32 finishCnt = 2;</code>
+     */
+    boolean hasFinishCnt();
+    /**
+     * <code>required int32 finishCnt = 2;</code>
+     */
+    int getFinishCnt();
+  }
+  /**
+   * Protobuf type {@code StarVoyageInfoResp}
+   *
+   * <pre>
+   ************** 星轨溯源活动 408 ****************
+   * </pre>
+   */
+  public static final class StarVoyageInfoResp extends
+      com.google.protobuf.GeneratedMessage
+      implements StarVoyageInfoRespOrBuilder {
+    // Use StarVoyageInfoResp.newBuilder() to construct.
+    private StarVoyageInfoResp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private StarVoyageInfoResp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final StarVoyageInfoResp defaultInstance;
+    public static StarVoyageInfoResp getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public StarVoyageInfoResp getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private StarVoyageInfoResp(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+                drawItems_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              drawItems_.add(input.readInt32());
+              break;
+            }
+            case 10: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001) && input.getBytesUntilLimit() > 0) {
+                drawItems_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                drawItems_.add(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000001;
+              finishCnt_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+          drawItems_ = java.util.Collections.unmodifiableList(drawItems_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_StarVoyageInfoResp_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_StarVoyageInfoResp_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.StarVoyageInfoResp.class, com.hawk.game.protocol.Activity.StarVoyageInfoResp.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<StarVoyageInfoResp> PARSER =
+        new com.google.protobuf.AbstractParser<StarVoyageInfoResp>() {
+      public StarVoyageInfoResp parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new StarVoyageInfoResp(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<StarVoyageInfoResp> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // repeated int32 drawItems = 1;
+    public static final int DRAWITEMS_FIELD_NUMBER = 1;
+    private java.util.List<java.lang.Integer> drawItems_;
+    /**
+     * <code>repeated int32 drawItems = 1;</code>
+     */
+    public java.util.List<java.lang.Integer>
+        getDrawItemsList() {
+      return drawItems_;
+    }
+    /**
+     * <code>repeated int32 drawItems = 1;</code>
+     */
+    public int getDrawItemsCount() {
+      return drawItems_.size();
+    }
+    /**
+     * <code>repeated int32 drawItems = 1;</code>
+     */
+    public int getDrawItems(int index) {
+      return drawItems_.get(index);
+    }
+
+    // required int32 finishCnt = 2;
+    public static final int FINISHCNT_FIELD_NUMBER = 2;
+    private int finishCnt_;
+    /**
+     * <code>required int32 finishCnt = 2;</code>
+     */
+    public boolean hasFinishCnt() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 finishCnt = 2;</code>
+     */
+    public int getFinishCnt() {
+      return finishCnt_;
+    }
+
+    private void initFields() {
+      drawItems_ = java.util.Collections.emptyList();
+      finishCnt_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasFinishCnt()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      for (int i = 0; i < drawItems_.size(); i++) {
+        output.writeInt32(1, drawItems_.get(i));
+      }
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(2, finishCnt_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      {
+        int dataSize = 0;
+        for (int i = 0; i < drawItems_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(drawItems_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getDrawItemsList().size();
+      }
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, finishCnt_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.StarVoyageInfoResp parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageInfoResp parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageInfoResp parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageInfoResp parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageInfoResp parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageInfoResp parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageInfoResp parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageInfoResp parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageInfoResp parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageInfoResp parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.StarVoyageInfoResp prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code StarVoyageInfoResp}
+     *
+     * <pre>
+     ************** 星轨溯源活动 408 ****************
+     * </pre>
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.StarVoyageInfoRespOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_StarVoyageInfoResp_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_StarVoyageInfoResp_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.StarVoyageInfoResp.class, com.hawk.game.protocol.Activity.StarVoyageInfoResp.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.StarVoyageInfoResp.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        drawItems_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        finishCnt_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_StarVoyageInfoResp_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.StarVoyageInfoResp getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.StarVoyageInfoResp.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.StarVoyageInfoResp build() {
+        com.hawk.game.protocol.Activity.StarVoyageInfoResp result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.StarVoyageInfoResp buildPartial() {
+        com.hawk.game.protocol.Activity.StarVoyageInfoResp result = new com.hawk.game.protocol.Activity.StarVoyageInfoResp(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((bitField0_ & 0x00000001) == 0x00000001)) {
+          drawItems_ = java.util.Collections.unmodifiableList(drawItems_);
+          bitField0_ = (bitField0_ & ~0x00000001);
+        }
+        result.drawItems_ = drawItems_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.finishCnt_ = finishCnt_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.StarVoyageInfoResp) {
+          return mergeFrom((com.hawk.game.protocol.Activity.StarVoyageInfoResp)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.StarVoyageInfoResp other) {
+        if (other == com.hawk.game.protocol.Activity.StarVoyageInfoResp.getDefaultInstance()) return this;
+        if (!other.drawItems_.isEmpty()) {
+          if (drawItems_.isEmpty()) {
+            drawItems_ = other.drawItems_;
+            bitField0_ = (bitField0_ & ~0x00000001);
+          } else {
+            ensureDrawItemsIsMutable();
+            drawItems_.addAll(other.drawItems_);
+          }
+          onChanged();
+        }
+        if (other.hasFinishCnt()) {
+          setFinishCnt(other.getFinishCnt());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasFinishCnt()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.StarVoyageInfoResp parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.StarVoyageInfoResp) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // repeated int32 drawItems = 1;
+      private java.util.List<java.lang.Integer> drawItems_ = java.util.Collections.emptyList();
+      private void ensureDrawItemsIsMutable() {
+        if (!((bitField0_ & 0x00000001) == 0x00000001)) {
+          drawItems_ = new java.util.ArrayList<java.lang.Integer>(drawItems_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+      /**
+       * <code>repeated int32 drawItems = 1;</code>
+       */
+      public java.util.List<java.lang.Integer>
+          getDrawItemsList() {
+        return java.util.Collections.unmodifiableList(drawItems_);
+      }
+      /**
+       * <code>repeated int32 drawItems = 1;</code>
+       */
+      public int getDrawItemsCount() {
+        return drawItems_.size();
+      }
+      /**
+       * <code>repeated int32 drawItems = 1;</code>
+       */
+      public int getDrawItems(int index) {
+        return drawItems_.get(index);
+      }
+      /**
+       * <code>repeated int32 drawItems = 1;</code>
+       */
+      public Builder setDrawItems(
+          int index, int value) {
+        ensureDrawItemsIsMutable();
+        drawItems_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 drawItems = 1;</code>
+       */
+      public Builder addDrawItems(int value) {
+        ensureDrawItemsIsMutable();
+        drawItems_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 drawItems = 1;</code>
+       */
+      public Builder addAllDrawItems(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureDrawItemsIsMutable();
+        super.addAll(values, drawItems_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 drawItems = 1;</code>
+       */
+      public Builder clearDrawItems() {
+        drawItems_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+
+      // required int32 finishCnt = 2;
+      private int finishCnt_ ;
+      /**
+       * <code>required int32 finishCnt = 2;</code>
+       */
+      public boolean hasFinishCnt() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int32 finishCnt = 2;</code>
+       */
+      public int getFinishCnt() {
+        return finishCnt_;
+      }
+      /**
+       * <code>required int32 finishCnt = 2;</code>
+       */
+      public Builder setFinishCnt(int value) {
+        bitField0_ |= 0x00000002;
+        finishCnt_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 finishCnt = 2;</code>
+       */
+      public Builder clearFinishCnt() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        finishCnt_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:StarVoyageInfoResp)
+    }
+
+    static {
+      defaultInstance = new StarVoyageInfoResp(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:StarVoyageInfoResp)
+  }
+
+  public interface StarVoyageDrawRespOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required int32 drawId = 1;
+    /**
+     * <code>required int32 drawId = 1;</code>
+     */
+    boolean hasDrawId();
+    /**
+     * <code>required int32 drawId = 1;</code>
+     */
+    int getDrawId();
+  }
+  /**
+   * Protobuf type {@code StarVoyageDrawResp}
+   */
+  public static final class StarVoyageDrawResp extends
+      com.google.protobuf.GeneratedMessage
+      implements StarVoyageDrawRespOrBuilder {
+    // Use StarVoyageDrawResp.newBuilder() to construct.
+    private StarVoyageDrawResp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private StarVoyageDrawResp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final StarVoyageDrawResp defaultInstance;
+    public static StarVoyageDrawResp getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public StarVoyageDrawResp getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private StarVoyageDrawResp(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              drawId_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_StarVoyageDrawResp_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_StarVoyageDrawResp_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.StarVoyageDrawResp.class, com.hawk.game.protocol.Activity.StarVoyageDrawResp.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<StarVoyageDrawResp> PARSER =
+        new com.google.protobuf.AbstractParser<StarVoyageDrawResp>() {
+      public StarVoyageDrawResp parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new StarVoyageDrawResp(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<StarVoyageDrawResp> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required int32 drawId = 1;
+    public static final int DRAWID_FIELD_NUMBER = 1;
+    private int drawId_;
+    /**
+     * <code>required int32 drawId = 1;</code>
+     */
+    public boolean hasDrawId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int32 drawId = 1;</code>
+     */
+    public int getDrawId() {
+      return drawId_;
+    }
+
+    private void initFields() {
+      drawId_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasDrawId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, drawId_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, drawId_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.StarVoyageDrawResp parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageDrawResp parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageDrawResp parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageDrawResp parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageDrawResp parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageDrawResp parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageDrawResp parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageDrawResp parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageDrawResp parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.StarVoyageDrawResp parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.StarVoyageDrawResp prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code StarVoyageDrawResp}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.StarVoyageDrawRespOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_StarVoyageDrawResp_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_StarVoyageDrawResp_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.StarVoyageDrawResp.class, com.hawk.game.protocol.Activity.StarVoyageDrawResp.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.StarVoyageDrawResp.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        drawId_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_StarVoyageDrawResp_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.StarVoyageDrawResp getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.StarVoyageDrawResp.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.StarVoyageDrawResp build() {
+        com.hawk.game.protocol.Activity.StarVoyageDrawResp result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.StarVoyageDrawResp buildPartial() {
+        com.hawk.game.protocol.Activity.StarVoyageDrawResp result = new com.hawk.game.protocol.Activity.StarVoyageDrawResp(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.drawId_ = drawId_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.StarVoyageDrawResp) {
+          return mergeFrom((com.hawk.game.protocol.Activity.StarVoyageDrawResp)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.StarVoyageDrawResp other) {
+        if (other == com.hawk.game.protocol.Activity.StarVoyageDrawResp.getDefaultInstance()) return this;
+        if (other.hasDrawId()) {
+          setDrawId(other.getDrawId());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasDrawId()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.StarVoyageDrawResp parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.StarVoyageDrawResp) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required int32 drawId = 1;
+      private int drawId_ ;
+      /**
+       * <code>required int32 drawId = 1;</code>
+       */
+      public boolean hasDrawId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int32 drawId = 1;</code>
+       */
+      public int getDrawId() {
+        return drawId_;
+      }
+      /**
+       * <code>required int32 drawId = 1;</code>
+       */
+      public Builder setDrawId(int value) {
+        bitField0_ |= 0x00000001;
+        drawId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 drawId = 1;</code>
+       */
+      public Builder clearDrawId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        drawId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:StarVoyageDrawResp)
+    }
+
+    static {
+      defaultInstance = new StarVoyageDrawResp(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:StarVoyageDrawResp)
+  }
+
+  public interface PBSeasonImmgrationMainInfoRespOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required .PBSeasonImmgrationTimeData timeData = 1;
+    /**
+     * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+     */
+    boolean hasTimeData();
+    /**
+     * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+     */
+    com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData getTimeData();
+    /**
+     * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+     */
+    com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeDataOrBuilder getTimeDataOrBuilder();
+
+    // required .PBSeasonImmgrationState state = 2;
+    /**
+     * <code>required .PBSeasonImmgrationState state = 2;</code>
+     */
+    boolean hasState();
+    /**
+     * <code>required .PBSeasonImmgrationState state = 2;</code>
+     */
+    com.hawk.game.protocol.Activity.PBSeasonImmgrationState getState();
+
+    // required int64 myStrength = 3;
+    /**
+     * <code>required int64 myStrength = 3;</code>
+     */
+    boolean hasMyStrength();
+    /**
+     * <code>required int64 myStrength = 3;</code>
+     */
+    long getMyStrength();
+
+    // required .PBSeasonImmgrationServerData localServerData = 4;
+    /**
+     * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+     */
+    boolean hasLocalServerData();
+    /**
+     * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+     */
+    com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData getLocalServerData();
+    /**
+     * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+     */
+    com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder getLocalServerDataOrBuilder();
+
+    // repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;
+    /**
+     * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+     */
+    java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData> 
+        getSelfApplysList();
+    /**
+     * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+     */
+    com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData getSelfApplys(int index);
+    /**
+     * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+     */
+    int getSelfApplysCount();
+    /**
+     * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+     */
+    java.util.List<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyDataOrBuilder> 
+        getSelfApplysOrBuilderList();
+    /**
+     * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+     */
+    com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyDataOrBuilder getSelfApplysOrBuilder(
+        int index);
+
+    // repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;
+    /**
+     * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+     */
+    java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData> 
+        getMemberAppsList();
+    /**
+     * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+     */
+    com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData getMemberApps(int index);
+    /**
+     * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+     */
+    int getMemberAppsCount();
+    /**
+     * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+     */
+    java.util.List<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyDataOrBuilder> 
+        getMemberAppsOrBuilderList();
+    /**
+     * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+     */
+    com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyDataOrBuilder getMemberAppsOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationMainInfoResp}
+   */
+  public static final class PBSeasonImmgrationMainInfoResp extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationMainInfoRespOrBuilder {
+    // Use PBSeasonImmgrationMainInfoResp.newBuilder() to construct.
+    private PBSeasonImmgrationMainInfoResp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationMainInfoResp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationMainInfoResp defaultInstance;
+    public static PBSeasonImmgrationMainInfoResp getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationMainInfoResp getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationMainInfoResp(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000001) == 0x00000001)) {
+                subBuilder = timeData_.toBuilder();
+              }
+              timeData_ = input.readMessage(com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(timeData_);
+                timeData_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000001;
+              break;
+            }
+            case 16: {
+              int rawValue = input.readEnum();
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationState value = com.hawk.game.protocol.Activity.PBSeasonImmgrationState.valueOf(rawValue);
+              if (value == null) {
+                unknownFields.mergeVarintField(2, rawValue);
+              } else {
+                bitField0_ |= 0x00000002;
+                state_ = value;
+              }
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              myStrength_ = input.readInt64();
+              break;
+            }
+            case 34: {
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000008) == 0x00000008)) {
+                subBuilder = localServerData_.toBuilder();
+              }
+              localServerData_ = input.readMessage(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(localServerData_);
+                localServerData_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000008;
+              break;
+            }
+            case 42: {
+              if (!((mutable_bitField0_ & 0x00000010) == 0x00000010)) {
+                selfApplys_ = new java.util.ArrayList<com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData>();
+                mutable_bitField0_ |= 0x00000010;
+              }
+              selfApplys_.add(input.readMessage(com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.PARSER, extensionRegistry));
+              break;
+            }
+            case 50: {
+              if (!((mutable_bitField0_ & 0x00000020) == 0x00000020)) {
+                memberApps_ = new java.util.ArrayList<com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData>();
+                mutable_bitField0_ |= 0x00000020;
+              }
+              memberApps_.add(input.readMessage(com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000010) == 0x00000010)) {
+          selfApplys_ = java.util.Collections.unmodifiableList(selfApplys_);
+        }
+        if (((mutable_bitField0_ & 0x00000020) == 0x00000020)) {
+          memberApps_ = java.util.Collections.unmodifiableList(memberApps_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationMainInfoResp_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationMainInfoResp_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationMainInfoResp> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationMainInfoResp>() {
+      public PBSeasonImmgrationMainInfoResp parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationMainInfoResp(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationMainInfoResp> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required .PBSeasonImmgrationTimeData timeData = 1;
+    public static final int TIMEDATA_FIELD_NUMBER = 1;
+    private com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData timeData_;
+    /**
+     * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+     */
+    public boolean hasTimeData() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+     */
+    public com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData getTimeData() {
+      return timeData_;
+    }
+    /**
+     * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+     */
+    public com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeDataOrBuilder getTimeDataOrBuilder() {
+      return timeData_;
+    }
+
+    // required .PBSeasonImmgrationState state = 2;
+    public static final int STATE_FIELD_NUMBER = 2;
+    private com.hawk.game.protocol.Activity.PBSeasonImmgrationState state_;
+    /**
+     * <code>required .PBSeasonImmgrationState state = 2;</code>
+     */
+    public boolean hasState() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required .PBSeasonImmgrationState state = 2;</code>
+     */
+    public com.hawk.game.protocol.Activity.PBSeasonImmgrationState getState() {
+      return state_;
+    }
+
+    // required int64 myStrength = 3;
+    public static final int MYSTRENGTH_FIELD_NUMBER = 3;
+    private long myStrength_;
+    /**
+     * <code>required int64 myStrength = 3;</code>
+     */
+    public boolean hasMyStrength() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required int64 myStrength = 3;</code>
+     */
+    public long getMyStrength() {
+      return myStrength_;
+    }
+
+    // required .PBSeasonImmgrationServerData localServerData = 4;
+    public static final int LOCALSERVERDATA_FIELD_NUMBER = 4;
+    private com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData localServerData_;
+    /**
+     * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+     */
+    public boolean hasLocalServerData() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+     */
+    public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData getLocalServerData() {
+      return localServerData_;
+    }
+    /**
+     * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+     */
+    public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder getLocalServerDataOrBuilder() {
+      return localServerData_;
+    }
+
+    // repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;
+    public static final int SELFAPPLYS_FIELD_NUMBER = 5;
+    private java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData> selfApplys_;
+    /**
+     * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+     */
+    public java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData> getSelfApplysList() {
+      return selfApplys_;
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+     */
+    public java.util.List<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyDataOrBuilder> 
+        getSelfApplysOrBuilderList() {
+      return selfApplys_;
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+     */
+    public int getSelfApplysCount() {
+      return selfApplys_.size();
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+     */
+    public com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData getSelfApplys(int index) {
+      return selfApplys_.get(index);
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+     */
+    public com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyDataOrBuilder getSelfApplysOrBuilder(
+        int index) {
+      return selfApplys_.get(index);
+    }
+
+    // repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;
+    public static final int MEMBERAPPS_FIELD_NUMBER = 6;
+    private java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData> memberApps_;
+    /**
+     * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+     */
+    public java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData> getMemberAppsList() {
+      return memberApps_;
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+     */
+    public java.util.List<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyDataOrBuilder> 
+        getMemberAppsOrBuilderList() {
+      return memberApps_;
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+     */
+    public int getMemberAppsCount() {
+      return memberApps_.size();
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+     */
+    public com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData getMemberApps(int index) {
+      return memberApps_.get(index);
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+     */
+    public com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyDataOrBuilder getMemberAppsOrBuilder(
+        int index) {
+      return memberApps_.get(index);
+    }
+
+    private void initFields() {
+      timeData_ = com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.getDefaultInstance();
+      state_ = com.hawk.game.protocol.Activity.PBSeasonImmgrationState.SIS_NONE;
+      myStrength_ = 0L;
+      localServerData_ = com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.getDefaultInstance();
+      selfApplys_ = java.util.Collections.emptyList();
+      memberApps_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasTimeData()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasState()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasMyStrength()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLocalServerData()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!getTimeData().isInitialized()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!getLocalServerData().isInitialized()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      for (int i = 0; i < getSelfApplysCount(); i++) {
+        if (!getSelfApplys(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      for (int i = 0; i < getMemberAppsCount(); i++) {
+        if (!getMemberApps(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeMessage(1, timeData_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeEnum(2, state_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, myStrength_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeMessage(4, localServerData_);
+      }
+      for (int i = 0; i < selfApplys_.size(); i++) {
+        output.writeMessage(5, selfApplys_.get(i));
+      }
+      for (int i = 0; i < memberApps_.size(); i++) {
+        output.writeMessage(6, memberApps_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, timeData_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(2, state_.getNumber());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, myStrength_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, localServerData_);
+      }
+      for (int i = 0; i < selfApplys_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(5, selfApplys_.get(i));
+      }
+      for (int i = 0; i < memberApps_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(6, memberApps_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationMainInfoResp}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoRespOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationMainInfoResp_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationMainInfoResp_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getTimeDataFieldBuilder();
+          getLocalServerDataFieldBuilder();
+          getSelfApplysFieldBuilder();
+          getMemberAppsFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        if (timeDataBuilder_ == null) {
+          timeData_ = com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.getDefaultInstance();
+        } else {
+          timeDataBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        state_ = com.hawk.game.protocol.Activity.PBSeasonImmgrationState.SIS_NONE;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        myStrength_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        if (localServerDataBuilder_ == null) {
+          localServerData_ = com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.getDefaultInstance();
+        } else {
+          localServerDataBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000008);
+        if (selfApplysBuilder_ == null) {
+          selfApplys_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000010);
+        } else {
+          selfApplysBuilder_.clear();
+        }
+        if (memberAppsBuilder_ == null) {
+          memberApps_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000020);
+        } else {
+          memberAppsBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationMainInfoResp_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        if (timeDataBuilder_ == null) {
+          result.timeData_ = timeData_;
+        } else {
+          result.timeData_ = timeDataBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.state_ = state_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.myStrength_ = myStrength_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        if (localServerDataBuilder_ == null) {
+          result.localServerData_ = localServerData_;
+        } else {
+          result.localServerData_ = localServerDataBuilder_.build();
+        }
+        if (selfApplysBuilder_ == null) {
+          if (((bitField0_ & 0x00000010) == 0x00000010)) {
+            selfApplys_ = java.util.Collections.unmodifiableList(selfApplys_);
+            bitField0_ = (bitField0_ & ~0x00000010);
+          }
+          result.selfApplys_ = selfApplys_;
+        } else {
+          result.selfApplys_ = selfApplysBuilder_.build();
+        }
+        if (memberAppsBuilder_ == null) {
+          if (((bitField0_ & 0x00000020) == 0x00000020)) {
+            memberApps_ = java.util.Collections.unmodifiableList(memberApps_);
+            bitField0_ = (bitField0_ & ~0x00000020);
+          }
+          result.memberApps_ = memberApps_;
+        } else {
+          result.memberApps_ = memberAppsBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp.getDefaultInstance()) return this;
+        if (other.hasTimeData()) {
+          mergeTimeData(other.getTimeData());
+        }
+        if (other.hasState()) {
+          setState(other.getState());
+        }
+        if (other.hasMyStrength()) {
+          setMyStrength(other.getMyStrength());
+        }
+        if (other.hasLocalServerData()) {
+          mergeLocalServerData(other.getLocalServerData());
+        }
+        if (selfApplysBuilder_ == null) {
+          if (!other.selfApplys_.isEmpty()) {
+            if (selfApplys_.isEmpty()) {
+              selfApplys_ = other.selfApplys_;
+              bitField0_ = (bitField0_ & ~0x00000010);
+            } else {
+              ensureSelfApplysIsMutable();
+              selfApplys_.addAll(other.selfApplys_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.selfApplys_.isEmpty()) {
+            if (selfApplysBuilder_.isEmpty()) {
+              selfApplysBuilder_.dispose();
+              selfApplysBuilder_ = null;
+              selfApplys_ = other.selfApplys_;
+              bitField0_ = (bitField0_ & ~0x00000010);
+              selfApplysBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getSelfApplysFieldBuilder() : null;
+            } else {
+              selfApplysBuilder_.addAllMessages(other.selfApplys_);
+            }
+          }
+        }
+        if (memberAppsBuilder_ == null) {
+          if (!other.memberApps_.isEmpty()) {
+            if (memberApps_.isEmpty()) {
+              memberApps_ = other.memberApps_;
+              bitField0_ = (bitField0_ & ~0x00000020);
+            } else {
+              ensureMemberAppsIsMutable();
+              memberApps_.addAll(other.memberApps_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.memberApps_.isEmpty()) {
+            if (memberAppsBuilder_.isEmpty()) {
+              memberAppsBuilder_.dispose();
+              memberAppsBuilder_ = null;
+              memberApps_ = other.memberApps_;
+              bitField0_ = (bitField0_ & ~0x00000020);
+              memberAppsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getMemberAppsFieldBuilder() : null;
+            } else {
+              memberAppsBuilder_.addAllMessages(other.memberApps_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasTimeData()) {
+          
+          return false;
+        }
+        if (!hasState()) {
+          
+          return false;
+        }
+        if (!hasMyStrength()) {
+          
+          return false;
+        }
+        if (!hasLocalServerData()) {
+          
+          return false;
+        }
+        if (!getTimeData().isInitialized()) {
+          
+          return false;
+        }
+        if (!getLocalServerData().isInitialized()) {
+          
+          return false;
+        }
+        for (int i = 0; i < getSelfApplysCount(); i++) {
+          if (!getSelfApplys(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        for (int i = 0; i < getMemberAppsCount(); i++) {
+          if (!getMemberApps(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationMainInfoResp) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required .PBSeasonImmgrationTimeData timeData = 1;
+      private com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData timeData_ = com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData, com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeDataOrBuilder> timeDataBuilder_;
+      /**
+       * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+       */
+      public boolean hasTimeData() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData getTimeData() {
+        if (timeDataBuilder_ == null) {
+          return timeData_;
+        } else {
+          return timeDataBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+       */
+      public Builder setTimeData(com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData value) {
+        if (timeDataBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          timeData_ = value;
+          onChanged();
+        } else {
+          timeDataBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000001;
+        return this;
+      }
+      /**
+       * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+       */
+      public Builder setTimeData(
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.Builder builderForValue) {
+        if (timeDataBuilder_ == null) {
+          timeData_ = builderForValue.build();
+          onChanged();
+        } else {
+          timeDataBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000001;
+        return this;
+      }
+      /**
+       * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+       */
+      public Builder mergeTimeData(com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData value) {
+        if (timeDataBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) == 0x00000001) &&
+              timeData_ != com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.getDefaultInstance()) {
+            timeData_ =
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.newBuilder(timeData_).mergeFrom(value).buildPartial();
+          } else {
+            timeData_ = value;
+          }
+          onChanged();
+        } else {
+          timeDataBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000001;
+        return this;
+      }
+      /**
+       * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+       */
+      public Builder clearTimeData() {
+        if (timeDataBuilder_ == null) {
+          timeData_ = com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.getDefaultInstance();
+          onChanged();
+        } else {
+          timeDataBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+      /**
+       * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.Builder getTimeDataBuilder() {
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return getTimeDataFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeDataOrBuilder getTimeDataOrBuilder() {
+        if (timeDataBuilder_ != null) {
+          return timeDataBuilder_.getMessageOrBuilder();
+        } else {
+          return timeData_;
+        }
+      }
+      /**
+       * <code>required .PBSeasonImmgrationTimeData timeData = 1;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData, com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeDataOrBuilder> 
+          getTimeDataFieldBuilder() {
+        if (timeDataBuilder_ == null) {
+          timeDataBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData, com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeDataOrBuilder>(
+                  timeData_,
+                  getParentForChildren(),
+                  isClean());
+          timeData_ = null;
+        }
+        return timeDataBuilder_;
+      }
+
+      // required .PBSeasonImmgrationState state = 2;
+      private com.hawk.game.protocol.Activity.PBSeasonImmgrationState state_ = com.hawk.game.protocol.Activity.PBSeasonImmgrationState.SIS_NONE;
+      /**
+       * <code>required .PBSeasonImmgrationState state = 2;</code>
+       */
+      public boolean hasState() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required .PBSeasonImmgrationState state = 2;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationState getState() {
+        return state_;
+      }
+      /**
+       * <code>required .PBSeasonImmgrationState state = 2;</code>
+       */
+      public Builder setState(com.hawk.game.protocol.Activity.PBSeasonImmgrationState value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000002;
+        state_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required .PBSeasonImmgrationState state = 2;</code>
+       */
+      public Builder clearState() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        state_ = com.hawk.game.protocol.Activity.PBSeasonImmgrationState.SIS_NONE;
+        onChanged();
+        return this;
+      }
+
+      // required int64 myStrength = 3;
+      private long myStrength_ ;
+      /**
+       * <code>required int64 myStrength = 3;</code>
+       */
+      public boolean hasMyStrength() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required int64 myStrength = 3;</code>
+       */
+      public long getMyStrength() {
+        return myStrength_;
+      }
+      /**
+       * <code>required int64 myStrength = 3;</code>
+       */
+      public Builder setMyStrength(long value) {
+        bitField0_ |= 0x00000004;
+        myStrength_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 myStrength = 3;</code>
+       */
+      public Builder clearMyStrength() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        myStrength_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // required .PBSeasonImmgrationServerData localServerData = 4;
+      private com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData localServerData_ = com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder> localServerDataBuilder_;
+      /**
+       * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+       */
+      public boolean hasLocalServerData() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData getLocalServerData() {
+        if (localServerDataBuilder_ == null) {
+          return localServerData_;
+        } else {
+          return localServerDataBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+       */
+      public Builder setLocalServerData(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData value) {
+        if (localServerDataBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          localServerData_ = value;
+          onChanged();
+        } else {
+          localServerDataBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000008;
+        return this;
+      }
+      /**
+       * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+       */
+      public Builder setLocalServerData(
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder builderForValue) {
+        if (localServerDataBuilder_ == null) {
+          localServerData_ = builderForValue.build();
+          onChanged();
+        } else {
+          localServerDataBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000008;
+        return this;
+      }
+      /**
+       * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+       */
+      public Builder mergeLocalServerData(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData value) {
+        if (localServerDataBuilder_ == null) {
+          if (((bitField0_ & 0x00000008) == 0x00000008) &&
+              localServerData_ != com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.getDefaultInstance()) {
+            localServerData_ =
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.newBuilder(localServerData_).mergeFrom(value).buildPartial();
+          } else {
+            localServerData_ = value;
+          }
+          onChanged();
+        } else {
+          localServerDataBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000008;
+        return this;
+      }
+      /**
+       * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+       */
+      public Builder clearLocalServerData() {
+        if (localServerDataBuilder_ == null) {
+          localServerData_ = com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.getDefaultInstance();
+          onChanged();
+        } else {
+          localServerDataBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000008);
+        return this;
+      }
+      /**
+       * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder getLocalServerDataBuilder() {
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return getLocalServerDataFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder getLocalServerDataOrBuilder() {
+        if (localServerDataBuilder_ != null) {
+          return localServerDataBuilder_.getMessageOrBuilder();
+        } else {
+          return localServerData_;
+        }
+      }
+      /**
+       * <code>required .PBSeasonImmgrationServerData localServerData = 4;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder> 
+          getLocalServerDataFieldBuilder() {
+        if (localServerDataBuilder_ == null) {
+          localServerDataBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder>(
+                  localServerData_,
+                  getParentForChildren(),
+                  isClean());
+          localServerData_ = null;
+        }
+        return localServerDataBuilder_;
+      }
+
+      // repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;
+      private java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData> selfApplys_ =
+        java.util.Collections.emptyList();
+      private void ensureSelfApplysIsMutable() {
+        if (!((bitField0_ & 0x00000010) == 0x00000010)) {
+          selfApplys_ = new java.util.ArrayList<com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData>(selfApplys_);
+          bitField0_ |= 0x00000010;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData, com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyDataOrBuilder> selfApplysBuilder_;
+
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData> getSelfApplysList() {
+        if (selfApplysBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(selfApplys_);
+        } else {
+          return selfApplysBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public int getSelfApplysCount() {
+        if (selfApplysBuilder_ == null) {
+          return selfApplys_.size();
+        } else {
+          return selfApplysBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData getSelfApplys(int index) {
+        if (selfApplysBuilder_ == null) {
+          return selfApplys_.get(index);
+        } else {
+          return selfApplysBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public Builder setSelfApplys(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData value) {
+        if (selfApplysBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSelfApplysIsMutable();
+          selfApplys_.set(index, value);
+          onChanged();
+        } else {
+          selfApplysBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public Builder setSelfApplys(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.Builder builderForValue) {
+        if (selfApplysBuilder_ == null) {
+          ensureSelfApplysIsMutable();
+          selfApplys_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          selfApplysBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public Builder addSelfApplys(com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData value) {
+        if (selfApplysBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSelfApplysIsMutable();
+          selfApplys_.add(value);
+          onChanged();
+        } else {
+          selfApplysBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public Builder addSelfApplys(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData value) {
+        if (selfApplysBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSelfApplysIsMutable();
+          selfApplys_.add(index, value);
+          onChanged();
+        } else {
+          selfApplysBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public Builder addSelfApplys(
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.Builder builderForValue) {
+        if (selfApplysBuilder_ == null) {
+          ensureSelfApplysIsMutable();
+          selfApplys_.add(builderForValue.build());
+          onChanged();
+        } else {
+          selfApplysBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public Builder addSelfApplys(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.Builder builderForValue) {
+        if (selfApplysBuilder_ == null) {
+          ensureSelfApplysIsMutable();
+          selfApplys_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          selfApplysBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public Builder addAllSelfApplys(
+          java.lang.Iterable<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData> values) {
+        if (selfApplysBuilder_ == null) {
+          ensureSelfApplysIsMutable();
+          super.addAll(values, selfApplys_);
+          onChanged();
+        } else {
+          selfApplysBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public Builder clearSelfApplys() {
+        if (selfApplysBuilder_ == null) {
+          selfApplys_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000010);
+          onChanged();
+        } else {
+          selfApplysBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public Builder removeSelfApplys(int index) {
+        if (selfApplysBuilder_ == null) {
+          ensureSelfApplysIsMutable();
+          selfApplys_.remove(index);
+          onChanged();
+        } else {
+          selfApplysBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.Builder getSelfApplysBuilder(
+          int index) {
+        return getSelfApplysFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyDataOrBuilder getSelfApplysOrBuilder(
+          int index) {
+        if (selfApplysBuilder_ == null) {
+          return selfApplys_.get(index);  } else {
+          return selfApplysBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public java.util.List<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyDataOrBuilder> 
+           getSelfApplysOrBuilderList() {
+        if (selfApplysBuilder_ != null) {
+          return selfApplysBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(selfApplys_);
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.Builder addSelfApplysBuilder() {
+        return getSelfApplysFieldBuilder().addBuilder(
+            com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.Builder addSelfApplysBuilder(
+          int index) {
+        return getSelfApplysFieldBuilder().addBuilder(
+            index, com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationSelfApplyData selfApplys = 5;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.Builder> 
+           getSelfApplysBuilderList() {
+        return getSelfApplysFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData, com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyDataOrBuilder> 
+          getSelfApplysFieldBuilder() {
+        if (selfApplysBuilder_ == null) {
+          selfApplysBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData, com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyDataOrBuilder>(
+                  selfApplys_,
+                  ((bitField0_ & 0x00000010) == 0x00000010),
+                  getParentForChildren(),
+                  isClean());
+          selfApplys_ = null;
+        }
+        return selfApplysBuilder_;
+      }
+
+      // repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;
+      private java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData> memberApps_ =
+        java.util.Collections.emptyList();
+      private void ensureMemberAppsIsMutable() {
+        if (!((bitField0_ & 0x00000020) == 0x00000020)) {
+          memberApps_ = new java.util.ArrayList<com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData>(memberApps_);
+          bitField0_ |= 0x00000020;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData, com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyDataOrBuilder> memberAppsBuilder_;
+
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData> getMemberAppsList() {
+        if (memberAppsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(memberApps_);
+        } else {
+          return memberAppsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public int getMemberAppsCount() {
+        if (memberAppsBuilder_ == null) {
+          return memberApps_.size();
+        } else {
+          return memberAppsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData getMemberApps(int index) {
+        if (memberAppsBuilder_ == null) {
+          return memberApps_.get(index);
+        } else {
+          return memberAppsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public Builder setMemberApps(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData value) {
+        if (memberAppsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureMemberAppsIsMutable();
+          memberApps_.set(index, value);
+          onChanged();
+        } else {
+          memberAppsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public Builder setMemberApps(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.Builder builderForValue) {
+        if (memberAppsBuilder_ == null) {
+          ensureMemberAppsIsMutable();
+          memberApps_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          memberAppsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public Builder addMemberApps(com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData value) {
+        if (memberAppsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureMemberAppsIsMutable();
+          memberApps_.add(value);
+          onChanged();
+        } else {
+          memberAppsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public Builder addMemberApps(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData value) {
+        if (memberAppsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureMemberAppsIsMutable();
+          memberApps_.add(index, value);
+          onChanged();
+        } else {
+          memberAppsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public Builder addMemberApps(
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.Builder builderForValue) {
+        if (memberAppsBuilder_ == null) {
+          ensureMemberAppsIsMutable();
+          memberApps_.add(builderForValue.build());
+          onChanged();
+        } else {
+          memberAppsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public Builder addMemberApps(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.Builder builderForValue) {
+        if (memberAppsBuilder_ == null) {
+          ensureMemberAppsIsMutable();
+          memberApps_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          memberAppsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public Builder addAllMemberApps(
+          java.lang.Iterable<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData> values) {
+        if (memberAppsBuilder_ == null) {
+          ensureMemberAppsIsMutable();
+          super.addAll(values, memberApps_);
+          onChanged();
+        } else {
+          memberAppsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public Builder clearMemberApps() {
+        if (memberAppsBuilder_ == null) {
+          memberApps_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000020);
+          onChanged();
+        } else {
+          memberAppsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public Builder removeMemberApps(int index) {
+        if (memberAppsBuilder_ == null) {
+          ensureMemberAppsIsMutable();
+          memberApps_.remove(index);
+          onChanged();
+        } else {
+          memberAppsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.Builder getMemberAppsBuilder(
+          int index) {
+        return getMemberAppsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyDataOrBuilder getMemberAppsOrBuilder(
+          int index) {
+        if (memberAppsBuilder_ == null) {
+          return memberApps_.get(index);  } else {
+          return memberAppsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public java.util.List<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyDataOrBuilder> 
+           getMemberAppsOrBuilderList() {
+        if (memberAppsBuilder_ != null) {
+          return memberAppsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(memberApps_);
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.Builder addMemberAppsBuilder() {
+        return getMemberAppsFieldBuilder().addBuilder(
+            com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.Builder addMemberAppsBuilder(
+          int index) {
+        return getMemberAppsFieldBuilder().addBuilder(
+            index, com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationMemberApplyData memberApps = 6;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.Builder> 
+           getMemberAppsBuilderList() {
+        return getMemberAppsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData, com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyDataOrBuilder> 
+          getMemberAppsFieldBuilder() {
+        if (memberAppsBuilder_ == null) {
+          memberAppsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData, com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyDataOrBuilder>(
+                  memberApps_,
+                  ((bitField0_ & 0x00000020) == 0x00000020),
+                  getParentForChildren(),
+                  isClean());
+          memberApps_ = null;
+        }
+        return memberAppsBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationMainInfoResp)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationMainInfoResp(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationMainInfoResp)
+  }
+
+  public interface PBSeasonImmgrationServerDataRespOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // repeated .PBSeasonImmgrationServerData serverDatas = 1;
+    /**
+     * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+     */
+    java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData> 
+        getServerDatasList();
+    /**
+     * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+     */
+    com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData getServerDatas(int index);
+    /**
+     * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+     */
+    int getServerDatasCount();
+    /**
+     * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+     */
+    java.util.List<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder> 
+        getServerDatasOrBuilderList();
+    /**
+     * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+     */
+    com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder getServerDatasOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationServerDataResp}
+   */
+  public static final class PBSeasonImmgrationServerDataResp extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationServerDataRespOrBuilder {
+    // Use PBSeasonImmgrationServerDataResp.newBuilder() to construct.
+    private PBSeasonImmgrationServerDataResp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationServerDataResp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationServerDataResp defaultInstance;
+    public static PBSeasonImmgrationServerDataResp getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationServerDataResp getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationServerDataResp(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+                serverDatas_ = new java.util.ArrayList<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              serverDatas_.add(input.readMessage(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+          serverDatas_ = java.util.Collections.unmodifiableList(serverDatas_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerDataResp_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerDataResp_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationServerDataResp> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationServerDataResp>() {
+      public PBSeasonImmgrationServerDataResp parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationServerDataResp(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationServerDataResp> getParserForType() {
+      return PARSER;
+    }
+
+    // repeated .PBSeasonImmgrationServerData serverDatas = 1;
+    public static final int SERVERDATAS_FIELD_NUMBER = 1;
+    private java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData> serverDatas_;
+    /**
+     * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+     */
+    public java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData> getServerDatasList() {
+      return serverDatas_;
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+     */
+    public java.util.List<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder> 
+        getServerDatasOrBuilderList() {
+      return serverDatas_;
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+     */
+    public int getServerDatasCount() {
+      return serverDatas_.size();
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+     */
+    public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData getServerDatas(int index) {
+      return serverDatas_.get(index);
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+     */
+    public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder getServerDatasOrBuilder(
+        int index) {
+      return serverDatas_.get(index);
+    }
+
+    private void initFields() {
+      serverDatas_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      for (int i = 0; i < getServerDatasCount(); i++) {
+        if (!getServerDatas(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      for (int i = 0; i < serverDatas_.size(); i++) {
+        output.writeMessage(1, serverDatas_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < serverDatas_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, serverDatas_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationServerDataResp}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataRespOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerDataResp_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerDataResp_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getServerDatasFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        if (serverDatasBuilder_ == null) {
+          serverDatas_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+        } else {
+          serverDatasBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerDataResp_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp(this);
+        int from_bitField0_ = bitField0_;
+        if (serverDatasBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) == 0x00000001)) {
+            serverDatas_ = java.util.Collections.unmodifiableList(serverDatas_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.serverDatas_ = serverDatas_;
+        } else {
+          result.serverDatas_ = serverDatasBuilder_.build();
+        }
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp.getDefaultInstance()) return this;
+        if (serverDatasBuilder_ == null) {
+          if (!other.serverDatas_.isEmpty()) {
+            if (serverDatas_.isEmpty()) {
+              serverDatas_ = other.serverDatas_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureServerDatasIsMutable();
+              serverDatas_.addAll(other.serverDatas_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.serverDatas_.isEmpty()) {
+            if (serverDatasBuilder_.isEmpty()) {
+              serverDatasBuilder_.dispose();
+              serverDatasBuilder_ = null;
+              serverDatas_ = other.serverDatas_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              serverDatasBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getServerDatasFieldBuilder() : null;
+            } else {
+              serverDatasBuilder_.addAllMessages(other.serverDatas_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        for (int i = 0; i < getServerDatasCount(); i++) {
+          if (!getServerDatas(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataResp) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // repeated .PBSeasonImmgrationServerData serverDatas = 1;
+      private java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData> serverDatas_ =
+        java.util.Collections.emptyList();
+      private void ensureServerDatasIsMutable() {
+        if (!((bitField0_ & 0x00000001) == 0x00000001)) {
+          serverDatas_ = new java.util.ArrayList<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData>(serverDatas_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder> serverDatasBuilder_;
+
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData> getServerDatasList() {
+        if (serverDatasBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(serverDatas_);
+        } else {
+          return serverDatasBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public int getServerDatasCount() {
+        if (serverDatasBuilder_ == null) {
+          return serverDatas_.size();
+        } else {
+          return serverDatasBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData getServerDatas(int index) {
+        if (serverDatasBuilder_ == null) {
+          return serverDatas_.get(index);
+        } else {
+          return serverDatasBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public Builder setServerDatas(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData value) {
+        if (serverDatasBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureServerDatasIsMutable();
+          serverDatas_.set(index, value);
+          onChanged();
+        } else {
+          serverDatasBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public Builder setServerDatas(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder builderForValue) {
+        if (serverDatasBuilder_ == null) {
+          ensureServerDatasIsMutable();
+          serverDatas_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          serverDatasBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public Builder addServerDatas(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData value) {
+        if (serverDatasBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureServerDatasIsMutable();
+          serverDatas_.add(value);
+          onChanged();
+        } else {
+          serverDatasBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public Builder addServerDatas(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData value) {
+        if (serverDatasBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureServerDatasIsMutable();
+          serverDatas_.add(index, value);
+          onChanged();
+        } else {
+          serverDatasBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public Builder addServerDatas(
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder builderForValue) {
+        if (serverDatasBuilder_ == null) {
+          ensureServerDatasIsMutable();
+          serverDatas_.add(builderForValue.build());
+          onChanged();
+        } else {
+          serverDatasBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public Builder addServerDatas(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder builderForValue) {
+        if (serverDatasBuilder_ == null) {
+          ensureServerDatasIsMutable();
+          serverDatas_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          serverDatasBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public Builder addAllServerDatas(
+          java.lang.Iterable<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData> values) {
+        if (serverDatasBuilder_ == null) {
+          ensureServerDatasIsMutable();
+          super.addAll(values, serverDatas_);
+          onChanged();
+        } else {
+          serverDatasBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public Builder clearServerDatas() {
+        if (serverDatasBuilder_ == null) {
+          serverDatas_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          serverDatasBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public Builder removeServerDatas(int index) {
+        if (serverDatasBuilder_ == null) {
+          ensureServerDatasIsMutable();
+          serverDatas_.remove(index);
+          onChanged();
+        } else {
+          serverDatasBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder getServerDatasBuilder(
+          int index) {
+        return getServerDatasFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder getServerDatasOrBuilder(
+          int index) {
+        if (serverDatasBuilder_ == null) {
+          return serverDatas_.get(index);  } else {
+          return serverDatasBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public java.util.List<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder> 
+           getServerDatasOrBuilderList() {
+        if (serverDatasBuilder_ != null) {
+          return serverDatasBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(serverDatas_);
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder addServerDatasBuilder() {
+        return getServerDatasFieldBuilder().addBuilder(
+            com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder addServerDatasBuilder(
+          int index) {
+        return getServerDatasFieldBuilder().addBuilder(
+            index, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerData serverDatas = 1;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder> 
+           getServerDatasBuilderList() {
+        return getServerDatasFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder> 
+          getServerDatasFieldBuilder() {
+        if (serverDatasBuilder_ == null) {
+          serverDatasBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder>(
+                  serverDatas_,
+                  ((bitField0_ & 0x00000001) == 0x00000001),
+                  getParentForChildren(),
+                  isClean());
+          serverDatas_ = null;
+        }
+        return serverDatasBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationServerDataResp)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationServerDataResp(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationServerDataResp)
+  }
+
+  public interface PBSeasonImmgrationServerRankReqOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string serverId = 1;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    boolean hasServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    java.lang.String getServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getServerIdBytes();
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationServerRankReq}
+   */
+  public static final class PBSeasonImmgrationServerRankReq extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationServerRankReqOrBuilder {
+    // Use PBSeasonImmgrationServerRankReq.newBuilder() to construct.
+    private PBSeasonImmgrationServerRankReq(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationServerRankReq(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationServerRankReq defaultInstance;
+    public static PBSeasonImmgrationServerRankReq getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationServerRankReq getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationServerRankReq(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              serverId_ = input.readBytes();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRankReq_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRankReq_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationServerRankReq> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationServerRankReq>() {
+      public PBSeasonImmgrationServerRankReq parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationServerRankReq(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationServerRankReq> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string serverId = 1;
+    public static final int SERVERID_FIELD_NUMBER = 1;
+    private java.lang.Object serverId_;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public boolean hasServerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public java.lang.String getServerId() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          serverId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getServerIdBytes() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private void initFields() {
+      serverId_ = "";
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getServerIdBytes());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getServerIdBytes());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationServerRankReq}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReqOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRankReq_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRankReq_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        serverId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRankReq_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.serverId_ = serverId_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq.getDefaultInstance()) return this;
+        if (other.hasServerId()) {
+          bitField0_ |= 0x00000001;
+          serverId_ = other.serverId_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasServerId()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRankReq) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string serverId = 1;
+      private java.lang.Object serverId_ = "";
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public boolean hasServerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public java.lang.String getServerId() {
+        java.lang.Object ref = serverId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          serverId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getServerIdBytes() {
+        java.lang.Object ref = serverId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder clearServerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverId_ = getDefaultInstance().getServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationServerRankReq)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationServerRankReq(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationServerRankReq)
+  }
+
+  public interface PBSeasonImmgrationApplyReqOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string serverId = 1;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    boolean hasServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    java.lang.String getServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getServerIdBytes();
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationApplyReq}
+   */
+  public static final class PBSeasonImmgrationApplyReq extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationApplyReqOrBuilder {
+    // Use PBSeasonImmgrationApplyReq.newBuilder() to construct.
+    private PBSeasonImmgrationApplyReq(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationApplyReq(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationApplyReq defaultInstance;
+    public static PBSeasonImmgrationApplyReq getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationApplyReq getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationApplyReq(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              serverId_ = input.readBytes();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationApplyReq_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationApplyReq_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationApplyReq> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationApplyReq>() {
+      public PBSeasonImmgrationApplyReq parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationApplyReq(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationApplyReq> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string serverId = 1;
+    public static final int SERVERID_FIELD_NUMBER = 1;
+    private java.lang.Object serverId_;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public boolean hasServerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public java.lang.String getServerId() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          serverId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getServerIdBytes() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private void initFields() {
+      serverId_ = "";
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getServerIdBytes());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getServerIdBytes());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationApplyReq}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReqOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationApplyReq_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationApplyReq_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        serverId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationApplyReq_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.serverId_ = serverId_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq.getDefaultInstance()) return this;
+        if (other.hasServerId()) {
+          bitField0_ |= 0x00000001;
+          serverId_ = other.serverId_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasServerId()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationApplyReq) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string serverId = 1;
+      private java.lang.Object serverId_ = "";
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public boolean hasServerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public java.lang.String getServerId() {
+        java.lang.Object ref = serverId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          serverId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getServerIdBytes() {
+        java.lang.Object ref = serverId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder clearServerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverId_ = getDefaultInstance().getServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationApplyReq)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationApplyReq(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationApplyReq)
+  }
+
+  public interface PBSeasonImmgrationCancenlReqOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string serverId = 1;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    boolean hasServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    java.lang.String getServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getServerIdBytes();
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationCancenlReq}
+   */
+  public static final class PBSeasonImmgrationCancenlReq extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationCancenlReqOrBuilder {
+    // Use PBSeasonImmgrationCancenlReq.newBuilder() to construct.
+    private PBSeasonImmgrationCancenlReq(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationCancenlReq(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationCancenlReq defaultInstance;
+    public static PBSeasonImmgrationCancenlReq getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationCancenlReq getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationCancenlReq(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              serverId_ = input.readBytes();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCancenlReq_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCancenlReq_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationCancenlReq> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationCancenlReq>() {
+      public PBSeasonImmgrationCancenlReq parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationCancenlReq(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationCancenlReq> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string serverId = 1;
+    public static final int SERVERID_FIELD_NUMBER = 1;
+    private java.lang.Object serverId_;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public boolean hasServerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public java.lang.String getServerId() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          serverId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getServerIdBytes() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private void initFields() {
+      serverId_ = "";
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getServerIdBytes());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getServerIdBytes());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationCancenlReq}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReqOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCancenlReq_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCancenlReq_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        serverId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCancenlReq_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.serverId_ = serverId_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq.getDefaultInstance()) return this;
+        if (other.hasServerId()) {
+          bitField0_ |= 0x00000001;
+          serverId_ = other.serverId_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasServerId()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationCancenlReq) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string serverId = 1;
+      private java.lang.Object serverId_ = "";
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public boolean hasServerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public java.lang.String getServerId() {
+        java.lang.Object ref = serverId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          serverId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getServerIdBytes() {
+        java.lang.Object ref = serverId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder clearServerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverId_ = getDefaultInstance().getServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationCancenlReq)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationCancenlReq(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationCancenlReq)
+  }
+
+  public interface PBSeasonImmgrationDealApplyReqOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string palyerId = 1;
+    /**
+     * <code>required string palyerId = 1;</code>
+     */
+    boolean hasPalyerId();
+    /**
+     * <code>required string palyerId = 1;</code>
+     */
+    java.lang.String getPalyerId();
+    /**
+     * <code>required string palyerId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getPalyerIdBytes();
+
+    // required int32 type = 2;
+    /**
+     * <code>required int32 type = 2;</code>
+     */
+    boolean hasType();
+    /**
+     * <code>required int32 type = 2;</code>
+     */
+    int getType();
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationDealApplyReq}
+   */
+  public static final class PBSeasonImmgrationDealApplyReq extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationDealApplyReqOrBuilder {
+    // Use PBSeasonImmgrationDealApplyReq.newBuilder() to construct.
+    private PBSeasonImmgrationDealApplyReq(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationDealApplyReq(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationDealApplyReq defaultInstance;
+    public static PBSeasonImmgrationDealApplyReq getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationDealApplyReq getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationDealApplyReq(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              palyerId_ = input.readBytes();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              type_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationDealApplyReq_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationDealApplyReq_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationDealApplyReq> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationDealApplyReq>() {
+      public PBSeasonImmgrationDealApplyReq parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationDealApplyReq(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationDealApplyReq> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string palyerId = 1;
+    public static final int PALYERID_FIELD_NUMBER = 1;
+    private java.lang.Object palyerId_;
+    /**
+     * <code>required string palyerId = 1;</code>
+     */
+    public boolean hasPalyerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string palyerId = 1;</code>
+     */
+    public java.lang.String getPalyerId() {
+      java.lang.Object ref = palyerId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          palyerId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string palyerId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getPalyerIdBytes() {
+      java.lang.Object ref = palyerId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        palyerId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required int32 type = 2;
+    public static final int TYPE_FIELD_NUMBER = 2;
+    private int type_;
+    /**
+     * <code>required int32 type = 2;</code>
+     */
+    public boolean hasType() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int32 type = 2;</code>
+     */
+    public int getType() {
+      return type_;
+    }
+
+    private void initFields() {
+      palyerId_ = "";
+      type_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasPalyerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasType()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getPalyerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, type_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getPalyerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, type_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationDealApplyReq}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReqOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationDealApplyReq_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationDealApplyReq_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        palyerId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        type_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationDealApplyReq_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.palyerId_ = palyerId_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.type_ = type_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq.getDefaultInstance()) return this;
+        if (other.hasPalyerId()) {
+          bitField0_ |= 0x00000001;
+          palyerId_ = other.palyerId_;
+          onChanged();
+        }
+        if (other.hasType()) {
+          setType(other.getType());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasPalyerId()) {
+          
+          return false;
+        }
+        if (!hasType()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyReq) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string palyerId = 1;
+      private java.lang.Object palyerId_ = "";
+      /**
+       * <code>required string palyerId = 1;</code>
+       */
+      public boolean hasPalyerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string palyerId = 1;</code>
+       */
+      public java.lang.String getPalyerId() {
+        java.lang.Object ref = palyerId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          palyerId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string palyerId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getPalyerIdBytes() {
+        java.lang.Object ref = palyerId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          palyerId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string palyerId = 1;</code>
+       */
+      public Builder setPalyerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        palyerId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string palyerId = 1;</code>
+       */
+      public Builder clearPalyerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        palyerId_ = getDefaultInstance().getPalyerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string palyerId = 1;</code>
+       */
+      public Builder setPalyerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        palyerId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required int32 type = 2;
+      private int type_ ;
+      /**
+       * <code>required int32 type = 2;</code>
+       */
+      public boolean hasType() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int32 type = 2;</code>
+       */
+      public int getType() {
+        return type_;
+      }
+      /**
+       * <code>required int32 type = 2;</code>
+       */
+      public Builder setType(int value) {
+        bitField0_ |= 0x00000002;
+        type_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 type = 2;</code>
+       */
+      public Builder clearType() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        type_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationDealApplyReq)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationDealApplyReq(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationDealApplyReq)
+  }
+
+  public interface PBSeasonImmgrationDealApplyCrossReqOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string serverId = 1;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    boolean hasServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    java.lang.String getServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getServerIdBytes();
+
+    // required string palyerId = 2;
+    /**
+     * <code>required string palyerId = 2;</code>
+     */
+    boolean hasPalyerId();
+    /**
+     * <code>required string palyerId = 2;</code>
+     */
+    java.lang.String getPalyerId();
+    /**
+     * <code>required string palyerId = 2;</code>
+     */
+    com.google.protobuf.ByteString
+        getPalyerIdBytes();
+
+    // required int32 type = 3;
+    /**
+     * <code>required int32 type = 3;</code>
+     */
+    boolean hasType();
+    /**
+     * <code>required int32 type = 3;</code>
+     */
+    int getType();
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationDealApplyCrossReq}
+   */
+  public static final class PBSeasonImmgrationDealApplyCrossReq extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationDealApplyCrossReqOrBuilder {
+    // Use PBSeasonImmgrationDealApplyCrossReq.newBuilder() to construct.
+    private PBSeasonImmgrationDealApplyCrossReq(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationDealApplyCrossReq(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationDealApplyCrossReq defaultInstance;
+    public static PBSeasonImmgrationDealApplyCrossReq getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationDealApplyCrossReq getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationDealApplyCrossReq(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              serverId_ = input.readBytes();
+              break;
+            }
+            case 18: {
+              bitField0_ |= 0x00000002;
+              palyerId_ = input.readBytes();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              type_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationDealApplyCrossReq_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationDealApplyCrossReq_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationDealApplyCrossReq> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationDealApplyCrossReq>() {
+      public PBSeasonImmgrationDealApplyCrossReq parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationDealApplyCrossReq(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationDealApplyCrossReq> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string serverId = 1;
+    public static final int SERVERID_FIELD_NUMBER = 1;
+    private java.lang.Object serverId_;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public boolean hasServerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public java.lang.String getServerId() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          serverId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getServerIdBytes() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required string palyerId = 2;
+    public static final int PALYERID_FIELD_NUMBER = 2;
+    private java.lang.Object palyerId_;
+    /**
+     * <code>required string palyerId = 2;</code>
+     */
+    public boolean hasPalyerId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required string palyerId = 2;</code>
+     */
+    public java.lang.String getPalyerId() {
+      java.lang.Object ref = palyerId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          palyerId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string palyerId = 2;</code>
+     */
+    public com.google.protobuf.ByteString
+        getPalyerIdBytes() {
+      java.lang.Object ref = palyerId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        palyerId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required int32 type = 3;
+    public static final int TYPE_FIELD_NUMBER = 3;
+    private int type_;
+    /**
+     * <code>required int32 type = 3;</code>
+     */
+    public boolean hasType() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required int32 type = 3;</code>
+     */
+    public int getType() {
+      return type_;
+    }
+
+    private void initFields() {
+      serverId_ = "";
+      palyerId_ = "";
+      type_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasPalyerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasType()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeBytes(2, getPalyerIdBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, type_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, getPalyerIdBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, type_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationDealApplyCrossReq}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReqOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationDealApplyCrossReq_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationDealApplyCrossReq_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        serverId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        palyerId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000002);
+        type_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationDealApplyCrossReq_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.serverId_ = serverId_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.palyerId_ = palyerId_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.type_ = type_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq.getDefaultInstance()) return this;
+        if (other.hasServerId()) {
+          bitField0_ |= 0x00000001;
+          serverId_ = other.serverId_;
+          onChanged();
+        }
+        if (other.hasPalyerId()) {
+          bitField0_ |= 0x00000002;
+          palyerId_ = other.palyerId_;
+          onChanged();
+        }
+        if (other.hasType()) {
+          setType(other.getType());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasServerId()) {
+          
+          return false;
+        }
+        if (!hasPalyerId()) {
+          
+          return false;
+        }
+        if (!hasType()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationDealApplyCrossReq) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string serverId = 1;
+      private java.lang.Object serverId_ = "";
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public boolean hasServerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public java.lang.String getServerId() {
+        java.lang.Object ref = serverId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          serverId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getServerIdBytes() {
+        java.lang.Object ref = serverId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder clearServerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverId_ = getDefaultInstance().getServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required string palyerId = 2;
+      private java.lang.Object palyerId_ = "";
+      /**
+       * <code>required string palyerId = 2;</code>
+       */
+      public boolean hasPalyerId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required string palyerId = 2;</code>
+       */
+      public java.lang.String getPalyerId() {
+        java.lang.Object ref = palyerId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          palyerId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string palyerId = 2;</code>
+       */
+      public com.google.protobuf.ByteString
+          getPalyerIdBytes() {
+        java.lang.Object ref = palyerId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          palyerId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string palyerId = 2;</code>
+       */
+      public Builder setPalyerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        palyerId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string palyerId = 2;</code>
+       */
+      public Builder clearPalyerId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        palyerId_ = getDefaultInstance().getPalyerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string palyerId = 2;</code>
+       */
+      public Builder setPalyerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        palyerId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required int32 type = 3;
+      private int type_ ;
+      /**
+       * <code>required int32 type = 3;</code>
+       */
+      public boolean hasType() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required int32 type = 3;</code>
+       */
+      public int getType() {
+        return type_;
+      }
+      /**
+       * <code>required int32 type = 3;</code>
+       */
+      public Builder setType(int value) {
+        bitField0_ |= 0x00000004;
+        type_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 type = 3;</code>
+       */
+      public Builder clearType() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        type_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationDealApplyCrossReq)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationDealApplyCrossReq(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationDealApplyCrossReq)
+  }
+
+  public interface PBSeasonImmgrationStrengthLimitEditReqOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required int64 strengthLimit = 1;
+    /**
+     * <code>required int64 strengthLimit = 1;</code>
+     */
+    boolean hasStrengthLimit();
+    /**
+     * <code>required int64 strengthLimit = 1;</code>
+     */
+    long getStrengthLimit();
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationStrengthLimitEditReq}
+   */
+  public static final class PBSeasonImmgrationStrengthLimitEditReq extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationStrengthLimitEditReqOrBuilder {
+    // Use PBSeasonImmgrationStrengthLimitEditReq.newBuilder() to construct.
+    private PBSeasonImmgrationStrengthLimitEditReq(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationStrengthLimitEditReq(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationStrengthLimitEditReq defaultInstance;
+    public static PBSeasonImmgrationStrengthLimitEditReq getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationStrengthLimitEditReq getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationStrengthLimitEditReq(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              strengthLimit_ = input.readInt64();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationStrengthLimitEditReq_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationStrengthLimitEditReq_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationStrengthLimitEditReq> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationStrengthLimitEditReq>() {
+      public PBSeasonImmgrationStrengthLimitEditReq parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationStrengthLimitEditReq(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationStrengthLimitEditReq> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required int64 strengthLimit = 1;
+    public static final int STRENGTHLIMIT_FIELD_NUMBER = 1;
+    private long strengthLimit_;
+    /**
+     * <code>required int64 strengthLimit = 1;</code>
+     */
+    public boolean hasStrengthLimit() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 strengthLimit = 1;</code>
+     */
+    public long getStrengthLimit() {
+      return strengthLimit_;
+    }
+
+    private void initFields() {
+      strengthLimit_ = 0L;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasStrengthLimit()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, strengthLimit_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, strengthLimit_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationStrengthLimitEditReq}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReqOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationStrengthLimitEditReq_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationStrengthLimitEditReq_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        strengthLimit_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationStrengthLimitEditReq_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.strengthLimit_ = strengthLimit_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq.getDefaultInstance()) return this;
+        if (other.hasStrengthLimit()) {
+          setStrengthLimit(other.getStrengthLimit());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasStrengthLimit()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationStrengthLimitEditReq) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required int64 strengthLimit = 1;
+      private long strengthLimit_ ;
+      /**
+       * <code>required int64 strengthLimit = 1;</code>
+       */
+      public boolean hasStrengthLimit() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 strengthLimit = 1;</code>
+       */
+      public long getStrengthLimit() {
+        return strengthLimit_;
+      }
+      /**
+       * <code>required int64 strengthLimit = 1;</code>
+       */
+      public Builder setStrengthLimit(long value) {
+        bitField0_ |= 0x00000001;
+        strengthLimit_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 strengthLimit = 1;</code>
+       */
+      public Builder clearStrengthLimit() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        strengthLimit_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationStrengthLimitEditReq)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationStrengthLimitEditReq(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationStrengthLimitEditReq)
+  }
+
+  public interface PBSeasonImmgrationCostReqOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string serverId = 1;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    boolean hasServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    java.lang.String getServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getServerIdBytes();
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationCostReq}
+   */
+  public static final class PBSeasonImmgrationCostReq extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationCostReqOrBuilder {
+    // Use PBSeasonImmgrationCostReq.newBuilder() to construct.
+    private PBSeasonImmgrationCostReq(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationCostReq(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationCostReq defaultInstance;
+    public static PBSeasonImmgrationCostReq getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationCostReq getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationCostReq(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              serverId_ = input.readBytes();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCostReq_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCostReq_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationCostReq> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationCostReq>() {
+      public PBSeasonImmgrationCostReq parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationCostReq(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationCostReq> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string serverId = 1;
+    public static final int SERVERID_FIELD_NUMBER = 1;
+    private java.lang.Object serverId_;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public boolean hasServerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public java.lang.String getServerId() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          serverId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getServerIdBytes() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private void initFields() {
+      serverId_ = "";
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getServerIdBytes());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getServerIdBytes());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationCostReq}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReqOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCostReq_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCostReq_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        serverId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCostReq_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.serverId_ = serverId_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq.getDefaultInstance()) return this;
+        if (other.hasServerId()) {
+          bitField0_ |= 0x00000001;
+          serverId_ = other.serverId_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasServerId()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationCostReq) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string serverId = 1;
+      private java.lang.Object serverId_ = "";
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public boolean hasServerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public java.lang.String getServerId() {
+        java.lang.Object ref = serverId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          serverId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getServerIdBytes() {
+        java.lang.Object ref = serverId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder clearServerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverId_ = getDefaultInstance().getServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationCostReq)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationCostReq(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationCostReq)
+  }
+
+  public interface PBSeasonImmgrationCostRespOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string serverId = 1;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    boolean hasServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    java.lang.String getServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getServerIdBytes();
+
+    // repeated .RewardItem cost = 2;
+    /**
+     * <code>repeated .RewardItem cost = 2;</code>
+     */
+    java.util.List<com.hawk.game.protocol.Reward.RewardItem> 
+        getCostList();
+    /**
+     * <code>repeated .RewardItem cost = 2;</code>
+     */
+    com.hawk.game.protocol.Reward.RewardItem getCost(int index);
+    /**
+     * <code>repeated .RewardItem cost = 2;</code>
+     */
+    int getCostCount();
+    /**
+     * <code>repeated .RewardItem cost = 2;</code>
+     */
+    java.util.List<? extends com.hawk.game.protocol.Reward.RewardItemOrBuilder> 
+        getCostOrBuilderList();
+    /**
+     * <code>repeated .RewardItem cost = 2;</code>
+     */
+    com.hawk.game.protocol.Reward.RewardItemOrBuilder getCostOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationCostResp}
+   */
+  public static final class PBSeasonImmgrationCostResp extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationCostRespOrBuilder {
+    // Use PBSeasonImmgrationCostResp.newBuilder() to construct.
+    private PBSeasonImmgrationCostResp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationCostResp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationCostResp defaultInstance;
+    public static PBSeasonImmgrationCostResp getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationCostResp getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationCostResp(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              serverId_ = input.readBytes();
+              break;
+            }
+            case 18: {
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                cost_ = new java.util.ArrayList<com.hawk.game.protocol.Reward.RewardItem>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              cost_.add(input.readMessage(com.hawk.game.protocol.Reward.RewardItem.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+          cost_ = java.util.Collections.unmodifiableList(cost_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCostResp_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCostResp_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationCostResp> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationCostResp>() {
+      public PBSeasonImmgrationCostResp parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationCostResp(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationCostResp> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string serverId = 1;
+    public static final int SERVERID_FIELD_NUMBER = 1;
+    private java.lang.Object serverId_;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public boolean hasServerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public java.lang.String getServerId() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          serverId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getServerIdBytes() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // repeated .RewardItem cost = 2;
+    public static final int COST_FIELD_NUMBER = 2;
+    private java.util.List<com.hawk.game.protocol.Reward.RewardItem> cost_;
+    /**
+     * <code>repeated .RewardItem cost = 2;</code>
+     */
+    public java.util.List<com.hawk.game.protocol.Reward.RewardItem> getCostList() {
+      return cost_;
+    }
+    /**
+     * <code>repeated .RewardItem cost = 2;</code>
+     */
+    public java.util.List<? extends com.hawk.game.protocol.Reward.RewardItemOrBuilder> 
+        getCostOrBuilderList() {
+      return cost_;
+    }
+    /**
+     * <code>repeated .RewardItem cost = 2;</code>
+     */
+    public int getCostCount() {
+      return cost_.size();
+    }
+    /**
+     * <code>repeated .RewardItem cost = 2;</code>
+     */
+    public com.hawk.game.protocol.Reward.RewardItem getCost(int index) {
+      return cost_.get(index);
+    }
+    /**
+     * <code>repeated .RewardItem cost = 2;</code>
+     */
+    public com.hawk.game.protocol.Reward.RewardItemOrBuilder getCostOrBuilder(
+        int index) {
+      return cost_.get(index);
+    }
+
+    private void initFields() {
+      serverId_ = "";
+      cost_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      for (int i = 0; i < getCostCount(); i++) {
+        if (!getCost(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getServerIdBytes());
+      }
+      for (int i = 0; i < cost_.size(); i++) {
+        output.writeMessage(2, cost_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getServerIdBytes());
+      }
+      for (int i = 0; i < cost_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, cost_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationCostResp}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationCostRespOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCostResp_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCostResp_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getCostFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        serverId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        if (costBuilder_ == null) {
+          cost_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+        } else {
+          costBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationCostResp_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.serverId_ = serverId_;
+        if (costBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) == 0x00000002)) {
+            cost_ = java.util.Collections.unmodifiableList(cost_);
+            bitField0_ = (bitField0_ & ~0x00000002);
+          }
+          result.cost_ = cost_;
+        } else {
+          result.cost_ = costBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp.getDefaultInstance()) return this;
+        if (other.hasServerId()) {
+          bitField0_ |= 0x00000001;
+          serverId_ = other.serverId_;
+          onChanged();
+        }
+        if (costBuilder_ == null) {
+          if (!other.cost_.isEmpty()) {
+            if (cost_.isEmpty()) {
+              cost_ = other.cost_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+            } else {
+              ensureCostIsMutable();
+              cost_.addAll(other.cost_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.cost_.isEmpty()) {
+            if (costBuilder_.isEmpty()) {
+              costBuilder_.dispose();
+              costBuilder_ = null;
+              cost_ = other.cost_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+              costBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getCostFieldBuilder() : null;
+            } else {
+              costBuilder_.addAllMessages(other.cost_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasServerId()) {
+          
+          return false;
+        }
+        for (int i = 0; i < getCostCount(); i++) {
+          if (!getCost(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationCostResp) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string serverId = 1;
+      private java.lang.Object serverId_ = "";
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public boolean hasServerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public java.lang.String getServerId() {
+        java.lang.Object ref = serverId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          serverId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getServerIdBytes() {
+        java.lang.Object ref = serverId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder clearServerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverId_ = getDefaultInstance().getServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // repeated .RewardItem cost = 2;
+      private java.util.List<com.hawk.game.protocol.Reward.RewardItem> cost_ =
+        java.util.Collections.emptyList();
+      private void ensureCostIsMutable() {
+        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+          cost_ = new java.util.ArrayList<com.hawk.game.protocol.Reward.RewardItem>(cost_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.Reward.RewardItem, com.hawk.game.protocol.Reward.RewardItem.Builder, com.hawk.game.protocol.Reward.RewardItemOrBuilder> costBuilder_;
+
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.Reward.RewardItem> getCostList() {
+        if (costBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(cost_);
+        } else {
+          return costBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public int getCostCount() {
+        if (costBuilder_ == null) {
+          return cost_.size();
+        } else {
+          return costBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public com.hawk.game.protocol.Reward.RewardItem getCost(int index) {
+        if (costBuilder_ == null) {
+          return cost_.get(index);
+        } else {
+          return costBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public Builder setCost(
+          int index, com.hawk.game.protocol.Reward.RewardItem value) {
+        if (costBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureCostIsMutable();
+          cost_.set(index, value);
+          onChanged();
+        } else {
+          costBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public Builder setCost(
+          int index, com.hawk.game.protocol.Reward.RewardItem.Builder builderForValue) {
+        if (costBuilder_ == null) {
+          ensureCostIsMutable();
+          cost_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          costBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public Builder addCost(com.hawk.game.protocol.Reward.RewardItem value) {
+        if (costBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureCostIsMutable();
+          cost_.add(value);
+          onChanged();
+        } else {
+          costBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public Builder addCost(
+          int index, com.hawk.game.protocol.Reward.RewardItem value) {
+        if (costBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureCostIsMutable();
+          cost_.add(index, value);
+          onChanged();
+        } else {
+          costBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public Builder addCost(
+          com.hawk.game.protocol.Reward.RewardItem.Builder builderForValue) {
+        if (costBuilder_ == null) {
+          ensureCostIsMutable();
+          cost_.add(builderForValue.build());
+          onChanged();
+        } else {
+          costBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public Builder addCost(
+          int index, com.hawk.game.protocol.Reward.RewardItem.Builder builderForValue) {
+        if (costBuilder_ == null) {
+          ensureCostIsMutable();
+          cost_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          costBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public Builder addAllCost(
+          java.lang.Iterable<? extends com.hawk.game.protocol.Reward.RewardItem> values) {
+        if (costBuilder_ == null) {
+          ensureCostIsMutable();
+          super.addAll(values, cost_);
+          onChanged();
+        } else {
+          costBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public Builder clearCost() {
+        if (costBuilder_ == null) {
+          cost_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+          onChanged();
+        } else {
+          costBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public Builder removeCost(int index) {
+        if (costBuilder_ == null) {
+          ensureCostIsMutable();
+          cost_.remove(index);
+          onChanged();
+        } else {
+          costBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public com.hawk.game.protocol.Reward.RewardItem.Builder getCostBuilder(
+          int index) {
+        return getCostFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public com.hawk.game.protocol.Reward.RewardItemOrBuilder getCostOrBuilder(
+          int index) {
+        if (costBuilder_ == null) {
+          return cost_.get(index);  } else {
+          return costBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public java.util.List<? extends com.hawk.game.protocol.Reward.RewardItemOrBuilder> 
+           getCostOrBuilderList() {
+        if (costBuilder_ != null) {
+          return costBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(cost_);
+        }
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public com.hawk.game.protocol.Reward.RewardItem.Builder addCostBuilder() {
+        return getCostFieldBuilder().addBuilder(
+            com.hawk.game.protocol.Reward.RewardItem.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public com.hawk.game.protocol.Reward.RewardItem.Builder addCostBuilder(
+          int index) {
+        return getCostFieldBuilder().addBuilder(
+            index, com.hawk.game.protocol.Reward.RewardItem.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .RewardItem cost = 2;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.Reward.RewardItem.Builder> 
+           getCostBuilderList() {
+        return getCostFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.Reward.RewardItem, com.hawk.game.protocol.Reward.RewardItem.Builder, com.hawk.game.protocol.Reward.RewardItemOrBuilder> 
+          getCostFieldBuilder() {
+        if (costBuilder_ == null) {
+          costBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.hawk.game.protocol.Reward.RewardItem, com.hawk.game.protocol.Reward.RewardItem.Builder, com.hawk.game.protocol.Reward.RewardItemOrBuilder>(
+                  cost_,
+                  ((bitField0_ & 0x00000002) == 0x00000002),
+                  getParentForChildren(),
+                  isClean());
+          cost_ = null;
+        }
+        return costBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationCostResp)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationCostResp(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationCostResp)
+  }
+
+  public interface PBSeasonImmgrationActionReqOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string serverId = 1;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    boolean hasServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    java.lang.String getServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getServerIdBytes();
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationActionReq}
+   */
+  public static final class PBSeasonImmgrationActionReq extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationActionReqOrBuilder {
+    // Use PBSeasonImmgrationActionReq.newBuilder() to construct.
+    private PBSeasonImmgrationActionReq(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationActionReq(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationActionReq defaultInstance;
+    public static PBSeasonImmgrationActionReq getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationActionReq getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationActionReq(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              serverId_ = input.readBytes();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationActionReq_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationActionReq_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationActionReq> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationActionReq>() {
+      public PBSeasonImmgrationActionReq parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationActionReq(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationActionReq> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string serverId = 1;
+    public static final int SERVERID_FIELD_NUMBER = 1;
+    private java.lang.Object serverId_;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public boolean hasServerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public java.lang.String getServerId() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          serverId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getServerIdBytes() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private void initFields() {
+      serverId_ = "";
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getServerIdBytes());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getServerIdBytes());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationActionReq}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReqOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationActionReq_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationActionReq_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        serverId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationActionReq_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.serverId_ = serverId_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq.getDefaultInstance()) return this;
+        if (other.hasServerId()) {
+          bitField0_ |= 0x00000001;
+          serverId_ = other.serverId_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasServerId()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationActionReq) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string serverId = 1;
+      private java.lang.Object serverId_ = "";
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public boolean hasServerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public java.lang.String getServerId() {
+        java.lang.Object ref = serverId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          serverId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getServerIdBytes() {
+        java.lang.Object ref = serverId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder clearServerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverId_ = getDefaultInstance().getServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationActionReq)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationActionReq(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationActionReq)
+  }
+
+  public interface PBSeasonImmgrationServerRecordsRespOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // repeated .PBSeasonImmgrationServerRecord records = 1;
+    /**
+     * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+     */
+    java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord> 
+        getRecordsList();
+    /**
+     * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+     */
+    com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord getRecords(int index);
+    /**
+     * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+     */
+    int getRecordsCount();
+    /**
+     * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+     */
+    java.util.List<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordOrBuilder> 
+        getRecordsOrBuilderList();
+    /**
+     * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+     */
+    com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordOrBuilder getRecordsOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationServerRecordsResp}
+   */
+  public static final class PBSeasonImmgrationServerRecordsResp extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationServerRecordsRespOrBuilder {
+    // Use PBSeasonImmgrationServerRecordsResp.newBuilder() to construct.
+    private PBSeasonImmgrationServerRecordsResp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationServerRecordsResp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationServerRecordsResp defaultInstance;
+    public static PBSeasonImmgrationServerRecordsResp getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationServerRecordsResp getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationServerRecordsResp(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              if (!((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+                records_ = new java.util.ArrayList<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              records_.add(input.readMessage(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.PARSER, extensionRegistry));
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000001) == 0x00000001)) {
+          records_ = java.util.Collections.unmodifiableList(records_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRecordsResp_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRecordsResp_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationServerRecordsResp> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationServerRecordsResp>() {
+      public PBSeasonImmgrationServerRecordsResp parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationServerRecordsResp(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationServerRecordsResp> getParserForType() {
+      return PARSER;
+    }
+
+    // repeated .PBSeasonImmgrationServerRecord records = 1;
+    public static final int RECORDS_FIELD_NUMBER = 1;
+    private java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord> records_;
+    /**
+     * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+     */
+    public java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord> getRecordsList() {
+      return records_;
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+     */
+    public java.util.List<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordOrBuilder> 
+        getRecordsOrBuilderList() {
+      return records_;
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+     */
+    public int getRecordsCount() {
+      return records_.size();
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+     */
+    public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord getRecords(int index) {
+      return records_.get(index);
+    }
+    /**
+     * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+     */
+    public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordOrBuilder getRecordsOrBuilder(
+        int index) {
+      return records_.get(index);
+    }
+
+    private void initFields() {
+      records_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      for (int i = 0; i < getRecordsCount(); i++) {
+        if (!getRecords(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      for (int i = 0; i < records_.size(); i++) {
+        output.writeMessage(1, records_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < records_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, records_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationServerRecordsResp}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsRespOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRecordsResp_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRecordsResp_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getRecordsFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        if (recordsBuilder_ == null) {
+          records_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+        } else {
+          recordsBuilder_.clear();
+        }
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRecordsResp_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp(this);
+        int from_bitField0_ = bitField0_;
+        if (recordsBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) == 0x00000001)) {
+            records_ = java.util.Collections.unmodifiableList(records_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.records_ = records_;
+        } else {
+          result.records_ = recordsBuilder_.build();
+        }
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp.getDefaultInstance()) return this;
+        if (recordsBuilder_ == null) {
+          if (!other.records_.isEmpty()) {
+            if (records_.isEmpty()) {
+              records_ = other.records_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureRecordsIsMutable();
+              records_.addAll(other.records_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.records_.isEmpty()) {
+            if (recordsBuilder_.isEmpty()) {
+              recordsBuilder_.dispose();
+              recordsBuilder_ = null;
+              records_ = other.records_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              recordsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getRecordsFieldBuilder() : null;
+            } else {
+              recordsBuilder_.addAllMessages(other.records_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        for (int i = 0; i < getRecordsCount(); i++) {
+          if (!getRecords(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordsResp) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // repeated .PBSeasonImmgrationServerRecord records = 1;
+      private java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord> records_ =
+        java.util.Collections.emptyList();
+      private void ensureRecordsIsMutable() {
+        if (!((bitField0_ & 0x00000001) == 0x00000001)) {
+          records_ = new java.util.ArrayList<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord>(records_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordOrBuilder> recordsBuilder_;
+
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord> getRecordsList() {
+        if (recordsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(records_);
+        } else {
+          return recordsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public int getRecordsCount() {
+        if (recordsBuilder_ == null) {
+          return records_.size();
+        } else {
+          return recordsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord getRecords(int index) {
+        if (recordsBuilder_ == null) {
+          return records_.get(index);
+        } else {
+          return recordsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public Builder setRecords(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord value) {
+        if (recordsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureRecordsIsMutable();
+          records_.set(index, value);
+          onChanged();
+        } else {
+          recordsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public Builder setRecords(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.Builder builderForValue) {
+        if (recordsBuilder_ == null) {
+          ensureRecordsIsMutable();
+          records_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          recordsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public Builder addRecords(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord value) {
+        if (recordsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureRecordsIsMutable();
+          records_.add(value);
+          onChanged();
+        } else {
+          recordsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public Builder addRecords(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord value) {
+        if (recordsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureRecordsIsMutable();
+          records_.add(index, value);
+          onChanged();
+        } else {
+          recordsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public Builder addRecords(
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.Builder builderForValue) {
+        if (recordsBuilder_ == null) {
+          ensureRecordsIsMutable();
+          records_.add(builderForValue.build());
+          onChanged();
+        } else {
+          recordsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public Builder addRecords(
+          int index, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.Builder builderForValue) {
+        if (recordsBuilder_ == null) {
+          ensureRecordsIsMutable();
+          records_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          recordsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public Builder addAllRecords(
+          java.lang.Iterable<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord> values) {
+        if (recordsBuilder_ == null) {
+          ensureRecordsIsMutable();
+          super.addAll(values, records_);
+          onChanged();
+        } else {
+          recordsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public Builder clearRecords() {
+        if (recordsBuilder_ == null) {
+          records_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          recordsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public Builder removeRecords(int index) {
+        if (recordsBuilder_ == null) {
+          ensureRecordsIsMutable();
+          records_.remove(index);
+          onChanged();
+        } else {
+          recordsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.Builder getRecordsBuilder(
+          int index) {
+        return getRecordsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordOrBuilder getRecordsOrBuilder(
+          int index) {
+        if (recordsBuilder_ == null) {
+          return records_.get(index);  } else {
+          return recordsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public java.util.List<? extends com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordOrBuilder> 
+           getRecordsOrBuilderList() {
+        if (recordsBuilder_ != null) {
+          return recordsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(records_);
+        }
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.Builder addRecordsBuilder() {
+        return getRecordsFieldBuilder().addBuilder(
+            com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.Builder addRecordsBuilder(
+          int index) {
+        return getRecordsFieldBuilder().addBuilder(
+            index, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .PBSeasonImmgrationServerRecord records = 1;</code>
+       */
+      public java.util.List<com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.Builder> 
+           getRecordsBuilderList() {
+        return getRecordsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordOrBuilder> 
+          getRecordsFieldBuilder() {
+        if (recordsBuilder_ == null) {
+          recordsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.Builder, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordOrBuilder>(
+                  records_,
+                  ((bitField0_ & 0x00000001) == 0x00000001),
+                  getParentForChildren(),
+                  isClean());
+          records_ = null;
+        }
+        return recordsBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationServerRecordsResp)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationServerRecordsResp(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationServerRecordsResp)
+  }
+
+  public interface PBSeasonImmgrationTimeDataOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required int64 startTime = 1;
+    /**
+     * <code>required int64 startTime = 1;</code>
+     */
+    boolean hasStartTime();
+    /**
+     * <code>required int64 startTime = 1;</code>
+     */
+    long getStartTime();
+
+    // required int64 leaderTime = 2;
+    /**
+     * <code>required int64 leaderTime = 2;</code>
+     */
+    boolean hasLeaderTime();
+    /**
+     * <code>required int64 leaderTime = 2;</code>
+     */
+    long getLeaderTime();
+
+    // required int64 immgrationTime = 3;
+    /**
+     * <code>required int64 immgrationTime = 3;</code>
+     */
+    boolean hasImmgrationTime();
+    /**
+     * <code>required int64 immgrationTime = 3;</code>
+     */
+    long getImmgrationTime();
+
+    // required int64 endTime = 4;
+    /**
+     * <code>required int64 endTime = 4;</code>
+     */
+    boolean hasEndTime();
+    /**
+     * <code>required int64 endTime = 4;</code>
+     */
+    long getEndTime();
+
+    // required int64 hiddenTime = 5;
+    /**
+     * <code>required int64 hiddenTime = 5;</code>
+     */
+    boolean hasHiddenTime();
+    /**
+     * <code>required int64 hiddenTime = 5;</code>
+     */
+    long getHiddenTime();
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationTimeData}
+   */
+  public static final class PBSeasonImmgrationTimeData extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationTimeDataOrBuilder {
+    // Use PBSeasonImmgrationTimeData.newBuilder() to construct.
+    private PBSeasonImmgrationTimeData(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationTimeData(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationTimeData defaultInstance;
+    public static PBSeasonImmgrationTimeData getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationTimeData getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationTimeData(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              startTime_ = input.readInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              leaderTime_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              immgrationTime_ = input.readInt64();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              endTime_ = input.readInt64();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              hiddenTime_ = input.readInt64();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationTimeData_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationTimeData_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationTimeData> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationTimeData>() {
+      public PBSeasonImmgrationTimeData parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationTimeData(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationTimeData> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required int64 startTime = 1;
+    public static final int STARTTIME_FIELD_NUMBER = 1;
+    private long startTime_;
+    /**
+     * <code>required int64 startTime = 1;</code>
+     */
+    public boolean hasStartTime() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required int64 startTime = 1;</code>
+     */
+    public long getStartTime() {
+      return startTime_;
+    }
+
+    // required int64 leaderTime = 2;
+    public static final int LEADERTIME_FIELD_NUMBER = 2;
+    private long leaderTime_;
+    /**
+     * <code>required int64 leaderTime = 2;</code>
+     */
+    public boolean hasLeaderTime() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int64 leaderTime = 2;</code>
+     */
+    public long getLeaderTime() {
+      return leaderTime_;
+    }
+
+    // required int64 immgrationTime = 3;
+    public static final int IMMGRATIONTIME_FIELD_NUMBER = 3;
+    private long immgrationTime_;
+    /**
+     * <code>required int64 immgrationTime = 3;</code>
+     */
+    public boolean hasImmgrationTime() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required int64 immgrationTime = 3;</code>
+     */
+    public long getImmgrationTime() {
+      return immgrationTime_;
+    }
+
+    // required int64 endTime = 4;
+    public static final int ENDTIME_FIELD_NUMBER = 4;
+    private long endTime_;
+    /**
+     * <code>required int64 endTime = 4;</code>
+     */
+    public boolean hasEndTime() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>required int64 endTime = 4;</code>
+     */
+    public long getEndTime() {
+      return endTime_;
+    }
+
+    // required int64 hiddenTime = 5;
+    public static final int HIDDENTIME_FIELD_NUMBER = 5;
+    private long hiddenTime_;
+    /**
+     * <code>required int64 hiddenTime = 5;</code>
+     */
+    public boolean hasHiddenTime() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>required int64 hiddenTime = 5;</code>
+     */
+    public long getHiddenTime() {
+      return hiddenTime_;
+    }
+
+    private void initFields() {
+      startTime_ = 0L;
+      leaderTime_ = 0L;
+      immgrationTime_ = 0L;
+      endTime_ = 0L;
+      hiddenTime_ = 0L;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasStartTime()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLeaderTime()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasImmgrationTime()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasEndTime()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasHiddenTime()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt64(1, startTime_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, leaderTime_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, immgrationTime_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(4, endTime_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt64(5, hiddenTime_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(1, startTime_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, leaderTime_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, immgrationTime_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, endTime_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(5, hiddenTime_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationTimeData}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeDataOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationTimeData_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationTimeData_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        startTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        leaderTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        immgrationTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        endTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        hiddenTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationTimeData_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.startTime_ = startTime_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.leaderTime_ = leaderTime_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.immgrationTime_ = immgrationTime_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.endTime_ = endTime_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.hiddenTime_ = hiddenTime_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData.getDefaultInstance()) return this;
+        if (other.hasStartTime()) {
+          setStartTime(other.getStartTime());
+        }
+        if (other.hasLeaderTime()) {
+          setLeaderTime(other.getLeaderTime());
+        }
+        if (other.hasImmgrationTime()) {
+          setImmgrationTime(other.getImmgrationTime());
+        }
+        if (other.hasEndTime()) {
+          setEndTime(other.getEndTime());
+        }
+        if (other.hasHiddenTime()) {
+          setHiddenTime(other.getHiddenTime());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasStartTime()) {
+          
+          return false;
+        }
+        if (!hasLeaderTime()) {
+          
+          return false;
+        }
+        if (!hasImmgrationTime()) {
+          
+          return false;
+        }
+        if (!hasEndTime()) {
+          
+          return false;
+        }
+        if (!hasHiddenTime()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationTimeData) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required int64 startTime = 1;
+      private long startTime_ ;
+      /**
+       * <code>required int64 startTime = 1;</code>
+       */
+      public boolean hasStartTime() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required int64 startTime = 1;</code>
+       */
+      public long getStartTime() {
+        return startTime_;
+      }
+      /**
+       * <code>required int64 startTime = 1;</code>
+       */
+      public Builder setStartTime(long value) {
+        bitField0_ |= 0x00000001;
+        startTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 startTime = 1;</code>
+       */
+      public Builder clearStartTime() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        startTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // required int64 leaderTime = 2;
+      private long leaderTime_ ;
+      /**
+       * <code>required int64 leaderTime = 2;</code>
+       */
+      public boolean hasLeaderTime() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int64 leaderTime = 2;</code>
+       */
+      public long getLeaderTime() {
+        return leaderTime_;
+      }
+      /**
+       * <code>required int64 leaderTime = 2;</code>
+       */
+      public Builder setLeaderTime(long value) {
+        bitField0_ |= 0x00000002;
+        leaderTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 leaderTime = 2;</code>
+       */
+      public Builder clearLeaderTime() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        leaderTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // required int64 immgrationTime = 3;
+      private long immgrationTime_ ;
+      /**
+       * <code>required int64 immgrationTime = 3;</code>
+       */
+      public boolean hasImmgrationTime() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required int64 immgrationTime = 3;</code>
+       */
+      public long getImmgrationTime() {
+        return immgrationTime_;
+      }
+      /**
+       * <code>required int64 immgrationTime = 3;</code>
+       */
+      public Builder setImmgrationTime(long value) {
+        bitField0_ |= 0x00000004;
+        immgrationTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 immgrationTime = 3;</code>
+       */
+      public Builder clearImmgrationTime() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        immgrationTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // required int64 endTime = 4;
+      private long endTime_ ;
+      /**
+       * <code>required int64 endTime = 4;</code>
+       */
+      public boolean hasEndTime() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>required int64 endTime = 4;</code>
+       */
+      public long getEndTime() {
+        return endTime_;
+      }
+      /**
+       * <code>required int64 endTime = 4;</code>
+       */
+      public Builder setEndTime(long value) {
+        bitField0_ |= 0x00000008;
+        endTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 endTime = 4;</code>
+       */
+      public Builder clearEndTime() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        endTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // required int64 hiddenTime = 5;
+      private long hiddenTime_ ;
+      /**
+       * <code>required int64 hiddenTime = 5;</code>
+       */
+      public boolean hasHiddenTime() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>required int64 hiddenTime = 5;</code>
+       */
+      public long getHiddenTime() {
+        return hiddenTime_;
+      }
+      /**
+       * <code>required int64 hiddenTime = 5;</code>
+       */
+      public Builder setHiddenTime(long value) {
+        bitField0_ |= 0x00000010;
+        hiddenTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 hiddenTime = 5;</code>
+       */
+      public Builder clearHiddenTime() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        hiddenTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationTimeData)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationTimeData(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationTimeData)
+  }
+
+  public interface PBSeasonImmgrationSelfApplyDataOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string serverId = 1;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    boolean hasServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    java.lang.String getServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getServerIdBytes();
+
+    // required int32 state = 2;
+    /**
+     * <code>required int32 state = 2;</code>
+     */
+    boolean hasState();
+    /**
+     * <code>required int32 state = 2;</code>
+     */
+    int getState();
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationSelfApplyData}
+   */
+  public static final class PBSeasonImmgrationSelfApplyData extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationSelfApplyDataOrBuilder {
+    // Use PBSeasonImmgrationSelfApplyData.newBuilder() to construct.
+    private PBSeasonImmgrationSelfApplyData(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationSelfApplyData(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationSelfApplyData defaultInstance;
+    public static PBSeasonImmgrationSelfApplyData getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationSelfApplyData getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationSelfApplyData(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              serverId_ = input.readBytes();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              state_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationSelfApplyData_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationSelfApplyData_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationSelfApplyData> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationSelfApplyData>() {
+      public PBSeasonImmgrationSelfApplyData parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationSelfApplyData(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationSelfApplyData> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string serverId = 1;
+    public static final int SERVERID_FIELD_NUMBER = 1;
+    private java.lang.Object serverId_;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public boolean hasServerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public java.lang.String getServerId() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          serverId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getServerIdBytes() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required int32 state = 2;
+    public static final int STATE_FIELD_NUMBER = 2;
+    private int state_;
+    /**
+     * <code>required int32 state = 2;</code>
+     */
+    public boolean hasState() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int32 state = 2;</code>
+     */
+    public int getState() {
+      return state_;
+    }
+
+    private void initFields() {
+      serverId_ = "";
+      state_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasState()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, state_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, state_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationSelfApplyData}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyDataOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationSelfApplyData_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationSelfApplyData_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        serverId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        state_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationSelfApplyData_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.serverId_ = serverId_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.state_ = state_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData.getDefaultInstance()) return this;
+        if (other.hasServerId()) {
+          bitField0_ |= 0x00000001;
+          serverId_ = other.serverId_;
+          onChanged();
+        }
+        if (other.hasState()) {
+          setState(other.getState());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasServerId()) {
+          
+          return false;
+        }
+        if (!hasState()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationSelfApplyData) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string serverId = 1;
+      private java.lang.Object serverId_ = "";
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public boolean hasServerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public java.lang.String getServerId() {
+        java.lang.Object ref = serverId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          serverId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getServerIdBytes() {
+        java.lang.Object ref = serverId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder clearServerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverId_ = getDefaultInstance().getServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required int32 state = 2;
+      private int state_ ;
+      /**
+       * <code>required int32 state = 2;</code>
+       */
+      public boolean hasState() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int32 state = 2;</code>
+       */
+      public int getState() {
+        return state_;
+      }
+      /**
+       * <code>required int32 state = 2;</code>
+       */
+      public Builder setState(int value) {
+        bitField0_ |= 0x00000002;
+        state_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 state = 2;</code>
+       */
+      public Builder clearState() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        state_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationSelfApplyData)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationSelfApplyData(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationSelfApplyData)
+  }
+
+  public interface PBSeasonImmgrationMemberApplyDataOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string playerId = 1;
+    /**
+     * <code>required string playerId = 1;</code>
+     */
+    boolean hasPlayerId();
+    /**
+     * <code>required string playerId = 1;</code>
+     */
+    java.lang.String getPlayerId();
+    /**
+     * <code>required string playerId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getPlayerIdBytes();
+
+    // required string serverId = 2;
+    /**
+     * <code>required string serverId = 2;</code>
+     */
+    boolean hasServerId();
+    /**
+     * <code>required string serverId = 2;</code>
+     */
+    java.lang.String getServerId();
+    /**
+     * <code>required string serverId = 2;</code>
+     */
+    com.google.protobuf.ByteString
+        getServerIdBytes();
+
+    // optional string name = 3;
+    /**
+     * <code>optional string name = 3;</code>
+     */
+    boolean hasName();
+    /**
+     * <code>optional string name = 3;</code>
+     */
+    java.lang.String getName();
+    /**
+     * <code>optional string name = 3;</code>
+     */
+    com.google.protobuf.ByteString
+        getNameBytes();
+
+    // optional int32 icon = 4;
+    /**
+     * <code>optional int32 icon = 4;</code>
+     */
+    boolean hasIcon();
+    /**
+     * <code>optional int32 icon = 4;</code>
+     */
+    int getIcon();
+
+    // optional string pfIcon = 5;
+    /**
+     * <code>optional string pfIcon = 5;</code>
+     */
+    boolean hasPfIcon();
+    /**
+     * <code>optional string pfIcon = 5;</code>
+     */
+    java.lang.String getPfIcon();
+    /**
+     * <code>optional string pfIcon = 5;</code>
+     */
+    com.google.protobuf.ByteString
+        getPfIconBytes();
+
+    // optional int32 cityLevel = 6;
+    /**
+     * <code>optional int32 cityLevel = 6;</code>
+     */
+    boolean hasCityLevel();
+    /**
+     * <code>optional int32 cityLevel = 6;</code>
+     */
+    int getCityLevel();
+
+    // optional int64 strength = 7;
+    /**
+     * <code>optional int64 strength = 7;</code>
+     */
+    boolean hasStrength();
+    /**
+     * <code>optional int64 strength = 7;</code>
+     */
+    long getStrength();
+
+    // optional int64 power = 8;
+    /**
+     * <code>optional int64 power = 8;</code>
+     */
+    boolean hasPower();
+    /**
+     * <code>optional int64 power = 8;</code>
+     */
+    long getPower();
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationMemberApplyData}
+   */
+  public static final class PBSeasonImmgrationMemberApplyData extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationMemberApplyDataOrBuilder {
+    // Use PBSeasonImmgrationMemberApplyData.newBuilder() to construct.
+    private PBSeasonImmgrationMemberApplyData(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationMemberApplyData(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationMemberApplyData defaultInstance;
+    public static PBSeasonImmgrationMemberApplyData getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationMemberApplyData getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationMemberApplyData(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              playerId_ = input.readBytes();
+              break;
+            }
+            case 18: {
+              bitField0_ |= 0x00000002;
+              serverId_ = input.readBytes();
+              break;
+            }
+            case 26: {
+              bitField0_ |= 0x00000004;
+              name_ = input.readBytes();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              icon_ = input.readInt32();
+              break;
+            }
+            case 42: {
+              bitField0_ |= 0x00000010;
+              pfIcon_ = input.readBytes();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              cityLevel_ = input.readInt32();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              strength_ = input.readInt64();
+              break;
+            }
+            case 64: {
+              bitField0_ |= 0x00000080;
+              power_ = input.readInt64();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationMemberApplyData_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationMemberApplyData_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationMemberApplyData> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationMemberApplyData>() {
+      public PBSeasonImmgrationMemberApplyData parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationMemberApplyData(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationMemberApplyData> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string playerId = 1;
+    public static final int PLAYERID_FIELD_NUMBER = 1;
+    private java.lang.Object playerId_;
+    /**
+     * <code>required string playerId = 1;</code>
+     */
+    public boolean hasPlayerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string playerId = 1;</code>
+     */
+    public java.lang.String getPlayerId() {
+      java.lang.Object ref = playerId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          playerId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string playerId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getPlayerIdBytes() {
+      java.lang.Object ref = playerId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        playerId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required string serverId = 2;
+    public static final int SERVERID_FIELD_NUMBER = 2;
+    private java.lang.Object serverId_;
+    /**
+     * <code>required string serverId = 2;</code>
+     */
+    public boolean hasServerId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required string serverId = 2;</code>
+     */
+    public java.lang.String getServerId() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          serverId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string serverId = 2;</code>
+     */
+    public com.google.protobuf.ByteString
+        getServerIdBytes() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // optional string name = 3;
+    public static final int NAME_FIELD_NUMBER = 3;
+    private java.lang.Object name_;
+    /**
+     * <code>optional string name = 3;</code>
+     */
+    public boolean hasName() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional string name = 3;</code>
+     */
+    public java.lang.String getName() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          name_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string name = 3;</code>
+     */
+    public com.google.protobuf.ByteString
+        getNameBytes() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        name_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // optional int32 icon = 4;
+    public static final int ICON_FIELD_NUMBER = 4;
+    private int icon_;
+    /**
+     * <code>optional int32 icon = 4;</code>
+     */
+    public boolean hasIcon() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int32 icon = 4;</code>
+     */
+    public int getIcon() {
+      return icon_;
+    }
+
+    // optional string pfIcon = 5;
+    public static final int PFICON_FIELD_NUMBER = 5;
+    private java.lang.Object pfIcon_;
+    /**
+     * <code>optional string pfIcon = 5;</code>
+     */
+    public boolean hasPfIcon() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional string pfIcon = 5;</code>
+     */
+    public java.lang.String getPfIcon() {
+      java.lang.Object ref = pfIcon_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          pfIcon_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string pfIcon = 5;</code>
+     */
+    public com.google.protobuf.ByteString
+        getPfIconBytes() {
+      java.lang.Object ref = pfIcon_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        pfIcon_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // optional int32 cityLevel = 6;
+    public static final int CITYLEVEL_FIELD_NUMBER = 6;
+    private int cityLevel_;
+    /**
+     * <code>optional int32 cityLevel = 6;</code>
+     */
+    public boolean hasCityLevel() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional int32 cityLevel = 6;</code>
+     */
+    public int getCityLevel() {
+      return cityLevel_;
+    }
+
+    // optional int64 strength = 7;
+    public static final int STRENGTH_FIELD_NUMBER = 7;
+    private long strength_;
+    /**
+     * <code>optional int64 strength = 7;</code>
+     */
+    public boolean hasStrength() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional int64 strength = 7;</code>
+     */
+    public long getStrength() {
+      return strength_;
+    }
+
+    // optional int64 power = 8;
+    public static final int POWER_FIELD_NUMBER = 8;
+    private long power_;
+    /**
+     * <code>optional int64 power = 8;</code>
+     */
+    public boolean hasPower() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>optional int64 power = 8;</code>
+     */
+    public long getPower() {
+      return power_;
+    }
+
+    private void initFields() {
+      playerId_ = "";
+      serverId_ = "";
+      name_ = "";
+      icon_ = 0;
+      pfIcon_ = "";
+      cityLevel_ = 0;
+      strength_ = 0L;
+      power_ = 0L;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasPlayerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getPlayerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeBytes(2, getServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getNameBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt32(4, icon_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeBytes(5, getPfIconBytes());
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeInt32(6, cityLevel_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt64(7, strength_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        output.writeInt64(8, power_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getPlayerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, getServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getNameBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, icon_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(5, getPfIconBytes());
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(6, cityLevel_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(7, strength_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(8, power_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationMemberApplyData}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyDataOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationMemberApplyData_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationMemberApplyData_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        playerId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000002);
+        name_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
+        icon_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        pfIcon_ = "";
+        bitField0_ = (bitField0_ & ~0x00000010);
+        cityLevel_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        strength_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000040);
+        power_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000080);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationMemberApplyData_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.playerId_ = playerId_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.serverId_ = serverId_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.name_ = name_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.icon_ = icon_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.pfIcon_ = pfIcon_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.cityLevel_ = cityLevel_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.strength_ = strength_;
+        if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+          to_bitField0_ |= 0x00000080;
+        }
+        result.power_ = power_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData.getDefaultInstance()) return this;
+        if (other.hasPlayerId()) {
+          bitField0_ |= 0x00000001;
+          playerId_ = other.playerId_;
+          onChanged();
+        }
+        if (other.hasServerId()) {
+          bitField0_ |= 0x00000002;
+          serverId_ = other.serverId_;
+          onChanged();
+        }
+        if (other.hasName()) {
+          bitField0_ |= 0x00000004;
+          name_ = other.name_;
+          onChanged();
+        }
+        if (other.hasIcon()) {
+          setIcon(other.getIcon());
+        }
+        if (other.hasPfIcon()) {
+          bitField0_ |= 0x00000010;
+          pfIcon_ = other.pfIcon_;
+          onChanged();
+        }
+        if (other.hasCityLevel()) {
+          setCityLevel(other.getCityLevel());
+        }
+        if (other.hasStrength()) {
+          setStrength(other.getStrength());
+        }
+        if (other.hasPower()) {
+          setPower(other.getPower());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasPlayerId()) {
+          
+          return false;
+        }
+        if (!hasServerId()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationMemberApplyData) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string playerId = 1;
+      private java.lang.Object playerId_ = "";
+      /**
+       * <code>required string playerId = 1;</code>
+       */
+      public boolean hasPlayerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string playerId = 1;</code>
+       */
+      public java.lang.String getPlayerId() {
+        java.lang.Object ref = playerId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          playerId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string playerId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getPlayerIdBytes() {
+        java.lang.Object ref = playerId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          playerId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string playerId = 1;</code>
+       */
+      public Builder setPlayerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        playerId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerId = 1;</code>
+       */
+      public Builder clearPlayerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        playerId_ = getDefaultInstance().getPlayerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerId = 1;</code>
+       */
+      public Builder setPlayerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        playerId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required string serverId = 2;
+      private java.lang.Object serverId_ = "";
+      /**
+       * <code>required string serverId = 2;</code>
+       */
+      public boolean hasServerId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required string serverId = 2;</code>
+       */
+      public java.lang.String getServerId() {
+        java.lang.Object ref = serverId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          serverId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 2;</code>
+       */
+      public com.google.protobuf.ByteString
+          getServerIdBytes() {
+        java.lang.Object ref = serverId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 2;</code>
+       */
+      public Builder setServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 2;</code>
+       */
+      public Builder clearServerId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        serverId_ = getDefaultInstance().getServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 2;</code>
+       */
+      public Builder setServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // optional string name = 3;
+      private java.lang.Object name_ = "";
+      /**
+       * <code>optional string name = 3;</code>
+       */
+      public boolean hasName() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional string name = 3;</code>
+       */
+      public java.lang.String getName() {
+        java.lang.Object ref = name_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          name_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string name = 3;</code>
+       */
+      public com.google.protobuf.ByteString
+          getNameBytes() {
+        java.lang.Object ref = name_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          name_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string name = 3;</code>
+       */
+      public Builder setName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        name_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string name = 3;</code>
+       */
+      public Builder clearName() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        name_ = getDefaultInstance().getName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string name = 3;</code>
+       */
+      public Builder setNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        name_ = value;
+        onChanged();
+        return this;
+      }
+
+      // optional int32 icon = 4;
+      private int icon_ ;
+      /**
+       * <code>optional int32 icon = 4;</code>
+       */
+      public boolean hasIcon() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 icon = 4;</code>
+       */
+      public int getIcon() {
+        return icon_;
+      }
+      /**
+       * <code>optional int32 icon = 4;</code>
+       */
+      public Builder setIcon(int value) {
+        bitField0_ |= 0x00000008;
+        icon_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 icon = 4;</code>
+       */
+      public Builder clearIcon() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        icon_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // optional string pfIcon = 5;
+      private java.lang.Object pfIcon_ = "";
+      /**
+       * <code>optional string pfIcon = 5;</code>
+       */
+      public boolean hasPfIcon() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional string pfIcon = 5;</code>
+       */
+      public java.lang.String getPfIcon() {
+        java.lang.Object ref = pfIcon_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          pfIcon_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string pfIcon = 5;</code>
+       */
+      public com.google.protobuf.ByteString
+          getPfIconBytes() {
+        java.lang.Object ref = pfIcon_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          pfIcon_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string pfIcon = 5;</code>
+       */
+      public Builder setPfIcon(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000010;
+        pfIcon_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string pfIcon = 5;</code>
+       */
+      public Builder clearPfIcon() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        pfIcon_ = getDefaultInstance().getPfIcon();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string pfIcon = 5;</code>
+       */
+      public Builder setPfIconBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000010;
+        pfIcon_ = value;
+        onChanged();
+        return this;
+      }
+
+      // optional int32 cityLevel = 6;
+      private int cityLevel_ ;
+      /**
+       * <code>optional int32 cityLevel = 6;</code>
+       */
+      public boolean hasCityLevel() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional int32 cityLevel = 6;</code>
+       */
+      public int getCityLevel() {
+        return cityLevel_;
+      }
+      /**
+       * <code>optional int32 cityLevel = 6;</code>
+       */
+      public Builder setCityLevel(int value) {
+        bitField0_ |= 0x00000020;
+        cityLevel_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 cityLevel = 6;</code>
+       */
+      public Builder clearCityLevel() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        cityLevel_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // optional int64 strength = 7;
+      private long strength_ ;
+      /**
+       * <code>optional int64 strength = 7;</code>
+       */
+      public boolean hasStrength() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional int64 strength = 7;</code>
+       */
+      public long getStrength() {
+        return strength_;
+      }
+      /**
+       * <code>optional int64 strength = 7;</code>
+       */
+      public Builder setStrength(long value) {
+        bitField0_ |= 0x00000040;
+        strength_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 strength = 7;</code>
+       */
+      public Builder clearStrength() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        strength_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // optional int64 power = 8;
+      private long power_ ;
+      /**
+       * <code>optional int64 power = 8;</code>
+       */
+      public boolean hasPower() {
+        return ((bitField0_ & 0x00000080) == 0x00000080);
+      }
+      /**
+       * <code>optional int64 power = 8;</code>
+       */
+      public long getPower() {
+        return power_;
+      }
+      /**
+       * <code>optional int64 power = 8;</code>
+       */
+      public Builder setPower(long value) {
+        bitField0_ |= 0x00000080;
+        power_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 power = 8;</code>
+       */
+      public Builder clearPower() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        power_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationMemberApplyData)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationMemberApplyData(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationMemberApplyData)
+  }
+
+  public interface PBSeasonImmgrationServerDataOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string serverId = 1;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    boolean hasServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    java.lang.String getServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getServerIdBytes();
+
+    // required int64 serverStrength = 2;
+    /**
+     * <code>required int64 serverStrength = 2;</code>
+     */
+    boolean hasServerStrength();
+    /**
+     * <code>required int64 serverStrength = 2;</code>
+     */
+    long getServerStrength();
+
+    // required int64 serverStrengthMax = 3;
+    /**
+     * <code>required int64 serverStrengthMax = 3;</code>
+     */
+    boolean hasServerStrengthMax();
+    /**
+     * <code>required int64 serverStrengthMax = 3;</code>
+     */
+    long getServerStrengthMax();
+
+    // required int64 immgrationStrengthLimit = 4;
+    /**
+     * <code>required int64 immgrationStrengthLimit = 4;</code>
+     */
+    boolean hasImmgrationStrengthLimit();
+    /**
+     * <code>required int64 immgrationStrengthLimit = 4;</code>
+     */
+    long getImmgrationStrengthLimit();
+
+    // required int64 immgrationValue = 5;
+    /**
+     * <code>required int64 immgrationValue = 5;</code>
+     */
+    boolean hasImmgrationValue();
+    /**
+     * <code>required int64 immgrationValue = 5;</code>
+     */
+    long getImmgrationValue();
+
+    // required int32 immgrationCntLimit = 6;
+    /**
+     * <code>required int32 immgrationCntLimit = 6;</code>
+     */
+    boolean hasImmgrationCntLimit();
+    /**
+     * <code>required int32 immgrationCntLimit = 6;</code>
+     */
+    int getImmgrationCntLimit();
+
+    // required int32 immgrationCnt = 7;
+    /**
+     * <code>required int32 immgrationCnt = 7;</code>
+     */
+    boolean hasImmgrationCnt();
+    /**
+     * <code>required int32 immgrationCnt = 7;</code>
+     */
+    int getImmgrationCnt();
+
+    // required string leaderId = 8;
+    /**
+     * <code>required string leaderId = 8;</code>
+     */
+    boolean hasLeaderId();
+    /**
+     * <code>required string leaderId = 8;</code>
+     */
+    java.lang.String getLeaderId();
+    /**
+     * <code>required string leaderId = 8;</code>
+     */
+    com.google.protobuf.ByteString
+        getLeaderIdBytes();
+
+    // required string leaderName = 9;
+    /**
+     * <code>required string leaderName = 9;</code>
+     */
+    boolean hasLeaderName();
+    /**
+     * <code>required string leaderName = 9;</code>
+     */
+    java.lang.String getLeaderName();
+    /**
+     * <code>required string leaderName = 9;</code>
+     */
+    com.google.protobuf.ByteString
+        getLeaderNameBytes();
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationServerData}
+   */
+  public static final class PBSeasonImmgrationServerData extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationServerDataOrBuilder {
+    // Use PBSeasonImmgrationServerData.newBuilder() to construct.
+    private PBSeasonImmgrationServerData(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationServerData(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationServerData defaultInstance;
+    public static PBSeasonImmgrationServerData getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationServerData getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationServerData(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              serverId_ = input.readBytes();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              serverStrength_ = input.readInt64();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              serverStrengthMax_ = input.readInt64();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              immgrationStrengthLimit_ = input.readInt64();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              immgrationValue_ = input.readInt64();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              immgrationCntLimit_ = input.readInt32();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              immgrationCnt_ = input.readInt32();
+              break;
+            }
+            case 66: {
+              bitField0_ |= 0x00000080;
+              leaderId_ = input.readBytes();
+              break;
+            }
+            case 74: {
+              bitField0_ |= 0x00000100;
+              leaderName_ = input.readBytes();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerData_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerData_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationServerData> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationServerData>() {
+      public PBSeasonImmgrationServerData parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationServerData(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationServerData> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string serverId = 1;
+    public static final int SERVERID_FIELD_NUMBER = 1;
+    private java.lang.Object serverId_;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public boolean hasServerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public java.lang.String getServerId() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          serverId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getServerIdBytes() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required int64 serverStrength = 2;
+    public static final int SERVERSTRENGTH_FIELD_NUMBER = 2;
+    private long serverStrength_;
+    /**
+     * <code>required int64 serverStrength = 2;</code>
+     */
+    public boolean hasServerStrength() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int64 serverStrength = 2;</code>
+     */
+    public long getServerStrength() {
+      return serverStrength_;
+    }
+
+    // required int64 serverStrengthMax = 3;
+    public static final int SERVERSTRENGTHMAX_FIELD_NUMBER = 3;
+    private long serverStrengthMax_;
+    /**
+     * <code>required int64 serverStrengthMax = 3;</code>
+     */
+    public boolean hasServerStrengthMax() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required int64 serverStrengthMax = 3;</code>
+     */
+    public long getServerStrengthMax() {
+      return serverStrengthMax_;
+    }
+
+    // required int64 immgrationStrengthLimit = 4;
+    public static final int IMMGRATIONSTRENGTHLIMIT_FIELD_NUMBER = 4;
+    private long immgrationStrengthLimit_;
+    /**
+     * <code>required int64 immgrationStrengthLimit = 4;</code>
+     */
+    public boolean hasImmgrationStrengthLimit() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>required int64 immgrationStrengthLimit = 4;</code>
+     */
+    public long getImmgrationStrengthLimit() {
+      return immgrationStrengthLimit_;
+    }
+
+    // required int64 immgrationValue = 5;
+    public static final int IMMGRATIONVALUE_FIELD_NUMBER = 5;
+    private long immgrationValue_;
+    /**
+     * <code>required int64 immgrationValue = 5;</code>
+     */
+    public boolean hasImmgrationValue() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>required int64 immgrationValue = 5;</code>
+     */
+    public long getImmgrationValue() {
+      return immgrationValue_;
+    }
+
+    // required int32 immgrationCntLimit = 6;
+    public static final int IMMGRATIONCNTLIMIT_FIELD_NUMBER = 6;
+    private int immgrationCntLimit_;
+    /**
+     * <code>required int32 immgrationCntLimit = 6;</code>
+     */
+    public boolean hasImmgrationCntLimit() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>required int32 immgrationCntLimit = 6;</code>
+     */
+    public int getImmgrationCntLimit() {
+      return immgrationCntLimit_;
+    }
+
+    // required int32 immgrationCnt = 7;
+    public static final int IMMGRATIONCNT_FIELD_NUMBER = 7;
+    private int immgrationCnt_;
+    /**
+     * <code>required int32 immgrationCnt = 7;</code>
+     */
+    public boolean hasImmgrationCnt() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>required int32 immgrationCnt = 7;</code>
+     */
+    public int getImmgrationCnt() {
+      return immgrationCnt_;
+    }
+
+    // required string leaderId = 8;
+    public static final int LEADERID_FIELD_NUMBER = 8;
+    private java.lang.Object leaderId_;
+    /**
+     * <code>required string leaderId = 8;</code>
+     */
+    public boolean hasLeaderId() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>required string leaderId = 8;</code>
+     */
+    public java.lang.String getLeaderId() {
+      java.lang.Object ref = leaderId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          leaderId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string leaderId = 8;</code>
+     */
+    public com.google.protobuf.ByteString
+        getLeaderIdBytes() {
+      java.lang.Object ref = leaderId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        leaderId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required string leaderName = 9;
+    public static final int LEADERNAME_FIELD_NUMBER = 9;
+    private java.lang.Object leaderName_;
+    /**
+     * <code>required string leaderName = 9;</code>
+     */
+    public boolean hasLeaderName() {
+      return ((bitField0_ & 0x00000100) == 0x00000100);
+    }
+    /**
+     * <code>required string leaderName = 9;</code>
+     */
+    public java.lang.String getLeaderName() {
+      java.lang.Object ref = leaderName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          leaderName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string leaderName = 9;</code>
+     */
+    public com.google.protobuf.ByteString
+        getLeaderNameBytes() {
+      java.lang.Object ref = leaderName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        leaderName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private void initFields() {
+      serverId_ = "";
+      serverStrength_ = 0L;
+      serverStrengthMax_ = 0L;
+      immgrationStrengthLimit_ = 0L;
+      immgrationValue_ = 0L;
+      immgrationCntLimit_ = 0;
+      immgrationCnt_ = 0;
+      leaderId_ = "";
+      leaderName_ = "";
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasServerStrength()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasServerStrengthMax()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasImmgrationStrengthLimit()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasImmgrationValue()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasImmgrationCntLimit()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasImmgrationCnt()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLeaderId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasLeaderName()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt64(2, serverStrength_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, serverStrengthMax_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(4, immgrationStrengthLimit_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt64(5, immgrationValue_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeInt32(6, immgrationCntLimit_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt32(7, immgrationCnt_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        output.writeBytes(8, getLeaderIdBytes());
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        output.writeBytes(9, getLeaderNameBytes());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(2, serverStrength_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, serverStrengthMax_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, immgrationStrengthLimit_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(5, immgrationValue_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(6, immgrationCntLimit_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(7, immgrationCnt_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(8, getLeaderIdBytes());
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(9, getLeaderNameBytes());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationServerData}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationServerDataOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerData_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerData_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        serverId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverStrength_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        serverStrengthMax_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        immgrationStrengthLimit_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        immgrationValue_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        immgrationCntLimit_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        immgrationCnt_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000040);
+        leaderId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000080);
+        leaderName_ = "";
+        bitField0_ = (bitField0_ & ~0x00000100);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerData_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.serverId_ = serverId_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.serverStrength_ = serverStrength_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.serverStrengthMax_ = serverStrengthMax_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.immgrationStrengthLimit_ = immgrationStrengthLimit_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.immgrationValue_ = immgrationValue_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.immgrationCntLimit_ = immgrationCntLimit_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.immgrationCnt_ = immgrationCnt_;
+        if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+          to_bitField0_ |= 0x00000080;
+        }
+        result.leaderId_ = leaderId_;
+        if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
+          to_bitField0_ |= 0x00000100;
+        }
+        result.leaderName_ = leaderName_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData.getDefaultInstance()) return this;
+        if (other.hasServerId()) {
+          bitField0_ |= 0x00000001;
+          serverId_ = other.serverId_;
+          onChanged();
+        }
+        if (other.hasServerStrength()) {
+          setServerStrength(other.getServerStrength());
+        }
+        if (other.hasServerStrengthMax()) {
+          setServerStrengthMax(other.getServerStrengthMax());
+        }
+        if (other.hasImmgrationStrengthLimit()) {
+          setImmgrationStrengthLimit(other.getImmgrationStrengthLimit());
+        }
+        if (other.hasImmgrationValue()) {
+          setImmgrationValue(other.getImmgrationValue());
+        }
+        if (other.hasImmgrationCntLimit()) {
+          setImmgrationCntLimit(other.getImmgrationCntLimit());
+        }
+        if (other.hasImmgrationCnt()) {
+          setImmgrationCnt(other.getImmgrationCnt());
+        }
+        if (other.hasLeaderId()) {
+          bitField0_ |= 0x00000080;
+          leaderId_ = other.leaderId_;
+          onChanged();
+        }
+        if (other.hasLeaderName()) {
+          bitField0_ |= 0x00000100;
+          leaderName_ = other.leaderName_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasServerId()) {
+          
+          return false;
+        }
+        if (!hasServerStrength()) {
+          
+          return false;
+        }
+        if (!hasServerStrengthMax()) {
+          
+          return false;
+        }
+        if (!hasImmgrationStrengthLimit()) {
+          
+          return false;
+        }
+        if (!hasImmgrationValue()) {
+          
+          return false;
+        }
+        if (!hasImmgrationCntLimit()) {
+          
+          return false;
+        }
+        if (!hasImmgrationCnt()) {
+          
+          return false;
+        }
+        if (!hasLeaderId()) {
+          
+          return false;
+        }
+        if (!hasLeaderName()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationServerData) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string serverId = 1;
+      private java.lang.Object serverId_ = "";
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public boolean hasServerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public java.lang.String getServerId() {
+        java.lang.Object ref = serverId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          serverId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getServerIdBytes() {
+        java.lang.Object ref = serverId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder clearServerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverId_ = getDefaultInstance().getServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required int64 serverStrength = 2;
+      private long serverStrength_ ;
+      /**
+       * <code>required int64 serverStrength = 2;</code>
+       */
+      public boolean hasServerStrength() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int64 serverStrength = 2;</code>
+       */
+      public long getServerStrength() {
+        return serverStrength_;
+      }
+      /**
+       * <code>required int64 serverStrength = 2;</code>
+       */
+      public Builder setServerStrength(long value) {
+        bitField0_ |= 0x00000002;
+        serverStrength_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 serverStrength = 2;</code>
+       */
+      public Builder clearServerStrength() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        serverStrength_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // required int64 serverStrengthMax = 3;
+      private long serverStrengthMax_ ;
+      /**
+       * <code>required int64 serverStrengthMax = 3;</code>
+       */
+      public boolean hasServerStrengthMax() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required int64 serverStrengthMax = 3;</code>
+       */
+      public long getServerStrengthMax() {
+        return serverStrengthMax_;
+      }
+      /**
+       * <code>required int64 serverStrengthMax = 3;</code>
+       */
+      public Builder setServerStrengthMax(long value) {
+        bitField0_ |= 0x00000004;
+        serverStrengthMax_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 serverStrengthMax = 3;</code>
+       */
+      public Builder clearServerStrengthMax() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        serverStrengthMax_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // required int64 immgrationStrengthLimit = 4;
+      private long immgrationStrengthLimit_ ;
+      /**
+       * <code>required int64 immgrationStrengthLimit = 4;</code>
+       */
+      public boolean hasImmgrationStrengthLimit() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>required int64 immgrationStrengthLimit = 4;</code>
+       */
+      public long getImmgrationStrengthLimit() {
+        return immgrationStrengthLimit_;
+      }
+      /**
+       * <code>required int64 immgrationStrengthLimit = 4;</code>
+       */
+      public Builder setImmgrationStrengthLimit(long value) {
+        bitField0_ |= 0x00000008;
+        immgrationStrengthLimit_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 immgrationStrengthLimit = 4;</code>
+       */
+      public Builder clearImmgrationStrengthLimit() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        immgrationStrengthLimit_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // required int64 immgrationValue = 5;
+      private long immgrationValue_ ;
+      /**
+       * <code>required int64 immgrationValue = 5;</code>
+       */
+      public boolean hasImmgrationValue() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>required int64 immgrationValue = 5;</code>
+       */
+      public long getImmgrationValue() {
+        return immgrationValue_;
+      }
+      /**
+       * <code>required int64 immgrationValue = 5;</code>
+       */
+      public Builder setImmgrationValue(long value) {
+        bitField0_ |= 0x00000010;
+        immgrationValue_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 immgrationValue = 5;</code>
+       */
+      public Builder clearImmgrationValue() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        immgrationValue_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // required int32 immgrationCntLimit = 6;
+      private int immgrationCntLimit_ ;
+      /**
+       * <code>required int32 immgrationCntLimit = 6;</code>
+       */
+      public boolean hasImmgrationCntLimit() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>required int32 immgrationCntLimit = 6;</code>
+       */
+      public int getImmgrationCntLimit() {
+        return immgrationCntLimit_;
+      }
+      /**
+       * <code>required int32 immgrationCntLimit = 6;</code>
+       */
+      public Builder setImmgrationCntLimit(int value) {
+        bitField0_ |= 0x00000020;
+        immgrationCntLimit_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 immgrationCntLimit = 6;</code>
+       */
+      public Builder clearImmgrationCntLimit() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        immgrationCntLimit_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required int32 immgrationCnt = 7;
+      private int immgrationCnt_ ;
+      /**
+       * <code>required int32 immgrationCnt = 7;</code>
+       */
+      public boolean hasImmgrationCnt() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>required int32 immgrationCnt = 7;</code>
+       */
+      public int getImmgrationCnt() {
+        return immgrationCnt_;
+      }
+      /**
+       * <code>required int32 immgrationCnt = 7;</code>
+       */
+      public Builder setImmgrationCnt(int value) {
+        bitField0_ |= 0x00000040;
+        immgrationCnt_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 immgrationCnt = 7;</code>
+       */
+      public Builder clearImmgrationCnt() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        immgrationCnt_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required string leaderId = 8;
+      private java.lang.Object leaderId_ = "";
+      /**
+       * <code>required string leaderId = 8;</code>
+       */
+      public boolean hasLeaderId() {
+        return ((bitField0_ & 0x00000080) == 0x00000080);
+      }
+      /**
+       * <code>required string leaderId = 8;</code>
+       */
+      public java.lang.String getLeaderId() {
+        java.lang.Object ref = leaderId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          leaderId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string leaderId = 8;</code>
+       */
+      public com.google.protobuf.ByteString
+          getLeaderIdBytes() {
+        java.lang.Object ref = leaderId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          leaderId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string leaderId = 8;</code>
+       */
+      public Builder setLeaderId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000080;
+        leaderId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string leaderId = 8;</code>
+       */
+      public Builder clearLeaderId() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        leaderId_ = getDefaultInstance().getLeaderId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string leaderId = 8;</code>
+       */
+      public Builder setLeaderIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000080;
+        leaderId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required string leaderName = 9;
+      private java.lang.Object leaderName_ = "";
+      /**
+       * <code>required string leaderName = 9;</code>
+       */
+      public boolean hasLeaderName() {
+        return ((bitField0_ & 0x00000100) == 0x00000100);
+      }
+      /**
+       * <code>required string leaderName = 9;</code>
+       */
+      public java.lang.String getLeaderName() {
+        java.lang.Object ref = leaderName_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          leaderName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string leaderName = 9;</code>
+       */
+      public com.google.protobuf.ByteString
+          getLeaderNameBytes() {
+        java.lang.Object ref = leaderName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          leaderName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string leaderName = 9;</code>
+       */
+      public Builder setLeaderName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000100;
+        leaderName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string leaderName = 9;</code>
+       */
+      public Builder clearLeaderName() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        leaderName_ = getDefaultInstance().getLeaderName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string leaderName = 9;</code>
+       */
+      public Builder setLeaderNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000100;
+        leaderName_ = value;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationServerData)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationServerData(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationServerData)
+  }
+
+  public interface PBSeasonImmgrationServerRecordOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string playerId = 1;
+    /**
+     * <code>required string playerId = 1;</code>
+     */
+    boolean hasPlayerId();
+    /**
+     * <code>required string playerId = 1;</code>
+     */
+    java.lang.String getPlayerId();
+    /**
+     * <code>required string playerId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getPlayerIdBytes();
+
+    // required string playerName = 2;
+    /**
+     * <code>required string playerName = 2;</code>
+     */
+    boolean hasPlayerName();
+    /**
+     * <code>required string playerName = 2;</code>
+     */
+    java.lang.String getPlayerName();
+    /**
+     * <code>required string playerName = 2;</code>
+     */
+    com.google.protobuf.ByteString
+        getPlayerNameBytes();
+
+    // required string playerServer = 3;
+    /**
+     * <code>required string playerServer = 3;</code>
+     */
+    boolean hasPlayerServer();
+    /**
+     * <code>required string playerServer = 3;</code>
+     */
+    java.lang.String getPlayerServer();
+    /**
+     * <code>required string playerServer = 3;</code>
+     */
+    com.google.protobuf.ByteString
+        getPlayerServerBytes();
+
+    // required int64 playerStrength = 4;
+    /**
+     * <code>required int64 playerStrength = 4;</code>
+     */
+    boolean hasPlayerStrength();
+    /**
+     * <code>required int64 playerStrength = 4;</code>
+     */
+    long getPlayerStrength();
+
+    // required int64 immgrationValue = 5;
+    /**
+     * <code>required int64 immgrationValue = 5;</code>
+     */
+    boolean hasImmgrationValue();
+    /**
+     * <code>required int64 immgrationValue = 5;</code>
+     */
+    long getImmgrationValue();
+
+    // required int32 sourceRank = 6;
+    /**
+     * <code>required int32 sourceRank = 6;</code>
+     */
+    boolean hasSourceRank();
+    /**
+     * <code>required int32 sourceRank = 6;</code>
+     */
+    int getSourceRank();
+
+    // required int32 immgrationRank = 7;
+    /**
+     * <code>required int32 immgrationRank = 7;</code>
+     */
+    boolean hasImmgrationRank();
+    /**
+     * <code>required int32 immgrationRank = 7;</code>
+     */
+    int getImmgrationRank();
+
+    // required int64 recordTime = 8;
+    /**
+     * <code>required int64 recordTime = 8;</code>
+     */
+    boolean hasRecordTime();
+    /**
+     * <code>required int64 recordTime = 8;</code>
+     */
+    long getRecordTime();
+
+    // required int32 immgrationType = 9;
+    /**
+     * <code>required int32 immgrationType = 9;</code>
+     */
+    boolean hasImmgrationType();
+    /**
+     * <code>required int32 immgrationType = 9;</code>
+     */
+    int getImmgrationType();
+  }
+  /**
+   * Protobuf type {@code PBSeasonImmgrationServerRecord}
+   */
+  public static final class PBSeasonImmgrationServerRecord extends
+      com.google.protobuf.GeneratedMessage
+      implements PBSeasonImmgrationServerRecordOrBuilder {
+    // Use PBSeasonImmgrationServerRecord.newBuilder() to construct.
+    private PBSeasonImmgrationServerRecord(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBSeasonImmgrationServerRecord(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBSeasonImmgrationServerRecord defaultInstance;
+    public static PBSeasonImmgrationServerRecord getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBSeasonImmgrationServerRecord getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBSeasonImmgrationServerRecord(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              playerId_ = input.readBytes();
+              break;
+            }
+            case 18: {
+              bitField0_ |= 0x00000002;
+              playerName_ = input.readBytes();
+              break;
+            }
+            case 26: {
+              bitField0_ |= 0x00000004;
+              playerServer_ = input.readBytes();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              playerStrength_ = input.readInt64();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              immgrationValue_ = input.readInt64();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              sourceRank_ = input.readInt32();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              immgrationRank_ = input.readInt32();
+              break;
+            }
+            case 64: {
+              bitField0_ |= 0x00000080;
+              recordTime_ = input.readInt64();
+              break;
+            }
+            case 72: {
+              bitField0_ |= 0x00000100;
+              immgrationType_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRecord_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRecord_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBSeasonImmgrationServerRecord> PARSER =
+        new com.google.protobuf.AbstractParser<PBSeasonImmgrationServerRecord>() {
+      public PBSeasonImmgrationServerRecord parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBSeasonImmgrationServerRecord(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBSeasonImmgrationServerRecord> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string playerId = 1;
+    public static final int PLAYERID_FIELD_NUMBER = 1;
+    private java.lang.Object playerId_;
+    /**
+     * <code>required string playerId = 1;</code>
+     */
+    public boolean hasPlayerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string playerId = 1;</code>
+     */
+    public java.lang.String getPlayerId() {
+      java.lang.Object ref = playerId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          playerId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string playerId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getPlayerIdBytes() {
+      java.lang.Object ref = playerId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        playerId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required string playerName = 2;
+    public static final int PLAYERNAME_FIELD_NUMBER = 2;
+    private java.lang.Object playerName_;
+    /**
+     * <code>required string playerName = 2;</code>
+     */
+    public boolean hasPlayerName() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required string playerName = 2;</code>
+     */
+    public java.lang.String getPlayerName() {
+      java.lang.Object ref = playerName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          playerName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string playerName = 2;</code>
+     */
+    public com.google.protobuf.ByteString
+        getPlayerNameBytes() {
+      java.lang.Object ref = playerName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        playerName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required string playerServer = 3;
+    public static final int PLAYERSERVER_FIELD_NUMBER = 3;
+    private java.lang.Object playerServer_;
+    /**
+     * <code>required string playerServer = 3;</code>
+     */
+    public boolean hasPlayerServer() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required string playerServer = 3;</code>
+     */
+    public java.lang.String getPlayerServer() {
+      java.lang.Object ref = playerServer_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          playerServer_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string playerServer = 3;</code>
+     */
+    public com.google.protobuf.ByteString
+        getPlayerServerBytes() {
+      java.lang.Object ref = playerServer_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        playerServer_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required int64 playerStrength = 4;
+    public static final int PLAYERSTRENGTH_FIELD_NUMBER = 4;
+    private long playerStrength_;
+    /**
+     * <code>required int64 playerStrength = 4;</code>
+     */
+    public boolean hasPlayerStrength() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>required int64 playerStrength = 4;</code>
+     */
+    public long getPlayerStrength() {
+      return playerStrength_;
+    }
+
+    // required int64 immgrationValue = 5;
+    public static final int IMMGRATIONVALUE_FIELD_NUMBER = 5;
+    private long immgrationValue_;
+    /**
+     * <code>required int64 immgrationValue = 5;</code>
+     */
+    public boolean hasImmgrationValue() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>required int64 immgrationValue = 5;</code>
+     */
+    public long getImmgrationValue() {
+      return immgrationValue_;
+    }
+
+    // required int32 sourceRank = 6;
+    public static final int SOURCERANK_FIELD_NUMBER = 6;
+    private int sourceRank_;
+    /**
+     * <code>required int32 sourceRank = 6;</code>
+     */
+    public boolean hasSourceRank() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>required int32 sourceRank = 6;</code>
+     */
+    public int getSourceRank() {
+      return sourceRank_;
+    }
+
+    // required int32 immgrationRank = 7;
+    public static final int IMMGRATIONRANK_FIELD_NUMBER = 7;
+    private int immgrationRank_;
+    /**
+     * <code>required int32 immgrationRank = 7;</code>
+     */
+    public boolean hasImmgrationRank() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>required int32 immgrationRank = 7;</code>
+     */
+    public int getImmgrationRank() {
+      return immgrationRank_;
+    }
+
+    // required int64 recordTime = 8;
+    public static final int RECORDTIME_FIELD_NUMBER = 8;
+    private long recordTime_;
+    /**
+     * <code>required int64 recordTime = 8;</code>
+     */
+    public boolean hasRecordTime() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>required int64 recordTime = 8;</code>
+     */
+    public long getRecordTime() {
+      return recordTime_;
+    }
+
+    // required int32 immgrationType = 9;
+    public static final int IMMGRATIONTYPE_FIELD_NUMBER = 9;
+    private int immgrationType_;
+    /**
+     * <code>required int32 immgrationType = 9;</code>
+     */
+    public boolean hasImmgrationType() {
+      return ((bitField0_ & 0x00000100) == 0x00000100);
+    }
+    /**
+     * <code>required int32 immgrationType = 9;</code>
+     */
+    public int getImmgrationType() {
+      return immgrationType_;
+    }
+
+    private void initFields() {
+      playerId_ = "";
+      playerName_ = "";
+      playerServer_ = "";
+      playerStrength_ = 0L;
+      immgrationValue_ = 0L;
+      sourceRank_ = 0;
+      immgrationRank_ = 0;
+      recordTime_ = 0L;
+      immgrationType_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasPlayerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasPlayerName()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasPlayerServer()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasPlayerStrength()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasImmgrationValue()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasSourceRank()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasImmgrationRank()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasRecordTime()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasImmgrationType()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getPlayerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeBytes(2, getPlayerNameBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getPlayerServerBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(4, playerStrength_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt64(5, immgrationValue_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeInt32(6, sourceRank_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt32(7, immgrationRank_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        output.writeInt64(8, recordTime_);
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        output.writeInt32(9, immgrationType_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getPlayerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, getPlayerNameBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getPlayerServerBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, playerStrength_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(5, immgrationValue_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(6, sourceRank_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(7, immgrationRank_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(8, recordTime_);
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(9, immgrationType_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBSeasonImmgrationServerRecord}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecordOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRecord_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRecord_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.class, com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        playerId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        playerName_ = "";
+        bitField0_ = (bitField0_ & ~0x00000002);
+        playerServer_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
+        playerStrength_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        immgrationValue_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        sourceRank_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        immgrationRank_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000040);
+        recordTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000080);
+        immgrationType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000100);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Activity.internal_static_PBSeasonImmgrationServerRecord_descriptor;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord build() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord buildPartial() {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord result = new com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.playerId_ = playerId_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.playerName_ = playerName_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.playerServer_ = playerServer_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.playerStrength_ = playerStrength_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.immgrationValue_ = immgrationValue_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.sourceRank_ = sourceRank_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.immgrationRank_ = immgrationRank_;
+        if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+          to_bitField0_ |= 0x00000080;
+        }
+        result.recordTime_ = recordTime_;
+        if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
+          to_bitField0_ |= 0x00000100;
+        }
+        result.immgrationType_ = immgrationType_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord) {
+          return mergeFrom((com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord other) {
+        if (other == com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord.getDefaultInstance()) return this;
+        if (other.hasPlayerId()) {
+          bitField0_ |= 0x00000001;
+          playerId_ = other.playerId_;
+          onChanged();
+        }
+        if (other.hasPlayerName()) {
+          bitField0_ |= 0x00000002;
+          playerName_ = other.playerName_;
+          onChanged();
+        }
+        if (other.hasPlayerServer()) {
+          bitField0_ |= 0x00000004;
+          playerServer_ = other.playerServer_;
+          onChanged();
+        }
+        if (other.hasPlayerStrength()) {
+          setPlayerStrength(other.getPlayerStrength());
+        }
+        if (other.hasImmgrationValue()) {
+          setImmgrationValue(other.getImmgrationValue());
+        }
+        if (other.hasSourceRank()) {
+          setSourceRank(other.getSourceRank());
+        }
+        if (other.hasImmgrationRank()) {
+          setImmgrationRank(other.getImmgrationRank());
+        }
+        if (other.hasRecordTime()) {
+          setRecordTime(other.getRecordTime());
+        }
+        if (other.hasImmgrationType()) {
+          setImmgrationType(other.getImmgrationType());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasPlayerId()) {
+          
+          return false;
+        }
+        if (!hasPlayerName()) {
+          
+          return false;
+        }
+        if (!hasPlayerServer()) {
+          
+          return false;
+        }
+        if (!hasPlayerStrength()) {
+          
+          return false;
+        }
+        if (!hasImmgrationValue()) {
+          
+          return false;
+        }
+        if (!hasSourceRank()) {
+          
+          return false;
+        }
+        if (!hasImmgrationRank()) {
+          
+          return false;
+        }
+        if (!hasRecordTime()) {
+          
+          return false;
+        }
+        if (!hasImmgrationType()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Activity.PBSeasonImmgrationServerRecord) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string playerId = 1;
+      private java.lang.Object playerId_ = "";
+      /**
+       * <code>required string playerId = 1;</code>
+       */
+      public boolean hasPlayerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string playerId = 1;</code>
+       */
+      public java.lang.String getPlayerId() {
+        java.lang.Object ref = playerId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          playerId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string playerId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getPlayerIdBytes() {
+        java.lang.Object ref = playerId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          playerId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string playerId = 1;</code>
+       */
+      public Builder setPlayerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        playerId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerId = 1;</code>
+       */
+      public Builder clearPlayerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        playerId_ = getDefaultInstance().getPlayerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerId = 1;</code>
+       */
+      public Builder setPlayerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        playerId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required string playerName = 2;
+      private java.lang.Object playerName_ = "";
+      /**
+       * <code>required string playerName = 2;</code>
+       */
+      public boolean hasPlayerName() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required string playerName = 2;</code>
+       */
+      public java.lang.String getPlayerName() {
+        java.lang.Object ref = playerName_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          playerName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string playerName = 2;</code>
+       */
+      public com.google.protobuf.ByteString
+          getPlayerNameBytes() {
+        java.lang.Object ref = playerName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          playerName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string playerName = 2;</code>
+       */
+      public Builder setPlayerName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        playerName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerName = 2;</code>
+       */
+      public Builder clearPlayerName() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        playerName_ = getDefaultInstance().getPlayerName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerName = 2;</code>
+       */
+      public Builder setPlayerNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        playerName_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required string playerServer = 3;
+      private java.lang.Object playerServer_ = "";
+      /**
+       * <code>required string playerServer = 3;</code>
+       */
+      public boolean hasPlayerServer() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required string playerServer = 3;</code>
+       */
+      public java.lang.String getPlayerServer() {
+        java.lang.Object ref = playerServer_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          playerServer_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string playerServer = 3;</code>
+       */
+      public com.google.protobuf.ByteString
+          getPlayerServerBytes() {
+        java.lang.Object ref = playerServer_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          playerServer_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string playerServer = 3;</code>
+       */
+      public Builder setPlayerServer(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        playerServer_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerServer = 3;</code>
+       */
+      public Builder clearPlayerServer() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        playerServer_ = getDefaultInstance().getPlayerServer();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerServer = 3;</code>
+       */
+      public Builder setPlayerServerBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        playerServer_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required int64 playerStrength = 4;
+      private long playerStrength_ ;
+      /**
+       * <code>required int64 playerStrength = 4;</code>
+       */
+      public boolean hasPlayerStrength() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>required int64 playerStrength = 4;</code>
+       */
+      public long getPlayerStrength() {
+        return playerStrength_;
+      }
+      /**
+       * <code>required int64 playerStrength = 4;</code>
+       */
+      public Builder setPlayerStrength(long value) {
+        bitField0_ |= 0x00000008;
+        playerStrength_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 playerStrength = 4;</code>
+       */
+      public Builder clearPlayerStrength() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        playerStrength_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // required int64 immgrationValue = 5;
+      private long immgrationValue_ ;
+      /**
+       * <code>required int64 immgrationValue = 5;</code>
+       */
+      public boolean hasImmgrationValue() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>required int64 immgrationValue = 5;</code>
+       */
+      public long getImmgrationValue() {
+        return immgrationValue_;
+      }
+      /**
+       * <code>required int64 immgrationValue = 5;</code>
+       */
+      public Builder setImmgrationValue(long value) {
+        bitField0_ |= 0x00000010;
+        immgrationValue_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 immgrationValue = 5;</code>
+       */
+      public Builder clearImmgrationValue() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        immgrationValue_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // required int32 sourceRank = 6;
+      private int sourceRank_ ;
+      /**
+       * <code>required int32 sourceRank = 6;</code>
+       */
+      public boolean hasSourceRank() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>required int32 sourceRank = 6;</code>
+       */
+      public int getSourceRank() {
+        return sourceRank_;
+      }
+      /**
+       * <code>required int32 sourceRank = 6;</code>
+       */
+      public Builder setSourceRank(int value) {
+        bitField0_ |= 0x00000020;
+        sourceRank_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 sourceRank = 6;</code>
+       */
+      public Builder clearSourceRank() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        sourceRank_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required int32 immgrationRank = 7;
+      private int immgrationRank_ ;
+      /**
+       * <code>required int32 immgrationRank = 7;</code>
+       */
+      public boolean hasImmgrationRank() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>required int32 immgrationRank = 7;</code>
+       */
+      public int getImmgrationRank() {
+        return immgrationRank_;
+      }
+      /**
+       * <code>required int32 immgrationRank = 7;</code>
+       */
+      public Builder setImmgrationRank(int value) {
+        bitField0_ |= 0x00000040;
+        immgrationRank_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 immgrationRank = 7;</code>
+       */
+      public Builder clearImmgrationRank() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        immgrationRank_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // required int64 recordTime = 8;
+      private long recordTime_ ;
+      /**
+       * <code>required int64 recordTime = 8;</code>
+       */
+      public boolean hasRecordTime() {
+        return ((bitField0_ & 0x00000080) == 0x00000080);
+      }
+      /**
+       * <code>required int64 recordTime = 8;</code>
+       */
+      public long getRecordTime() {
+        return recordTime_;
+      }
+      /**
+       * <code>required int64 recordTime = 8;</code>
+       */
+      public Builder setRecordTime(long value) {
+        bitField0_ |= 0x00000080;
+        recordTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 recordTime = 8;</code>
+       */
+      public Builder clearRecordTime() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        recordTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // required int32 immgrationType = 9;
+      private int immgrationType_ ;
+      /**
+       * <code>required int32 immgrationType = 9;</code>
+       */
+      public boolean hasImmgrationType() {
+        return ((bitField0_ & 0x00000100) == 0x00000100);
+      }
+      /**
+       * <code>required int32 immgrationType = 9;</code>
+       */
+      public int getImmgrationType() {
+        return immgrationType_;
+      }
+      /**
+       * <code>required int32 immgrationType = 9;</code>
+       */
+      public Builder setImmgrationType(int value) {
+        bitField0_ |= 0x00000100;
+        immgrationType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 immgrationType = 9;</code>
+       */
+      public Builder clearImmgrationType() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        immgrationType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBSeasonImmgrationServerRecord)
+    }
+
+    static {
+      defaultInstance = new PBSeasonImmgrationServerRecord(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBSeasonImmgrationServerRecord)
+  }
+
   private static com.google.protobuf.Descriptors.Descriptor
     internal_static_ConfigCheckCodePB_descriptor;
   private static
@@ -927975,6 +942382,101 @@ public final class Activity {
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_LuxuryDressExchangeReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_StarVoyageInfoResp_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_StarVoyageInfoResp_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_StarVoyageDrawResp_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_StarVoyageDrawResp_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationMainInfoResp_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationMainInfoResp_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationServerDataResp_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationServerDataResp_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationServerRankReq_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationServerRankReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationApplyReq_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationApplyReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationCancenlReq_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationCancenlReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationDealApplyReq_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationDealApplyReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationDealApplyCrossReq_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationDealApplyCrossReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationStrengthLimitEditReq_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationStrengthLimitEditReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationCostReq_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationCostReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationCostResp_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationCostResp_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationActionReq_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationActionReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationServerRecordsResp_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationServerRecordsResp_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationTimeData_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationTimeData_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationSelfApplyData_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationSelfApplyData_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationMemberApplyData_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationMemberApplyData_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationServerData_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationServerData_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBSeasonImmgrationServerRecord_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBSeasonImmgrationServerRecord_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -930297,373 +944799,426 @@ public final class Activity {
       "rds\030\002 \003(\0132\013.RewardItem\022\016\n\006change\030\003 \001(\005\"6" +
       "\n\025LuxuryDressShopBuyReq\022\016\n\006shopId\030\001 \002(\005\022" +
       "\r\n\005count\030\002 \002(\005\";\n\026LuxuryDressExchangeReq" +
-      "\022\022\n\nexchangeId\030\001 \002(\005\022\r\n\005count\030\002 \002(\005*8\n\rA" +
-      "ctivityState\022\010\n\004SHOW\020\001\022\010\n\004OPEN\020\002\022\007\n\003END\020" +
-      "\003\022\n\n\006HIDDEN\020\004*\2617\n\014ActivityType\022\017\n\013EMPTY_" +
-      "MODEL\020\001\022\023\n\017EMPTY_MODEL_TWO\020\002\022\025\n\021EMPTY_MO" +
-      "DEL_THREE\020\003\022\024\n\020EMPTY_MODEL_FOUR\020\004\022\017\n\013BUI" +
-      "LD_LEVEL\020\006\022\r\n\tLOGIN_DAY\020\007\022\016\n\nLOGIN_SIGN\020" +
-      "\010\022\014\n\010FESTIVAL\020\n\022\r\n\tGROW_FUND\020\013\022\r\n\tMONSTE",
-      "R_2\020\r\022\023\n\017STRONEST_LEADER\020\017\022\023\n\017BROKEN_EXC" +
-      "HANGE\020\020\022\020\n\014YURI_REVENGE\020\021\022\022\n\016MONSTER_2_S" +
-      "HOW\020\022\022\014\n\010POWER_UP\020\023\022\016\n\nLOGIN_FUND\020\024\022\r\n\tM" +
-      "ONTHCARD\020\025\022\022\n\016FIRST_RECHARGE\020\026\022\010\n\004BUFF\020\027" +
-      "\022\020\n\014STRONG_POINT\020\030\022\r\n\tHELL_FIRE\020\031\022\021\n\rHEL" +
-      "L_FIRE_TWO\020\032\022\023\n\017HELL_FIRE_THREE\020\033\022\021\n\rEQU" +
-      "IP_ACHIEVE\020\034\022\020\n\014HERO_ACHIEVE\020\035\022\022\n\016GROUP_" +
-      "PURCHASE\020\036\022\027\n\023ACCUMULATE_RECHARGE\020\037\022\026\n\022A" +
-      "CCUMULATE_CONSUME\020 \022\017\n\013BOSS_INVADE\020!\022\023\n\017" +
-      "DOUBLE_RECHARGE\020\"\022\024\n\020DAILY_PREFERENCE\020#\022",
-      "\021\n\rRECHARGE_GIFT\020$\022\020\n\014LOTTERY_DRAW\020%\022\020\n\014" +
-      "SUPER_WEAPON\020&\022\020\n\014WARZONE_WEAL\020\'\022\017\n\013BLOO" +
-      "D_CORPS\020(\022\027\n\023CONTINUOUS_RECHARGE\020)\022\016\n\nSU" +
-      "PER_GOLD\020*\022\017\n\013COPY_CENTER\020+\022\014\n\010TREASURY\020" +
-      ",\022\022\n\016GRATITUDE_GIFT\0202\022\024\n\020EMPTY_MODEL_FIV" +
-      "E\0203\022\023\n\017EMPTY_MODEL_SIX\0204\022\025\n\021EMPTY_MODEL_" +
-      "SEVEN\0205\022\017\n\013PANDORA_BOX\0208\022\020\n\014REWARD_ORDER" +
-      "\0209\022\025\n\021EMPTY_MODEL_EIGHT\020:\022\024\n\020EMPTY_MODEL" +
-      "_NINE\020;\022\023\n\017EMPTY_MODEL_TEN\020<\022\027\n\023BROKEN_E" +
-      "XCHANGE_TWO\020=\022\021\n\rLOGIN_DAY_TWO\020>\022\024\n\020YURI",
-      "_ACHIEVE_TWO\020?\022\031\n\025YURI_ACHIEVE_SHOW_TWO\020" +
-      "@\022\031\n\025BROKEN_EXCHANGE_THREE\020A\022\020\n\014FESTIVAL" +
-      "_TWO\020B\022\023\n\017URL_MODEL_EIGHT\020F\022\021\n\rURL_MODEL" +
-      "_ONE\020G\022\021\n\rURL_MODEL_TWO\020H\022\023\n\017URL_MODEL_T" +
-      "HREE\020I\022\022\n\016URL_MODEL_FOUR\020J\022\017\n\013LUCKY_STAR" +
-      "T\020K\022\023\n\017TIME_LIMIT_DROP\020L\022\031\n\025PREFERENTIAL" +
-      "_SURPRISE\020M\022\022\n\016ALLY_BEAT_BACK\020N\022\022\n\016PRESE" +
-      "NT_REBATE\020O\022\016\n\nGREAT_GIFT\020P\022\022\n\016URL_MODEL" +
-      "_FIVE\020Q\022\021\n\rURL_MODEL_SIX\020R\022\023\n\017URL_MODEL_" +
-      "SEVEN\020S\022\021\n\rDOME_EXCHANGE\020T\022\016\n\nHERO_THEME",
-      "\020U\022\021\n\rMACHINE_AWAKE\020V\022\022\n\016SUPPLY_STATION\020" +
-      "W\022\024\n\020ONE_RMB_PURCHASE\020X\022\023\n\017STRONGEST_GUI" +
-      "LD\020Y\022\020\n\014CROSS_SERVER\020Z\022\026\n\022HERO_BACK_EXCH" +
-      "ANGE\020[\022\r\n\tHERO_BACK\020\\\022\023\n\017SUPER_POWER_LAB" +
-      "\020]\022\r\n\tGIFT_SEND\020_\022\r\n\tSHOP_SKIP\020`\022\020\n\014RED_" +
-      "ENVELOPE\020a\022\027\n\023RED_ENVELOPE_PLAYER\020b\022\027\n\023S" +
-      "UPPLY_STATION_COPY\020c\022\026\n\022SUPPLY_STATION_T" +
-      "WO\020d\022\025\n\021DOME_EXCHANGE_TWO\020e\022\024\n\020NEWYEAR_T" +
-      "REASURE\020f\022\025\n\021MACHINE_AWAKE_TWO\020g\022\023\n\017SEND" +
-      "_FLOWER_HUA\020h\022\021\n\rRECALL_FRIEND\020i\022\034\n\030COME",
-      "_BACK_PLAYER_ACHIEVE\020j\022\035\n\031COME_BACK_PLAY" +
-      "ER_EXCHANGE\020k\022!\n\035COME_BACK_PLAYER_DISCOU" +
-      "NT_BUY\020l\022\034\n\030COME_BACK_PLAYER_VERSION\020m\022\037" +
-      "\n\033COME_BACK_PLAYER_GREAT_GIFT\020n\022\013\n\007INHER" +
-      "IT\020o\022\022\n\016QUESTION_SHARE\020p\022\020\n\014GUILD_BANNER" +
-      "\020q\022\023\n\017COMMON_EXCHANGE\020r\022\024\n\020TREASURE_CAVA" +
-      "LRY\020s\022\025\n\021BANNER_KILL_ENEMY\020t\022\020\n\014MACHINE_" +
-      "SELL\020u\022\024\n\020CUSTOM_MADE_GIFT\020v\022\r\n\tGIFT_ZER" +
-      "O\020w\022\022\n\016ORDER_ACTIVITY\020x\022\026\n\022BOUNTER_HUNTE" +
-      "R_ACT\020y\022\016\n\nDAILY_SIGN\020z\022\010\n\004PLAN\020{\022\n\n\006SPR",
-      "EAD\020|\022\023\n\017INVEST_ACTIVITY\020}\022\022\n\016LUCKY_DISC" +
-      "OUNT\020~\022\021\n\rLUCKY_WELFARE\020\177\022\017\n\nHERO_TRIAL\020" +
-      "\200\001\022\021\n\014CHAMPIONSHIP\020\201\001\022\030\n\023COMMON_EXCHANGE" +
-      "_TWO\020\202\001\022\017\n\nBLACK_TECH\020\203\001\022\020\n\013FULLY_ARMED\020" +
-      "\204\001\022\023\n\016FIGHTER_PUZZLE\020\205\001\022\022\n\rPIONEER_GIFTS" +
-      "\020\206\001\022\r\n\010ROULETTE\020\207\001\022\023\n\016URL_MODEL_NINE\020\210\001\022" +
-      "\022\n\rURL_MODEL_TEN\020\211\001\022\016\n\tSKIN_PLAN\020\212\001\022\017\n\nP" +
-      "OWER_FUND\020\213\001\022\034\n\027ACCUMULATE_RECHARGE_TWO\020" +
-      "\214\001\022\027\n\022DAILY_RECHARGE_ACC\020\215\001\022\025\n\020MILITARY_" +
-      "PREPARE\020\216\001\022\026\n\021ALLIANCE_CARNIVAL\020\217\001\022\017\n\nMI",
-      "D_AUTUMN\020\220\001\022\021\n\014SIMULATE_WAR\020\221\001\022\024\n\017REDKOI" +
-      "_ACTIVITY\020\222\001\022\034\n\027BREAK_SHACKLES_ACTIVITY\020" +
-      "\223\001\022\025\n\020TIME_LIMIT_LOGIN\020\224\001\022\027\n\022TRAVEL_SHOP" +
-      "_ASSIST\020\225\001\022\020\n\013DIVIDE_GOLD\020\226\001\022\021\n\014MEDAL_AC" +
-      "TION\020\227\001\022\020\n\013FLIGHT_PLAN\020\230\001\022\017\n\nEQUIP_TECH\020" +
-      "\231\001\022\020\n\013SCENE_SHARE\020\232\001\022\016\n\tHERO_SKIN\020\233\001\022\023\n\016" +
-      "HERO_EVOLUTION\020\234\001\022\027\n\022DAILY_RECHARGE_NEW\020" +
-      "\235\001\022\021\n\014CROSS_CHARGE\020\236\001\022\017\n\nTBLY_GUESS\020\237\001\022\026" +
-      "\n\021SAMURAI_BLACKENED\020\240\001\022\017\n\nBASE_BUILD\020\241\001\022" +
-      "\024\n\017COMMAND_COLLEGE\020\242\001\022\022\n\rCHRISTMAS_WAR\020\243",
-      "\001\022\r\n\010SNOWBALL\020\244\001\022\027\n\022EQUIP_BLACK_MARKET\020\245" +
-      "\001\022\025\n\020DESTINY_REVOLVER\020\246\001\022\025\n\020RESOURCE_DEF" +
-      "ENSE\020\247\001\022\016\n\tHERO_LOVE\020\250\001\022\020\n\013CHRONO_GIFT\020\251" +
-      "\001\022\022\n\rRECHARGE_FUND\020\252\001\022\016\n\tBACK_GIFT\020\253\001\022\025\n" +
-      "\020NEWLY_EXPERIENCE\020\254\001\022\022\n\rDEVELOP_SPURT\020\255\001" +
-      "\022\017\n\nPOWER_SEND\020\256\001\022\016\n\tCHEMISTRY\020\260\001\022\031\n\024RET" +
-      "URN_ARMY_EXCHANGE\020\262\001\022\020\n\013RETURN_GIFT\020\263\001\022\020" +
-      "\n\013INHERIT_NEW\020\264\001\022\022\n\rRADIATION_WAR\020\270\001\022\026\n\021" +
-      "RADIATION_WAR_TWO\020\271\001\022\014\n\007JOY_BUY\020\274\001\022\026\n\021EX" +
-      "CHANGE_DECORATE\020\275\001\022\021\n\014GHOST_SECRET\020\276\001\022\r\n",
-      "\010ENERGIES\020\277\001\022\034\n\027DRAGON_BOAT_CELEBRATION\020" +
-      "\300\001\022\031\n\024DRAGON_BOAT_EXCHANGE\020\301\001\022\025\n\020DRAGON_" +
-      "BOAT_GIFT\020\302\001\022\030\n\023DRAGON_BOAT_BENEFIT\020\303\001\022\032" +
-      "\n\025DRAGON_BOAT_LUCKY_BAG\020\304\001\022\031\n\024DRAGON_BOA" +
-      "T_RECHARGE\020\305\001\022\027\n\022VIRTUAL_LABORATORY\020\306\001\022\017" +
-      "\n\nMEDAL_FUND\020\311\001\022\r\n\010STAR_WAR\020\313\001\022\025\n\020RECHAR" +
-      "GE_WELFARE\020\314\001\022\020\n\013ARMIES_MASS\020\315\001\022\023\n\016OVERL" +
-      "ORD_BLESS\020\316\001\022\022\n\rENERGY_INVEST\020\317\001\022\030\n\023SUPE" +
-      "RSOLDIER_INVEST\020\320\001\022\023\n\016AIRDROP_SUPPLY\020\321\001\022" +
-      "\023\n\016SUPER_GOLD_TWO\020\322\001\022\016\n\tNEW_ORDER\020\323\001\022\021\n\014",
-      "WAR_FLAG_TWO\020\327\001\022\020\n\013RED_PACKAGE\020\330\001\022\016\n\tGRE" +
-      "ETINGS\020\333\001\022\016\n\tGROUP_BUY\020\334\001\022\022\n\rRECHARGE_QI" +
-      "XI\020\341\001\022\020\n\013DOUBLE_GIFT\020\343\001\022\026\n\021ORDNANCE_FORT" +
-      "RESS\020\346\001\022\016\n\tORDER_TWO\020\354\001\022\023\n\016SATELLITE_PLA" +
-      "N\020\355\001\022\025\n\020CELEBRATION_FOOD\020\356\001\022\017\n\nFIRE_WORK" +
-      "S\020\357\001\022\027\n\022CELEBRATION_COURSE\020\360\001\022\017\n\nCAKE_SH" +
-      "ARE\020\361\001\022\025\n\020CELEBRATION_SHOP\020\362\001\022\024\n\017EQUIP_C" +
-      "RAFTSMAN\020\363\001\022\020\n\013HONOR_REPAY\020\364\001\022\032\n\025BATTLE_" +
-      "FIELD_TREASURE\020\365\001\022\021\n\014XZQ_ACTIVITY\020\375\001\022\026\n\021" +
-      "ARMAMENT_EXCHANGE\020\204\002\022\020\n\013ORDER_EQUIP\020\205\002\022\022",
-      "\n\rGIFT_ZERO_NEW\020\206\002\022\022\n\rGROW_FUND_NEW\020\207\002\022\020" +
-      "\n\013GLOBAL_SIGN\020\210\002\022\023\n\016JIGSAW_CONNECT\020\211\002\022\027\n" +
-      "\022ALLIANCE_CELEBRATE\020\212\002\022\023\n\016SUPER_DISCOUNT" +
-      "\020\213\002\022\022\n\rRETURN_PUZZLE\020\214\002\022\023\n\016PLANT_FORTRES" +
-      "S\020\215\002\022\023\n\016DRAWING_SEARCH\020\216\002\022\022\n\rENERGE_GATH" +
-      "ER\020\217\002\022\022\n\rFIRE_REIGNITE\020\220\002\022\023\n\016GUNPOWDER_R" +
-      "ISE\020\221\002\022\023\n\016TIME_LIMIT_BUY\020\222\002\022\020\n\013PEAK_HONO" +
-      "UR\020\223\002\022\026\n\021ENERGE_GATHER_TWO\020\224\002\022\026\n\021FIRE_RE" +
-      "IGNITE_TWO\020\225\002\022\027\n\022GUNPOWDER_RISE_TWO\020\226\002\022\027" +
-      "\n\022CHRISTMAS_RECHARGE\020\227\002\022\025\n\020PLAYER_TEAM_B",
-      "ACK\020\230\002\022\023\n\016BACK_PRIVILEGE\020\231\002\022\036\n\031FIGHTER_P" +
-      "UZZLE_SERVEROPEN\020\232\002\022\027\n\022COREPLATE_ACTIVIT" +
-      "Y\020\233\002\022\023\n\016LOGIN_FUND_TWO\020\235\002\022\035\n\030COMMAND_COL" +
-      "LEGE_SIMPLIFY\020\234\002\022\021\n\014HONG_FU_GIFT\020\236\002\022\024\n\017R" +
-      "ED_BLUE_TICKET\020\237\002\022\023\n\016MEDAL_FUND_TWO\020\240\002\022\023" +
-      "\n\016DRESS_TREASURE\020\241\002\022\026\n\021PRESTRESSING_LOSS" +
-      "\020\242\002\022\r\n\010LUCK_BOX\020\244\002\022\017\n\nIMMGRATION\020\245\002\022\021\n\014P" +
-      "LANT_SECRET\020\246\002\022\023\n\016BEAUTY_CONTEST\020\247\002\022\031\n\024B" +
-      "EAUTY_CONTEST_FINAL\020\250\002\022\021\n\014RED_RECHARGE\020\251" +
-      "\002\022\022\n\rALLIANCE_WISH\020\252\002\022\021\n\014SEA_TREASURE\020\253\002",
-      "\022\024\n\017HIDDEN_TREASURE\020\254\002\022\017\n\nLOVER_MEET\020\255\002\022" +
-      "\024\n\017HEAVEN_BLESSING\020\256\002\022\026\n\021GRATEFUL_BENEFI" +
-      "TS\020\257\002\022\016\n\tHERO_WISH\020\260\002\022\022\n\rHEAL_EXCHANGE\020\261" +
-      "\002\022\032\n\025ANNIVERSARY_CELEBRATE\020\262\002\022\020\n\013SHARE_G" +
-      "LORY\020\264\002\022\025\n\020EXCLUSIVE_MEMORY\020\263\002\022\027\n\022HONOUR" +
-      "_HERO_RETURN\020\265\002\022\027\n\022HONOUR_HERO_BEFELL\020\266\002" +
-      "\022\026\n\021RECOVERY_EXCHANGE\020\267\002\022\027\n\022NEW_FIRST_RE" +
-      "CHARGE\020\270\002\022\017\n\nLOGIN_GIFT\020\271\002\022\021\n\014DYZZ_ACHIE" +
-      "VE\020\272\002\022\025\n\020NEW_YEAR_LOTTERY\020\273\002\022\030\n\023SPACE_MA" +
-      "CHINE_GUARD\020\274\002\022\020\n\013MACHINE_LAB\020\275\002\022\023\n\016MERG",
-      "E_ANNOUNCE\020\276\002\022\016\n\tROSE_GIFT\020\277\002\022\024\n\017SEASON_" +
-      "ACTIVITY\020\300\002\022\031\n\024WORLD_HONOR_ACTIVITY\020\301\002\022\023" +
-      "\n\016DIFF_INFO_SAVE\020\302\002\022\031\n\024DIFF_NEW_SERVER_T" +
-      "ECH\020\303\002\022\021\n\014PDD_ACTIVITY\020\304\002\022\030\n\023CHANGE_SVR_" +
-      "ACTIVITY\020\305\002\022\027\n\022JIGSAW_CONNECT_NEW\020\306\002\022\022\n\r" +
-      "LUCK_GET_GOLD\020\307\002\022\025\n\020SOLDIER_EXCHANGE\020\310\002\022" +
-      "\025\n\020DRESS_COLLECTION\020\311\002\022\025\n\020CELEBRATION_FU" +
-      "ND\020\312\002\022\020\n\013APPOINT_GET\020\313\002\022\022\n\rGOLD_BABY_NEW" +
-      "\020\314\002\022\016\n\tGOLD_BABY\020\315\002\022\024\n\017NOVICE_TRAINING\020\316" +
-      "\002\022\021\n\014DEVELOP_FAST\020\317\002\022\025\n\020DEVELOP_FAST_OLD",
-      "\020\320\002\022\020\n\013DIRECT_GIFT\020\321\002\022\r\n\010CNY_EXAM\020\322\002\022\024\n\017" +
-      "BACK_TO_NEW_FLY\020\323\002\022\030\n\023BACK_TO_NEW_FLY_OL" +
-      "D\020\324\002\022\021\n\014INVITE_MERGE\020\325\002\022\022\n\rURL_MODEL_342" +
-      "\020\326\002\022\022\n\rURL_MODEL_343\020\327\002\022\022\n\rURL_MODEL_344" +
-      "\020\330\002\022\025\n\020POINT_SPRINT_345\020\331\002\022\027\n\022RETURN_UPG" +
-      "RADE_346\020\332\002\022\027\n\022PLANET_EXPLORE_347\020\333\002\022\021\n\014" +
-      "SUPPLY_CRATE\020\334\002\022\022\n\rGROW_UP_BOOST\020\335\002\022\017\n\nJ" +
-      "IJIA_SKIN\020\336\002\022\026\n\021SHOOTING_PRACTICE\020\337\002\022\023\n\016" +
-      "DAILY_BUY_GIFT\020\340\002\022\023\n\016LOTTERY_TICKET\020\341\002\022\025" +
-      "\n\020ANNIVERSARY_GIFT\020\342\002\022\025\n\020PLANT_WEAPON_35",
-      "5\020\343\002\022\032\n\025BACK_SOLDIER_EXCHANGE\020\344\002\022\024\n\017BACK" +
-      "_IMMGRATION\020\345\002\022\020\n\013STAR_INVEST\020\346\002\022\017\n\nGUIL" +
-      "D_BACK\020\347\002\022\032\n\025PLANT_WEAPON_BACK_360\020\350\002\022\023\n" +
-      "\016BEST_PRIZE_361\020\351\002\022\032\n\025PLANT_SOLDIER_FACT" +
-      "ORY\020\352\002\022\023\n\016QUEST_TREASURE\020\353\002\022\024\n\017SUBMARINE" +
-      "_FIGHT\020\354\002\022\031\n\024FIRST_RECHARGE_THREE\020\355\002\022\023\n\016" +
-      "HONOR_MOBILIZE\020\356\002\022\016\n\tNEW_START\020\357\002\022\035\n\030SER" +
-      "VER_MERGE_COMPETITION\020\360\002\022\027\n\022MECHA_CORE_E" +
-      "XPLORE\020\361\002\022\031\n\024DRESS_COLLECTION_TWO\020\362\002\022\034\n\027" +
-      "AFTER_COMPETITION_PARTY\020\363\002\022\021\n\014SCENE_IMPO",
-      "RT\020\364\002\022\022\n\rSEASON_PUZZLE\020\365\002\022\030\n\023GUILD_DRAGO" +
-      "N_ATTACK\020\366\002\022\027\n\022MATERIAL_TRANSPORT\020\367\002\022\025\n\020" +
-      "SHARE_PROSPERITY\020\370\002\022\022\n\rDEEP_TREASURE\020\371\002\022" +
-      "\022\n\rHOT_BLOOD_WAR\020\372\002\022\022\n\rURL_MODEL_379\020\373\002\022" +
-      "\022\n\rURL_MODEL_380\020\374\002\022\022\n\rURL_MODEL_381\020\375\002\022" +
-      "\025\n\020HOME_LAND_PUZZLE\020\376\002\022\024\n\017HOME_LAND_ROUN" +
-      "D\020\377\002\022\023\n\016ANN7_PARTY_384\020\200\003\022\022\n\rALLIANCE_RU" +
-      "SH\020\201\003\022\025\n\020FIND_STORE_HOUSE\020\202\003\022\034\n\027DREAMY_C" +
-      "ONSTRUCTION_387\020\203\003\022\026\n\021ARMOUR_IMMORT_388\020" +
-      "\204\003\022\031\n\024SOLDIER_EXCHANGE_389\020\205\003\022\023\n\016NEW_YEA",
-      "R_STORE\020\206\003\022\025\n\020LUXURY_DRESS_391\020\207\003\022\022\n\rYQZ" +
-      "Z_ACTIVITY\020\346\007\022\r\n\010CFG_GIFT\020\221N\022\024\n\017CFG_TRAV" +
-      "EL_SHOP\020\222N\022\r\n\010CFG_SHOP\020\223N*~\n\022BrokenExcha" +
-      "ngeOper\022\024\n\020RESOURCE_COLLECT\020d\022\022\n\rWORLD_C" +
-      "OLLECT\020\310\001\022\016\n\tBEAT_YURI\020\254\002\022\t\n\004WISH\020\220\003\022\020\n\013" +
-      "PACKAGE_BUY\020\364\003\022\021\n\014GUILD_DONATE\020\330\004*W\n\tPla" +
-      "yerKey\022\r\n\tPLAYER_ID\020\001\022\022\n\016ACTIVITY_STATE\020" +
-      "\002\022\023\n\017ACTIVITY_ENTITY\020\003\022\022\n\016ACHIEVE_ENTITY" +
-      "\020\004*\346\001\n\017ActivityMsgType\022\016\n\tCALL_BACK\020\350\007\022\035" +
-      "\n\030PLAYER_ACREOSS_DAY_LOGIN\020\351\007\022\025\n\020PLAYER_",
-      "SEND_MAIL\020\352\007\022\024\n\017PLAYER_PUSH_MSG\020\353\007\022$\n\037PL" +
-      "AYER_ADD_REWARD_FROM_ACTIVITY\020\354\007\0221\n,PLAY" +
-      "ER_ADD_REWARD_BY_REWARD_ID_FROM_ACTIVITY" +
-      "\020\355\007\022\036\n\031ASYNC_POST_ACTIVITY_EVENT\020\356\007*9\n\014A" +
-      "chieveState\022\017\n\013NOT_ACHIEVE\020\001\022\016\n\nNOT_REWA" +
-      "RD\020\002\022\010\n\004TOOK\020\003*B\n\norderState\022\020\n\014NOT_RECE" +
-      "IVED\020\001\022\014\n\010RECEIVED\020\002\022\n\n\006FINISH\020\003\022\010\n\004FAIL" +
-      "\020\004*8\n\021MachineAwakeState\022\t\n\005SLEEP\020\001\022\n\n\006AW" +
-      "AKED\020\002\022\014\n\010FINISHED\020\003**\n\023MachineAwakeTwoT" +
-      "ype\022\010\n\004NIAN\020\001\022\t\n\005GHOST\020\002*=\n\016DamageRankTy",
-      "pe\022\024\n\020SELF_DAMAGE_RANK\020\001\022\025\n\021GUILD_DAMAGE" +
-      "_RANK\020\002*8\n\020PBSendFlowerType\022\021\n\rSONG_HUA_" +
-      "TYPE\020\001\022\021\n\rSHOU_HUA_TYPE\020\002*k\n\020RedEnvelope" +
-      "State\022\017\n\013CAN_RECIEVE\020\001\022\024\n\020ALREADY_RECIEV" +
-      "ED\020\002\022\017\n\013DELIVE_OVER\020\003\022\r\n\tONT_START\020\004\022\020\n\014" +
-      "ALREADY_OVER\020\005*F\n\026RedEnvelopePersonState" +
-      "\022\023\n\017PERSON_RECEIVED\020\001\022\027\n\023PERSON_RECEIVED" +
-      "_END\020\002*|\n\021RecallFriendState\022\026\n\022RECALL_FR" +
-      "IEND_NONE\020\000\022\033\n\027RECALL_FRIEND_RECALLING\020\001" +
-      "\022\032\n\026RECALL_FRIEND_RECALLED\020\002\022\026\n\022RECALL_F",
-      "RIEND_MISS\020\003*3\n\013RecallState\022\017\n\013RECALL_NO" +
-      "NE\020\000\022\023\n\017RECALL_COMPLETE\020\001*=\n\rInheritStat" +
-      "us\022\016\n\nOLD_SERVER\020\001\022\017\n\013NEED_ACTIVE\020\002\022\013\n\007A" +
-      "CTIVED\020\003*B\n\021HPPlanLotteryType\022\026\n\022PLAN_CH" +
-      "ARGE_SENIOR\020\001\022\025\n\021PLAN_CHARGE_BLAST\020\002*\'\n\023" +
-      "RouletteLotteryType\022\007\n\003ONE\020\001\022\007\n\003TEN\020\n*H\n" +
-      "\016ACMissionState\022\021\n\rAC_REFRESHING\020\001\022\022\n\016AC" +
-      "_CAN_RECEIVE\020\002\022\017\n\013AC_RECEIVED\020\003*>\n\017ACMCh" +
-      "angeReason\022\013\n\007ACM_ADD\020\001\022\016\n\nACM_UPDATE\020\002\022" +
-      "\016\n\nACM_DELETE\020\003*,\n\014RollDiceType\022\r\n\tONE_T",
-      "IMES\020\001\022\r\n\tTEN_TIMES\020\n*b\n\024ChristmasWarRan" +
-      "kType\022\030\n\024PERSONAL_DAMAGE_RANK\020\001\022\030\n\024ALLIA" +
-      "NCE_DAMAGE_RANK\020\002\022\026\n\022PERSONAL_KILL_RANK\020" +
-      "\003*C\n\020SnowballRankType\022\026\n\022SELF_SNOWBALL_R" +
-      "ANK\020\001\022\027\n\023GUILD_SNOWBALL_RANK\020\002*O\n\016RDStat" +
-      "ionState\022\022\n\016RDSTATION_NONE\020\001\022\023\n\017RDSTATIO" +
-      "N_DOING\020\002\022\024\n\020RDSTATION_CHARGE\020\003*4\n\014RDRec" +
-      "ordType\022\t\n\005STEAL\020\001\022\010\n\004HELP\020\002\022\017\n\013STEAL_FA" +
-      "ILE\020\003*}\n\020PBAgentSkillType\022\021\n\rSTEAL_ADD_N" +
-      "UM\020\001\022\022\n\016STEAL_ADD_RATE\020\002\022\026\n\022STEAL_GREATE",
-      "_ROBOT\020\003\022\021\n\rSTEAL_ADD_EXP\020\004\022\027\n\023STEAL_FAI" +
-      "L_GIVE_NUM\020\005*4\n\013PBRobotType\022\013\n\007ROBOT_1\020\001" +
-      "\022\013\n\007ROBOT_2\020\002\022\013\n\007ROBOT_3\020\003*.\n\017ChronoGift" +
-      "State\022\016\n\nNO_ACHIEVE\020\000\022\013\n\007ACHIEVE\020\001*\'\n\007RF" +
-      "Stage\022\r\n\tRF_INVEST\020\000\022\r\n\tRF_REWARD\020\001*@\n\rR" +
-      "FInvestState\022\r\n\tRF_UNLOCK\020\000\022\017\n\013RF_UNINVE" +
-      "ST\020\001\022\017\n\013RF_INVESTED\020\002*A\n\014RFAwardState\022\022\n" +
-      "\016RF_NOT_ACHIEVE\020\000\022\020\n\014RF_NOT_AWARD\020\001\022\013\n\007R" +
-      "F_TOOK\020\002*8\n\021PowerMessageState\022\021\n\rMESSAGE" +
-      "_CLOSE\020\000\022\020\n\014MESSAGE_BACK\020\001*_\n\022ExchangeCo",
-      "mmonType\022\031\n\025DECORATE_LEVEL_NOLOCK\020\001\022\027\n\023D" +
-      "ECORATE_LIMIT_TIME\020\002\022\025\n\021DECORATE_EXCHANG" +
-      "E\020\003*B\n\014TreasureType\022\016\n\nTYPE_CLOSE\020\000\022\n\n\006T" +
-      "YPE_S\020\001\022\n\n\006TYPE_A\020\002\022\n\n\006TYPE_B\020\003*.\n\010DrewT" +
-      "ype\022\021\n\rONE_TIMES_DIG\020\001\022\017\n\013ONE_KEY_DIG\020\002*" +
-      "C\n\020EnergiesRankType\022\026\n\022ENERGIES_SELF_RAN" +
-      "K\020\001\022\027\n\023ENERGIES_GUILD_RANK\020\002**\n\tCardStat" +
-      "e\022\016\n\nCARD_CLOSE\020\000\022\r\n\tCARD_OPEN\020\001*\037\n\010BuyS" +
-      "tate\022\007\n\003BUY\020\001\022\n\n\006REWARD\020\002*8\n\016MedalFundSt" +
-      "ate\022\n\n\006INVEST\020\001\022\013\n\007PAYBACK\020\002\022\r\n\tPDELIVER",
-      "Y\020\003*I\n\024MedalFundTwoBuyState\022\026\n\022MEDAL_FUN" +
-      "D_TWO_BUY\020\001\022\031\n\025MEDAL_FUND_TWO_REWARD\020\002*h" +
-      "\n\021MedalFundTwoState\022\031\n\025MEDAL_FUND_TWO_IN" +
-      "VEST\020\001\022\032\n\026MEDAL_FUND_TWO_PAYBACK\020\002\022\034\n\030ME" +
-      "DAL_FUND_TWO_PDELIVERY\020\003*/\n\023RechargeLott" +
-      "eryType\022\013\n\007ONE_NUM\020\001\022\013\n\007TEN_NUM\020\n*=\n\014Wel" +
-      "fareState\022\020\n\014NOT_COMPLETE\020\001\022\013\n\007NOT_GET\020\002" +
-      "\022\016\n\nGET_REWARD\020\003*D\n\021EnergyInvestState\022\025\n" +
-      "\021ENERGY_INVEST_BUY\020\001\022\030\n\024ENERGY_INVEST_RE" +
-      "WARD\020\002*b\n\021EnergyInvestStage\022\027\n\023ENERGY_ST",
-      "AGE_INVEST\020\001\022\030\n\024ENERGY_STAGE_PAYBACK\020\002\022\032" +
-      "\n\026ENERGY_STAGE_PDELIVERY\020\003*V\n\027Supersoldi" +
-      "erInvestState\022\033\n\027SUPERSOLDIER_INVEST_BUY" +
-      "\020\001\022\036\n\032SUPERSOLDIER_INVEST_REWARD\020\002*z\n\027Su" +
-      "persoldierInvestStage\022\035\n\031SUPERSOLDIER_ST" +
-      "AGE_INVEST\020\001\022\036\n\032SUPERSOLDIER_STAGE_PAYBA" +
-      "CK\020\002\022 \n\034SUPERSOLDIER_STAGE_PDELIVERY\020\003*7" +
-      "\n\nBlessState\022\017\n\013NO_COMPLETE\020\001\022\n\n\006NO_GET\020" +
-      "\002\022\014\n\010REWARDED\020\003*L\n\022PBSculptureQuality\022\010\n" +
-      "\004NONE\020\000\022\010\n\004IRON\020\001\022\n\n\006COPPER\020\002\022\n\n\006SILVER\020",
-      "\003\022\n\n\006GOLDEN\020\004*7\n\024PBArmiesMassGiftType\022\010\n" +
-      "\004FREE\020\001\022\013\n\007DIAMOND\020\002\022\010\n\004RBUY\020\003*?\n\032Ordnan" +
-      "ceFortressRewardType\022\020\n\014COMM_REWEARD\020\001\022\017" +
-      "\n\013BIG_REWEARD\020\002*`\n\036OrdnanceFortressCommR" +
-      "ewardType\022\017\n\013ITEM_REWARD\020\001\022\014\n\010EXTEND_X\020\002" +
-      "\022\014\n\010EXTEND_Y\020\003\022\021\n\rEXTEND_AROUND\020\004*B\n\017EAr" +
-      "mourAttrType\022\010\n\004BASE\020\000\022\010\n\004EXTR\020\001\022\016\n\nSUPE" +
-      "R_EXTR\020\002\022\013\n\007SPECIAL\020\003*7\n\nRepayState\022\025\n\021R" +
-      "EPAY_CAN_RECIEVE\020\001\022\022\n\016REPAY_RECIEVED\020\002*\215" +
-      "\001\n\017RedPackageState\022\034\n\030RED_PARCKAGE_CAN_R",
-      "ECIEVE\020\001\022!\n\035RED_PARCKAGE_ALREADY_RECIEVE" +
-      "D\020\002\022\032\n\026RED_PARCKAGE_ONT_START\020\003\022\035\n\031RED_P" +
-      "ARCKAGE_ALREADY_OVER\020\004*B\n\023BattleFieldDic" +
-      "eType\022\025\n\021RANDOM_POINT_DICE\020\001\022\024\n\020FIXED_PO" +
-      "INT_DICE\020\002*Z\n\027PlantFortressRewardType\022\037\n" +
-      "\033PLANT_FORTRESS_COMM_REWEARD\020\001\022\036\n\032PLANT_" +
-      "FORTRESS_BIG_REWEARD\020\002*\255\001\n\033PlantFortress" +
-      "CommRewardType\022#\n\037PLANT_FORTRESS_COMM_IT" +
-      "EM_REWARD\020\001\022 \n\034PLANT_FORTRESS_COMM_EXTEN" +
-      "D_X\020\002\022 \n\034PLANT_FORTRESS_COMM_EXTEND_Y\020\003\022",
-      "%\n!PLANT_FORTRESS_COMM_EXTEND_AROUND\020\004*\267" +
-      "\001\n\027PBAllianceWishSignState\022\026\n\022ALLIANCE_W" +
-      "ISH_SIGN\020\001\022\036\n\032ALLIANCE_WISH_SIGN_ALREADY" +
-      "\020\002\022\033\n\027ALLIANCE_WISH_SIGN_WISH\020\003\022#\n\037ALLIA" +
-      "NCE_WISH_SIGN_WISH_ACHIEVE\020\004\022\"\n\036ALLIANCE" +
-      "_WISH_SIGN_WISH_FINISH\020\005*\222\001\n\027PBGratefulB" +
-      "enefitsState\022\033\n\027GRATEFUL_BENEFITS_PUNCH\020" +
-      "\001\022\035\n\031GRATEFUL_BENEFITS_PUNCHED\020\002\022\035\n\031GRAT" +
-      "EFUL_BENEFITS_ACHIEVE\020\003\022\034\n\030GRATEFUL_BENE" +
-      "FITS_FINISH\020\004*N\n\025NewFirstRechargeState\022\013",
-      "\n\007NFR_NOT\020\001\022\016\n\nNFR_ACTIVE\020\002\022\013\n\007NFR_CAN\020\003" +
-      "\022\013\n\007NFR_GET\020\004*r\n\017SeasonMatchType\022\014\n\010S_CY" +
-      "BORG\020\003\022\n\n\006S_TBLY\020\005\022\n\n\006S_DYZZ\020\007\022\n\n\006S_YQZZ" +
-      "\020\010\022\010\n\004S_SW\020\t\022\n\n\006S_XHJZ\020\n\022\013\n\007S_CROSS\020\013\022\n\n" +
-      "\006S_XQHX\020\014*L\n\021StarlightSignType\022\032\n\026STAR_L" +
-      "IGHT_SIGN_NORMAL\020\001\022\033\n\027STAR_LIGHT_SIGN_AD" +
-      "VANCE\020\002*\271\001\n\031StarlightSignRechargeType\022%\n" +
-      "!STAR_LIGHT_SIGN_RECHARGE_ORDINARY\020\001\022#\n\037" +
-      "STAR_LIGHT_SIGN_RECHARGE_JUNIOR\020\002\022)\n%STA" +
-      "R_LIGHT_SIGN_RECHARGE_INTERMEDIATE\020\003\022%\n!",
-      "STAR_LIGHT_SIGN_RECHARGE_ADVANCED\020\004*:\n\rP" +
-      "DDOrderState\022\014\n\010PDD_OPEN\020\001\022\014\n\010PDD_DONE\020\002" +
-      "\022\r\n\tPDD_CLOSE\020\003*:\n\nPDDBuyType\022\r\n\tPDD_ALO" +
-      "NE\020\001\022\016\n\nPDD_CREATE\020\002\022\r\n\tPDD_GROUP\020\003*,\n\014P" +
-      "DDShareType\022\r\n\tPDD_WORLD\020\001\022\r\n\tPDD_GUILD\020" +
-      "\002*r\n\031ChangeServerActivityState\022\023\n\017CHANGE" +
-      "_SVR_RANK\020\001\022\024\n\020CHANGE_SVR_APPLY\020\002\022\023\n\017CHA" +
-      "NGE_SVR_SHOW\020\003\022\025\n\021CHANGE_SVR_CHANGE\020\004*\226\004" +
-      "\n!ChangeServerActivityConditionType\022\024\n\020C" +
-      "HANGE_SVR_GUILD\020\001\022\026\n\022CHANGE_SVR_COLLEGE\020",
-      "\002\022\024\n\020CHANGE_SVR_MARCH\020\003\022\035\n\031CHANGE_SVR_BU" +
-      "ILDING_QUEUE\020\004\022\034\n\030CHANGE_SVR_SCIENCE_QUE" +
-      "UE\020\005\022\034\n\030CHANGE_SVR_SOILDER_QUEUE\020\006\022\031\n\025CH" +
-      "ANGE_SVR_CURE_QUEUE\020\007\022\035\n\031CHANGE_SVR_EQUI" +
-      "P_RESEARCH\020\010\022\026\n\022CHANGE_SVR_GUARDER\020\t\022\024\n\020" +
-      "CHANGE_SVR_CROSS\020\n\022\026\n\022CHANGE_SVR_ACCOUNT" +
-      "\020\013\022\037\n\033CHANGE_SVR_CROSS_TECH_QUEUE\020\014\022\"\n\036C" +
-      "HANGE_SVR_PLANT_SCIENCE_QUEUE\020\r\022\"\n\036CHANG" +
-      "E_SVR_PLANT_ADVANCE_QUEUE\020\016\022\037\n\033CHANGE_SV" +
-      "R_CURE_PLANT_QUEUE\020\017\022(\n$CHANGE_SVR_NATIO",
-      "NAL_HOSPITAL_RECOVER\020\020\022\036\n\032CHANGE_SVR_ANN" +
-      "7_PARTY_ROOM\020\021*+\n\014ChatCardType\022\r\n\tMASS_C" +
-      "ARD\020\001\022\014\n\010PDD_CARD\020\002*1\n\023LuckGetGoldDrawTy" +
-      "pe\022\014\n\010LGGD_ONE\020\001\022\014\n\010LGGD_TEN\020\002*R\n\023Develo" +
-      "pFastTaskType\022\021\n\rDF_BASE_LEVEL\020\001\022\016\n\nDF_S" +
-      "CIENCE\020\002\022\n\n\006DF_LAB\020\003\022\014\n\010DF_LEVEL\020\004*c\n\024De" +
-      "velopFastTaskState\022\020\n\014DF_NOT_REACH\020\001\022\023\n\017" +
-      "DF_NOT_RECEIVED\020\002\022\017\n\013DF_RECEIVED\020\003\022\023\n\017DF" +
-      "_RECEIVED_TWO\020\004*@\n\021ReturnUpgradeType\022\r\n\t" +
-      "REUP_BASE\020\001\022\r\n\tREUP_ROLE\020\002\022\r\n\tREUP_TECH\020",
-      "\003*h\n\034PlantSoldierFactoryItemState\022\016\n\nPSF" +
-      "I_CLOSE\020\001\022\r\n\tPSFI_OPEN\020\002\022\r\n\tPSFI_LOCK\020\003\022" +
-      "\014\n\010PSFI_CAN\020\004\022\014\n\010PSFI_GET\020\005*\223\001\n\023GiftBuyA" +
-      "chieveState\022\037\n\033NEWYEAR_LOTTERY_NOT_ACHIE" +
-      "VE\020\000\022\036\n\032NEWYEAR_LOTTERY_NOT_REWARD\020\001\022!\n\035" +
-      "NEWYEAR_LOTTERY_CANNOT_REWARD\020\002\022\030\n\024NEWYE" +
-      "AR_LOTTERY_TOOK\020\003*K\n\026NewyearLotteryGiftT" +
-      "ype\022\027\n\023LOTTERY_GIFT_COMMON\020\001\022\030\n\024LOTTERY_" +
-      "GIFT_ADVANCE\020\002*\\\n\025MechaSpaceGuardResult\022" +
-      "\024\n\020SPACE_GUARD_SUCC\020\000\022\026\n\022SPACE_GUARD_FAI",
-      "LED\020\001\022\025\n\021SPACE_GUARD_BREAK\020\002*0\n\017NoviceTr" +
-      "ainType\022\r\n\tTYPE_HERO\020\001\022\016\n\nTYPE_EQUIP\020\002*=" +
-      "\n\031PBStarInvestFreeGfitState\022\021\n\rFREE_CAN_" +
-      "TAKE\020\001\022\r\n\tFREE_TAKE\020\002*9\n\030PBStarInvestBuy" +
-      "GiftState\022\014\n\010GITF_BUY\020\001\022\017\n\013GIFT_REWARD\020\002" +
-      "*P\n\027FirstRechargeThreeState\022\013\n\007FRT_NOT\020\001" +
-      "\022\016\n\nFRT_ACTIVE\020\002\022\013\n\007FRT_CAN\020\003\022\013\n\007FRT_GET" +
-      "\020\004*\200\001\n\024MergeCompeteRankType\022\031\n\025RANKTYPE_" +
-      "PERSON_POWER\020\001\022\030\n\024RANKTYPE_GUILD_POWER\020\002" +
-      "\022\032\n\026RANKTYPE_VITCOST_POWER\020\003\022\027\n\023RANKTYPE",
-      "_GIFT_SCORE\020\004*\242\001\n\016CEObstacleType\022\014\n\010CE_E" +
-      "MPTY\020\001\022\021\n\rCE_SANDY_SOIL\020\002\022\025\n\021CE_SANDY_SO" +
-      "IL_ORE\020\003\022\014\n\010CE_STONE\020\004\022\020\n\014CE_STONE_ORE\020\005" +
-      "\022\n\n\006CE_BOX\020\006\022\026\n\022CE_SANDY_SOIL_ITEM\020\007\022\024\n\020" +
-      "CE_SPECIAL_EMPTY\020\010*Q\n\024CEObstacleRemoveTy" +
-      "pe\022\022\n\016REMOVE_BY_PICK\020\001\022\022\n\016REMOVE_BY_BOOM" +
-      "\020\002\022\021\n\rREMOVE_BY_RIG\020\003*W\n\014CallHelpType\022\027\n" +
-      "\023CALL_HELP_TO_PERSON\020\001\022\026\n\022CALL_HELP_TO_G" +
-      "UILD\020\002\022\026\n\022CALL_HELP_TO_WORLD\020\003B\030\n\026com.ha" +
-      "wk.game.protocol"
+      "\022\022\n\nexchangeId\030\001 \002(\005\022\r\n\005count\030\002 \002(\005\":\n\022S" +
+      "tarVoyageInfoResp\022\021\n\tdrawItems\030\001 \003(\005\022\021\n\t" +
+      "finishCnt\030\002 \002(\005\"$\n\022StarVoyageDrawResp\022\016\n" +
+      "\006drawId\030\001 \002(\005\"\262\002\n\036PBSeasonImmgrationMain" +
+      "InfoResp\022-\n\010timeData\030\001 \002(\0132\033.PBSeasonImm" +
+      "grationTimeData\022\'\n\005state\030\002 \002(\0162\030.PBSeaso" +
+      "nImmgrationState\022\022\n\nmyStrength\030\003 \002(\003\0226\n\017",
+      "localServerData\030\004 \002(\0132\035.PBSeasonImmgrati" +
+      "onServerData\0224\n\nselfApplys\030\005 \003(\0132 .PBSea" +
+      "sonImmgrationSelfApplyData\0226\n\nmemberApps" +
+      "\030\006 \003(\0132\".PBSeasonImmgrationMemberApplyDa" +
+      "ta\"V\n PBSeasonImmgrationServerDataResp\0222" +
+      "\n\013serverDatas\030\001 \003(\0132\035.PBSeasonImmgration" +
+      "ServerData\"3\n\037PBSeasonImmgrationServerRa" +
+      "nkReq\022\020\n\010serverId\030\001 \002(\t\".\n\032PBSeasonImmgr" +
+      "ationApplyReq\022\020\n\010serverId\030\001 \002(\t\"0\n\034PBSea" +
+      "sonImmgrationCancenlReq\022\020\n\010serverId\030\001 \002(",
+      "\t\"@\n\036PBSeasonImmgrationDealApplyReq\022\020\n\010p" +
+      "alyerId\030\001 \002(\t\022\014\n\004type\030\002 \002(\005\"W\n#PBSeasonI" +
+      "mmgrationDealApplyCrossReq\022\020\n\010serverId\030\001" +
+      " \002(\t\022\020\n\010palyerId\030\002 \002(\t\022\014\n\004type\030\003 \002(\005\"?\n&" +
+      "PBSeasonImmgrationStrengthLimitEditReq\022\025" +
+      "\n\rstrengthLimit\030\001 \002(\003\"-\n\031PBSeasonImmgrat" +
+      "ionCostReq\022\020\n\010serverId\030\001 \002(\t\"I\n\032PBSeason" +
+      "ImmgrationCostResp\022\020\n\010serverId\030\001 \002(\t\022\031\n\004" +
+      "cost\030\002 \003(\0132\013.RewardItem\"/\n\033PBSeasonImmgr" +
+      "ationActionReq\022\020\n\010serverId\030\001 \002(\t\"W\n#PBSe",
+      "asonImmgrationServerRecordsResp\0220\n\007recor" +
+      "ds\030\001 \003(\0132\037.PBSeasonImmgrationServerRecor" +
+      "d\"\200\001\n\032PBSeasonImmgrationTimeData\022\021\n\tstar" +
+      "tTime\030\001 \002(\003\022\022\n\nleaderTime\030\002 \002(\003\022\026\n\016immgr" +
+      "ationTime\030\003 \002(\003\022\017\n\007endTime\030\004 \002(\003\022\022\n\nhidd" +
+      "enTime\030\005 \002(\003\"B\n\037PBSeasonImmgrationSelfAp" +
+      "plyData\022\020\n\010serverId\030\001 \002(\t\022\r\n\005state\030\002 \002(\005" +
+      "\"\247\001\n!PBSeasonImmgrationMemberApplyData\022\020" +
+      "\n\010playerId\030\001 \002(\t\022\020\n\010serverId\030\002 \002(\t\022\014\n\004na" +
+      "me\030\003 \001(\t\022\014\n\004icon\030\004 \001(\005\022\016\n\006pfIcon\030\005 \001(\t\022\021",
+      "\n\tcityLevel\030\006 \001(\005\022\020\n\010strength\030\007 \001(\003\022\r\n\005p" +
+      "ower\030\010 \001(\003\"\366\001\n\034PBSeasonImmgrationServerD" +
+      "ata\022\020\n\010serverId\030\001 \002(\t\022\026\n\016serverStrength\030" +
+      "\002 \002(\003\022\031\n\021serverStrengthMax\030\003 \002(\003\022\037\n\027immg" +
+      "rationStrengthLimit\030\004 \002(\003\022\027\n\017immgrationV" +
+      "alue\030\005 \002(\003\022\032\n\022immgrationCntLimit\030\006 \002(\005\022\025" +
+      "\n\rimmgrationCnt\030\007 \002(\005\022\020\n\010leaderId\030\010 \002(\t\022" +
+      "\022\n\nleaderName\030\t \002(\t\"\345\001\n\036PBSeasonImmgrati" +
+      "onServerRecord\022\020\n\010playerId\030\001 \002(\t\022\022\n\nplay" +
+      "erName\030\002 \002(\t\022\024\n\014playerServer\030\003 \002(\t\022\026\n\016pl",
+      "ayerStrength\030\004 \002(\003\022\027\n\017immgrationValue\030\005 " +
+      "\002(\003\022\022\n\nsourceRank\030\006 \002(\005\022\026\n\016immgrationRan" +
+      "k\030\007 \002(\005\022\022\n\nrecordTime\030\010 \002(\003\022\026\n\016immgratio" +
+      "nType\030\t \002(\005*8\n\rActivityState\022\010\n\004SHOW\020\001\022\010" +
+      "\n\004OPEN\020\002\022\007\n\003END\020\003\022\n\n\006HIDDEN\020\004*\3677\n\014Activi" +
+      "tyType\022\017\n\013EMPTY_MODEL\020\001\022\023\n\017EMPTY_MODEL_T" +
+      "WO\020\002\022\025\n\021EMPTY_MODEL_THREE\020\003\022\024\n\020EMPTY_MOD" +
+      "EL_FOUR\020\004\022\017\n\013BUILD_LEVEL\020\006\022\r\n\tLOGIN_DAY\020" +
+      "\007\022\016\n\nLOGIN_SIGN\020\010\022\014\n\010FESTIVAL\020\n\022\r\n\tGROW_" +
+      "FUND\020\013\022\r\n\tMONSTER_2\020\r\022\023\n\017STRONEST_LEADER",
+      "\020\017\022\023\n\017BROKEN_EXCHANGE\020\020\022\020\n\014YURI_REVENGE\020" +
+      "\021\022\022\n\016MONSTER_2_SHOW\020\022\022\014\n\010POWER_UP\020\023\022\016\n\nL" +
+      "OGIN_FUND\020\024\022\r\n\tMONTHCARD\020\025\022\022\n\016FIRST_RECH" +
+      "ARGE\020\026\022\010\n\004BUFF\020\027\022\020\n\014STRONG_POINT\020\030\022\r\n\tHE" +
+      "LL_FIRE\020\031\022\021\n\rHELL_FIRE_TWO\020\032\022\023\n\017HELL_FIR" +
+      "E_THREE\020\033\022\021\n\rEQUIP_ACHIEVE\020\034\022\020\n\014HERO_ACH" +
+      "IEVE\020\035\022\022\n\016GROUP_PURCHASE\020\036\022\027\n\023ACCUMULATE" +
+      "_RECHARGE\020\037\022\026\n\022ACCUMULATE_CONSUME\020 \022\017\n\013B" +
+      "OSS_INVADE\020!\022\023\n\017DOUBLE_RECHARGE\020\"\022\024\n\020DAI" +
+      "LY_PREFERENCE\020#\022\021\n\rRECHARGE_GIFT\020$\022\020\n\014LO",
+      "TTERY_DRAW\020%\022\020\n\014SUPER_WEAPON\020&\022\020\n\014WARZON" +
+      "E_WEAL\020\'\022\017\n\013BLOOD_CORPS\020(\022\027\n\023CONTINUOUS_" +
+      "RECHARGE\020)\022\016\n\nSUPER_GOLD\020*\022\017\n\013COPY_CENTE" +
+      "R\020+\022\014\n\010TREASURY\020,\022\022\n\016GRATITUDE_GIFT\0202\022\024\n" +
+      "\020EMPTY_MODEL_FIVE\0203\022\023\n\017EMPTY_MODEL_SIX\0204" +
+      "\022\025\n\021EMPTY_MODEL_SEVEN\0205\022\017\n\013PANDORA_BOX\0208" +
+      "\022\020\n\014REWARD_ORDER\0209\022\025\n\021EMPTY_MODEL_EIGHT\020" +
+      ":\022\024\n\020EMPTY_MODEL_NINE\020;\022\023\n\017EMPTY_MODEL_T" +
+      "EN\020<\022\027\n\023BROKEN_EXCHANGE_TWO\020=\022\021\n\rLOGIN_D" +
+      "AY_TWO\020>\022\024\n\020YURI_ACHIEVE_TWO\020?\022\031\n\025YURI_A",
+      "CHIEVE_SHOW_TWO\020@\022\031\n\025BROKEN_EXCHANGE_THR" +
+      "EE\020A\022\020\n\014FESTIVAL_TWO\020B\022\023\n\017URL_MODEL_EIGH" +
+      "T\020F\022\021\n\rURL_MODEL_ONE\020G\022\021\n\rURL_MODEL_TWO\020" +
+      "H\022\023\n\017URL_MODEL_THREE\020I\022\022\n\016URL_MODEL_FOUR" +
+      "\020J\022\017\n\013LUCKY_START\020K\022\023\n\017TIME_LIMIT_DROP\020L" +
+      "\022\031\n\025PREFERENTIAL_SURPRISE\020M\022\022\n\016ALLY_BEAT" +
+      "_BACK\020N\022\022\n\016PRESENT_REBATE\020O\022\016\n\nGREAT_GIF" +
+      "T\020P\022\022\n\016URL_MODEL_FIVE\020Q\022\021\n\rURL_MODEL_SIX" +
+      "\020R\022\023\n\017URL_MODEL_SEVEN\020S\022\021\n\rDOME_EXCHANGE" +
+      "\020T\022\016\n\nHERO_THEME\020U\022\021\n\rMACHINE_AWAKE\020V\022\022\n",
+      "\016SUPPLY_STATION\020W\022\024\n\020ONE_RMB_PURCHASE\020X\022" +
+      "\023\n\017STRONGEST_GUILD\020Y\022\020\n\014CROSS_SERVER\020Z\022\026" +
+      "\n\022HERO_BACK_EXCHANGE\020[\022\r\n\tHERO_BACK\020\\\022\023\n" +
+      "\017SUPER_POWER_LAB\020]\022\r\n\tGIFT_SEND\020_\022\r\n\tSHO" +
+      "P_SKIP\020`\022\020\n\014RED_ENVELOPE\020a\022\027\n\023RED_ENVELO" +
+      "PE_PLAYER\020b\022\027\n\023SUPPLY_STATION_COPY\020c\022\026\n\022" +
+      "SUPPLY_STATION_TWO\020d\022\025\n\021DOME_EXCHANGE_TW" +
+      "O\020e\022\024\n\020NEWYEAR_TREASURE\020f\022\025\n\021MACHINE_AWA" +
+      "KE_TWO\020g\022\023\n\017SEND_FLOWER_HUA\020h\022\021\n\rRECALL_" +
+      "FRIEND\020i\022\034\n\030COME_BACK_PLAYER_ACHIEVE\020j\022\035",
+      "\n\031COME_BACK_PLAYER_EXCHANGE\020k\022!\n\035COME_BA" +
+      "CK_PLAYER_DISCOUNT_BUY\020l\022\034\n\030COME_BACK_PL" +
+      "AYER_VERSION\020m\022\037\n\033COME_BACK_PLAYER_GREAT" +
+      "_GIFT\020n\022\013\n\007INHERIT\020o\022\022\n\016QUESTION_SHARE\020p" +
+      "\022\020\n\014GUILD_BANNER\020q\022\023\n\017COMMON_EXCHANGE\020r\022" +
+      "\024\n\020TREASURE_CAVALRY\020s\022\025\n\021BANNER_KILL_ENE" +
+      "MY\020t\022\020\n\014MACHINE_SELL\020u\022\024\n\020CUSTOM_MADE_GI" +
+      "FT\020v\022\r\n\tGIFT_ZERO\020w\022\022\n\016ORDER_ACTIVITY\020x\022" +
+      "\026\n\022BOUNTER_HUNTER_ACT\020y\022\016\n\nDAILY_SIGN\020z\022" +
+      "\010\n\004PLAN\020{\022\n\n\006SPREAD\020|\022\023\n\017INVEST_ACTIVITY",
+      "\020}\022\022\n\016LUCKY_DISCOUNT\020~\022\021\n\rLUCKY_WELFARE\020" +
+      "\177\022\017\n\nHERO_TRIAL\020\200\001\022\021\n\014CHAMPIONSHIP\020\201\001\022\030\n" +
+      "\023COMMON_EXCHANGE_TWO\020\202\001\022\017\n\nBLACK_TECH\020\203\001" +
+      "\022\020\n\013FULLY_ARMED\020\204\001\022\023\n\016FIGHTER_PUZZLE\020\205\001\022" +
+      "\022\n\rPIONEER_GIFTS\020\206\001\022\r\n\010ROULETTE\020\207\001\022\023\n\016UR" +
+      "L_MODEL_NINE\020\210\001\022\022\n\rURL_MODEL_TEN\020\211\001\022\016\n\tS" +
+      "KIN_PLAN\020\212\001\022\017\n\nPOWER_FUND\020\213\001\022\034\n\027ACCUMULA" +
+      "TE_RECHARGE_TWO\020\214\001\022\027\n\022DAILY_RECHARGE_ACC" +
+      "\020\215\001\022\025\n\020MILITARY_PREPARE\020\216\001\022\026\n\021ALLIANCE_C" +
+      "ARNIVAL\020\217\001\022\017\n\nMID_AUTUMN\020\220\001\022\021\n\014SIMULATE_",
+      "WAR\020\221\001\022\024\n\017REDKOI_ACTIVITY\020\222\001\022\034\n\027BREAK_SH" +
+      "ACKLES_ACTIVITY\020\223\001\022\025\n\020TIME_LIMIT_LOGIN\020\224" +
+      "\001\022\027\n\022TRAVEL_SHOP_ASSIST\020\225\001\022\020\n\013DIVIDE_GOL" +
+      "D\020\226\001\022\021\n\014MEDAL_ACTION\020\227\001\022\020\n\013FLIGHT_PLAN\020\230" +
+      "\001\022\017\n\nEQUIP_TECH\020\231\001\022\020\n\013SCENE_SHARE\020\232\001\022\016\n\t" +
+      "HERO_SKIN\020\233\001\022\023\n\016HERO_EVOLUTION\020\234\001\022\027\n\022DAI" +
+      "LY_RECHARGE_NEW\020\235\001\022\021\n\014CROSS_CHARGE\020\236\001\022\017\n" +
+      "\nTBLY_GUESS\020\237\001\022\026\n\021SAMURAI_BLACKENED\020\240\001\022\017" +
+      "\n\nBASE_BUILD\020\241\001\022\024\n\017COMMAND_COLLEGE\020\242\001\022\022\n" +
+      "\rCHRISTMAS_WAR\020\243\001\022\r\n\010SNOWBALL\020\244\001\022\027\n\022EQUI",
+      "P_BLACK_MARKET\020\245\001\022\025\n\020DESTINY_REVOLVER\020\246\001" +
+      "\022\025\n\020RESOURCE_DEFENSE\020\247\001\022\016\n\tHERO_LOVE\020\250\001\022" +
+      "\020\n\013CHRONO_GIFT\020\251\001\022\022\n\rRECHARGE_FUND\020\252\001\022\016\n" +
+      "\tBACK_GIFT\020\253\001\022\025\n\020NEWLY_EXPERIENCE\020\254\001\022\022\n\r" +
+      "DEVELOP_SPURT\020\255\001\022\017\n\nPOWER_SEND\020\256\001\022\016\n\tCHE" +
+      "MISTRY\020\260\001\022\031\n\024RETURN_ARMY_EXCHANGE\020\262\001\022\020\n\013" +
+      "RETURN_GIFT\020\263\001\022\020\n\013INHERIT_NEW\020\264\001\022\022\n\rRADI" +
+      "ATION_WAR\020\270\001\022\026\n\021RADIATION_WAR_TWO\020\271\001\022\014\n\007" +
+      "JOY_BUY\020\274\001\022\026\n\021EXCHANGE_DECORATE\020\275\001\022\021\n\014GH" +
+      "OST_SECRET\020\276\001\022\r\n\010ENERGIES\020\277\001\022\034\n\027DRAGON_B",
+      "OAT_CELEBRATION\020\300\001\022\031\n\024DRAGON_BOAT_EXCHAN" +
+      "GE\020\301\001\022\025\n\020DRAGON_BOAT_GIFT\020\302\001\022\030\n\023DRAGON_B" +
+      "OAT_BENEFIT\020\303\001\022\032\n\025DRAGON_BOAT_LUCKY_BAG\020" +
+      "\304\001\022\031\n\024DRAGON_BOAT_RECHARGE\020\305\001\022\027\n\022VIRTUAL" +
+      "_LABORATORY\020\306\001\022\017\n\nMEDAL_FUND\020\311\001\022\r\n\010STAR_" +
+      "WAR\020\313\001\022\025\n\020RECHARGE_WELFARE\020\314\001\022\020\n\013ARMIES_" +
+      "MASS\020\315\001\022\023\n\016OVERLORD_BLESS\020\316\001\022\022\n\rENERGY_I" +
+      "NVEST\020\317\001\022\030\n\023SUPERSOLDIER_INVEST\020\320\001\022\023\n\016AI" +
+      "RDROP_SUPPLY\020\321\001\022\023\n\016SUPER_GOLD_TWO\020\322\001\022\016\n\t" +
+      "NEW_ORDER\020\323\001\022\021\n\014WAR_FLAG_TWO\020\327\001\022\020\n\013RED_P",
+      "ACKAGE\020\330\001\022\016\n\tGREETINGS\020\333\001\022\016\n\tGROUP_BUY\020\334" +
+      "\001\022\022\n\rRECHARGE_QIXI\020\341\001\022\020\n\013DOUBLE_GIFT\020\343\001\022" +
+      "\026\n\021ORDNANCE_FORTRESS\020\346\001\022\016\n\tORDER_TWO\020\354\001\022" +
+      "\023\n\016SATELLITE_PLAN\020\355\001\022\025\n\020CELEBRATION_FOOD" +
+      "\020\356\001\022\017\n\nFIRE_WORKS\020\357\001\022\027\n\022CELEBRATION_COUR" +
+      "SE\020\360\001\022\017\n\nCAKE_SHARE\020\361\001\022\025\n\020CELEBRATION_SH" +
+      "OP\020\362\001\022\024\n\017EQUIP_CRAFTSMAN\020\363\001\022\020\n\013HONOR_REP" +
+      "AY\020\364\001\022\032\n\025BATTLE_FIELD_TREASURE\020\365\001\022\021\n\014XZQ" +
+      "_ACTIVITY\020\375\001\022\026\n\021ARMAMENT_EXCHANGE\020\204\002\022\020\n\013" +
+      "ORDER_EQUIP\020\205\002\022\022\n\rGIFT_ZERO_NEW\020\206\002\022\022\n\rGR",
+      "OW_FUND_NEW\020\207\002\022\020\n\013GLOBAL_SIGN\020\210\002\022\023\n\016JIGS" +
+      "AW_CONNECT\020\211\002\022\027\n\022ALLIANCE_CELEBRATE\020\212\002\022\023" +
+      "\n\016SUPER_DISCOUNT\020\213\002\022\022\n\rRETURN_PUZZLE\020\214\002\022" +
+      "\023\n\016PLANT_FORTRESS\020\215\002\022\023\n\016DRAWING_SEARCH\020\216" +
+      "\002\022\022\n\rENERGE_GATHER\020\217\002\022\022\n\rFIRE_REIGNITE\020\220" +
+      "\002\022\023\n\016GUNPOWDER_RISE\020\221\002\022\023\n\016TIME_LIMIT_BUY" +
+      "\020\222\002\022\020\n\013PEAK_HONOUR\020\223\002\022\026\n\021ENERGE_GATHER_T" +
+      "WO\020\224\002\022\026\n\021FIRE_REIGNITE_TWO\020\225\002\022\027\n\022GUNPOWD" +
+      "ER_RISE_TWO\020\226\002\022\027\n\022CHRISTMAS_RECHARGE\020\227\002\022" +
+      "\025\n\020PLAYER_TEAM_BACK\020\230\002\022\023\n\016BACK_PRIVILEGE",
+      "\020\231\002\022\036\n\031FIGHTER_PUZZLE_SERVEROPEN\020\232\002\022\027\n\022C" +
+      "OREPLATE_ACTIVITY\020\233\002\022\023\n\016LOGIN_FUND_TWO\020\235" +
+      "\002\022\035\n\030COMMAND_COLLEGE_SIMPLIFY\020\234\002\022\021\n\014HONG" +
+      "_FU_GIFT\020\236\002\022\024\n\017RED_BLUE_TICKET\020\237\002\022\023\n\016MED" +
+      "AL_FUND_TWO\020\240\002\022\023\n\016DRESS_TREASURE\020\241\002\022\026\n\021P" +
+      "RESTRESSING_LOSS\020\242\002\022\r\n\010LUCK_BOX\020\244\002\022\017\n\nIM" +
+      "MGRATION\020\245\002\022\021\n\014PLANT_SECRET\020\246\002\022\023\n\016BEAUTY" +
+      "_CONTEST\020\247\002\022\031\n\024BEAUTY_CONTEST_FINAL\020\250\002\022\021" +
+      "\n\014RED_RECHARGE\020\251\002\022\022\n\rALLIANCE_WISH\020\252\002\022\021\n" +
+      "\014SEA_TREASURE\020\253\002\022\024\n\017HIDDEN_TREASURE\020\254\002\022\017",
+      "\n\nLOVER_MEET\020\255\002\022\024\n\017HEAVEN_BLESSING\020\256\002\022\026\n" +
+      "\021GRATEFUL_BENEFITS\020\257\002\022\016\n\tHERO_WISH\020\260\002\022\022\n" +
+      "\rHEAL_EXCHANGE\020\261\002\022\032\n\025ANNIVERSARY_CELEBRA" +
+      "TE\020\262\002\022\020\n\013SHARE_GLORY\020\264\002\022\025\n\020EXCLUSIVE_MEM" +
+      "ORY\020\263\002\022\027\n\022HONOUR_HERO_RETURN\020\265\002\022\027\n\022HONOU" +
+      "R_HERO_BEFELL\020\266\002\022\026\n\021RECOVERY_EXCHANGE\020\267\002" +
+      "\022\027\n\022NEW_FIRST_RECHARGE\020\270\002\022\017\n\nLOGIN_GIFT\020" +
+      "\271\002\022\021\n\014DYZZ_ACHIEVE\020\272\002\022\025\n\020NEW_YEAR_LOTTER" +
+      "Y\020\273\002\022\030\n\023SPACE_MACHINE_GUARD\020\274\002\022\020\n\013MACHIN" +
+      "E_LAB\020\275\002\022\023\n\016MERGE_ANNOUNCE\020\276\002\022\016\n\tROSE_GI",
+      "FT\020\277\002\022\024\n\017SEASON_ACTIVITY\020\300\002\022\031\n\024WORLD_HON" +
+      "OR_ACTIVITY\020\301\002\022\023\n\016DIFF_INFO_SAVE\020\302\002\022\031\n\024D" +
+      "IFF_NEW_SERVER_TECH\020\303\002\022\021\n\014PDD_ACTIVITY\020\304" +
+      "\002\022\030\n\023CHANGE_SVR_ACTIVITY\020\305\002\022\027\n\022JIGSAW_CO" +
+      "NNECT_NEW\020\306\002\022\022\n\rLUCK_GET_GOLD\020\307\002\022\025\n\020SOLD" +
+      "IER_EXCHANGE\020\310\002\022\025\n\020DRESS_COLLECTION\020\311\002\022\025" +
+      "\n\020CELEBRATION_FUND\020\312\002\022\020\n\013APPOINT_GET\020\313\002\022" +
+      "\022\n\rGOLD_BABY_NEW\020\314\002\022\016\n\tGOLD_BABY\020\315\002\022\024\n\017N" +
+      "OVICE_TRAINING\020\316\002\022\021\n\014DEVELOP_FAST\020\317\002\022\025\n\020" +
+      "DEVELOP_FAST_OLD\020\320\002\022\020\n\013DIRECT_GIFT\020\321\002\022\r\n",
+      "\010CNY_EXAM\020\322\002\022\024\n\017BACK_TO_NEW_FLY\020\323\002\022\030\n\023BA" +
+      "CK_TO_NEW_FLY_OLD\020\324\002\022\021\n\014INVITE_MERGE\020\325\002\022" +
+      "\022\n\rURL_MODEL_342\020\326\002\022\022\n\rURL_MODEL_343\020\327\002\022" +
+      "\022\n\rURL_MODEL_344\020\330\002\022\025\n\020POINT_SPRINT_345\020" +
+      "\331\002\022\027\n\022RETURN_UPGRADE_346\020\332\002\022\027\n\022PLANET_EX" +
+      "PLORE_347\020\333\002\022\021\n\014SUPPLY_CRATE\020\334\002\022\022\n\rGROW_" +
+      "UP_BOOST\020\335\002\022\017\n\nJIJIA_SKIN\020\336\002\022\026\n\021SHOOTING" +
+      "_PRACTICE\020\337\002\022\023\n\016DAILY_BUY_GIFT\020\340\002\022\023\n\016LOT" +
+      "TERY_TICKET\020\341\002\022\025\n\020ANNIVERSARY_GIFT\020\342\002\022\025\n" +
+      "\020PLANT_WEAPON_355\020\343\002\022\032\n\025BACK_SOLDIER_EXC",
+      "HANGE\020\344\002\022\024\n\017BACK_IMMGRATION\020\345\002\022\020\n\013STAR_I" +
+      "NVEST\020\346\002\022\017\n\nGUILD_BACK\020\347\002\022\032\n\025PLANT_WEAPO" +
+      "N_BACK_360\020\350\002\022\023\n\016BEST_PRIZE_361\020\351\002\022\032\n\025PL" +
+      "ANT_SOLDIER_FACTORY\020\352\002\022\023\n\016QUEST_TREASURE" +
+      "\020\353\002\022\024\n\017SUBMARINE_FIGHT\020\354\002\022\031\n\024FIRST_RECHA" +
+      "RGE_THREE\020\355\002\022\023\n\016HONOR_MOBILIZE\020\356\002\022\016\n\tNEW" +
+      "_START\020\357\002\022\035\n\030SERVER_MERGE_COMPETITION\020\360\002" +
+      "\022\027\n\022MECHA_CORE_EXPLORE\020\361\002\022\031\n\024DRESS_COLLE" +
+      "CTION_TWO\020\362\002\022\034\n\027AFTER_COMPETITION_PARTY\020" +
+      "\363\002\022\021\n\014SCENE_IMPORT\020\364\002\022\022\n\rSEASON_PUZZLE\020\365",
+      "\002\022\030\n\023GUILD_DRAGON_ATTACK\020\366\002\022\027\n\022MATERIAL_" +
+      "TRANSPORT\020\367\002\022\025\n\020SHARE_PROSPERITY\020\370\002\022\022\n\rD" +
+      "EEP_TREASURE\020\371\002\022\022\n\rHOT_BLOOD_WAR\020\372\002\022\022\n\rU" +
+      "RL_MODEL_379\020\373\002\022\022\n\rURL_MODEL_380\020\374\002\022\022\n\rU" +
+      "RL_MODEL_381\020\375\002\022\025\n\020HOME_LAND_PUZZLE\020\376\002\022\024" +
+      "\n\017HOME_LAND_ROUND\020\377\002\022\023\n\016ANN7_PARTY_384\020\200" +
+      "\003\022\022\n\rALLIANCE_RUSH\020\201\003\022\025\n\020FIND_STORE_HOUS" +
+      "E\020\202\003\022\034\n\027DREAMY_CONSTRUCTION_387\020\203\003\022\026\n\021AR" +
+      "MOUR_IMMORT_388\020\204\003\022\031\n\024SOLDIER_EXCHANGE_3" +
+      "89\020\205\003\022\023\n\016NEW_YEAR_STORE\020\206\003\022\025\n\020LUXURY_DRE",
+      "SS_391\020\207\003\022\022\n\rYQZZ_ACTIVITY\020\346\007\022\r\n\010CFG_GIF" +
+      "T\020\221N\022\024\n\017CFG_TRAVEL_SHOP\020\222N\022\r\n\010CFG_SHOP\020\223" +
+      "N\022\024\n\017STAR_VOYAGE_408\020\230\003\022\026\n\021COIN_FESTIVAL" +
+      "_409\020\231\003\022\026\n\021SEASON_IMMGRATION\020\232\003*~\n\022Broke" +
+      "nExchangeOper\022\024\n\020RESOURCE_COLLECT\020d\022\022\n\rW" +
+      "ORLD_COLLECT\020\310\001\022\016\n\tBEAT_YURI\020\254\002\022\t\n\004WISH\020" +
+      "\220\003\022\020\n\013PACKAGE_BUY\020\364\003\022\021\n\014GUILD_DONATE\020\330\004*" +
+      "W\n\tPlayerKey\022\r\n\tPLAYER_ID\020\001\022\022\n\016ACTIVITY_" +
+      "STATE\020\002\022\023\n\017ACTIVITY_ENTITY\020\003\022\022\n\016ACHIEVE_" +
+      "ENTITY\020\004*\346\001\n\017ActivityMsgType\022\016\n\tCALL_BAC",
+      "K\020\350\007\022\035\n\030PLAYER_ACREOSS_DAY_LOGIN\020\351\007\022\025\n\020P" +
+      "LAYER_SEND_MAIL\020\352\007\022\024\n\017PLAYER_PUSH_MSG\020\353\007" +
+      "\022$\n\037PLAYER_ADD_REWARD_FROM_ACTIVITY\020\354\007\0221" +
+      "\n,PLAYER_ADD_REWARD_BY_REWARD_ID_FROM_AC" +
+      "TIVITY\020\355\007\022\036\n\031ASYNC_POST_ACTIVITY_EVENT\020\356" +
+      "\007*9\n\014AchieveState\022\017\n\013NOT_ACHIEVE\020\001\022\016\n\nNO" +
+      "T_REWARD\020\002\022\010\n\004TOOK\020\003*B\n\norderState\022\020\n\014NO" +
+      "T_RECEIVED\020\001\022\014\n\010RECEIVED\020\002\022\n\n\006FINISH\020\003\022\010" +
+      "\n\004FAIL\020\004*8\n\021MachineAwakeState\022\t\n\005SLEEP\020\001" +
+      "\022\n\n\006AWAKED\020\002\022\014\n\010FINISHED\020\003**\n\023MachineAwa",
+      "keTwoType\022\010\n\004NIAN\020\001\022\t\n\005GHOST\020\002*=\n\016Damage" +
+      "RankType\022\024\n\020SELF_DAMAGE_RANK\020\001\022\025\n\021GUILD_" +
+      "DAMAGE_RANK\020\002*8\n\020PBSendFlowerType\022\021\n\rSON" +
+      "G_HUA_TYPE\020\001\022\021\n\rSHOU_HUA_TYPE\020\002*k\n\020RedEn" +
+      "velopeState\022\017\n\013CAN_RECIEVE\020\001\022\024\n\020ALREADY_" +
+      "RECIEVED\020\002\022\017\n\013DELIVE_OVER\020\003\022\r\n\tONT_START" +
+      "\020\004\022\020\n\014ALREADY_OVER\020\005*F\n\026RedEnvelopePerso" +
+      "nState\022\023\n\017PERSON_RECEIVED\020\001\022\027\n\023PERSON_RE" +
+      "CEIVED_END\020\002*|\n\021RecallFriendState\022\026\n\022REC" +
+      "ALL_FRIEND_NONE\020\000\022\033\n\027RECALL_FRIEND_RECAL",
+      "LING\020\001\022\032\n\026RECALL_FRIEND_RECALLED\020\002\022\026\n\022RE" +
+      "CALL_FRIEND_MISS\020\003*3\n\013RecallState\022\017\n\013REC" +
+      "ALL_NONE\020\000\022\023\n\017RECALL_COMPLETE\020\001*=\n\rInher" +
+      "itStatus\022\016\n\nOLD_SERVER\020\001\022\017\n\013NEED_ACTIVE\020" +
+      "\002\022\013\n\007ACTIVED\020\003*B\n\021HPPlanLotteryType\022\026\n\022P" +
+      "LAN_CHARGE_SENIOR\020\001\022\025\n\021PLAN_CHARGE_BLAST" +
+      "\020\002*\'\n\023RouletteLotteryType\022\007\n\003ONE\020\001\022\007\n\003TE" +
+      "N\020\n*H\n\016ACMissionState\022\021\n\rAC_REFRESHING\020\001" +
+      "\022\022\n\016AC_CAN_RECEIVE\020\002\022\017\n\013AC_RECEIVED\020\003*>\n" +
+      "\017ACMChangeReason\022\013\n\007ACM_ADD\020\001\022\016\n\nACM_UPD",
+      "ATE\020\002\022\016\n\nACM_DELETE\020\003*,\n\014RollDiceType\022\r\n" +
+      "\tONE_TIMES\020\001\022\r\n\tTEN_TIMES\020\n*b\n\024Christmas" +
+      "WarRankType\022\030\n\024PERSONAL_DAMAGE_RANK\020\001\022\030\n" +
+      "\024ALLIANCE_DAMAGE_RANK\020\002\022\026\n\022PERSONAL_KILL" +
+      "_RANK\020\003*C\n\020SnowballRankType\022\026\n\022SELF_SNOW" +
+      "BALL_RANK\020\001\022\027\n\023GUILD_SNOWBALL_RANK\020\002*O\n\016" +
+      "RDStationState\022\022\n\016RDSTATION_NONE\020\001\022\023\n\017RD" +
+      "STATION_DOING\020\002\022\024\n\020RDSTATION_CHARGE\020\003*4\n" +
+      "\014RDRecordType\022\t\n\005STEAL\020\001\022\010\n\004HELP\020\002\022\017\n\013ST" +
+      "EAL_FAILE\020\003*}\n\020PBAgentSkillType\022\021\n\rSTEAL",
+      "_ADD_NUM\020\001\022\022\n\016STEAL_ADD_RATE\020\002\022\026\n\022STEAL_" +
+      "GREATE_ROBOT\020\003\022\021\n\rSTEAL_ADD_EXP\020\004\022\027\n\023STE" +
+      "AL_FAIL_GIVE_NUM\020\005*4\n\013PBRobotType\022\013\n\007ROB" +
+      "OT_1\020\001\022\013\n\007ROBOT_2\020\002\022\013\n\007ROBOT_3\020\003*.\n\017Chro" +
+      "noGiftState\022\016\n\nNO_ACHIEVE\020\000\022\013\n\007ACHIEVE\020\001" +
+      "*\'\n\007RFStage\022\r\n\tRF_INVEST\020\000\022\r\n\tRF_REWARD\020" +
+      "\001*@\n\rRFInvestState\022\r\n\tRF_UNLOCK\020\000\022\017\n\013RF_" +
+      "UNINVEST\020\001\022\017\n\013RF_INVESTED\020\002*A\n\014RFAwardSt" +
+      "ate\022\022\n\016RF_NOT_ACHIEVE\020\000\022\020\n\014RF_NOT_AWARD\020" +
+      "\001\022\013\n\007RF_TOOK\020\002*8\n\021PowerMessageState\022\021\n\rM",
+      "ESSAGE_CLOSE\020\000\022\020\n\014MESSAGE_BACK\020\001*_\n\022Exch" +
+      "angeCommonType\022\031\n\025DECORATE_LEVEL_NOLOCK\020" +
+      "\001\022\027\n\023DECORATE_LIMIT_TIME\020\002\022\025\n\021DECORATE_E" +
+      "XCHANGE\020\003*B\n\014TreasureType\022\016\n\nTYPE_CLOSE\020" +
+      "\000\022\n\n\006TYPE_S\020\001\022\n\n\006TYPE_A\020\002\022\n\n\006TYPE_B\020\003*.\n" +
+      "\010DrewType\022\021\n\rONE_TIMES_DIG\020\001\022\017\n\013ONE_KEY_" +
+      "DIG\020\002*C\n\020EnergiesRankType\022\026\n\022ENERGIES_SE" +
+      "LF_RANK\020\001\022\027\n\023ENERGIES_GUILD_RANK\020\002**\n\tCa" +
+      "rdState\022\016\n\nCARD_CLOSE\020\000\022\r\n\tCARD_OPEN\020\001*\037" +
+      "\n\010BuyState\022\007\n\003BUY\020\001\022\n\n\006REWARD\020\002*8\n\016Medal",
+      "FundState\022\n\n\006INVEST\020\001\022\013\n\007PAYBACK\020\002\022\r\n\tPD" +
+      "ELIVERY\020\003*I\n\024MedalFundTwoBuyState\022\026\n\022MED" +
+      "AL_FUND_TWO_BUY\020\001\022\031\n\025MEDAL_FUND_TWO_REWA" +
+      "RD\020\002*h\n\021MedalFundTwoState\022\031\n\025MEDAL_FUND_" +
+      "TWO_INVEST\020\001\022\032\n\026MEDAL_FUND_TWO_PAYBACK\020\002" +
+      "\022\034\n\030MEDAL_FUND_TWO_PDELIVERY\020\003*/\n\023Rechar" +
+      "geLotteryType\022\013\n\007ONE_NUM\020\001\022\013\n\007TEN_NUM\020\n*" +
+      "=\n\014WelfareState\022\020\n\014NOT_COMPLETE\020\001\022\013\n\007NOT" +
+      "_GET\020\002\022\016\n\nGET_REWARD\020\003*D\n\021EnergyInvestSt" +
+      "ate\022\025\n\021ENERGY_INVEST_BUY\020\001\022\030\n\024ENERGY_INV",
+      "EST_REWARD\020\002*b\n\021EnergyInvestStage\022\027\n\023ENE" +
+      "RGY_STAGE_INVEST\020\001\022\030\n\024ENERGY_STAGE_PAYBA" +
+      "CK\020\002\022\032\n\026ENERGY_STAGE_PDELIVERY\020\003*V\n\027Supe" +
+      "rsoldierInvestState\022\033\n\027SUPERSOLDIER_INVE" +
+      "ST_BUY\020\001\022\036\n\032SUPERSOLDIER_INVEST_REWARD\020\002" +
+      "*z\n\027SupersoldierInvestStage\022\035\n\031SUPERSOLD" +
+      "IER_STAGE_INVEST\020\001\022\036\n\032SUPERSOLDIER_STAGE" +
+      "_PAYBACK\020\002\022 \n\034SUPERSOLDIER_STAGE_PDELIVE" +
+      "RY\020\003*7\n\nBlessState\022\017\n\013NO_COMPLETE\020\001\022\n\n\006N" +
+      "O_GET\020\002\022\014\n\010REWARDED\020\003*L\n\022PBSculptureQual",
+      "ity\022\010\n\004NONE\020\000\022\010\n\004IRON\020\001\022\n\n\006COPPER\020\002\022\n\n\006S" +
+      "ILVER\020\003\022\n\n\006GOLDEN\020\004*7\n\024PBArmiesMassGiftT" +
+      "ype\022\010\n\004FREE\020\001\022\013\n\007DIAMOND\020\002\022\010\n\004RBUY\020\003*?\n\032" +
+      "OrdnanceFortressRewardType\022\020\n\014COMM_REWEA" +
+      "RD\020\001\022\017\n\013BIG_REWEARD\020\002*`\n\036OrdnanceFortres" +
+      "sCommRewardType\022\017\n\013ITEM_REWARD\020\001\022\014\n\010EXTE" +
+      "ND_X\020\002\022\014\n\010EXTEND_Y\020\003\022\021\n\rEXTEND_AROUND\020\004*" +
+      "B\n\017EArmourAttrType\022\010\n\004BASE\020\000\022\010\n\004EXTR\020\001\022\016" +
+      "\n\nSUPER_EXTR\020\002\022\013\n\007SPECIAL\020\003*7\n\nRepayStat" +
+      "e\022\025\n\021REPAY_CAN_RECIEVE\020\001\022\022\n\016REPAY_RECIEV",
+      "ED\020\002*\215\001\n\017RedPackageState\022\034\n\030RED_PARCKAGE" +
+      "_CAN_RECIEVE\020\001\022!\n\035RED_PARCKAGE_ALREADY_R" +
+      "ECIEVED\020\002\022\032\n\026RED_PARCKAGE_ONT_START\020\003\022\035\n" +
+      "\031RED_PARCKAGE_ALREADY_OVER\020\004*B\n\023BattleFi" +
+      "eldDiceType\022\025\n\021RANDOM_POINT_DICE\020\001\022\024\n\020FI" +
+      "XED_POINT_DICE\020\002*Z\n\027PlantFortressRewardT" +
+      "ype\022\037\n\033PLANT_FORTRESS_COMM_REWEARD\020\001\022\036\n\032" +
+      "PLANT_FORTRESS_BIG_REWEARD\020\002*\255\001\n\033PlantFo" +
+      "rtressCommRewardType\022#\n\037PLANT_FORTRESS_C" +
+      "OMM_ITEM_REWARD\020\001\022 \n\034PLANT_FORTRESS_COMM",
+      "_EXTEND_X\020\002\022 \n\034PLANT_FORTRESS_COMM_EXTEN" +
+      "D_Y\020\003\022%\n!PLANT_FORTRESS_COMM_EXTEND_AROU" +
+      "ND\020\004*\267\001\n\027PBAllianceWishSignState\022\026\n\022ALLI" +
+      "ANCE_WISH_SIGN\020\001\022\036\n\032ALLIANCE_WISH_SIGN_A" +
+      "LREADY\020\002\022\033\n\027ALLIANCE_WISH_SIGN_WISH\020\003\022#\n" +
+      "\037ALLIANCE_WISH_SIGN_WISH_ACHIEVE\020\004\022\"\n\036AL" +
+      "LIANCE_WISH_SIGN_WISH_FINISH\020\005*\222\001\n\027PBGra" +
+      "tefulBenefitsState\022\033\n\027GRATEFUL_BENEFITS_" +
+      "PUNCH\020\001\022\035\n\031GRATEFUL_BENEFITS_PUNCHED\020\002\022\035" +
+      "\n\031GRATEFUL_BENEFITS_ACHIEVE\020\003\022\034\n\030GRATEFU",
+      "L_BENEFITS_FINISH\020\004*N\n\025NewFirstRechargeS" +
+      "tate\022\013\n\007NFR_NOT\020\001\022\016\n\nNFR_ACTIVE\020\002\022\013\n\007NFR" +
+      "_CAN\020\003\022\013\n\007NFR_GET\020\004*r\n\017SeasonMatchType\022\014" +
+      "\n\010S_CYBORG\020\003\022\n\n\006S_TBLY\020\005\022\n\n\006S_DYZZ\020\007\022\n\n\006" +
+      "S_YQZZ\020\010\022\010\n\004S_SW\020\t\022\n\n\006S_XHJZ\020\n\022\013\n\007S_CROS" +
+      "S\020\013\022\n\n\006S_XQHX\020\014*L\n\021StarlightSignType\022\032\n\026" +
+      "STAR_LIGHT_SIGN_NORMAL\020\001\022\033\n\027STAR_LIGHT_S" +
+      "IGN_ADVANCE\020\002*\271\001\n\031StarlightSignRechargeT" +
+      "ype\022%\n!STAR_LIGHT_SIGN_RECHARGE_ORDINARY" +
+      "\020\001\022#\n\037STAR_LIGHT_SIGN_RECHARGE_JUNIOR\020\002\022",
+      ")\n%STAR_LIGHT_SIGN_RECHARGE_INTERMEDIATE" +
+      "\020\003\022%\n!STAR_LIGHT_SIGN_RECHARGE_ADVANCED\020" +
+      "\004*:\n\rPDDOrderState\022\014\n\010PDD_OPEN\020\001\022\014\n\010PDD_" +
+      "DONE\020\002\022\r\n\tPDD_CLOSE\020\003*:\n\nPDDBuyType\022\r\n\tP" +
+      "DD_ALONE\020\001\022\016\n\nPDD_CREATE\020\002\022\r\n\tPDD_GROUP\020" +
+      "\003*,\n\014PDDShareType\022\r\n\tPDD_WORLD\020\001\022\r\n\tPDD_" +
+      "GUILD\020\002*r\n\031ChangeServerActivityState\022\023\n\017" +
+      "CHANGE_SVR_RANK\020\001\022\024\n\020CHANGE_SVR_APPLY\020\002\022" +
+      "\023\n\017CHANGE_SVR_SHOW\020\003\022\025\n\021CHANGE_SVR_CHANG" +
+      "E\020\004*\226\004\n!ChangeServerActivityConditionTyp",
+      "e\022\024\n\020CHANGE_SVR_GUILD\020\001\022\026\n\022CHANGE_SVR_CO" +
+      "LLEGE\020\002\022\024\n\020CHANGE_SVR_MARCH\020\003\022\035\n\031CHANGE_" +
+      "SVR_BUILDING_QUEUE\020\004\022\034\n\030CHANGE_SVR_SCIEN" +
+      "CE_QUEUE\020\005\022\034\n\030CHANGE_SVR_SOILDER_QUEUE\020\006" +
+      "\022\031\n\025CHANGE_SVR_CURE_QUEUE\020\007\022\035\n\031CHANGE_SV" +
+      "R_EQUIP_RESEARCH\020\010\022\026\n\022CHANGE_SVR_GUARDER" +
+      "\020\t\022\024\n\020CHANGE_SVR_CROSS\020\n\022\026\n\022CHANGE_SVR_A" +
+      "CCOUNT\020\013\022\037\n\033CHANGE_SVR_CROSS_TECH_QUEUE\020" +
+      "\014\022\"\n\036CHANGE_SVR_PLANT_SCIENCE_QUEUE\020\r\022\"\n" +
+      "\036CHANGE_SVR_PLANT_ADVANCE_QUEUE\020\016\022\037\n\033CHA",
+      "NGE_SVR_CURE_PLANT_QUEUE\020\017\022(\n$CHANGE_SVR" +
+      "_NATIONAL_HOSPITAL_RECOVER\020\020\022\036\n\032CHANGE_S" +
+      "VR_ANN7_PARTY_ROOM\020\021*+\n\014ChatCardType\022\r\n\t" +
+      "MASS_CARD\020\001\022\014\n\010PDD_CARD\020\002*1\n\023LuckGetGold" +
+      "DrawType\022\014\n\010LGGD_ONE\020\001\022\014\n\010LGGD_TEN\020\002*R\n\023" +
+      "DevelopFastTaskType\022\021\n\rDF_BASE_LEVEL\020\001\022\016" +
+      "\n\nDF_SCIENCE\020\002\022\n\n\006DF_LAB\020\003\022\014\n\010DF_LEVEL\020\004" +
+      "*c\n\024DevelopFastTaskState\022\020\n\014DF_NOT_REACH" +
+      "\020\001\022\023\n\017DF_NOT_RECEIVED\020\002\022\017\n\013DF_RECEIVED\020\003" +
+      "\022\023\n\017DF_RECEIVED_TWO\020\004*@\n\021ReturnUpgradeTy",
+      "pe\022\r\n\tREUP_BASE\020\001\022\r\n\tREUP_ROLE\020\002\022\r\n\tREUP" +
+      "_TECH\020\003*h\n\034PlantSoldierFactoryItemState\022" +
+      "\016\n\nPSFI_CLOSE\020\001\022\r\n\tPSFI_OPEN\020\002\022\r\n\tPSFI_L" +
+      "OCK\020\003\022\014\n\010PSFI_CAN\020\004\022\014\n\010PSFI_GET\020\005*\223\001\n\023Gi" +
+      "ftBuyAchieveState\022\037\n\033NEWYEAR_LOTTERY_NOT" +
+      "_ACHIEVE\020\000\022\036\n\032NEWYEAR_LOTTERY_NOT_REWARD" +
+      "\020\001\022!\n\035NEWYEAR_LOTTERY_CANNOT_REWARD\020\002\022\030\n" +
+      "\024NEWYEAR_LOTTERY_TOOK\020\003*K\n\026NewyearLotter" +
+      "yGiftType\022\027\n\023LOTTERY_GIFT_COMMON\020\001\022\030\n\024LO" +
+      "TTERY_GIFT_ADVANCE\020\002*\\\n\025MechaSpaceGuardR",
+      "esult\022\024\n\020SPACE_GUARD_SUCC\020\000\022\026\n\022SPACE_GUA" +
+      "RD_FAILED\020\001\022\025\n\021SPACE_GUARD_BREAK\020\002*0\n\017No" +
+      "viceTrainType\022\r\n\tTYPE_HERO\020\001\022\016\n\nTYPE_EQU" +
+      "IP\020\002*=\n\031PBStarInvestFreeGfitState\022\021\n\rFRE" +
+      "E_CAN_TAKE\020\001\022\r\n\tFREE_TAKE\020\002*9\n\030PBStarInv" +
+      "estBuyGiftState\022\014\n\010GITF_BUY\020\001\022\017\n\013GIFT_RE" +
+      "WARD\020\002*P\n\027FirstRechargeThreeState\022\013\n\007FRT" +
+      "_NOT\020\001\022\016\n\nFRT_ACTIVE\020\002\022\013\n\007FRT_CAN\020\003\022\013\n\007F" +
+      "RT_GET\020\004*\200\001\n\024MergeCompeteRankType\022\031\n\025RAN" +
+      "KTYPE_PERSON_POWER\020\001\022\030\n\024RANKTYPE_GUILD_P",
+      "OWER\020\002\022\032\n\026RANKTYPE_VITCOST_POWER\020\003\022\027\n\023RA" +
+      "NKTYPE_GIFT_SCORE\020\004*\242\001\n\016CEObstacleType\022\014" +
+      "\n\010CE_EMPTY\020\001\022\021\n\rCE_SANDY_SOIL\020\002\022\025\n\021CE_SA" +
+      "NDY_SOIL_ORE\020\003\022\014\n\010CE_STONE\020\004\022\020\n\014CE_STONE" +
+      "_ORE\020\005\022\n\n\006CE_BOX\020\006\022\026\n\022CE_SANDY_SOIL_ITEM" +
+      "\020\007\022\024\n\020CE_SPECIAL_EMPTY\020\010*Q\n\024CEObstacleRe" +
+      "moveType\022\022\n\016REMOVE_BY_PICK\020\001\022\022\n\016REMOVE_B" +
+      "Y_BOOM\020\002\022\021\n\rREMOVE_BY_RIG\020\003*W\n\014CallHelpT" +
+      "ype\022\027\n\023CALL_HELP_TO_PERSON\020\001\022\026\n\022CALL_HEL" +
+      "P_TO_GUILD\020\002\022\026\n\022CALL_HELP_TO_WORLD\020\003*\\\n\027",
+      "PBSeasonImmgrationState\022\014\n\010SIS_NONE\020\000\022\022\n" +
+      "\016SIS_PRE_LAUNCH\020\001\022\022\n\016SIS_IMMGRATION\020\002\022\013\n" +
+      "\007SIS_END\020\003B\030\n\026com.hawk.game.protocol"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -937246,6 +951801,120 @@ public final class Activity {
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_LuxuryDressExchangeReq_descriptor,
               new java.lang.String[] { "ExchangeId", "Count", });
+          internal_static_StarVoyageInfoResp_descriptor =
+            getDescriptor().getMessageTypes().get(1096);
+          internal_static_StarVoyageInfoResp_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_StarVoyageInfoResp_descriptor,
+              new java.lang.String[] { "DrawItems", "FinishCnt", });
+          internal_static_StarVoyageDrawResp_descriptor =
+            getDescriptor().getMessageTypes().get(1097);
+          internal_static_StarVoyageDrawResp_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_StarVoyageDrawResp_descriptor,
+              new java.lang.String[] { "DrawId", });
+          internal_static_PBSeasonImmgrationMainInfoResp_descriptor =
+            getDescriptor().getMessageTypes().get(1098);
+          internal_static_PBSeasonImmgrationMainInfoResp_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationMainInfoResp_descriptor,
+              new java.lang.String[] { "TimeData", "State", "MyStrength", "LocalServerData", "SelfApplys", "MemberApps", });
+          internal_static_PBSeasonImmgrationServerDataResp_descriptor =
+            getDescriptor().getMessageTypes().get(1099);
+          internal_static_PBSeasonImmgrationServerDataResp_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationServerDataResp_descriptor,
+              new java.lang.String[] { "ServerDatas", });
+          internal_static_PBSeasonImmgrationServerRankReq_descriptor =
+            getDescriptor().getMessageTypes().get(1100);
+          internal_static_PBSeasonImmgrationServerRankReq_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationServerRankReq_descriptor,
+              new java.lang.String[] { "ServerId", });
+          internal_static_PBSeasonImmgrationApplyReq_descriptor =
+            getDescriptor().getMessageTypes().get(1101);
+          internal_static_PBSeasonImmgrationApplyReq_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationApplyReq_descriptor,
+              new java.lang.String[] { "ServerId", });
+          internal_static_PBSeasonImmgrationCancenlReq_descriptor =
+            getDescriptor().getMessageTypes().get(1102);
+          internal_static_PBSeasonImmgrationCancenlReq_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationCancenlReq_descriptor,
+              new java.lang.String[] { "ServerId", });
+          internal_static_PBSeasonImmgrationDealApplyReq_descriptor =
+            getDescriptor().getMessageTypes().get(1103);
+          internal_static_PBSeasonImmgrationDealApplyReq_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationDealApplyReq_descriptor,
+              new java.lang.String[] { "PalyerId", "Type", });
+          internal_static_PBSeasonImmgrationDealApplyCrossReq_descriptor =
+            getDescriptor().getMessageTypes().get(1104);
+          internal_static_PBSeasonImmgrationDealApplyCrossReq_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationDealApplyCrossReq_descriptor,
+              new java.lang.String[] { "ServerId", "PalyerId", "Type", });
+          internal_static_PBSeasonImmgrationStrengthLimitEditReq_descriptor =
+            getDescriptor().getMessageTypes().get(1105);
+          internal_static_PBSeasonImmgrationStrengthLimitEditReq_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationStrengthLimitEditReq_descriptor,
+              new java.lang.String[] { "StrengthLimit", });
+          internal_static_PBSeasonImmgrationCostReq_descriptor =
+            getDescriptor().getMessageTypes().get(1106);
+          internal_static_PBSeasonImmgrationCostReq_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationCostReq_descriptor,
+              new java.lang.String[] { "ServerId", });
+          internal_static_PBSeasonImmgrationCostResp_descriptor =
+            getDescriptor().getMessageTypes().get(1107);
+          internal_static_PBSeasonImmgrationCostResp_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationCostResp_descriptor,
+              new java.lang.String[] { "ServerId", "Cost", });
+          internal_static_PBSeasonImmgrationActionReq_descriptor =
+            getDescriptor().getMessageTypes().get(1108);
+          internal_static_PBSeasonImmgrationActionReq_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationActionReq_descriptor,
+              new java.lang.String[] { "ServerId", });
+          internal_static_PBSeasonImmgrationServerRecordsResp_descriptor =
+            getDescriptor().getMessageTypes().get(1109);
+          internal_static_PBSeasonImmgrationServerRecordsResp_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationServerRecordsResp_descriptor,
+              new java.lang.String[] { "Records", });
+          internal_static_PBSeasonImmgrationTimeData_descriptor =
+            getDescriptor().getMessageTypes().get(1110);
+          internal_static_PBSeasonImmgrationTimeData_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationTimeData_descriptor,
+              new java.lang.String[] { "StartTime", "LeaderTime", "ImmgrationTime", "EndTime", "HiddenTime", });
+          internal_static_PBSeasonImmgrationSelfApplyData_descriptor =
+            getDescriptor().getMessageTypes().get(1111);
+          internal_static_PBSeasonImmgrationSelfApplyData_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationSelfApplyData_descriptor,
+              new java.lang.String[] { "ServerId", "State", });
+          internal_static_PBSeasonImmgrationMemberApplyData_descriptor =
+            getDescriptor().getMessageTypes().get(1112);
+          internal_static_PBSeasonImmgrationMemberApplyData_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationMemberApplyData_descriptor,
+              new java.lang.String[] { "PlayerId", "ServerId", "Name", "Icon", "PfIcon", "CityLevel", "Strength", "Power", });
+          internal_static_PBSeasonImmgrationServerData_descriptor =
+            getDescriptor().getMessageTypes().get(1113);
+          internal_static_PBSeasonImmgrationServerData_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationServerData_descriptor,
+              new java.lang.String[] { "ServerId", "ServerStrength", "ServerStrengthMax", "ImmgrationStrengthLimit", "ImmgrationValue", "ImmgrationCntLimit", "ImmgrationCnt", "LeaderId", "LeaderName", });
+          internal_static_PBSeasonImmgrationServerRecord_descriptor =
+            getDescriptor().getMessageTypes().get(1114);
+          internal_static_PBSeasonImmgrationServerRecord_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBSeasonImmgrationServerRecord_descriptor,
+              new java.lang.String[] { "PlayerId", "PlayerName", "PlayerServer", "PlayerStrength", "ImmgrationValue", "SourceRank", "ImmgrationRank", "RecordTime", "ImmgrationType", });
           return null;
         }
       };

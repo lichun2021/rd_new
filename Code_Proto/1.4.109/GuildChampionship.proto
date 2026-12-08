@@ -6,6 +6,7 @@ import "World.proto";
 import "Armour.proto";
 import "Manhattan.proto";
 import "MechaCore.proto";
+import "Starsplane.proto";
 
 
 // 出战玩家
@@ -21,6 +22,8 @@ message PBChampionPlayer{
 	optional PBManhattanInfo manhattanInfo = 9;
 	optional bool mechacoreFuncUnlock      = 10; //机甲核心
 	optional PBMechaCoreInfo mechacoreInfo = 11;
+	optional bool starsplaneFuncUnlock     = 13; //星轨战机
+	optional PBStarsplaneInfo starsplaneInfo = 14;
 }
 
 // 做用号

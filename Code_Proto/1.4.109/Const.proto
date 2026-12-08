@@ -814,6 +814,7 @@ enum ToolType
 	CHAT_EMOTION_ITEM                = 214; //聊天表情解锁道具
 	GACHA_MODULE_ADD_PRODUCT         = 215; //机甲核心模块产能提升器
 	HOME_LAND_BUILD    				 = 300; //家园建筑	
+	STARSPLANE_CHIP    				 = 400; //星轨战机图纸碎片
 	OTHER_TOOLS			     = 999; //杂项道具
 }
 
@@ -3124,6 +3125,14 @@ enum EffType
   HOME_10116_SHIELD_TEAM_ATK = 10116;
   HOME_10118_NO_SHIELD_DAMAGE = 10118;
   HOME_10119_NO_SHIELD_ATK = 10119;
+  EFF_90000 = 90000;
+  EFF_90001 = 90001;
+  EFF_90002 = 90002;
+  EFF_91001 = 91001;
+  EFF_91002 = 91002;
+  EFF_91003 = 91003;
+  EFF_91004 = 91004;
+  EFF_91005 = 91005;
 }
 
 // 限制某一个类型的建筑数目上限
@@ -3189,6 +3198,7 @@ enum LimitType
 	LIMIT_TOUCAI_FACTORY           		= 151;  //偷菜工厂
 	LIMIT_MANHATTAN               		= 152;  //超武建筑
 	LIMIT_HOMELAND               		= 153;  //家园建筑
+	LIMIT_STARSPLANE              		= 154;  //星轨机场
 }
 
 // 建筑物类型,每一个建筑物是一个类型
@@ -3259,6 +3269,7 @@ enum BuildingType
 	TOUCAI_FACTORY			= 2238;  //偷菜工厂
 	MANHATTAN               = 2239;  //超武建筑
 	HOMELAND                = 2240;  //家园
+	STARSPLANE              = 2241;  //星轨机场
 }
 
 // 普通类型和防御类型

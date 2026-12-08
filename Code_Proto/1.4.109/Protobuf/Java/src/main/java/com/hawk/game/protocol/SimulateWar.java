@@ -25912,6 +25912,38 @@ public final class SimulateWar {
      * <code>optional .PBMechaCoreInfo mechacoreInfo = 13;</code>
      */
     com.hawk.game.protocol.MechaCore.PBMechaCoreInfoOrBuilder getMechacoreInfoOrBuilder();
+
+    // optional bool starsplaneFuncUnlock = 14;
+    /**
+     * <code>optional bool starsplaneFuncUnlock = 14;</code>
+     *
+     * <pre>
+     *星轨战机
+     * </pre>
+     */
+    boolean hasStarsplaneFuncUnlock();
+    /**
+     * <code>optional bool starsplaneFuncUnlock = 14;</code>
+     *
+     * <pre>
+     *星轨战机
+     * </pre>
+     */
+    boolean getStarsplaneFuncUnlock();
+
+    // optional .PBStarsplaneInfo starsplaneInfo = 15;
+    /**
+     * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+     */
+    boolean hasStarsplaneInfo();
+    /**
+     * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+     */
+    com.hawk.game.protocol.Starsplane.PBStarsplaneInfo getStarsplaneInfo();
+    /**
+     * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+     */
+    com.hawk.game.protocol.Starsplane.PBStarsplaneInfoOrBuilder getStarsplaneInfoOrBuilder();
   }
   /**
    * Protobuf type {@code PBSimulateWarBattleData}
@@ -26094,6 +26126,24 @@ public final class SimulateWar {
                 mechacoreInfo_ = subBuilder.buildPartial();
               }
               bitField0_ |= 0x00000100;
+              break;
+            }
+            case 112: {
+              bitField0_ |= 0x00000200;
+              starsplaneFuncUnlock_ = input.readBool();
+              break;
+            }
+            case 122: {
+              com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000400) == 0x00000400)) {
+                subBuilder = starsplaneInfo_.toBuilder();
+              }
+              starsplaneInfo_ = input.readMessage(com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(starsplaneInfo_);
+                starsplaneInfo_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000400;
               break;
             }
           }
@@ -26614,6 +26664,52 @@ public final class SimulateWar {
       return mechacoreInfo_;
     }
 
+    // optional bool starsplaneFuncUnlock = 14;
+    public static final int STARSPLANEFUNCUNLOCK_FIELD_NUMBER = 14;
+    private boolean starsplaneFuncUnlock_;
+    /**
+     * <code>optional bool starsplaneFuncUnlock = 14;</code>
+     *
+     * <pre>
+     *星轨战机
+     * </pre>
+     */
+    public boolean hasStarsplaneFuncUnlock() {
+      return ((bitField0_ & 0x00000200) == 0x00000200);
+    }
+    /**
+     * <code>optional bool starsplaneFuncUnlock = 14;</code>
+     *
+     * <pre>
+     *星轨战机
+     * </pre>
+     */
+    public boolean getStarsplaneFuncUnlock() {
+      return starsplaneFuncUnlock_;
+    }
+
+    // optional .PBStarsplaneInfo starsplaneInfo = 15;
+    public static final int STARSPLANEINFO_FIELD_NUMBER = 15;
+    private com.hawk.game.protocol.Starsplane.PBStarsplaneInfo starsplaneInfo_;
+    /**
+     * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+     */
+    public boolean hasStarsplaneInfo() {
+      return ((bitField0_ & 0x00000400) == 0x00000400);
+    }
+    /**
+     * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+     */
+    public com.hawk.game.protocol.Starsplane.PBStarsplaneInfo getStarsplaneInfo() {
+      return starsplaneInfo_;
+    }
+    /**
+     * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+     */
+    public com.hawk.game.protocol.Starsplane.PBStarsplaneInfoOrBuilder getStarsplaneInfoOrBuilder() {
+      return starsplaneInfo_;
+    }
+
     private void initFields() {
       id_ = "";
       way_ = com.hawk.game.protocol.SimulateWar.WayType.TOP;
@@ -26628,6 +26724,8 @@ public final class SimulateWar {
       manhattanInfo_ = com.hawk.game.protocol.Manhattan.PBManhattanInfo.getDefaultInstance();
       mechacoreFuncUnlock_ = false;
       mechacoreInfo_ = com.hawk.game.protocol.MechaCore.PBMechaCoreInfo.getDefaultInstance();
+      starsplaneFuncUnlock_ = false;
+      starsplaneInfo_ = com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -26656,6 +26754,12 @@ public final class SimulateWar {
       }
       if (hasMechacoreInfo()) {
         if (!getMechacoreInfo().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      if (hasStarsplaneInfo()) {
+        if (!getStarsplaneInfo().isInitialized()) {
           memoizedIsInitialized = 0;
           return false;
         }
@@ -26705,6 +26809,12 @@ public final class SimulateWar {
       }
       if (((bitField0_ & 0x00000100) == 0x00000100)) {
         output.writeMessage(13, mechacoreInfo_);
+      }
+      if (((bitField0_ & 0x00000200) == 0x00000200)) {
+        output.writeBool(14, starsplaneFuncUnlock_);
+      }
+      if (((bitField0_ & 0x00000400) == 0x00000400)) {
+        output.writeMessage(15, starsplaneInfo_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -26771,6 +26881,14 @@ public final class SimulateWar {
       if (((bitField0_ & 0x00000100) == 0x00000100)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(13, mechacoreInfo_);
+      }
+      if (((bitField0_ & 0x00000200) == 0x00000200)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(14, starsplaneFuncUnlock_);
+      }
+      if (((bitField0_ & 0x00000400) == 0x00000400)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(15, starsplaneInfo_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -26891,6 +27009,7 @@ public final class SimulateWar {
           getArmourBriefFieldBuilder();
           getManhattanInfoFieldBuilder();
           getMechacoreInfoFieldBuilder();
+          getStarsplaneInfoFieldBuilder();
         }
       }
       private static Builder create() {
@@ -26953,6 +27072,14 @@ public final class SimulateWar {
           mechacoreInfoBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00001000);
+        starsplaneFuncUnlock_ = false;
+        bitField0_ = (bitField0_ & ~0x00002000);
+        if (starsplaneInfoBuilder_ == null) {
+          starsplaneInfo_ = com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.getDefaultInstance();
+        } else {
+          starsplaneInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00004000);
         return this;
       }
 
@@ -27064,6 +27191,18 @@ public final class SimulateWar {
           result.mechacoreInfo_ = mechacoreInfo_;
         } else {
           result.mechacoreInfo_ = mechacoreInfoBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00002000) == 0x00002000)) {
+          to_bitField0_ |= 0x00000200;
+        }
+        result.starsplaneFuncUnlock_ = starsplaneFuncUnlock_;
+        if (((from_bitField0_ & 0x00004000) == 0x00004000)) {
+          to_bitField0_ |= 0x00000400;
+        }
+        if (starsplaneInfoBuilder_ == null) {
+          result.starsplaneInfo_ = starsplaneInfo_;
+        } else {
+          result.starsplaneInfo_ = starsplaneInfoBuilder_.build();
         }
         result.bitField0_ = to_bitField0_;
         onBuilt();
@@ -27198,6 +27337,12 @@ public final class SimulateWar {
         if (other.hasMechacoreInfo()) {
           mergeMechacoreInfo(other.getMechacoreInfo());
         }
+        if (other.hasStarsplaneFuncUnlock()) {
+          setStarsplaneFuncUnlock(other.getStarsplaneFuncUnlock());
+        }
+        if (other.hasStarsplaneInfo()) {
+          mergeStarsplaneInfo(other.getStarsplaneInfo());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -27225,6 +27370,12 @@ public final class SimulateWar {
         }
         if (hasMechacoreInfo()) {
           if (!getMechacoreInfo().isInitialized()) {
+            
+            return false;
+          }
+        }
+        if (hasStarsplaneInfo()) {
+          if (!getStarsplaneInfo().isInitialized()) {
             
             return false;
           }
@@ -29118,6 +29269,172 @@ public final class SimulateWar {
         return mechacoreInfoBuilder_;
       }
 
+      // optional bool starsplaneFuncUnlock = 14;
+      private boolean starsplaneFuncUnlock_ ;
+      /**
+       * <code>optional bool starsplaneFuncUnlock = 14;</code>
+       *
+       * <pre>
+       *星轨战机
+       * </pre>
+       */
+      public boolean hasStarsplaneFuncUnlock() {
+        return ((bitField0_ & 0x00002000) == 0x00002000);
+      }
+      /**
+       * <code>optional bool starsplaneFuncUnlock = 14;</code>
+       *
+       * <pre>
+       *星轨战机
+       * </pre>
+       */
+      public boolean getStarsplaneFuncUnlock() {
+        return starsplaneFuncUnlock_;
+      }
+      /**
+       * <code>optional bool starsplaneFuncUnlock = 14;</code>
+       *
+       * <pre>
+       *星轨战机
+       * </pre>
+       */
+      public Builder setStarsplaneFuncUnlock(boolean value) {
+        bitField0_ |= 0x00002000;
+        starsplaneFuncUnlock_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool starsplaneFuncUnlock = 14;</code>
+       *
+       * <pre>
+       *星轨战机
+       * </pre>
+       */
+      public Builder clearStarsplaneFuncUnlock() {
+        bitField0_ = (bitField0_ & ~0x00002000);
+        starsplaneFuncUnlock_ = false;
+        onChanged();
+        return this;
+      }
+
+      // optional .PBStarsplaneInfo starsplaneInfo = 15;
+      private com.hawk.game.protocol.Starsplane.PBStarsplaneInfo starsplaneInfo_ = com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.Starsplane.PBStarsplaneInfo, com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.Builder, com.hawk.game.protocol.Starsplane.PBStarsplaneInfoOrBuilder> starsplaneInfoBuilder_;
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+       */
+      public boolean hasStarsplaneInfo() {
+        return ((bitField0_ & 0x00004000) == 0x00004000);
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+       */
+      public com.hawk.game.protocol.Starsplane.PBStarsplaneInfo getStarsplaneInfo() {
+        if (starsplaneInfoBuilder_ == null) {
+          return starsplaneInfo_;
+        } else {
+          return starsplaneInfoBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+       */
+      public Builder setStarsplaneInfo(com.hawk.game.protocol.Starsplane.PBStarsplaneInfo value) {
+        if (starsplaneInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          starsplaneInfo_ = value;
+          onChanged();
+        } else {
+          starsplaneInfoBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00004000;
+        return this;
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+       */
+      public Builder setStarsplaneInfo(
+          com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.Builder builderForValue) {
+        if (starsplaneInfoBuilder_ == null) {
+          starsplaneInfo_ = builderForValue.build();
+          onChanged();
+        } else {
+          starsplaneInfoBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00004000;
+        return this;
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+       */
+      public Builder mergeStarsplaneInfo(com.hawk.game.protocol.Starsplane.PBStarsplaneInfo value) {
+        if (starsplaneInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00004000) == 0x00004000) &&
+              starsplaneInfo_ != com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.getDefaultInstance()) {
+            starsplaneInfo_ =
+              com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.newBuilder(starsplaneInfo_).mergeFrom(value).buildPartial();
+          } else {
+            starsplaneInfo_ = value;
+          }
+          onChanged();
+        } else {
+          starsplaneInfoBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00004000;
+        return this;
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+       */
+      public Builder clearStarsplaneInfo() {
+        if (starsplaneInfoBuilder_ == null) {
+          starsplaneInfo_ = com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.getDefaultInstance();
+          onChanged();
+        } else {
+          starsplaneInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00004000);
+        return this;
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+       */
+      public com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.Builder getStarsplaneInfoBuilder() {
+        bitField0_ |= 0x00004000;
+        onChanged();
+        return getStarsplaneInfoFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+       */
+      public com.hawk.game.protocol.Starsplane.PBStarsplaneInfoOrBuilder getStarsplaneInfoOrBuilder() {
+        if (starsplaneInfoBuilder_ != null) {
+          return starsplaneInfoBuilder_.getMessageOrBuilder();
+        } else {
+          return starsplaneInfo_;
+        }
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 15;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.Starsplane.PBStarsplaneInfo, com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.Builder, com.hawk.game.protocol.Starsplane.PBStarsplaneInfoOrBuilder> 
+          getStarsplaneInfoFieldBuilder() {
+        if (starsplaneInfoBuilder_ == null) {
+          starsplaneInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.Starsplane.PBStarsplaneInfo, com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.Builder, com.hawk.game.protocol.Starsplane.PBStarsplaneInfoOrBuilder>(
+                  starsplaneInfo_,
+                  getParentForChildren(),
+                  isClean());
+          starsplaneInfo_ = null;
+        }
+        return starsplaneInfoBuilder_;
+      }
+
       // @@protoc_insertion_point(builder_scope:PBSimulateWarBattleData)
     }
 
@@ -30750,102 +31067,104 @@ public final class SimulateWar {
       "\n\021SimulateWar.proto\032\014Player.proto\032\nHero." +
       "proto\032\022SuperSoldier.proto\032\013World.proto\032\014" +
       "Armour.proto\032\014Common.proto\032\017Manhattan.pr" +
-      "oto\032\017MechaCore.proto\"\217\002\n\034SimulateWarActi" +
-      "vityStateInfo\022(\n\005state\030\001 \002(\0162\031.SimulateW" +
-      "arActivityState\022\r\n\005stage\030\002 \001(\005\022\025\n\rshowSt" +
-      "artTime\030\003 \001(\003\022\025\n\rsignStartTime\030\004 \001(\003\022\025\n\r" +
-      "mangeStarTime\030\005 \001(\003\022\026\n\016marchStartTime\030\006 " +
-      "\001(\003\022\031\n\021fightShowStarTime\030\007 \001(\003\022\027\n\017reward" +
-      "StartTime\030\010 \001(\003\022\022\n\nhiddenTime\030\t \001(\003\022\021\n\tn",
-      "ewlyTime\030\n \001(\003\"P\n\024SimulateWarSignUpReq\022\025" +
-      "\n\003way\030\001 \002(\0162\010.WayType\022!\n\tmarchInfo\030\002 \002(\013" +
-      "2\016.WorldMarchReq\"J\n\031SimulateWarAdjustMar" +
-      "chReq\022\n\n\002id\030\001 \002(\t\022!\n\tmarchInfo\030\002 \002(\0132\016.W" +
-      "orldMarchReq\"Z\n\025SimulateWarSignUpResp\022\025\n" +
-      "\003way\030\001 \002(\0162\010.WayType\022*\n\twayPlayer\030\002 \002(\0132" +
-      "\027.PBSimulateWarWayPlayer\"<\n\027SimulateWarA" +
-      "djustWayReq\022\n\n\002id\030\001 \002(\t\022\025\n\003way\030\002 \002(\0162\010.W" +
-      "ayType\"$\n\026SimulateWarDissolveReq\022\n\n\002id\030\001" +
-      " \002(\t\"1\n\030SimulateWarWayPlayersReq\022\025\n\003way\030",
-      "\001 \002(\0162\010.WayType\"\\\n\031SimulateWarWayPlayers" +
-      "Resp\022(\n\007players\030\001 \003(\0132\027.PBSimulateWarWay" +
-      "Player\022\025\n\003way\030\002 \002(\0162\010.WayType\"F\n\031Simulat" +
-      "eWarOrderAdjustReq\022\016\n\006idList\030\001 \003(\t\022\031\n\007wa" +
-      "yType\030\002 \002(\0162\010.WayType\"\030\n\026SimulateWarPage" +
-      "InfoReq\"\264\002\n\027SimulateWarPageInfoResp\0220\n\ts" +
-      "tateInfo\030\001 \001(\0132\035.SimulateWarActivityStat" +
-      "eInfo\022\034\n\007numInfo\030\002 \003(\0132\013.WayNumInfo\022\026\n\016e" +
-      "ncourageTimes\030\003 \001(\005\022\026\n\016teamTotalCount\030\004 " +
-      "\001(\005\022\033\n\023enemyTeamTotalCount\030\005 \001(\005\022\033\n\023enem",
-      "yEncourageTimes\030\006 \001(\005\022+\n\nbattleInfo\030\007 \001(" +
-      "\0132\027.SimulateWarGuildBattle\022\026\n\016enemyGuild" +
-      "Name\030\010 \001(\t\022\032\n\022enemyGuildServerId\030\t \001(\t\"Q" +
-      "\n\031SimulateWarPageInfoUpdate\022\034\n\007numInfo\030\002" +
-      " \003(\0132\013.WayNumInfo\022\026\n\016teamTotalCount\030\004 \001(" +
-      "\005\"\036\n\034SimulateWarEncoureageInfoReq\"Z\n\035Sim" +
-      "ulateWarEncoureageInfoResp\022\034\n\024playerEnco" +
-      "urageTimes\030\001 \001(\005\022\033\n\023guildEncourageTimes\030" +
-      "\002 \001(\005\"\031\n\027SimulateWarEncourageReq\"0\n\nWayN" +
-      "umInfo\022\025\n\003way\030\001 \002(\0162\010.WayType\022\013\n\003num\030\002 \002",
-      "(\005\"x\n\026PBSimulateWarWayPlayer\0220\n\nplayerIn" +
-      "fo\030\001 \001(\0132\034.SimulateWarBasePlayerStruct\022," +
-      "\n\nbattleData\030\002 \001(\0132\030.PBSimulateWarBattle" +
-      "Data\"\030\n\026SimulateWarAllMarchReq\"H\n\027Simula" +
-      "teWarAllMarchResp\022-\n\013battleDatas\030\001 \003(\0132\030" +
-      ".PBSimulateWarBattleData\"\210\001\n\023PBSimulateW" +
-      "arPlayer\0220\n\nplayerInfo\030\001 \002(\0132\034.SimulateW" +
-      "arBasePlayerStruct\022-\n\013battleDatas\030\002 \003(\0132" +
-      "\030.PBSimulateWarBattleData\022\020\n\010orderNum\030\003 " +
-      "\001(\005\"\214\001\n\027SimulateWarBattlePlayer\022,\n\006playe",
-      "r\030\001 \002(\0132\034.SimulateWarBasePlayerStruct\022\021\n" +
-      "\tkillCount\030\002 \001(\005\022\017\n\007armyCnt\030\003 \001(\005\022\016\n\006dis" +
-      "Cnt\030\004 \001(\005\022\017\n\007marchId\030\005 \001(\t\"\320\001\n\033SimulateW" +
-      "arBasePlayerStruct\022\020\n\010serverId\030\001 \001(\t\022\020\n\010" +
-      "playerId\030\002 \001(\t\022\020\n\010guildTag\030\003 \001(\t\022\017\n\007guil" +
-      "dID\030\004 \001(\t\022\016\n\006pfIcon\030\006 \001(\t\022\014\n\004icon\030\007 \001(\005\022" +
-      "\023\n\013battlePoint\030\010 \001(\003\022\014\n\004name\030\t \001(\t\022\021\n\tgu" +
-      "ildFlag\030\n \001(\005\022\026\n\016cityPlantLevel\030\013 \001(\005\"\222\001" +
-      "\n\025SimulateWarBattelInfo\022\021\n\tpBattleId\030\001 \002" +
-      "(\t\022)\n\007playerA\030\002 \001(\0132\030.SimulateWarBattleP",
-      "layer\022)\n\007playerB\030\003 \001(\0132\030.SimulateWarBatt" +
-      "lePlayer\022\020\n\010winnerId\030\004 \002(\t\"\214\002\n\024SimulateW" +
-      "arGuildInfo\022\n\n\002id\030\001 \002(\t\022\014\n\004name\030\002 \002(\t\022\013\n" +
-      "\003tag\030\003 \002(\t\022\020\n\010serverId\030\005 \002(\t\022\021\n\tteamCoun" +
-      "t\030\006 \001(\005\022\022\n\ntotalPower\030\007 \001(\003\022\020\n\010winCount\030" +
-      "\010 \001(\005\022 \n\013leftNumInfo\030\t \003(\0132\013.WayNumInfo\022" +
-      "+\n\tmvpPlayer\030\n \001(\0132\030.SimulateWarBattlePl" +
-      "ayer\022\020\n\010guildTag\030\013 \001(\005\022!\n\014totalNumInfo\030\014" +
-      " \003(\0132\013.WayNumInfo\"\215\001\n\026SimulateWarGuildBa" +
-      "ttle\022\021\n\tgBattleId\030\001 \001(\t\022%\n\006guildA\030\003 \001(\0132",
-      "\025.SimulateWarGuildInfo\022%\n\006guildB\030\004 \001(\0132\025" +
-      ".SimulateWarGuildInfo\022\022\n\nwinGuildId\030\005 \001(" +
-      "\t\"3\n\032SimulateWarBattleRecordReq\022\025\n\003way\030\001" +
-      " \002(\0162\010.WayType\"`\n\033SimulateWarBattleRecor" +
-      "dResp\022\025\n\003way\030\001 \002(\0162\010.WayType\022*\n\nbattleIn" +
-      "fo\030\002 \003(\0132\026.SimulateWarBattelInfo\"D\n\025Simu" +
-      "lateWarBattleList\022+\n\013battleInfos\030\001 \003(\0132\026" +
-      ".SimulateWarBattelInfo\"\246\003\n\027PBSimulateWar" +
-      "BattleData\022\n\n\002id\030\001 \002(\t\022\025\n\003way\030\002 \002(\0162\010.Wa" +
-      "yType\022\'\n\010soldiers\030\003 \003(\0132\025.PBSimulateWarS",
-      "oldier\022\032\n\005heros\030\004 \003(\0132\013.PBHeroInfo\022)\n\014su" +
-      "perSoldier\030\005 \001(\0132\023.PBSuperSoldierInfo\022\037\n" +
-      "\004effs\030\006 \003(\0132\021.PBSimulateWarEff\022%\n\013armour" +
-      "Brief\030\007 \001(\0132\020.ArmourBriefInfo\022\023\n\013battleV" +
-      "alue\030\010 \001(\005\022\017\n\007dressId\030\t \003(\005\022\033\n\023manhattan" +
-      "FuncUnlock\030\n \001(\010\022\'\n\rmanhattanInfo\030\013 \001(\0132" +
-      "\020.PBManhattanInfo\022\033\n\023mechacoreFuncUnlock" +
-      "\030\014 \001(\010\022\'\n\rmechacoreInfo\030\r \001(\0132\020.PBMechaC" +
-      "oreInfo\"3\n\020PBSimulateWarEff\022\020\n\010effectId\030" +
-      "\001 \001(\005\022\r\n\005value\030\002 \001(\005\"\213\001\n\024PBSimulateWarSo",
-      "ldier\022\016\n\006armyId\030\001 \001(\005\022\014\n\004star\030\002 \001(\005\022\r\n\005c" +
-      "ount\030\003 \001(\005\022\021\n\tplantStep\030\004 \001(\005\022\027\n\017plantSk" +
-      "illLevel\030\005 \001(\005\022\032\n\022plantMilitaryLevel\030\006 \001" +
-      "(\005*\226\001\n\030SimulateWarActivityState\022\017\n\013SW_NO" +
-      "T_OPEN\020\001\022\013\n\007SW_SHOW\020\002\022\016\n\nSW_SIGN_UP\020\003\022\r\n" +
-      "\tSW_MANAGE\020\004\022\014\n\010SW_MARCH\020\005\022\021\n\rSW_FIGHT_S" +
-      "HOW\020\006\022\r\n\tSW_REWARD\020\007\022\r\n\tSW_HIDDEN\020\010**\n\007W" +
-      "ayType\022\007\n\003TOP\020\001\022\n\n\006MIDDLE\020\002\022\n\n\006BOTTOM\020\003B" +
-      "\030\n\026com.hawk.game.protocol"
+      "oto\032\017MechaCore.proto\032\020Starsplane.proto\"\217" +
+      "\002\n\034SimulateWarActivityStateInfo\022(\n\005state" +
+      "\030\001 \002(\0162\031.SimulateWarActivityState\022\r\n\005sta" +
+      "ge\030\002 \001(\005\022\025\n\rshowStartTime\030\003 \001(\003\022\025\n\rsignS" +
+      "tartTime\030\004 \001(\003\022\025\n\rmangeStarTime\030\005 \001(\003\022\026\n" +
+      "\016marchStartTime\030\006 \001(\003\022\031\n\021fightShowStarTi" +
+      "me\030\007 \001(\003\022\027\n\017rewardStartTime\030\010 \001(\003\022\022\n\nhid",
+      "denTime\030\t \001(\003\022\021\n\tnewlyTime\030\n \001(\003\"P\n\024Simu" +
+      "lateWarSignUpReq\022\025\n\003way\030\001 \002(\0162\010.WayType\022" +
+      "!\n\tmarchInfo\030\002 \002(\0132\016.WorldMarchReq\"J\n\031Si" +
+      "mulateWarAdjustMarchReq\022\n\n\002id\030\001 \002(\t\022!\n\tm" +
+      "archInfo\030\002 \002(\0132\016.WorldMarchReq\"Z\n\025Simula" +
+      "teWarSignUpResp\022\025\n\003way\030\001 \002(\0162\010.WayType\022*" +
+      "\n\twayPlayer\030\002 \002(\0132\027.PBSimulateWarWayPlay" +
+      "er\"<\n\027SimulateWarAdjustWayReq\022\n\n\002id\030\001 \002(" +
+      "\t\022\025\n\003way\030\002 \002(\0162\010.WayType\"$\n\026SimulateWarD" +
+      "issolveReq\022\n\n\002id\030\001 \002(\t\"1\n\030SimulateWarWay",
+      "PlayersReq\022\025\n\003way\030\001 \002(\0162\010.WayType\"\\\n\031Sim" +
+      "ulateWarWayPlayersResp\022(\n\007players\030\001 \003(\0132" +
+      "\027.PBSimulateWarWayPlayer\022\025\n\003way\030\002 \002(\0162\010." +
+      "WayType\"F\n\031SimulateWarOrderAdjustReq\022\016\n\006" +
+      "idList\030\001 \003(\t\022\031\n\007wayType\030\002 \002(\0162\010.WayType\"" +
+      "\030\n\026SimulateWarPageInfoReq\"\264\002\n\027SimulateWa" +
+      "rPageInfoResp\0220\n\tstateInfo\030\001 \001(\0132\035.Simul" +
+      "ateWarActivityStateInfo\022\034\n\007numInfo\030\002 \003(\013" +
+      "2\013.WayNumInfo\022\026\n\016encourageTimes\030\003 \001(\005\022\026\n" +
+      "\016teamTotalCount\030\004 \001(\005\022\033\n\023enemyTeamTotalC",
+      "ount\030\005 \001(\005\022\033\n\023enemyEncourageTimes\030\006 \001(\005\022" +
+      "+\n\nbattleInfo\030\007 \001(\0132\027.SimulateWarGuildBa" +
+      "ttle\022\026\n\016enemyGuildName\030\010 \001(\t\022\032\n\022enemyGui" +
+      "ldServerId\030\t \001(\t\"Q\n\031SimulateWarPageInfoU" +
+      "pdate\022\034\n\007numInfo\030\002 \003(\0132\013.WayNumInfo\022\026\n\016t" +
+      "eamTotalCount\030\004 \001(\005\"\036\n\034SimulateWarEncour" +
+      "eageInfoReq\"Z\n\035SimulateWarEncoureageInfo" +
+      "Resp\022\034\n\024playerEncourageTimes\030\001 \001(\005\022\033\n\023gu" +
+      "ildEncourageTimes\030\002 \001(\005\"\031\n\027SimulateWarEn" +
+      "courageReq\"0\n\nWayNumInfo\022\025\n\003way\030\001 \002(\0162\010.",
+      "WayType\022\013\n\003num\030\002 \002(\005\"x\n\026PBSimulateWarWay" +
+      "Player\0220\n\nplayerInfo\030\001 \001(\0132\034.SimulateWar" +
+      "BasePlayerStruct\022,\n\nbattleData\030\002 \001(\0132\030.P" +
+      "BSimulateWarBattleData\"\030\n\026SimulateWarAll" +
+      "MarchReq\"H\n\027SimulateWarAllMarchResp\022-\n\013b" +
+      "attleDatas\030\001 \003(\0132\030.PBSimulateWarBattleDa" +
+      "ta\"\210\001\n\023PBSimulateWarPlayer\0220\n\nplayerInfo" +
+      "\030\001 \002(\0132\034.SimulateWarBasePlayerStruct\022-\n\013" +
+      "battleDatas\030\002 \003(\0132\030.PBSimulateWarBattleD" +
+      "ata\022\020\n\010orderNum\030\003 \001(\005\"\214\001\n\027SimulateWarBat",
+      "tlePlayer\022,\n\006player\030\001 \002(\0132\034.SimulateWarB" +
+      "asePlayerStruct\022\021\n\tkillCount\030\002 \001(\005\022\017\n\007ar" +
+      "myCnt\030\003 \001(\005\022\016\n\006disCnt\030\004 \001(\005\022\017\n\007marchId\030\005" +
+      " \001(\t\"\320\001\n\033SimulateWarBasePlayerStruct\022\020\n\010" +
+      "serverId\030\001 \001(\t\022\020\n\010playerId\030\002 \001(\t\022\020\n\010guil" +
+      "dTag\030\003 \001(\t\022\017\n\007guildID\030\004 \001(\t\022\016\n\006pfIcon\030\006 " +
+      "\001(\t\022\014\n\004icon\030\007 \001(\005\022\023\n\013battlePoint\030\010 \001(\003\022\014" +
+      "\n\004name\030\t \001(\t\022\021\n\tguildFlag\030\n \001(\005\022\026\n\016cityP" +
+      "lantLevel\030\013 \001(\005\"\222\001\n\025SimulateWarBattelInf" +
+      "o\022\021\n\tpBattleId\030\001 \002(\t\022)\n\007playerA\030\002 \001(\0132\030.",
+      "SimulateWarBattlePlayer\022)\n\007playerB\030\003 \001(\013" +
+      "2\030.SimulateWarBattlePlayer\022\020\n\010winnerId\030\004" +
+      " \002(\t\"\214\002\n\024SimulateWarGuildInfo\022\n\n\002id\030\001 \002(" +
+      "\t\022\014\n\004name\030\002 \002(\t\022\013\n\003tag\030\003 \002(\t\022\020\n\010serverId" +
+      "\030\005 \002(\t\022\021\n\tteamCount\030\006 \001(\005\022\022\n\ntotalPower\030" +
+      "\007 \001(\003\022\020\n\010winCount\030\010 \001(\005\022 \n\013leftNumInfo\030\t" +
+      " \003(\0132\013.WayNumInfo\022+\n\tmvpPlayer\030\n \001(\0132\030.S" +
+      "imulateWarBattlePlayer\022\020\n\010guildTag\030\013 \001(\005" +
+      "\022!\n\014totalNumInfo\030\014 \003(\0132\013.WayNumInfo\"\215\001\n\026" +
+      "SimulateWarGuildBattle\022\021\n\tgBattleId\030\001 \001(",
+      "\t\022%\n\006guildA\030\003 \001(\0132\025.SimulateWarGuildInfo" +
+      "\022%\n\006guildB\030\004 \001(\0132\025.SimulateWarGuildInfo\022" +
+      "\022\n\nwinGuildId\030\005 \001(\t\"3\n\032SimulateWarBattle" +
+      "RecordReq\022\025\n\003way\030\001 \002(\0162\010.WayType\"`\n\033Simu" +
+      "lateWarBattleRecordResp\022\025\n\003way\030\001 \002(\0162\010.W" +
+      "ayType\022*\n\nbattleInfo\030\002 \003(\0132\026.SimulateWar" +
+      "BattelInfo\"D\n\025SimulateWarBattleList\022+\n\013b" +
+      "attleInfos\030\001 \003(\0132\026.SimulateWarBattelInfo" +
+      "\"\357\003\n\027PBSimulateWarBattleData\022\n\n\002id\030\001 \002(\t" +
+      "\022\025\n\003way\030\002 \002(\0162\010.WayType\022\'\n\010soldiers\030\003 \003(",
+      "\0132\025.PBSimulateWarSoldier\022\032\n\005heros\030\004 \003(\0132" +
+      "\013.PBHeroInfo\022)\n\014superSoldier\030\005 \001(\0132\023.PBS" +
+      "uperSoldierInfo\022\037\n\004effs\030\006 \003(\0132\021.PBSimula" +
+      "teWarEff\022%\n\013armourBrief\030\007 \001(\0132\020.ArmourBr" +
+      "iefInfo\022\023\n\013battleValue\030\010 \001(\005\022\017\n\007dressId\030" +
+      "\t \003(\005\022\033\n\023manhattanFuncUnlock\030\n \001(\010\022\'\n\rma" +
+      "nhattanInfo\030\013 \001(\0132\020.PBManhattanInfo\022\033\n\023m" +
+      "echacoreFuncUnlock\030\014 \001(\010\022\'\n\rmechacoreInf" +
+      "o\030\r \001(\0132\020.PBMechaCoreInfo\022\034\n\024starsplaneF" +
+      "uncUnlock\030\016 \001(\010\022)\n\016starsplaneInfo\030\017 \001(\0132",
+      "\021.PBStarsplaneInfo\"3\n\020PBSimulateWarEff\022\020" +
+      "\n\010effectId\030\001 \001(\005\022\r\n\005value\030\002 \001(\005\"\213\001\n\024PBSi" +
+      "mulateWarSoldier\022\016\n\006armyId\030\001 \001(\005\022\014\n\004star" +
+      "\030\002 \001(\005\022\r\n\005count\030\003 \001(\005\022\021\n\tplantStep\030\004 \001(\005" +
+      "\022\027\n\017plantSkillLevel\030\005 \001(\005\022\032\n\022plantMilita" +
+      "ryLevel\030\006 \001(\005*\226\001\n\030SimulateWarActivitySta" +
+      "te\022\017\n\013SW_NOT_OPEN\020\001\022\013\n\007SW_SHOW\020\002\022\016\n\nSW_S" +
+      "IGN_UP\020\003\022\r\n\tSW_MANAGE\020\004\022\014\n\010SW_MARCH\020\005\022\021\n" +
+      "\rSW_FIGHT_SHOW\020\006\022\r\n\tSW_REWARD\020\007\022\r\n\tSW_HI" +
+      "DDEN\020\010**\n\007WayType\022\007\n\003TOP\020\001\022\n\n\006MIDDLE\020\002\022\n",
+      "\n\006BOTTOM\020\003B\030\n\026com.hawk.game.protocol"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -31025,7 +31344,7 @@ public final class SimulateWar {
           internal_static_PBSimulateWarBattleData_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_PBSimulateWarBattleData_descriptor,
-              new java.lang.String[] { "Id", "Way", "Soldiers", "Heros", "SuperSoldier", "Effs", "ArmourBrief", "BattleValue", "DressId", "ManhattanFuncUnlock", "ManhattanInfo", "MechacoreFuncUnlock", "MechacoreInfo", });
+              new java.lang.String[] { "Id", "Way", "Soldiers", "Heros", "SuperSoldier", "Effs", "ArmourBrief", "BattleValue", "DressId", "ManhattanFuncUnlock", "ManhattanInfo", "MechacoreFuncUnlock", "MechacoreInfo", "StarsplaneFuncUnlock", "StarsplaneInfo", });
           internal_static_PBSimulateWarEff_descriptor =
             getDescriptor().getMessageTypes().get(29);
           internal_static_PBSimulateWarEff_fieldAccessorTable = new
@@ -31052,6 +31371,7 @@ public final class SimulateWar {
           com.hawk.game.protocol.Common.getDescriptor(),
           com.hawk.game.protocol.Manhattan.getDescriptor(),
           com.hawk.game.protocol.MechaCore.getDescriptor(),
+          com.hawk.game.protocol.Starsplane.getDescriptor(),
         }, assigner);
   }
 

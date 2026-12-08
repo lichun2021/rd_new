@@ -4961,6 +4961,32 @@ public final class GuildWar {
      * </pre>
      */
     int getXhjzGasline();
+
+    // optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+     *
+     * <pre>
+     * 星轨战机队伍汇总快照
+     * </pre>
+     */
+    boolean hasStarsPlane();
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+     *
+     * <pre>
+     * 星轨战机队伍汇总快照
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot getStarsPlane();
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+     *
+     * <pre>
+     * 星轨战机队伍汇总快照
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder getStarsPlaneOrBuilder();
   }
   /**
    * Protobuf type {@code GuildWarTeamInfo}
@@ -5117,6 +5143,19 @@ public final class GuildWar {
             case 136: {
               bitField0_ |= 0x00008000;
               xhjzGasline_ = input.readInt32();
+              break;
+            }
+            case 146: {
+              com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder subBuilder = null;
+              if (((bitField0_ & 0x00010000) == 0x00010000)) {
+                subBuilder = starsPlane_.toBuilder();
+              }
+              starsPlane_ = input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(starsPlane_);
+                starsPlane_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00010000;
               break;
             }
           }
@@ -5733,6 +5772,40 @@ public final class GuildWar {
       return xhjzGasline_;
     }
 
+    // optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;
+    public static final int STARSPLANE_FIELD_NUMBER = 18;
+    private com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot starsPlane_;
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+     *
+     * <pre>
+     * 星轨战机队伍汇总快照
+     * </pre>
+     */
+    public boolean hasStarsPlane() {
+      return ((bitField0_ & 0x00010000) == 0x00010000);
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+     *
+     * <pre>
+     * 星轨战机队伍汇总快照
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot getStarsPlane() {
+      return starsPlane_;
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+     *
+     * <pre>
+     * 星轨战机队伍汇总快照
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder getStarsPlaneOrBuilder() {
+      return starsPlane_;
+    }
+
     private void initFields() {
       pointType_ = com.hawk.game.protocol.World.WorldPointType.EMPTY;
       x_ = 0;
@@ -5751,6 +5824,7 @@ public final class GuildWar {
       isCenter_ = false;
       serverId_ = "";
       xhjzGasline_ = 0;
+      starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -5777,6 +5851,12 @@ public final class GuildWar {
       }
       for (int i = 0; i < getJoinMarchsCount(); i++) {
         if (!getJoinMarchs(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      if (hasStarsPlane()) {
+        if (!getStarsPlane().isInitialized()) {
           memoizedIsInitialized = 0;
           return false;
         }
@@ -5838,6 +5918,9 @@ public final class GuildWar {
       }
       if (((bitField0_ & 0x00008000) == 0x00008000)) {
         output.writeInt32(17, xhjzGasline_);
+      }
+      if (((bitField0_ & 0x00010000) == 0x00010000)) {
+        output.writeMessage(18, starsPlane_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -5915,6 +5998,10 @@ public final class GuildWar {
       if (((bitField0_ & 0x00008000) == 0x00008000)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(17, xhjzGasline_);
+      }
+      if (((bitField0_ & 0x00010000) == 0x00010000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(18, starsPlane_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -6030,6 +6117,7 @@ public final class GuildWar {
         if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           getLeaderMarchFieldBuilder();
           getJoinMarchsFieldBuilder();
+          getStarsPlaneFieldBuilder();
         }
       }
       private static Builder create() {
@@ -6080,6 +6168,12 @@ public final class GuildWar {
         bitField0_ = (bitField0_ & ~0x00008000);
         xhjzGasline_ = 0;
         bitField0_ = (bitField0_ & ~0x00010000);
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance();
+        } else {
+          starsPlaneBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00020000);
         return this;
       }
 
@@ -6185,6 +6279,14 @@ public final class GuildWar {
           to_bitField0_ |= 0x00008000;
         }
         result.xhjzGasline_ = xhjzGasline_;
+        if (((from_bitField0_ & 0x00020000) == 0x00020000)) {
+          to_bitField0_ |= 0x00010000;
+        }
+        if (starsPlaneBuilder_ == null) {
+          result.starsPlane_ = starsPlane_;
+        } else {
+          result.starsPlane_ = starsPlaneBuilder_.build();
+        }
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -6283,6 +6385,9 @@ public final class GuildWar {
         if (other.hasXhjzGasline()) {
           setXhjzGasline(other.getXhjzGasline());
         }
+        if (other.hasStarsPlane()) {
+          mergeStarsPlane(other.getStarsPlane());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -6308,6 +6413,12 @@ public final class GuildWar {
         }
         for (int i = 0; i < getJoinMarchsCount(); i++) {
           if (!getJoinMarchs(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        if (hasStarsPlane()) {
+          if (!getStarsPlane().isInitialized()) {
             
             return false;
           }
@@ -7727,6 +7838,159 @@ public final class GuildWar {
         return this;
       }
 
+      // optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;
+      private com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder> starsPlaneBuilder_;
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+       *
+       * <pre>
+       * 星轨战机队伍汇总快照
+       * </pre>
+       */
+      public boolean hasStarsPlane() {
+        return ((bitField0_ & 0x00020000) == 0x00020000);
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+       *
+       * <pre>
+       * 星轨战机队伍汇总快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot getStarsPlane() {
+        if (starsPlaneBuilder_ == null) {
+          return starsPlane_;
+        } else {
+          return starsPlaneBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+       *
+       * <pre>
+       * 星轨战机队伍汇总快照
+       * </pre>
+       */
+      public Builder setStarsPlane(com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot value) {
+        if (starsPlaneBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          starsPlane_ = value;
+          onChanged();
+        } else {
+          starsPlaneBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00020000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+       *
+       * <pre>
+       * 星轨战机队伍汇总快照
+       * </pre>
+       */
+      public Builder setStarsPlane(
+          com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder builderForValue) {
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = builderForValue.build();
+          onChanged();
+        } else {
+          starsPlaneBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00020000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+       *
+       * <pre>
+       * 星轨战机队伍汇总快照
+       * </pre>
+       */
+      public Builder mergeStarsPlane(com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot value) {
+        if (starsPlaneBuilder_ == null) {
+          if (((bitField0_ & 0x00020000) == 0x00020000) &&
+              starsPlane_ != com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance()) {
+            starsPlane_ =
+              com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.newBuilder(starsPlane_).mergeFrom(value).buildPartial();
+          } else {
+            starsPlane_ = value;
+          }
+          onChanged();
+        } else {
+          starsPlaneBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00020000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+       *
+       * <pre>
+       * 星轨战机队伍汇总快照
+       * </pre>
+       */
+      public Builder clearStarsPlane() {
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.getDefaultInstance();
+          onChanged();
+        } else {
+          starsPlaneBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00020000);
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+       *
+       * <pre>
+       * 星轨战机队伍汇总快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder getStarsPlaneBuilder() {
+        bitField0_ |= 0x00020000;
+        onChanged();
+        return getStarsPlaneFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+       *
+       * <pre>
+       * 星轨战机队伍汇总快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder getStarsPlaneOrBuilder() {
+        if (starsPlaneBuilder_ != null) {
+          return starsPlaneBuilder_.getMessageOrBuilder();
+        } else {
+          return starsPlane_;
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.TeamSnapshot starsPlane = 18;</code>
+       *
+       * <pre>
+       * 星轨战机队伍汇总快照
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder> 
+          getStarsPlaneFieldBuilder() {
+        if (starsPlaneBuilder_ == null) {
+          starsPlaneBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.TeamSnapshotOrBuilder>(
+                  starsPlane_,
+                  getParentForChildren(),
+                  isClean());
+          starsPlane_ = null;
+        }
+        return starsPlaneBuilder_;
+      }
+
       // @@protoc_insertion_point(builder_scope:GuildWarTeamInfo)
     }
 
@@ -8112,6 +8376,32 @@ public final class GuildWar {
      * </pre>
      */
     int getFgylSkill();
+
+    // optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+     *
+     * <pre>
+     * 星轨战机成员快照
+     * </pre>
+     */
+    boolean hasStarsPlane();
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+     *
+     * <pre>
+     * 星轨战机成员快照
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot getStarsPlane();
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+     *
+     * <pre>
+     * 星轨战机成员快照
+     * </pre>
+     */
+    com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder getStarsPlaneOrBuilder();
   }
   /**
    * Protobuf type {@code GuildWarSingleInfo}
@@ -8266,6 +8556,19 @@ public final class GuildWar {
             case 128: {
               bitField0_ |= 0x00002000;
               fgylSkill_ = input.readInt32();
+              break;
+            }
+            case 138: {
+              com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder subBuilder = null;
+              if (((bitField0_ & 0x00004000) == 0x00004000)) {
+                subBuilder = starsPlane_.toBuilder();
+              }
+              starsPlane_ = input.readMessage(com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(starsPlane_);
+                starsPlane_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00004000;
               break;
             }
           }
@@ -8882,6 +9185,40 @@ public final class GuildWar {
       return fgylSkill_;
     }
 
+    // optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;
+    public static final int STARSPLANE_FIELD_NUMBER = 17;
+    private com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot starsPlane_;
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+     *
+     * <pre>
+     * 星轨战机成员快照
+     * </pre>
+     */
+    public boolean hasStarsPlane() {
+      return ((bitField0_ & 0x00004000) == 0x00004000);
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+     *
+     * <pre>
+     * 星轨战机成员快照
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot getStarsPlane() {
+      return starsPlane_;
+    }
+    /**
+     * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+     *
+     * <pre>
+     * 星轨战机成员快照
+     * </pre>
+     */
+    public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder getStarsPlaneOrBuilder() {
+      return starsPlane_;
+    }
+
     private void initFields() {
       playerId_ = "";
       playerName_ = "";
@@ -8899,6 +9236,7 @@ public final class GuildWar {
       notFormation_ = false;
       delFormationNotice_ = false;
       fgylSkill_ = 0;
+      starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -8919,6 +9257,12 @@ public final class GuildWar {
       }
       for (int i = 0; i < getArmysCount(); i++) {
         if (!getArmys(i).isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      if (hasStarsPlane()) {
+        if (!getStarsPlane().isInitialized()) {
           memoizedIsInitialized = 0;
           return false;
         }
@@ -8977,6 +9321,9 @@ public final class GuildWar {
       }
       if (((bitField0_ & 0x00002000) == 0x00002000)) {
         output.writeInt32(16, fgylSkill_);
+      }
+      if (((bitField0_ & 0x00004000) == 0x00004000)) {
+        output.writeMessage(17, starsPlane_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -9050,6 +9397,10 @@ public final class GuildWar {
       if (((bitField0_ & 0x00002000) == 0x00002000)) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(16, fgylSkill_);
+      }
+      if (((bitField0_ & 0x00004000) == 0x00004000)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(17, starsPlane_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -9166,6 +9517,7 @@ public final class GuildWar {
           getArmysFieldBuilder();
           getHeroInfoFieldBuilder();
           getSsoldierFieldBuilder();
+          getStarsPlaneFieldBuilder();
         }
       }
       private static Builder create() {
@@ -9218,6 +9570,12 @@ public final class GuildWar {
         bitField0_ = (bitField0_ & ~0x00004000);
         fgylSkill_ = 0;
         bitField0_ = (bitField0_ & ~0x00008000);
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance();
+        } else {
+          starsPlaneBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00010000);
         return this;
       }
 
@@ -9324,6 +9682,14 @@ public final class GuildWar {
           to_bitField0_ |= 0x00002000;
         }
         result.fgylSkill_ = fgylSkill_;
+        if (((from_bitField0_ & 0x00010000) == 0x00010000)) {
+          to_bitField0_ |= 0x00004000;
+        }
+        if (starsPlaneBuilder_ == null) {
+          result.starsPlane_ = starsPlane_;
+        } else {
+          result.starsPlane_ = starsPlaneBuilder_.build();
+        }
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -9442,6 +9808,9 @@ public final class GuildWar {
         if (other.hasFgylSkill()) {
           setFgylSkill(other.getFgylSkill());
         }
+        if (other.hasStarsPlane()) {
+          mergeStarsPlane(other.getStarsPlane());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -9461,6 +9830,12 @@ public final class GuildWar {
         }
         for (int i = 0; i < getArmysCount(); i++) {
           if (!getArmys(i).isInitialized()) {
+            
+            return false;
+          }
+        }
+        if (hasStarsPlane()) {
+          if (!getStarsPlane().isInitialized()) {
             
             return false;
           }
@@ -11058,6 +11433,159 @@ public final class GuildWar {
         fgylSkill_ = 0;
         onChanged();
         return this;
+      }
+
+      // optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;
+      private com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder> starsPlaneBuilder_;
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public boolean hasStarsPlane() {
+        return ((bitField0_ & 0x00010000) == 0x00010000);
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot getStarsPlane() {
+        if (starsPlaneBuilder_ == null) {
+          return starsPlane_;
+        } else {
+          return starsPlaneBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public Builder setStarsPlane(com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot value) {
+        if (starsPlaneBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          starsPlane_ = value;
+          onChanged();
+        } else {
+          starsPlaneBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00010000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public Builder setStarsPlane(
+          com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder builderForValue) {
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = builderForValue.build();
+          onChanged();
+        } else {
+          starsPlaneBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00010000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public Builder mergeStarsPlane(com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot value) {
+        if (starsPlaneBuilder_ == null) {
+          if (((bitField0_ & 0x00010000) == 0x00010000) &&
+              starsPlane_ != com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance()) {
+            starsPlane_ =
+              com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.newBuilder(starsPlane_).mergeFrom(value).buildPartial();
+          } else {
+            starsPlane_ = value;
+          }
+          onChanged();
+        } else {
+          starsPlaneBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00010000;
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public Builder clearStarsPlane() {
+        if (starsPlaneBuilder_ == null) {
+          starsPlane_ = com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.getDefaultInstance();
+          onChanged();
+        } else {
+          starsPlaneBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00010000);
+        return this;
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder getStarsPlaneBuilder() {
+        bitField0_ |= 0x00010000;
+        onChanged();
+        return getStarsPlaneFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      public com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder getStarsPlaneOrBuilder() {
+        if (starsPlaneBuilder_ != null) {
+          return starsPlaneBuilder_.getMessageOrBuilder();
+        } else {
+          return starsPlane_;
+        }
+      }
+      /**
+       * <code>optional .StarsPlaneLocalV1.MemberSnapshot starsPlane = 17;</code>
+       *
+       * <pre>
+       * 星轨战机成员快照
+       * </pre>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder> 
+          getStarsPlaneFieldBuilder() {
+        if (starsPlaneBuilder_ == null) {
+          starsPlaneBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshot.Builder, com.hawk.game.protocol.StarsPlaneLocalV1.MemberSnapshotOrBuilder>(
+                  starsPlane_,
+                  getParentForChildren(),
+                  isClean());
+          starsPlane_ = null;
+        }
+        return starsPlaneBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:GuildWarSingleInfo)
@@ -22449,77 +22977,80 @@ public final class GuildWar {
   static {
     java.lang.String[] descriptorData = {
       "\n\016GuildWar.proto\032\nArmy.proto\032\013World.prot" +
-      "o\032\nHero.proto\032\022SuperSoldier.proto\"9\n\023HPG" +
-      "uildWarCountPush\022\r\n\005count\030\001 \002(\005\022\023\n\013massE" +
-      "ndTime\030\002 \003(\003\"\'\n\024HPGetGuildWarInfoReq\022\017\n\007" +
-      "marchId\030\001 \001(\t\":\n\025HPGetGuildWarInfoResp\022!" +
-      "\n\010guildWar\030\001 \003(\0132\017.GuildWarShowPB\"-\n\032HPG" +
-      "etGuildWarSingleInfoReq\022\017\n\007marchId\030\001 \002(\t" +
-      "\"\233\002\n\016GuildWarShowPB\022\017\n\007marchId\030\001 \002(\t\022\"\n\t" +
-      "marchType\030\002 \002(\0162\017.WorldMarchType\022&\n\013marc" +
-      "hStatus\030\003 \002(\0162\021.WorldMarchStatus\022\017\n\007endT",
-      "ime\030\004 \002(\003\022%\n\ninitiative\030\005 \002(\0132\021.GuildWar" +
-      "TeamInfo\022$\n\tpassivity\030\006 \002(\0132\021.GuildWarTe" +
-      "amInfo\022\r\n\005isatk\030\007 \001(\010\022\026\n\016formationIndex\030" +
-      "\010 \001(\005\022\025\n\rformationName\030\t \001(\t\022\020\n\010needJoin" +
-      "\030\n \001(\010\"\220\003\n\020GuildWarTeamInfo\022\"\n\tpointType" +
-      "\030\001 \002(\0162\017.WorldPointType\022\t\n\001x\030\002 \002(\005\022\t\n\001y\030" +
-      "\003 \002(\005\022\027\n\017leaderArmyLimit\030\004 \001(\005\022\021\n\tgridCo" +
-      "unt\030\005 \001(\005\022\020\n\010guildTag\030\006 \001(\t\022(\n\013leaderMar" +
-      "ch\030\007 \001(\0132\023.GuildWarSingleInfo\022\'\n\njoinMar" +
-      "chs\030\010 \003(\0132\023.GuildWarSingleInfo\022\021\n\tmonste",
-      "rId\030\t \001(\005\022\021\n\tyuriTimes\030\n \001(\005\022\026\n\016guildBui" +
-      "ldName\030\013 \001(\t\022\021\n\tcityLevel\030\014 \001(\005\022\026\n\016reach" +
-      "ArmyCount\030\r \001(\005\022\017\n\007guildId\030\016 \001(\t\022\020\n\010isCe" +
-      "nter\030\017 \001(\010\022\020\n\010serverId\030\020 \001(\t\022\023\n\013xhjzGasl" +
-      "ine\030\021 \001(\005\"\207\003\n\022GuildWarSingleInfo\022\020\n\010play" +
-      "erId\030\001 \002(\t\022\022\n\nplayerName\030\002 \002(\t\022\016\n\006iconId" +
-      "\030\003 \002(\005\022\016\n\006pfIcon\030\004 \001(\t\022\035\n\005armys\030\005 \003(\0132\016." +
-      "ArmySoldierPB\022\035\n\010heroInfo\030\006 \003(\0132\013.PBHero" +
-      "Info\022&\n\013marchStatus\030\007 \001(\0162\021.WorldMarchSt" +
-      "atus\022\017\n\007marchId\030\010 \001(\t\022\017\n\007endTime\030\t \001(\003\022\021",
-      "\n\tstartTime\030\n \001(\003\022\023\n\013journeyTime\030\013 \001(\003\022%" +
-      "\n\010ssoldier\030\014 \001(\0132\023.PBSuperSoldierInfo\022\017\n" +
-      "\007notJoin\030\r \001(\010\022\024\n\014notFormation\030\016 \001(\010\022\032\n\022" +
-      "delFormationNotice\030\017 \001(\010\022\021\n\tfgylSkill\030\020 " +
-      "\001(\005\"C\n\024HPGuildWarRecordResp\022+\n\016guildWarR" +
-      "ecord\030\001 \003(\0132\023.HPGuildWarRecordPB\"\201\001\n\022HPG" +
-      "uildWarRecordPB\022#\n\tattPlayer\030\001 \002(\0132\020.HPW" +
-      "arPlayerInfo\022#\n\tdefPlayer\030\002 \002(\0132\020.HPWarP" +
-      "layerInfo\022\020\n\010winTimes\030\003 \002(\005\022\017\n\007warTime\030\004" +
-      " \002(\003\"\341\002\n\017HPWarPlayerInfo\022\014\n\004type\030\001 \002(\005\022\020",
-      "\n\010playerId\030\002 \001(\t\022\022\n\nplayerName\030\003 \001(\t\022\014\n\004" +
-      "icon\030\004 \001(\005\022\014\n\004posX\030\005 \001(\005\022\014\n\004posY\030\006 \001(\005\022\017" +
-      "\n\007armyNum\030\007 \001(\005\022 \n\010armyInfo\030\010 \003(\0132\016.Army" +
-      "SoldierPB\022\016\n\006status\030\t \001(\005\022\021\n\tstartTime\030\n" +
-      " \001(\003\022\017\n\007endTime\030\013 \001(\003\022\020\n\010guildTag\030\014 \001(\t\022" +
-      "\017\n\007marchId\030\r \001(\t\022\017\n\007guardId\030\016 \001(\005\022\017\n\007man" +
-      "orId\030\017 \001(\005\022\016\n\006pfIcon\030\020 \001(\t\022#\n\007warType\030\021 " +
-      "\002(\0162\022.GuildWarMarchType\022\017\n\007guildId\030\022 \001(\t" +
-      "\"5\n\036WorldMassMarchBuyExtraItemsReq\022\023\n\013ce" +
-      "llMarchId\030\001 \002(\t\"6\n#WorldQuarteredMarchBu",
-      "yExtraItemsReq\022\017\n\007marchId\030\001 \002(\t\"A\n\024PushG" +
-      "uildWarBuyItems\022\023\n\013cellMarchId\030\001 \002(\t\022\024\n\014" +
-      "buyItemTimes\030\002 \002(\005\"t\n\025PushAllQuarteredMa" +
-      "rch\022)\n\010pushType\030\001 \002(\0162\027.PushQuarteredMar" +
-      "chType\022\037\n\004team\030\002 \001(\0132\021.GuildWarTeamInfo\022" +
-      "\017\n\007guildId\030\003 \002(\t\"\213\001\n\031PushQuarteredMarchD" +
-      "elItem\022)\n\010pushType\030\001 \002(\0162\027.PushQuartered" +
-      "MarchType\022\017\n\007guildId\030\002 \002(\t\022\017\n\007marchId\030\003 " +
-      "\002(\t\022\020\n\010playerId\030\004 \002(\t\022\017\n\007manorId\030\005 \001(\005\"\214" +
-      "\001\n\034PushQuarteredMarchUpdateItem\022)\n\010pushT",
-      "ype\030\001 \002(\0162\027.PushQuarteredMarchType\022\017\n\007gu" +
-      "ildId\030\002 \002(\t\022\037\n\006showPB\030\003 \002(\0132\017.GuildWarSh" +
-      "owPB\022\017\n\007manorId\030\004 \001(\005\"\177\n\032PushQuarteredMa" +
-      "rchBuyItems\022)\n\010pushType\030\001 \002(\0162\027.PushQuar" +
-      "teredMarchType\022\017\n\007guildId\030\002 \002(\t\022\024\n\014buyIt" +
-      "emTimes\030\003 \002(\005\022\017\n\007manorId\030\004 \001(\005\"&\n\025PushNe" +
-      "wGuildWarRecord\022\r\n\005count\030\001 \002(\005*3\n\021GuildW" +
-      "arMarchType\022\017\n\013SINGLE_TYPE\020\001\022\r\n\tMASS_TYP" +
-      "E\020\002*m\n\026PushQuarteredMarchType\022\030\n\024PUSH_QU" +
-      "ARTERED_MANOR\020\001\022\034\n\030PUSH_QUARTERED_PRESID",
-      "ENT\020\002\022\033\n\027PUSH_QUARTERED_BUILDING\020\003B\030\n\026co" +
-      "m.hawk.game.protocol"
+      "o\032\nHero.proto\032\022SuperSoldier.proto\032\027Stars" +
+      "PlaneLocalV1.proto\"9\n\023HPGuildWarCountPus" +
+      "h\022\r\n\005count\030\001 \002(\005\022\023\n\013massEndTime\030\002 \003(\003\"\'\n" +
+      "\024HPGetGuildWarInfoReq\022\017\n\007marchId\030\001 \001(\t\":" +
+      "\n\025HPGetGuildWarInfoResp\022!\n\010guildWar\030\001 \003(" +
+      "\0132\017.GuildWarShowPB\"-\n\032HPGetGuildWarSingl" +
+      "eInfoReq\022\017\n\007marchId\030\001 \002(\t\"\233\002\n\016GuildWarSh" +
+      "owPB\022\017\n\007marchId\030\001 \002(\t\022\"\n\tmarchType\030\002 \002(\016" +
+      "2\017.WorldMarchType\022&\n\013marchStatus\030\003 \002(\0162\021",
+      ".WorldMarchStatus\022\017\n\007endTime\030\004 \002(\003\022%\n\nin" +
+      "itiative\030\005 \002(\0132\021.GuildWarTeamInfo\022$\n\tpas" +
+      "sivity\030\006 \002(\0132\021.GuildWarTeamInfo\022\r\n\005isatk" +
+      "\030\007 \001(\010\022\026\n\016formationIndex\030\010 \001(\005\022\025\n\rformat" +
+      "ionName\030\t \001(\t\022\020\n\010needJoin\030\n \001(\010\"\305\003\n\020Guil" +
+      "dWarTeamInfo\022\"\n\tpointType\030\001 \002(\0162\017.WorldP" +
+      "ointType\022\t\n\001x\030\002 \002(\005\022\t\n\001y\030\003 \002(\005\022\027\n\017leader" +
+      "ArmyLimit\030\004 \001(\005\022\021\n\tgridCount\030\005 \001(\005\022\020\n\010gu" +
+      "ildTag\030\006 \001(\t\022(\n\013leaderMarch\030\007 \001(\0132\023.Guil" +
+      "dWarSingleInfo\022\'\n\njoinMarchs\030\010 \003(\0132\023.Gui",
+      "ldWarSingleInfo\022\021\n\tmonsterId\030\t \001(\005\022\021\n\tyu" +
+      "riTimes\030\n \001(\005\022\026\n\016guildBuildName\030\013 \001(\t\022\021\n" +
+      "\tcityLevel\030\014 \001(\005\022\026\n\016reachArmyCount\030\r \001(\005" +
+      "\022\017\n\007guildId\030\016 \001(\t\022\020\n\010isCenter\030\017 \001(\010\022\020\n\010s" +
+      "erverId\030\020 \001(\t\022\023\n\013xhjzGasline\030\021 \001(\005\0223\n\nst" +
+      "arsPlane\030\022 \001(\0132\037.StarsPlaneLocalV1.TeamS" +
+      "napshot\"\276\003\n\022GuildWarSingleInfo\022\020\n\010player" +
+      "Id\030\001 \002(\t\022\022\n\nplayerName\030\002 \002(\t\022\016\n\006iconId\030\003" +
+      " \002(\005\022\016\n\006pfIcon\030\004 \001(\t\022\035\n\005armys\030\005 \003(\0132\016.Ar" +
+      "mySoldierPB\022\035\n\010heroInfo\030\006 \003(\0132\013.PBHeroIn",
+      "fo\022&\n\013marchStatus\030\007 \001(\0162\021.WorldMarchStat" +
+      "us\022\017\n\007marchId\030\010 \001(\t\022\017\n\007endTime\030\t \001(\003\022\021\n\t" +
+      "startTime\030\n \001(\003\022\023\n\013journeyTime\030\013 \001(\003\022%\n\010" +
+      "ssoldier\030\014 \001(\0132\023.PBSuperSoldierInfo\022\017\n\007n" +
+      "otJoin\030\r \001(\010\022\024\n\014notFormation\030\016 \001(\010\022\032\n\022de" +
+      "lFormationNotice\030\017 \001(\010\022\021\n\tfgylSkill\030\020 \001(" +
+      "\005\0225\n\nstarsPlane\030\021 \001(\0132!.StarsPlaneLocalV" +
+      "1.MemberSnapshot\"C\n\024HPGuildWarRecordResp" +
+      "\022+\n\016guildWarRecord\030\001 \003(\0132\023.HPGuildWarRec" +
+      "ordPB\"\201\001\n\022HPGuildWarRecordPB\022#\n\tattPlaye",
+      "r\030\001 \002(\0132\020.HPWarPlayerInfo\022#\n\tdefPlayer\030\002" +
+      " \002(\0132\020.HPWarPlayerInfo\022\020\n\010winTimes\030\003 \002(\005" +
+      "\022\017\n\007warTime\030\004 \002(\003\"\341\002\n\017HPWarPlayerInfo\022\014\n" +
+      "\004type\030\001 \002(\005\022\020\n\010playerId\030\002 \001(\t\022\022\n\nplayerN" +
+      "ame\030\003 \001(\t\022\014\n\004icon\030\004 \001(\005\022\014\n\004posX\030\005 \001(\005\022\014\n" +
+      "\004posY\030\006 \001(\005\022\017\n\007armyNum\030\007 \001(\005\022 \n\010armyInfo" +
+      "\030\010 \003(\0132\016.ArmySoldierPB\022\016\n\006status\030\t \001(\005\022\021" +
+      "\n\tstartTime\030\n \001(\003\022\017\n\007endTime\030\013 \001(\003\022\020\n\010gu" +
+      "ildTag\030\014 \001(\t\022\017\n\007marchId\030\r \001(\t\022\017\n\007guardId" +
+      "\030\016 \001(\005\022\017\n\007manorId\030\017 \001(\005\022\016\n\006pfIcon\030\020 \001(\t\022",
+      "#\n\007warType\030\021 \002(\0162\022.GuildWarMarchType\022\017\n\007" +
+      "guildId\030\022 \001(\t\"5\n\036WorldMassMarchBuyExtraI" +
+      "temsReq\022\023\n\013cellMarchId\030\001 \002(\t\"6\n#WorldQua" +
+      "rteredMarchBuyExtraItemsReq\022\017\n\007marchId\030\001" +
+      " \002(\t\"A\n\024PushGuildWarBuyItems\022\023\n\013cellMarc" +
+      "hId\030\001 \002(\t\022\024\n\014buyItemTimes\030\002 \002(\005\"t\n\025PushA" +
+      "llQuarteredMarch\022)\n\010pushType\030\001 \002(\0162\027.Pus" +
+      "hQuarteredMarchType\022\037\n\004team\030\002 \001(\0132\021.Guil" +
+      "dWarTeamInfo\022\017\n\007guildId\030\003 \002(\t\"\213\001\n\031PushQu" +
+      "arteredMarchDelItem\022)\n\010pushType\030\001 \002(\0162\027.",
+      "PushQuarteredMarchType\022\017\n\007guildId\030\002 \002(\t\022" +
+      "\017\n\007marchId\030\003 \002(\t\022\020\n\010playerId\030\004 \002(\t\022\017\n\007ma" +
+      "norId\030\005 \001(\005\"\214\001\n\034PushQuarteredMarchUpdate" +
+      "Item\022)\n\010pushType\030\001 \002(\0162\027.PushQuarteredMa" +
+      "rchType\022\017\n\007guildId\030\002 \002(\t\022\037\n\006showPB\030\003 \002(\013" +
+      "2\017.GuildWarShowPB\022\017\n\007manorId\030\004 \001(\005\"\177\n\032Pu" +
+      "shQuarteredMarchBuyItems\022)\n\010pushType\030\001 \002" +
+      "(\0162\027.PushQuarteredMarchType\022\017\n\007guildId\030\002" +
+      " \002(\t\022\024\n\014buyItemTimes\030\003 \002(\005\022\017\n\007manorId\030\004 " +
+      "\001(\005\"&\n\025PushNewGuildWarRecord\022\r\n\005count\030\001 ",
+      "\002(\005*3\n\021GuildWarMarchType\022\017\n\013SINGLE_TYPE\020" +
+      "\001\022\r\n\tMASS_TYPE\020\002*m\n\026PushQuarteredMarchTy" +
+      "pe\022\030\n\024PUSH_QUARTERED_MANOR\020\001\022\034\n\030PUSH_QUA" +
+      "RTERED_PRESIDENT\020\002\022\033\n\027PUSH_QUARTERED_BUI" +
+      "LDING\020\003B\030\n\026com.hawk.game.protocol"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -22561,13 +23092,13 @@ public final class GuildWar {
           internal_static_GuildWarTeamInfo_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_GuildWarTeamInfo_descriptor,
-              new java.lang.String[] { "PointType", "X", "Y", "LeaderArmyLimit", "GridCount", "GuildTag", "LeaderMarch", "JoinMarchs", "MonsterId", "YuriTimes", "GuildBuildName", "CityLevel", "ReachArmyCount", "GuildId", "IsCenter", "ServerId", "XhjzGasline", });
+              new java.lang.String[] { "PointType", "X", "Y", "LeaderArmyLimit", "GridCount", "GuildTag", "LeaderMarch", "JoinMarchs", "MonsterId", "YuriTimes", "GuildBuildName", "CityLevel", "ReachArmyCount", "GuildId", "IsCenter", "ServerId", "XhjzGasline", "StarsPlane", });
           internal_static_GuildWarSingleInfo_descriptor =
             getDescriptor().getMessageTypes().get(6);
           internal_static_GuildWarSingleInfo_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_GuildWarSingleInfo_descriptor,
-              new java.lang.String[] { "PlayerId", "PlayerName", "IconId", "PfIcon", "Armys", "HeroInfo", "MarchStatus", "MarchId", "EndTime", "StartTime", "JourneyTime", "Ssoldier", "NotJoin", "NotFormation", "DelFormationNotice", "FgylSkill", });
+              new java.lang.String[] { "PlayerId", "PlayerName", "IconId", "PfIcon", "Armys", "HeroInfo", "MarchStatus", "MarchId", "EndTime", "StartTime", "JourneyTime", "Ssoldier", "NotJoin", "NotFormation", "DelFormationNotice", "FgylSkill", "StarsPlane", });
           internal_static_HPGuildWarRecordResp_descriptor =
             getDescriptor().getMessageTypes().get(7);
           internal_static_HPGuildWarRecordResp_fieldAccessorTable = new
@@ -22644,6 +23175,7 @@ public final class GuildWar {
           com.hawk.game.protocol.World.getDescriptor(),
           com.hawk.game.protocol.Hero.getDescriptor(),
           com.hawk.game.protocol.SuperSoldier.getDescriptor(),
+          com.hawk.game.protocol.StarsPlaneLocalV1.getDescriptor(),
         }, assigner);
   }
 

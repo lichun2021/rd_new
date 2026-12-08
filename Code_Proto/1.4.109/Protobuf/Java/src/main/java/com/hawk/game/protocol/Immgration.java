@@ -6145,6 +6145,24 @@ public final class Immgration {
      */
     com.google.protobuf.ByteString
         getPlayerIdBytes();
+
+    // optional int32 type = 3;
+    /**
+     * <code>optional int32 type = 3;</code>
+     *
+     * <pre>
+     * 移民类型（普通/回流/赛季）
+     * </pre>
+     */
+    boolean hasType();
+    /**
+     * <code>optional int32 type = 3;</code>
+     *
+     * <pre>
+     * 移民类型（普通/回流/赛季）
+     * </pre>
+     */
+    int getType();
   }
   /**
    * Protobuf type {@code ImmgrationServerReq}
@@ -6209,6 +6227,11 @@ public final class Immgration {
             case 18: {
               bitField0_ |= 0x00000002;
               playerId_ = input.readBytes();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              type_ = input.readInt32();
               break;
             }
           }
@@ -6361,9 +6384,34 @@ public final class Immgration {
       }
     }
 
+    // optional int32 type = 3;
+    public static final int TYPE_FIELD_NUMBER = 3;
+    private int type_;
+    /**
+     * <code>optional int32 type = 3;</code>
+     *
+     * <pre>
+     * 移民类型（普通/回流/赛季）
+     * </pre>
+     */
+    public boolean hasType() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 type = 3;</code>
+     *
+     * <pre>
+     * 移民类型（普通/回流/赛季）
+     * </pre>
+     */
+    public int getType() {
+      return type_;
+    }
+
     private void initFields() {
       tarServerId_ = "";
       playerId_ = "";
+      type_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -6387,6 +6435,9 @@ public final class Immgration {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeBytes(2, getPlayerIdBytes());
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, type_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -6403,6 +6454,10 @@ public final class Immgration {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(2, getPlayerIdBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, type_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -6528,6 +6583,8 @@ public final class Immgration {
         bitField0_ = (bitField0_ & ~0x00000001);
         playerId_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
+        type_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -6564,6 +6621,10 @@ public final class Immgration {
           to_bitField0_ |= 0x00000002;
         }
         result.playerId_ = playerId_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.type_ = type_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -6589,6 +6650,9 @@ public final class Immgration {
           bitField0_ |= 0x00000002;
           playerId_ = other.playerId_;
           onChanged();
+        }
+        if (other.hasType()) {
+          setType(other.getType());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -6817,6 +6881,55 @@ public final class Immgration {
         return this;
       }
 
+      // optional int32 type = 3;
+      private int type_ ;
+      /**
+       * <code>optional int32 type = 3;</code>
+       *
+       * <pre>
+       * 移民类型（普通/回流/赛季）
+       * </pre>
+       */
+      public boolean hasType() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 type = 3;</code>
+       *
+       * <pre>
+       * 移民类型（普通/回流/赛季）
+       * </pre>
+       */
+      public int getType() {
+        return type_;
+      }
+      /**
+       * <code>optional int32 type = 3;</code>
+       *
+       * <pre>
+       * 移民类型（普通/回流/赛季）
+       * </pre>
+       */
+      public Builder setType(int value) {
+        bitField0_ |= 0x00000004;
+        type_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 type = 3;</code>
+       *
+       * <pre>
+       * 移民类型（普通/回流/赛季）
+       * </pre>
+       */
+      public Builder clearType() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        type_ = 0;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:ImmgrationServerReq)
     }
 
@@ -6875,6 +6988,24 @@ public final class Immgration {
      */
     com.google.protobuf.ByteString
         getTarServerIdBytes();
+
+    // optional int32 type = 3;
+    /**
+     * <code>optional int32 type = 3;</code>
+     *
+     * <pre>
+     * 移民类型
+     * </pre>
+     */
+    boolean hasType();
+    /**
+     * <code>optional int32 type = 3;</code>
+     *
+     * <pre>
+     * 移民类型
+     * </pre>
+     */
+    int getType();
   }
   /**
    * Protobuf type {@code ImmgrationServerResp}
@@ -6935,6 +7066,11 @@ public final class Immgration {
             case 18: {
               bitField0_ |= 0x00000002;
               tarServerId_ = input.readBytes();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              type_ = input.readInt32();
               break;
             }
           }
@@ -7056,9 +7192,34 @@ public final class Immgration {
       }
     }
 
+    // optional int32 type = 3;
+    public static final int TYPE_FIELD_NUMBER = 3;
+    private int type_;
+    /**
+     * <code>optional int32 type = 3;</code>
+     *
+     * <pre>
+     * 移民类型
+     * </pre>
+     */
+    public boolean hasType() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 type = 3;</code>
+     *
+     * <pre>
+     * 移民类型
+     * </pre>
+     */
+    public int getType() {
+      return type_;
+    }
+
     private void initFields() {
       code_ = 0;
       tarServerId_ = "";
+      type_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -7082,6 +7243,9 @@ public final class Immgration {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         output.writeBytes(2, getTarServerIdBytes());
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, type_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -7098,6 +7262,10 @@ public final class Immgration {
       if (((bitField0_ & 0x00000002) == 0x00000002)) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(2, getTarServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, type_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -7219,6 +7387,8 @@ public final class Immgration {
         bitField0_ = (bitField0_ & ~0x00000001);
         tarServerId_ = "";
         bitField0_ = (bitField0_ & ~0x00000002);
+        type_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -7255,6 +7425,10 @@ public final class Immgration {
           to_bitField0_ |= 0x00000002;
         }
         result.tarServerId_ = tarServerId_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.type_ = type_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -7278,6 +7452,9 @@ public final class Immgration {
           bitField0_ |= 0x00000002;
           tarServerId_ = other.tarServerId_;
           onChanged();
+        }
+        if (other.hasType()) {
+          setType(other.getType());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -7453,6 +7630,55 @@ public final class Immgration {
   }
   bitField0_ |= 0x00000002;
         tarServerId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // optional int32 type = 3;
+      private int type_ ;
+      /**
+       * <code>optional int32 type = 3;</code>
+       *
+       * <pre>
+       * 移民类型
+       * </pre>
+       */
+      public boolean hasType() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 type = 3;</code>
+       *
+       * <pre>
+       * 移民类型
+       * </pre>
+       */
+      public int getType() {
+        return type_;
+      }
+      /**
+       * <code>optional int32 type = 3;</code>
+       *
+       * <pre>
+       * 移民类型
+       * </pre>
+       */
+      public Builder setType(int value) {
+        bitField0_ |= 0x00000004;
+        type_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 type = 3;</code>
+       *
+       * <pre>
+       * 移民类型
+       * </pre>
+       */
+      public Builder clearType() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        type_ = 0;
         onChanged();
         return this;
       }
@@ -11508,6 +11734,2026 @@ public final class Immgration {
     // @@protoc_insertion_point(class_scope:PBBackImmgrationActionReq)
   }
 
+  public interface PBBackImmgrationApplyReqOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string serverId = 1;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    boolean hasServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    java.lang.String getServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getServerIdBytes();
+  }
+  /**
+   * Protobuf type {@code PBBackImmgrationApplyReq}
+   */
+  public static final class PBBackImmgrationApplyReq extends
+      com.google.protobuf.GeneratedMessage
+      implements PBBackImmgrationApplyReqOrBuilder {
+    // Use PBBackImmgrationApplyReq.newBuilder() to construct.
+    private PBBackImmgrationApplyReq(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBBackImmgrationApplyReq(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBBackImmgrationApplyReq defaultInstance;
+    public static PBBackImmgrationApplyReq getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBBackImmgrationApplyReq getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBBackImmgrationApplyReq(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              serverId_ = input.readBytes();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationApplyReq_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationApplyReq_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq.class, com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBBackImmgrationApplyReq> PARSER =
+        new com.google.protobuf.AbstractParser<PBBackImmgrationApplyReq>() {
+      public PBBackImmgrationApplyReq parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBBackImmgrationApplyReq(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBBackImmgrationApplyReq> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string serverId = 1;
+    public static final int SERVERID_FIELD_NUMBER = 1;
+    private java.lang.Object serverId_;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public boolean hasServerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public java.lang.String getServerId() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          serverId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getServerIdBytes() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private void initFields() {
+      serverId_ = "";
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getServerIdBytes());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getServerIdBytes());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBBackImmgrationApplyReq}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReqOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationApplyReq_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationApplyReq_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq.class, com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        serverId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationApplyReq_descriptor;
+      }
+
+      public com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq build() {
+        com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq buildPartial() {
+        com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq result = new com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.serverId_ = serverId_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq) {
+          return mergeFrom((com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq other) {
+        if (other == com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq.getDefaultInstance()) return this;
+        if (other.hasServerId()) {
+          bitField0_ |= 0x00000001;
+          serverId_ = other.serverId_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasServerId()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Immgration.PBBackImmgrationApplyReq) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string serverId = 1;
+      private java.lang.Object serverId_ = "";
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public boolean hasServerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public java.lang.String getServerId() {
+        java.lang.Object ref = serverId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          serverId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getServerIdBytes() {
+        java.lang.Object ref = serverId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder clearServerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverId_ = getDefaultInstance().getServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBBackImmgrationApplyReq)
+    }
+
+    static {
+      defaultInstance = new PBBackImmgrationApplyReq(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBBackImmgrationApplyReq)
+  }
+
+  public interface PBBackImmgrationApplyDealReqOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string mailId = 1;
+    /**
+     * <code>required string mailId = 1;</code>
+     */
+    boolean hasMailId();
+    /**
+     * <code>required string mailId = 1;</code>
+     */
+    java.lang.String getMailId();
+    /**
+     * <code>required string mailId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getMailIdBytes();
+
+    // required int32 dealType = 2;
+    /**
+     * <code>required int32 dealType = 2;</code>
+     */
+    boolean hasDealType();
+    /**
+     * <code>required int32 dealType = 2;</code>
+     */
+    int getDealType();
+  }
+  /**
+   * Protobuf type {@code PBBackImmgrationApplyDealReq}
+   */
+  public static final class PBBackImmgrationApplyDealReq extends
+      com.google.protobuf.GeneratedMessage
+      implements PBBackImmgrationApplyDealReqOrBuilder {
+    // Use PBBackImmgrationApplyDealReq.newBuilder() to construct.
+    private PBBackImmgrationApplyDealReq(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBBackImmgrationApplyDealReq(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBBackImmgrationApplyDealReq defaultInstance;
+    public static PBBackImmgrationApplyDealReq getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBBackImmgrationApplyDealReq getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBBackImmgrationApplyDealReq(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              mailId_ = input.readBytes();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              dealType_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationApplyDealReq_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationApplyDealReq_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq.class, com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBBackImmgrationApplyDealReq> PARSER =
+        new com.google.protobuf.AbstractParser<PBBackImmgrationApplyDealReq>() {
+      public PBBackImmgrationApplyDealReq parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBBackImmgrationApplyDealReq(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBBackImmgrationApplyDealReq> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string mailId = 1;
+    public static final int MAILID_FIELD_NUMBER = 1;
+    private java.lang.Object mailId_;
+    /**
+     * <code>required string mailId = 1;</code>
+     */
+    public boolean hasMailId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string mailId = 1;</code>
+     */
+    public java.lang.String getMailId() {
+      java.lang.Object ref = mailId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          mailId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string mailId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getMailIdBytes() {
+      java.lang.Object ref = mailId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        mailId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required int32 dealType = 2;
+    public static final int DEALTYPE_FIELD_NUMBER = 2;
+    private int dealType_;
+    /**
+     * <code>required int32 dealType = 2;</code>
+     */
+    public boolean hasDealType() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int32 dealType = 2;</code>
+     */
+    public int getDealType() {
+      return dealType_;
+    }
+
+    private void initFields() {
+      mailId_ = "";
+      dealType_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasMailId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasDealType()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getMailIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, dealType_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getMailIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, dealType_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBBackImmgrationApplyDealReq}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReqOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationApplyDealReq_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationApplyDealReq_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq.class, com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        mailId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        dealType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationApplyDealReq_descriptor;
+      }
+
+      public com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq build() {
+        com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq buildPartial() {
+        com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq result = new com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.mailId_ = mailId_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.dealType_ = dealType_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq) {
+          return mergeFrom((com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq other) {
+        if (other == com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq.getDefaultInstance()) return this;
+        if (other.hasMailId()) {
+          bitField0_ |= 0x00000001;
+          mailId_ = other.mailId_;
+          onChanged();
+        }
+        if (other.hasDealType()) {
+          setDealType(other.getDealType());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasMailId()) {
+          
+          return false;
+        }
+        if (!hasDealType()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Immgration.PBBackImmgrationApplyDealReq) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string mailId = 1;
+      private java.lang.Object mailId_ = "";
+      /**
+       * <code>required string mailId = 1;</code>
+       */
+      public boolean hasMailId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string mailId = 1;</code>
+       */
+      public java.lang.String getMailId() {
+        java.lang.Object ref = mailId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          mailId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string mailId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getMailIdBytes() {
+        java.lang.Object ref = mailId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          mailId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string mailId = 1;</code>
+       */
+      public Builder setMailId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        mailId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string mailId = 1;</code>
+       */
+      public Builder clearMailId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        mailId_ = getDefaultInstance().getMailId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string mailId = 1;</code>
+       */
+      public Builder setMailIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        mailId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required int32 dealType = 2;
+      private int dealType_ ;
+      /**
+       * <code>required int32 dealType = 2;</code>
+       */
+      public boolean hasDealType() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int32 dealType = 2;</code>
+       */
+      public int getDealType() {
+        return dealType_;
+      }
+      /**
+       * <code>required int32 dealType = 2;</code>
+       */
+      public Builder setDealType(int value) {
+        bitField0_ |= 0x00000002;
+        dealType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 dealType = 2;</code>
+       */
+      public Builder clearDealType() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        dealType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBBackImmgrationApplyDealReq)
+    }
+
+    static {
+      defaultInstance = new PBBackImmgrationApplyDealReq(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBBackImmgrationApplyDealReq)
+  }
+
+  public interface PBBackImmgrationPlayerTargetServerOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string serverId = 1;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    boolean hasServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    java.lang.String getServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getServerIdBytes();
+
+    // required int32 type = 2;
+    /**
+     * <code>required int32 type = 2;</code>
+     */
+    boolean hasType();
+    /**
+     * <code>required int32 type = 2;</code>
+     */
+    int getType();
+
+    // optional int64 sendApplyTime = 3;
+    /**
+     * <code>optional int64 sendApplyTime = 3;</code>
+     */
+    boolean hasSendApplyTime();
+    /**
+     * <code>optional int64 sendApplyTime = 3;</code>
+     */
+    long getSendApplyTime();
+
+    // optional int32 applyRlt = 4;
+    /**
+     * <code>optional int32 applyRlt = 4;</code>
+     */
+    boolean hasApplyRlt();
+    /**
+     * <code>optional int32 applyRlt = 4;</code>
+     */
+    int getApplyRlt();
+
+    // optional int64 applyRltTime = 5;
+    /**
+     * <code>optional int64 applyRltTime = 5;</code>
+     */
+    boolean hasApplyRltTime();
+    /**
+     * <code>optional int64 applyRltTime = 5;</code>
+     */
+    long getApplyRltTime();
+
+    // optional int64 power = 6;
+    /**
+     * <code>optional int64 power = 6;</code>
+     */
+    boolean hasPower();
+    /**
+     * <code>optional int64 power = 6;</code>
+     */
+    long getPower();
+
+    // optional int32 powerRank = 7;
+    /**
+     * <code>optional int32 powerRank = 7;</code>
+     */
+    boolean hasPowerRank();
+    /**
+     * <code>optional int32 powerRank = 7;</code>
+     */
+    int getPowerRank();
+  }
+  /**
+   * Protobuf type {@code PBBackImmgrationPlayerTargetServer}
+   */
+  public static final class PBBackImmgrationPlayerTargetServer extends
+      com.google.protobuf.GeneratedMessage
+      implements PBBackImmgrationPlayerTargetServerOrBuilder {
+    // Use PBBackImmgrationPlayerTargetServer.newBuilder() to construct.
+    private PBBackImmgrationPlayerTargetServer(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBBackImmgrationPlayerTargetServer(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBBackImmgrationPlayerTargetServer defaultInstance;
+    public static PBBackImmgrationPlayerTargetServer getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBBackImmgrationPlayerTargetServer getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBBackImmgrationPlayerTargetServer(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              serverId_ = input.readBytes();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              type_ = input.readInt32();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              sendApplyTime_ = input.readInt64();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              applyRlt_ = input.readInt32();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              applyRltTime_ = input.readInt64();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              power_ = input.readInt64();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000040;
+              powerRank_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationPlayerTargetServer_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationPlayerTargetServer_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer.class, com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBBackImmgrationPlayerTargetServer> PARSER =
+        new com.google.protobuf.AbstractParser<PBBackImmgrationPlayerTargetServer>() {
+      public PBBackImmgrationPlayerTargetServer parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBBackImmgrationPlayerTargetServer(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBBackImmgrationPlayerTargetServer> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string serverId = 1;
+    public static final int SERVERID_FIELD_NUMBER = 1;
+    private java.lang.Object serverId_;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public boolean hasServerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public java.lang.String getServerId() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          serverId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getServerIdBytes() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required int32 type = 2;
+    public static final int TYPE_FIELD_NUMBER = 2;
+    private int type_;
+    /**
+     * <code>required int32 type = 2;</code>
+     */
+    public boolean hasType() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required int32 type = 2;</code>
+     */
+    public int getType() {
+      return type_;
+    }
+
+    // optional int64 sendApplyTime = 3;
+    public static final int SENDAPPLYTIME_FIELD_NUMBER = 3;
+    private long sendApplyTime_;
+    /**
+     * <code>optional int64 sendApplyTime = 3;</code>
+     */
+    public boolean hasSendApplyTime() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int64 sendApplyTime = 3;</code>
+     */
+    public long getSendApplyTime() {
+      return sendApplyTime_;
+    }
+
+    // optional int32 applyRlt = 4;
+    public static final int APPLYRLT_FIELD_NUMBER = 4;
+    private int applyRlt_;
+    /**
+     * <code>optional int32 applyRlt = 4;</code>
+     */
+    public boolean hasApplyRlt() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int32 applyRlt = 4;</code>
+     */
+    public int getApplyRlt() {
+      return applyRlt_;
+    }
+
+    // optional int64 applyRltTime = 5;
+    public static final int APPLYRLTTIME_FIELD_NUMBER = 5;
+    private long applyRltTime_;
+    /**
+     * <code>optional int64 applyRltTime = 5;</code>
+     */
+    public boolean hasApplyRltTime() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int64 applyRltTime = 5;</code>
+     */
+    public long getApplyRltTime() {
+      return applyRltTime_;
+    }
+
+    // optional int64 power = 6;
+    public static final int POWER_FIELD_NUMBER = 6;
+    private long power_;
+    /**
+     * <code>optional int64 power = 6;</code>
+     */
+    public boolean hasPower() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional int64 power = 6;</code>
+     */
+    public long getPower() {
+      return power_;
+    }
+
+    // optional int32 powerRank = 7;
+    public static final int POWERRANK_FIELD_NUMBER = 7;
+    private int powerRank_;
+    /**
+     * <code>optional int32 powerRank = 7;</code>
+     */
+    public boolean hasPowerRank() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional int32 powerRank = 7;</code>
+     */
+    public int getPowerRank() {
+      return powerRank_;
+    }
+
+    private void initFields() {
+      serverId_ = "";
+      type_ = 0;
+      sendApplyTime_ = 0L;
+      applyRlt_ = 0;
+      applyRltTime_ = 0L;
+      power_ = 0L;
+      powerRank_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasType()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, type_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt64(3, sendApplyTime_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt32(4, applyRlt_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt64(5, applyRltTime_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeInt64(6, power_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeInt32(7, powerRank_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, type_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, sendApplyTime_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, applyRlt_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(5, applyRltTime_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(6, power_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(7, powerRank_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBBackImmgrationPlayerTargetServer}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServerOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationPlayerTargetServer_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationPlayerTargetServer_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer.class, com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        serverId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        type_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        sendApplyTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        applyRlt_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        applyRltTime_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        power_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        powerRank_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000040);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBBackImmgrationPlayerTargetServer_descriptor;
+      }
+
+      public com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer build() {
+        com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer buildPartial() {
+        com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer result = new com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.serverId_ = serverId_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.type_ = type_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.sendApplyTime_ = sendApplyTime_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.applyRlt_ = applyRlt_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.applyRltTime_ = applyRltTime_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.power_ = power_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.powerRank_ = powerRank_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer) {
+          return mergeFrom((com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer other) {
+        if (other == com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer.getDefaultInstance()) return this;
+        if (other.hasServerId()) {
+          bitField0_ |= 0x00000001;
+          serverId_ = other.serverId_;
+          onChanged();
+        }
+        if (other.hasType()) {
+          setType(other.getType());
+        }
+        if (other.hasSendApplyTime()) {
+          setSendApplyTime(other.getSendApplyTime());
+        }
+        if (other.hasApplyRlt()) {
+          setApplyRlt(other.getApplyRlt());
+        }
+        if (other.hasApplyRltTime()) {
+          setApplyRltTime(other.getApplyRltTime());
+        }
+        if (other.hasPower()) {
+          setPower(other.getPower());
+        }
+        if (other.hasPowerRank()) {
+          setPowerRank(other.getPowerRank());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasServerId()) {
+          
+          return false;
+        }
+        if (!hasType()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Immgration.PBBackImmgrationPlayerTargetServer) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string serverId = 1;
+      private java.lang.Object serverId_ = "";
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public boolean hasServerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public java.lang.String getServerId() {
+        java.lang.Object ref = serverId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          serverId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getServerIdBytes() {
+        java.lang.Object ref = serverId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder clearServerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverId_ = getDefaultInstance().getServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required int32 type = 2;
+      private int type_ ;
+      /**
+       * <code>required int32 type = 2;</code>
+       */
+      public boolean hasType() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required int32 type = 2;</code>
+       */
+      public int getType() {
+        return type_;
+      }
+      /**
+       * <code>required int32 type = 2;</code>
+       */
+      public Builder setType(int value) {
+        bitField0_ |= 0x00000002;
+        type_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int32 type = 2;</code>
+       */
+      public Builder clearType() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        type_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // optional int64 sendApplyTime = 3;
+      private long sendApplyTime_ ;
+      /**
+       * <code>optional int64 sendApplyTime = 3;</code>
+       */
+      public boolean hasSendApplyTime() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int64 sendApplyTime = 3;</code>
+       */
+      public long getSendApplyTime() {
+        return sendApplyTime_;
+      }
+      /**
+       * <code>optional int64 sendApplyTime = 3;</code>
+       */
+      public Builder setSendApplyTime(long value) {
+        bitField0_ |= 0x00000004;
+        sendApplyTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 sendApplyTime = 3;</code>
+       */
+      public Builder clearSendApplyTime() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        sendApplyTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // optional int32 applyRlt = 4;
+      private int applyRlt_ ;
+      /**
+       * <code>optional int32 applyRlt = 4;</code>
+       */
+      public boolean hasApplyRlt() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 applyRlt = 4;</code>
+       */
+      public int getApplyRlt() {
+        return applyRlt_;
+      }
+      /**
+       * <code>optional int32 applyRlt = 4;</code>
+       */
+      public Builder setApplyRlt(int value) {
+        bitField0_ |= 0x00000008;
+        applyRlt_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 applyRlt = 4;</code>
+       */
+      public Builder clearApplyRlt() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        applyRlt_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // optional int64 applyRltTime = 5;
+      private long applyRltTime_ ;
+      /**
+       * <code>optional int64 applyRltTime = 5;</code>
+       */
+      public boolean hasApplyRltTime() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional int64 applyRltTime = 5;</code>
+       */
+      public long getApplyRltTime() {
+        return applyRltTime_;
+      }
+      /**
+       * <code>optional int64 applyRltTime = 5;</code>
+       */
+      public Builder setApplyRltTime(long value) {
+        bitField0_ |= 0x00000010;
+        applyRltTime_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 applyRltTime = 5;</code>
+       */
+      public Builder clearApplyRltTime() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        applyRltTime_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // optional int64 power = 6;
+      private long power_ ;
+      /**
+       * <code>optional int64 power = 6;</code>
+       */
+      public boolean hasPower() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional int64 power = 6;</code>
+       */
+      public long getPower() {
+        return power_;
+      }
+      /**
+       * <code>optional int64 power = 6;</code>
+       */
+      public Builder setPower(long value) {
+        bitField0_ |= 0x00000020;
+        power_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 power = 6;</code>
+       */
+      public Builder clearPower() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        power_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // optional int32 powerRank = 7;
+      private int powerRank_ ;
+      /**
+       * <code>optional int32 powerRank = 7;</code>
+       */
+      public boolean hasPowerRank() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional int32 powerRank = 7;</code>
+       */
+      public int getPowerRank() {
+        return powerRank_;
+      }
+      /**
+       * <code>optional int32 powerRank = 7;</code>
+       */
+      public Builder setPowerRank(int value) {
+        bitField0_ |= 0x00000040;
+        powerRank_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 powerRank = 7;</code>
+       */
+      public Builder clearPowerRank() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        powerRank_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBBackImmgrationPlayerTargetServer)
+    }
+
+    static {
+      defaultInstance = new PBBackImmgrationPlayerTargetServer(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBBackImmgrationPlayerTargetServer)
+  }
+
   public interface PBCrossBackImmgrationTargetServerRankReqOrBuilder
       extends com.google.protobuf.MessageOrBuilder {
 
@@ -12221,6 +14467,1952 @@ public final class Immgration {
     // @@protoc_insertion_point(class_scope:PBCrossBackImmgrationTargetServerRankReq)
   }
 
+  public interface PBCrossBackImmgrationApplyReqOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string serverId = 1;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    boolean hasServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    java.lang.String getServerId();
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getServerIdBytes();
+
+    // required string playerId = 2;
+    /**
+     * <code>required string playerId = 2;</code>
+     */
+    boolean hasPlayerId();
+    /**
+     * <code>required string playerId = 2;</code>
+     */
+    java.lang.String getPlayerId();
+    /**
+     * <code>required string playerId = 2;</code>
+     */
+    com.google.protobuf.ByteString
+        getPlayerIdBytes();
+
+    // required string playerName = 3;
+    /**
+     * <code>required string playerName = 3;</code>
+     */
+    boolean hasPlayerName();
+    /**
+     * <code>required string playerName = 3;</code>
+     */
+    java.lang.String getPlayerName();
+    /**
+     * <code>required string playerName = 3;</code>
+     */
+    com.google.protobuf.ByteString
+        getPlayerNameBytes();
+
+    // required int64 power = 4;
+    /**
+     * <code>required int64 power = 4;</code>
+     */
+    boolean hasPower();
+    /**
+     * <code>required int64 power = 4;</code>
+     */
+    long getPower();
+  }
+  /**
+   * Protobuf type {@code PBCrossBackImmgrationApplyReq}
+   */
+  public static final class PBCrossBackImmgrationApplyReq extends
+      com.google.protobuf.GeneratedMessage
+      implements PBCrossBackImmgrationApplyReqOrBuilder {
+    // Use PBCrossBackImmgrationApplyReq.newBuilder() to construct.
+    private PBCrossBackImmgrationApplyReq(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBCrossBackImmgrationApplyReq(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBCrossBackImmgrationApplyReq defaultInstance;
+    public static PBCrossBackImmgrationApplyReq getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBCrossBackImmgrationApplyReq getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBCrossBackImmgrationApplyReq(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              serverId_ = input.readBytes();
+              break;
+            }
+            case 18: {
+              bitField0_ |= 0x00000002;
+              playerId_ = input.readBytes();
+              break;
+            }
+            case 26: {
+              bitField0_ |= 0x00000004;
+              playerName_ = input.readBytes();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              power_ = input.readInt64();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Immgration.internal_static_PBCrossBackImmgrationApplyReq_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Immgration.internal_static_PBCrossBackImmgrationApplyReq_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq.class, com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBCrossBackImmgrationApplyReq> PARSER =
+        new com.google.protobuf.AbstractParser<PBCrossBackImmgrationApplyReq>() {
+      public PBCrossBackImmgrationApplyReq parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBCrossBackImmgrationApplyReq(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBCrossBackImmgrationApplyReq> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string serverId = 1;
+    public static final int SERVERID_FIELD_NUMBER = 1;
+    private java.lang.Object serverId_;
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public boolean hasServerId() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public java.lang.String getServerId() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          serverId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string serverId = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getServerIdBytes() {
+      java.lang.Object ref = serverId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        serverId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required string playerId = 2;
+    public static final int PLAYERID_FIELD_NUMBER = 2;
+    private java.lang.Object playerId_;
+    /**
+     * <code>required string playerId = 2;</code>
+     */
+    public boolean hasPlayerId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required string playerId = 2;</code>
+     */
+    public java.lang.String getPlayerId() {
+      java.lang.Object ref = playerId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          playerId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string playerId = 2;</code>
+     */
+    public com.google.protobuf.ByteString
+        getPlayerIdBytes() {
+      java.lang.Object ref = playerId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        playerId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required string playerName = 3;
+    public static final int PLAYERNAME_FIELD_NUMBER = 3;
+    private java.lang.Object playerName_;
+    /**
+     * <code>required string playerName = 3;</code>
+     */
+    public boolean hasPlayerName() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required string playerName = 3;</code>
+     */
+    public java.lang.String getPlayerName() {
+      java.lang.Object ref = playerName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          playerName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string playerName = 3;</code>
+     */
+    public com.google.protobuf.ByteString
+        getPlayerNameBytes() {
+      java.lang.Object ref = playerName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        playerName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required int64 power = 4;
+    public static final int POWER_FIELD_NUMBER = 4;
+    private long power_;
+    /**
+     * <code>required int64 power = 4;</code>
+     */
+    public boolean hasPower() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>required int64 power = 4;</code>
+     */
+    public long getPower() {
+      return power_;
+    }
+
+    private void initFields() {
+      serverId_ = "";
+      playerId_ = "";
+      playerName_ = "";
+      power_ = 0L;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasPlayerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasPlayerName()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasPower()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeBytes(2, getPlayerIdBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getPlayerNameBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt64(4, power_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, getPlayerIdBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getPlayerNameBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(4, power_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBCrossBackImmgrationApplyReq}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReqOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBCrossBackImmgrationApplyReq_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBCrossBackImmgrationApplyReq_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq.class, com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        serverId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        playerId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000002);
+        playerName_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
+        power_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBCrossBackImmgrationApplyReq_descriptor;
+      }
+
+      public com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq build() {
+        com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq buildPartial() {
+        com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq result = new com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.serverId_ = serverId_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.playerId_ = playerId_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.playerName_ = playerName_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.power_ = power_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq) {
+          return mergeFrom((com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq other) {
+        if (other == com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq.getDefaultInstance()) return this;
+        if (other.hasServerId()) {
+          bitField0_ |= 0x00000001;
+          serverId_ = other.serverId_;
+          onChanged();
+        }
+        if (other.hasPlayerId()) {
+          bitField0_ |= 0x00000002;
+          playerId_ = other.playerId_;
+          onChanged();
+        }
+        if (other.hasPlayerName()) {
+          bitField0_ |= 0x00000004;
+          playerName_ = other.playerName_;
+          onChanged();
+        }
+        if (other.hasPower()) {
+          setPower(other.getPower());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasServerId()) {
+          
+          return false;
+        }
+        if (!hasPlayerId()) {
+          
+          return false;
+        }
+        if (!hasPlayerName()) {
+          
+          return false;
+        }
+        if (!hasPower()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyReq) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string serverId = 1;
+      private java.lang.Object serverId_ = "";
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public boolean hasServerId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public java.lang.String getServerId() {
+        java.lang.Object ref = serverId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          serverId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getServerIdBytes() {
+        java.lang.Object ref = serverId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          serverId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder clearServerId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        serverId_ = getDefaultInstance().getServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string serverId = 1;</code>
+       */
+      public Builder setServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        serverId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required string playerId = 2;
+      private java.lang.Object playerId_ = "";
+      /**
+       * <code>required string playerId = 2;</code>
+       */
+      public boolean hasPlayerId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required string playerId = 2;</code>
+       */
+      public java.lang.String getPlayerId() {
+        java.lang.Object ref = playerId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          playerId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string playerId = 2;</code>
+       */
+      public com.google.protobuf.ByteString
+          getPlayerIdBytes() {
+        java.lang.Object ref = playerId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          playerId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string playerId = 2;</code>
+       */
+      public Builder setPlayerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        playerId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerId = 2;</code>
+       */
+      public Builder clearPlayerId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        playerId_ = getDefaultInstance().getPlayerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerId = 2;</code>
+       */
+      public Builder setPlayerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        playerId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required string playerName = 3;
+      private java.lang.Object playerName_ = "";
+      /**
+       * <code>required string playerName = 3;</code>
+       */
+      public boolean hasPlayerName() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required string playerName = 3;</code>
+       */
+      public java.lang.String getPlayerName() {
+        java.lang.Object ref = playerName_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          playerName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string playerName = 3;</code>
+       */
+      public com.google.protobuf.ByteString
+          getPlayerNameBytes() {
+        java.lang.Object ref = playerName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          playerName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string playerName = 3;</code>
+       */
+      public Builder setPlayerName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        playerName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerName = 3;</code>
+       */
+      public Builder clearPlayerName() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        playerName_ = getDefaultInstance().getPlayerName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerName = 3;</code>
+       */
+      public Builder setPlayerNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        playerName_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required int64 power = 4;
+      private long power_ ;
+      /**
+       * <code>required int64 power = 4;</code>
+       */
+      public boolean hasPower() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>required int64 power = 4;</code>
+       */
+      public long getPower() {
+        return power_;
+      }
+      /**
+       * <code>required int64 power = 4;</code>
+       */
+      public Builder setPower(long value) {
+        bitField0_ |= 0x00000008;
+        power_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required int64 power = 4;</code>
+       */
+      public Builder clearPower() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        power_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBCrossBackImmgrationApplyReq)
+    }
+
+    static {
+      defaultInstance = new PBCrossBackImmgrationApplyReq(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBCrossBackImmgrationApplyReq)
+  }
+
+  public interface PBCrossBackImmgrationApplyDealRespOrBuilder
+      extends com.google.protobuf.MessageOrBuilder {
+
+    // required string dealServer = 1;
+    /**
+     * <code>required string dealServer = 1;</code>
+     */
+    boolean hasDealServer();
+    /**
+     * <code>required string dealServer = 1;</code>
+     */
+    java.lang.String getDealServer();
+    /**
+     * <code>required string dealServer = 1;</code>
+     */
+    com.google.protobuf.ByteString
+        getDealServerBytes();
+
+    // required string applyServerId = 2;
+    /**
+     * <code>required string applyServerId = 2;</code>
+     */
+    boolean hasApplyServerId();
+    /**
+     * <code>required string applyServerId = 2;</code>
+     */
+    java.lang.String getApplyServerId();
+    /**
+     * <code>required string applyServerId = 2;</code>
+     */
+    com.google.protobuf.ByteString
+        getApplyServerIdBytes();
+
+    // required string playerId = 3;
+    /**
+     * <code>required string playerId = 3;</code>
+     */
+    boolean hasPlayerId();
+    /**
+     * <code>required string playerId = 3;</code>
+     */
+    java.lang.String getPlayerId();
+    /**
+     * <code>required string playerId = 3;</code>
+     */
+    com.google.protobuf.ByteString
+        getPlayerIdBytes();
+
+    // optional int32 dealType = 4;
+    /**
+     * <code>optional int32 dealType = 4;</code>
+     */
+    boolean hasDealType();
+    /**
+     * <code>optional int32 dealType = 4;</code>
+     */
+    int getDealType();
+
+    // optional int64 power = 5;
+    /**
+     * <code>optional int64 power = 5;</code>
+     */
+    boolean hasPower();
+    /**
+     * <code>optional int64 power = 5;</code>
+     */
+    long getPower();
+
+    // optional int32 powerRank = 6;
+    /**
+     * <code>optional int32 powerRank = 6;</code>
+     */
+    boolean hasPowerRank();
+    /**
+     * <code>optional int32 powerRank = 6;</code>
+     */
+    int getPowerRank();
+  }
+  /**
+   * Protobuf type {@code PBCrossBackImmgrationApplyDealResp}
+   */
+  public static final class PBCrossBackImmgrationApplyDealResp extends
+      com.google.protobuf.GeneratedMessage
+      implements PBCrossBackImmgrationApplyDealRespOrBuilder {
+    // Use PBCrossBackImmgrationApplyDealResp.newBuilder() to construct.
+    private PBCrossBackImmgrationApplyDealResp(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private PBCrossBackImmgrationApplyDealResp(boolean noInit) { this.unknownFields = com.google.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final PBCrossBackImmgrationApplyDealResp defaultInstance;
+    public static PBCrossBackImmgrationApplyDealResp getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public PBCrossBackImmgrationApplyDealResp getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final com.google.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private PBCrossBackImmgrationApplyDealResp(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              bitField0_ |= 0x00000001;
+              dealServer_ = input.readBytes();
+              break;
+            }
+            case 18: {
+              bitField0_ |= 0x00000002;
+              applyServerId_ = input.readBytes();
+              break;
+            }
+            case 26: {
+              bitField0_ |= 0x00000004;
+              playerId_ = input.readBytes();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              dealType_ = input.readInt32();
+              break;
+            }
+            case 40: {
+              bitField0_ |= 0x00000010;
+              power_ = input.readInt64();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              powerRank_ = input.readInt32();
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.hawk.game.protocol.Immgration.internal_static_PBCrossBackImmgrationApplyDealResp_descriptor;
+    }
+
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.hawk.game.protocol.Immgration.internal_static_PBCrossBackImmgrationApplyDealResp_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp.class, com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp.Builder.class);
+    }
+
+    public static com.google.protobuf.Parser<PBCrossBackImmgrationApplyDealResp> PARSER =
+        new com.google.protobuf.AbstractParser<PBCrossBackImmgrationApplyDealResp>() {
+      public PBCrossBackImmgrationApplyDealResp parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new PBCrossBackImmgrationApplyDealResp(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PBCrossBackImmgrationApplyDealResp> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    // required string dealServer = 1;
+    public static final int DEALSERVER_FIELD_NUMBER = 1;
+    private java.lang.Object dealServer_;
+    /**
+     * <code>required string dealServer = 1;</code>
+     */
+    public boolean hasDealServer() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>required string dealServer = 1;</code>
+     */
+    public java.lang.String getDealServer() {
+      java.lang.Object ref = dealServer_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          dealServer_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string dealServer = 1;</code>
+     */
+    public com.google.protobuf.ByteString
+        getDealServerBytes() {
+      java.lang.Object ref = dealServer_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        dealServer_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required string applyServerId = 2;
+    public static final int APPLYSERVERID_FIELD_NUMBER = 2;
+    private java.lang.Object applyServerId_;
+    /**
+     * <code>required string applyServerId = 2;</code>
+     */
+    public boolean hasApplyServerId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>required string applyServerId = 2;</code>
+     */
+    public java.lang.String getApplyServerId() {
+      java.lang.Object ref = applyServerId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          applyServerId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string applyServerId = 2;</code>
+     */
+    public com.google.protobuf.ByteString
+        getApplyServerIdBytes() {
+      java.lang.Object ref = applyServerId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        applyServerId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // required string playerId = 3;
+    public static final int PLAYERID_FIELD_NUMBER = 3;
+    private java.lang.Object playerId_;
+    /**
+     * <code>required string playerId = 3;</code>
+     */
+    public boolean hasPlayerId() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>required string playerId = 3;</code>
+     */
+    public java.lang.String getPlayerId() {
+      java.lang.Object ref = playerId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          playerId_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>required string playerId = 3;</code>
+     */
+    public com.google.protobuf.ByteString
+        getPlayerIdBytes() {
+      java.lang.Object ref = playerId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        playerId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    // optional int32 dealType = 4;
+    public static final int DEALTYPE_FIELD_NUMBER = 4;
+    private int dealType_;
+    /**
+     * <code>optional int32 dealType = 4;</code>
+     */
+    public boolean hasDealType() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional int32 dealType = 4;</code>
+     */
+    public int getDealType() {
+      return dealType_;
+    }
+
+    // optional int64 power = 5;
+    public static final int POWER_FIELD_NUMBER = 5;
+    private long power_;
+    /**
+     * <code>optional int64 power = 5;</code>
+     */
+    public boolean hasPower() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int64 power = 5;</code>
+     */
+    public long getPower() {
+      return power_;
+    }
+
+    // optional int32 powerRank = 6;
+    public static final int POWERRANK_FIELD_NUMBER = 6;
+    private int powerRank_;
+    /**
+     * <code>optional int32 powerRank = 6;</code>
+     */
+    public boolean hasPowerRank() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional int32 powerRank = 6;</code>
+     */
+    public int getPowerRank() {
+      return powerRank_;
+    }
+
+    private void initFields() {
+      dealServer_ = "";
+      applyServerId_ = "";
+      playerId_ = "";
+      dealType_ = 0;
+      power_ = 0L;
+      powerRank_ = 0;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized != -1) return isInitialized == 1;
+
+      if (!hasDealServer()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasApplyServerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      if (!hasPlayerId()) {
+        memoizedIsInitialized = 0;
+        return false;
+      }
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getDealServerBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeBytes(2, getApplyServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(3, getPlayerIdBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeInt32(4, dealType_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt64(5, power_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeInt32(6, powerRank_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, getDealServerBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, getApplyServerIdBytes());
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, getPlayerIdBytes());
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, dealType_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(5, power_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(6, powerRank_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code PBCrossBackImmgrationApplyDealResp}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder>
+       implements com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealRespOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBCrossBackImmgrationApplyDealResp_descriptor;
+      }
+
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBCrossBackImmgrationApplyDealResp_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp.class, com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp.Builder.class);
+      }
+
+      // Construct using com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        dealServer_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        applyServerId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000002);
+        playerId_ = "";
+        bitField0_ = (bitField0_ & ~0x00000004);
+        dealType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        power_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        powerRank_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.hawk.game.protocol.Immgration.internal_static_PBCrossBackImmgrationApplyDealResp_descriptor;
+      }
+
+      public com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp getDefaultInstanceForType() {
+        return com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp.getDefaultInstance();
+      }
+
+      public com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp build() {
+        com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp buildPartial() {
+        com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp result = new com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.dealServer_ = dealServer_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.applyServerId_ = applyServerId_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.playerId_ = playerId_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.dealType_ = dealType_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.power_ = power_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.powerRank_ = powerRank_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp) {
+          return mergeFrom((com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp other) {
+        if (other == com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp.getDefaultInstance()) return this;
+        if (other.hasDealServer()) {
+          bitField0_ |= 0x00000001;
+          dealServer_ = other.dealServer_;
+          onChanged();
+        }
+        if (other.hasApplyServerId()) {
+          bitField0_ |= 0x00000002;
+          applyServerId_ = other.applyServerId_;
+          onChanged();
+        }
+        if (other.hasPlayerId()) {
+          bitField0_ |= 0x00000004;
+          playerId_ = other.playerId_;
+          onChanged();
+        }
+        if (other.hasDealType()) {
+          setDealType(other.getDealType());
+        }
+        if (other.hasPower()) {
+          setPower(other.getPower());
+        }
+        if (other.hasPowerRank()) {
+          setPowerRank(other.getPowerRank());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        if (!hasDealServer()) {
+          
+          return false;
+        }
+        if (!hasApplyServerId()) {
+          
+          return false;
+        }
+        if (!hasPlayerId()) {
+          
+          return false;
+        }
+        return true;
+      }
+
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (com.hawk.game.protocol.Immgration.PBCrossBackImmgrationApplyDealResp) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      // required string dealServer = 1;
+      private java.lang.Object dealServer_ = "";
+      /**
+       * <code>required string dealServer = 1;</code>
+       */
+      public boolean hasDealServer() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>required string dealServer = 1;</code>
+       */
+      public java.lang.String getDealServer() {
+        java.lang.Object ref = dealServer_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          dealServer_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string dealServer = 1;</code>
+       */
+      public com.google.protobuf.ByteString
+          getDealServerBytes() {
+        java.lang.Object ref = dealServer_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          dealServer_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string dealServer = 1;</code>
+       */
+      public Builder setDealServer(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        dealServer_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string dealServer = 1;</code>
+       */
+      public Builder clearDealServer() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        dealServer_ = getDefaultInstance().getDealServer();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string dealServer = 1;</code>
+       */
+      public Builder setDealServerBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        dealServer_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required string applyServerId = 2;
+      private java.lang.Object applyServerId_ = "";
+      /**
+       * <code>required string applyServerId = 2;</code>
+       */
+      public boolean hasApplyServerId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>required string applyServerId = 2;</code>
+       */
+      public java.lang.String getApplyServerId() {
+        java.lang.Object ref = applyServerId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          applyServerId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string applyServerId = 2;</code>
+       */
+      public com.google.protobuf.ByteString
+          getApplyServerIdBytes() {
+        java.lang.Object ref = applyServerId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          applyServerId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string applyServerId = 2;</code>
+       */
+      public Builder setApplyServerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        applyServerId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string applyServerId = 2;</code>
+       */
+      public Builder clearApplyServerId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        applyServerId_ = getDefaultInstance().getApplyServerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string applyServerId = 2;</code>
+       */
+      public Builder setApplyServerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+        applyServerId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // required string playerId = 3;
+      private java.lang.Object playerId_ = "";
+      /**
+       * <code>required string playerId = 3;</code>
+       */
+      public boolean hasPlayerId() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>required string playerId = 3;</code>
+       */
+      public java.lang.String getPlayerId() {
+        java.lang.Object ref = playerId_;
+        if (!(ref instanceof java.lang.String)) {
+          java.lang.String s = ((com.google.protobuf.ByteString) ref)
+              .toStringUtf8();
+          playerId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>required string playerId = 3;</code>
+       */
+      public com.google.protobuf.ByteString
+          getPlayerIdBytes() {
+        java.lang.Object ref = playerId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          playerId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>required string playerId = 3;</code>
+       */
+      public Builder setPlayerId(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        playerId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerId = 3;</code>
+       */
+      public Builder clearPlayerId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        playerId_ = getDefaultInstance().getPlayerId();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>required string playerId = 3;</code>
+       */
+      public Builder setPlayerIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000004;
+        playerId_ = value;
+        onChanged();
+        return this;
+      }
+
+      // optional int32 dealType = 4;
+      private int dealType_ ;
+      /**
+       * <code>optional int32 dealType = 4;</code>
+       */
+      public boolean hasDealType() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional int32 dealType = 4;</code>
+       */
+      public int getDealType() {
+        return dealType_;
+      }
+      /**
+       * <code>optional int32 dealType = 4;</code>
+       */
+      public Builder setDealType(int value) {
+        bitField0_ |= 0x00000008;
+        dealType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 dealType = 4;</code>
+       */
+      public Builder clearDealType() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        dealType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // optional int64 power = 5;
+      private long power_ ;
+      /**
+       * <code>optional int64 power = 5;</code>
+       */
+      public boolean hasPower() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional int64 power = 5;</code>
+       */
+      public long getPower() {
+        return power_;
+      }
+      /**
+       * <code>optional int64 power = 5;</code>
+       */
+      public Builder setPower(long value) {
+        bitField0_ |= 0x00000010;
+        power_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int64 power = 5;</code>
+       */
+      public Builder clearPower() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        power_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // optional int32 powerRank = 6;
+      private int powerRank_ ;
+      /**
+       * <code>optional int32 powerRank = 6;</code>
+       */
+      public boolean hasPowerRank() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional int32 powerRank = 6;</code>
+       */
+      public int getPowerRank() {
+        return powerRank_;
+      }
+      /**
+       * <code>optional int32 powerRank = 6;</code>
+       */
+      public Builder setPowerRank(int value) {
+        bitField0_ |= 0x00000020;
+        powerRank_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 powerRank = 6;</code>
+       */
+      public Builder clearPowerRank() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        powerRank_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:PBCrossBackImmgrationApplyDealResp)
+    }
+
+    static {
+      defaultInstance = new PBCrossBackImmgrationApplyDealResp(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:PBCrossBackImmgrationApplyDealResp)
+  }
+
   private static com.google.protobuf.Descriptors.Descriptor
     internal_static_ImmgrationActivityInfo_descriptor;
   private static
@@ -12282,10 +16474,35 @@ public final class Immgration {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_PBBackImmgrationActionReq_fieldAccessorTable;
   private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBBackImmgrationApplyReq_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBBackImmgrationApplyReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBBackImmgrationApplyDealReq_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBBackImmgrationApplyDealReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBBackImmgrationPlayerTargetServer_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBBackImmgrationPlayerTargetServer_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
     internal_static_PBCrossBackImmgrationTargetServerRankReq_descriptor;
   private static
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_PBCrossBackImmgrationTargetServerRankReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBCrossBackImmgrationApplyReq_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBCrossBackImmgrationApplyReq_fieldAccessorTable;
+  private static com.google.protobuf.Descriptors.Descriptor
+    internal_static_PBCrossBackImmgrationApplyDealResp_descriptor;
+  private static
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PBCrossBackImmgrationApplyDealResp_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -12313,25 +16530,39 @@ public final class Immgration {
       "ype\030\003 \002(\0162\025.ImmgrationServerType\022\020\n\010numL" +
       "imit\030\004 \002(\005\022\022\n\npowerLimit\030\005 \002(\005\022\022\n\ncurren" +
       "tNum\030\006 \002(\005\022\033\n\010rankInfo\030\007 \003(\0132\t.RankInfo\022" +
-      "\026\n\016immgrationCost\030\010 \001(\005\"<\n\023ImmgrationSer" +
+      "\026\n\016immgrationCost\030\010 \001(\005\"J\n\023ImmgrationSer" +
       "verReq\022\023\n\013tarServerId\030\001 \002(\t\022\020\n\010playerId\030",
-      "\002 \001(\t\"9\n\024ImmgrationServerResp\022\014\n\004code\030\001 " +
-      "\002(\005\022\023\n\013tarServerId\030\002 \001(\t\"&\n\025ImmgrationPo" +
-      "werSetReq\022\r\n\005power\030\001 \002(\003\"1\n\036PBBackImmgra" +
-      "tionServerListResp\022\017\n\007servers\030\001 \003(\t\"7\n#P" +
-      "BBackImmgrationTargetServerRankReq\022\020\n\010se" +
-      "rverId\030\001 \002(\t\"\240\001\n$PBBackImmgrationTargetS" +
-      "erverRankResp\022\020\n\010playerId\030\001 \002(\t\022\033\n\010cityR" +
-      "ank\030\002 \003(\0132\t.RankInfo\022\024\n\014cityRankSelf\030\003 \002" +
-      "(\005\022\034\n\tpowerRank\030\004 \003(\0132\t.RankInfo\022\025\n\rpowe" +
-      "rRankSelf\030\005 \002(\005\"B\n\031PBBackImmgrationActio",
-      "nReq\022\023\n\013tarServerId\030\001 \002(\t\022\020\n\010playerId\030\002 " +
-      "\001(\t\"^\n(PBCrossBackImmgrationTargetServer" +
-      "RankReq\022\020\n\010playerId\030\001 \002(\t\022\r\n\005power\030\002 \001(\003" +
-      "\022\021\n\tcityLevel\030\003 \001(\005*k\n\024ImmgrationServerT" +
-      "ype\022\017\n\013MAIN_SERVER\020\001\022\016\n\nOWN_SERVER\020\002\022\022\n\016" +
-      "CAN_IMMGRATION\020\003\022\017\n\013POWER_LIMIT\020\004\022\r\n\tNUM" +
-      "_LIMIT\020\005B\030\n\026com.hawk.game.protocol"
+      "\002 \001(\t\022\014\n\004type\030\003 \001(\005\"G\n\024ImmgrationServerR" +
+      "esp\022\014\n\004code\030\001 \002(\005\022\023\n\013tarServerId\030\002 \001(\t\022\014" +
+      "\n\004type\030\003 \001(\005\"&\n\025ImmgrationPowerSetReq\022\r\n" +
+      "\005power\030\001 \002(\003\"1\n\036PBBackImmgrationServerLi" +
+      "stResp\022\017\n\007servers\030\001 \003(\t\"7\n#PBBackImmgrat" +
+      "ionTargetServerRankReq\022\020\n\010serverId\030\001 \002(\t" +
+      "\"\240\001\n$PBBackImmgrationTargetServerRankRes" +
+      "p\022\020\n\010playerId\030\001 \002(\t\022\033\n\010cityRank\030\002 \003(\0132\t." +
+      "RankInfo\022\024\n\014cityRankSelf\030\003 \002(\005\022\034\n\tpowerR" +
+      "ank\030\004 \003(\0132\t.RankInfo\022\025\n\rpowerRankSelf\030\005 ",
+      "\002(\005\"B\n\031PBBackImmgrationActionReq\022\023\n\013tarS" +
+      "erverId\030\001 \002(\t\022\020\n\010playerId\030\002 \001(\t\",\n\030PBBac" +
+      "kImmgrationApplyReq\022\020\n\010serverId\030\001 \002(\t\"@\n" +
+      "\034PBBackImmgrationApplyDealReq\022\016\n\006mailId\030" +
+      "\001 \002(\t\022\020\n\010dealType\030\002 \002(\005\"\245\001\n\"PBBackImmgra" +
+      "tionPlayerTargetServer\022\020\n\010serverId\030\001 \002(\t" +
+      "\022\014\n\004type\030\002 \002(\005\022\025\n\rsendApplyTime\030\003 \001(\003\022\020\n" +
+      "\010applyRlt\030\004 \001(\005\022\024\n\014applyRltTime\030\005 \001(\003\022\r\n" +
+      "\005power\030\006 \001(\003\022\021\n\tpowerRank\030\007 \001(\005\"^\n(PBCro" +
+      "ssBackImmgrationTargetServerRankReq\022\020\n\010p",
+      "layerId\030\001 \002(\t\022\r\n\005power\030\002 \001(\003\022\021\n\tcityLeve" +
+      "l\030\003 \001(\005\"f\n\035PBCrossBackImmgrationApplyReq" +
+      "\022\020\n\010serverId\030\001 \002(\t\022\020\n\010playerId\030\002 \002(\t\022\022\n\n" +
+      "playerName\030\003 \002(\t\022\r\n\005power\030\004 \002(\003\"\225\001\n\"PBCr" +
+      "ossBackImmgrationApplyDealResp\022\022\n\ndealSe" +
+      "rver\030\001 \002(\t\022\025\n\rapplyServerId\030\002 \002(\t\022\020\n\010pla" +
+      "yerId\030\003 \002(\t\022\020\n\010dealType\030\004 \001(\005\022\r\n\005power\030\005" +
+      " \001(\003\022\021\n\tpowerRank\030\006 \001(\005*k\n\024ImmgrationSer" +
+      "verType\022\017\n\013MAIN_SERVER\020\001\022\016\n\nOWN_SERVER\020\002" +
+      "\022\022\n\016CAN_IMMGRATION\020\003\022\017\n\013POWER_LIMIT\020\004\022\r\n",
+      "\tNUM_LIMIT\020\005B\030\n\026com.hawk.game.protocol"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -12373,13 +16604,13 @@ public final class Immgration {
           internal_static_ImmgrationServerReq_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_ImmgrationServerReq_descriptor,
-              new java.lang.String[] { "TarServerId", "PlayerId", });
+              new java.lang.String[] { "TarServerId", "PlayerId", "Type", });
           internal_static_ImmgrationServerResp_descriptor =
             getDescriptor().getMessageTypes().get(6);
           internal_static_ImmgrationServerResp_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_ImmgrationServerResp_descriptor,
-              new java.lang.String[] { "Code", "TarServerId", });
+              new java.lang.String[] { "Code", "TarServerId", "Type", });
           internal_static_ImmgrationPowerSetReq_descriptor =
             getDescriptor().getMessageTypes().get(7);
           internal_static_ImmgrationPowerSetReq_fieldAccessorTable = new
@@ -12410,12 +16641,42 @@ public final class Immgration {
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_PBBackImmgrationActionReq_descriptor,
               new java.lang.String[] { "TarServerId", "PlayerId", });
-          internal_static_PBCrossBackImmgrationTargetServerRankReq_descriptor =
+          internal_static_PBBackImmgrationApplyReq_descriptor =
             getDescriptor().getMessageTypes().get(12);
+          internal_static_PBBackImmgrationApplyReq_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBBackImmgrationApplyReq_descriptor,
+              new java.lang.String[] { "ServerId", });
+          internal_static_PBBackImmgrationApplyDealReq_descriptor =
+            getDescriptor().getMessageTypes().get(13);
+          internal_static_PBBackImmgrationApplyDealReq_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBBackImmgrationApplyDealReq_descriptor,
+              new java.lang.String[] { "MailId", "DealType", });
+          internal_static_PBBackImmgrationPlayerTargetServer_descriptor =
+            getDescriptor().getMessageTypes().get(14);
+          internal_static_PBBackImmgrationPlayerTargetServer_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBBackImmgrationPlayerTargetServer_descriptor,
+              new java.lang.String[] { "ServerId", "Type", "SendApplyTime", "ApplyRlt", "ApplyRltTime", "Power", "PowerRank", });
+          internal_static_PBCrossBackImmgrationTargetServerRankReq_descriptor =
+            getDescriptor().getMessageTypes().get(15);
           internal_static_PBCrossBackImmgrationTargetServerRankReq_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_PBCrossBackImmgrationTargetServerRankReq_descriptor,
               new java.lang.String[] { "PlayerId", "Power", "CityLevel", });
+          internal_static_PBCrossBackImmgrationApplyReq_descriptor =
+            getDescriptor().getMessageTypes().get(16);
+          internal_static_PBCrossBackImmgrationApplyReq_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBCrossBackImmgrationApplyReq_descriptor,
+              new java.lang.String[] { "ServerId", "PlayerId", "PlayerName", "Power", });
+          internal_static_PBCrossBackImmgrationApplyDealResp_descriptor =
+            getDescriptor().getMessageTypes().get(17);
+          internal_static_PBCrossBackImmgrationApplyDealResp_fieldAccessorTable = new
+            com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+              internal_static_PBCrossBackImmgrationApplyDealResp_descriptor,
+              new java.lang.String[] { "DealServer", "ApplyServerId", "PlayerId", "DealType", "Power", "PowerRank", });
           return null;
         }
       };

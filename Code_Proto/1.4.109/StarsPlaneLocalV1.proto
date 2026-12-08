@@ -61,6 +61,11 @@ message Command {
     repeated uint32 fighterIds = 7;
     optional string planName = 8;
 }
+message CombatCapabilities {
+    optional uint32 contractVersion = 1 [default = 1];
+    repeated uint32 allowedMarchTypes = 2; // WorldMarchType numbers, no cyclic import.
+    optional bool marchAvailable = 3 [default = false];
+}
 message Sync {
     required uint32 schemaVersion = 1;
     required Result result = 2;
@@ -68,6 +73,8 @@ message Sync {
     required bool baseUnlocked = 4;
     optional string requestId = 5;
     optional State state = 6;
+
+    optional CombatCapabilities combatCapabilities = 7;
 }
 // Server-only persistence envelope. Never send receipts to clients.
 message Receipt {
@@ -79,4 +86,49 @@ message StoredState {
     required uint32 schemaVersion = 1;
     required State state = 2;
     repeated Receipt receipts = 3;
+}
+
+// Authored combat extension (2026-12-08). Requires explicit session capability.
+
+message MarchSelection {
+    required uint32 contractVersion = 1;
+    required uint32 planId = 2;
+    required uint32 expectedRevision = 3;
+}
+message EffectValue {
+    required uint32 effectId = 1;
+    required int32 value = 2; // Authoritative raw effect units, never recomputed by client.
+}
+message FighterSnapshot {
+    required uint32 slot = 1; // 1..3
+    required Fighter fighter = 2;
+    required uint32 skillLevel = 3;
+}
+message MemberSnapshot {
+    required uint32 contractVersion = 1;
+    required string playerId = 2;
+    required uint32 planId = 3;
+    required uint32 revision = 4;
+    repeated FighterSnapshot fighters = 5;
+    required bool active = 6;
+    required uint32 control = 7;
+    required uint32 mastery = 8;
+    required uint32 activationPpm = 9; // Millionths: 125000 = 12.5%, 0..1000000.
+    repeated EffectValue effects = 10;
+}
+message TeamSnapshot {
+    required uint32 contractVersion = 1;
+    required uint32 totalCommanders = 2;
+    required uint32 activeCommanders = 3;
+    required uint32 commanderLimit = 4; // v1 exactly 16
+    required uint32 control = 5;
+    required uint32 mastery = 6;
+    required uint32 activationPpm = 7;
+    repeated MemberSnapshot contributors = 8; // Server-selected, at most 16.
+    repeated EffectValue effects = 9;
+}
+message CombatReport {
+    required uint32 contractVersion = 1;
+    optional TeamSnapshot selfTeam = 2;
+    optional TeamSnapshot oppTeam = 3;
 }

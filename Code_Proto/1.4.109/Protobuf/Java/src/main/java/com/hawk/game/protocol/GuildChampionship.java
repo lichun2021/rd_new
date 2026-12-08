@@ -671,6 +671,38 @@ public final class GuildChampionship {
      * <code>optional .PBMechaCoreInfo mechacoreInfo = 11;</code>
      */
     com.hawk.game.protocol.MechaCore.PBMechaCoreInfoOrBuilder getMechacoreInfoOrBuilder();
+
+    // optional bool starsplaneFuncUnlock = 13;
+    /**
+     * <code>optional bool starsplaneFuncUnlock = 13;</code>
+     *
+     * <pre>
+     *星轨战机
+     * </pre>
+     */
+    boolean hasStarsplaneFuncUnlock();
+    /**
+     * <code>optional bool starsplaneFuncUnlock = 13;</code>
+     *
+     * <pre>
+     *星轨战机
+     * </pre>
+     */
+    boolean getStarsplaneFuncUnlock();
+
+    // optional .PBStarsplaneInfo starsplaneInfo = 14;
+    /**
+     * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+     */
+    boolean hasStarsplaneInfo();
+    /**
+     * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+     */
+    com.hawk.game.protocol.Starsplane.PBStarsplaneInfo getStarsplaneInfo();
+    /**
+     * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+     */
+    com.hawk.game.protocol.Starsplane.PBStarsplaneInfoOrBuilder getStarsplaneInfoOrBuilder();
   }
   /**
    * Protobuf type {@code PBChampionPlayer}
@@ -845,6 +877,24 @@ public final class GuildChampionship {
                 mechacoreInfo_ = subBuilder.buildPartial();
               }
               bitField0_ |= 0x00000040;
+              break;
+            }
+            case 104: {
+              bitField0_ |= 0x00000080;
+              starsplaneFuncUnlock_ = input.readBool();
+              break;
+            }
+            case 114: {
+              com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000100) == 0x00000100)) {
+                subBuilder = starsplaneInfo_.toBuilder();
+              }
+              starsplaneInfo_ = input.readMessage(com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(starsplaneInfo_);
+                starsplaneInfo_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000100;
               break;
             }
           }
@@ -1212,6 +1262,52 @@ public final class GuildChampionship {
       return mechacoreInfo_;
     }
 
+    // optional bool starsplaneFuncUnlock = 13;
+    public static final int STARSPLANEFUNCUNLOCK_FIELD_NUMBER = 13;
+    private boolean starsplaneFuncUnlock_;
+    /**
+     * <code>optional bool starsplaneFuncUnlock = 13;</code>
+     *
+     * <pre>
+     *星轨战机
+     * </pre>
+     */
+    public boolean hasStarsplaneFuncUnlock() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>optional bool starsplaneFuncUnlock = 13;</code>
+     *
+     * <pre>
+     *星轨战机
+     * </pre>
+     */
+    public boolean getStarsplaneFuncUnlock() {
+      return starsplaneFuncUnlock_;
+    }
+
+    // optional .PBStarsplaneInfo starsplaneInfo = 14;
+    public static final int STARSPLANEINFO_FIELD_NUMBER = 14;
+    private com.hawk.game.protocol.Starsplane.PBStarsplaneInfo starsplaneInfo_;
+    /**
+     * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+     */
+    public boolean hasStarsplaneInfo() {
+      return ((bitField0_ & 0x00000100) == 0x00000100);
+    }
+    /**
+     * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+     */
+    public com.hawk.game.protocol.Starsplane.PBStarsplaneInfo getStarsplaneInfo() {
+      return starsplaneInfo_;
+    }
+    /**
+     * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+     */
+    public com.hawk.game.protocol.Starsplane.PBStarsplaneInfoOrBuilder getStarsplaneInfoOrBuilder() {
+      return starsplaneInfo_;
+    }
+
     private void initFields() {
       playerInfo_ = com.hawk.game.protocol.Player.PlayerSnapshotPB.getDefaultInstance();
       soldiers_ = java.util.Collections.emptyList();
@@ -1224,6 +1320,8 @@ public final class GuildChampionship {
       manhattanInfo_ = com.hawk.game.protocol.Manhattan.PBManhattanInfo.getDefaultInstance();
       mechacoreFuncUnlock_ = false;
       mechacoreInfo_ = com.hawk.game.protocol.MechaCore.PBMechaCoreInfo.getDefaultInstance();
+      starsplaneFuncUnlock_ = false;
+      starsplaneInfo_ = com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -1250,6 +1348,12 @@ public final class GuildChampionship {
       }
       if (hasMechacoreInfo()) {
         if (!getMechacoreInfo().isInitialized()) {
+          memoizedIsInitialized = 0;
+          return false;
+        }
+      }
+      if (hasStarsplaneInfo()) {
+        if (!getStarsplaneInfo().isInitialized()) {
           memoizedIsInitialized = 0;
           return false;
         }
@@ -1293,6 +1397,12 @@ public final class GuildChampionship {
       }
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
         output.writeMessage(11, mechacoreInfo_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        output.writeBool(13, starsplaneFuncUnlock_);
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        output.writeMessage(14, starsplaneInfo_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -1351,6 +1461,14 @@ public final class GuildChampionship {
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(11, mechacoreInfo_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(13, starsplaneFuncUnlock_);
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(14, starsplaneInfo_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -1472,6 +1590,7 @@ public final class GuildChampionship {
           getArmourBriefFieldBuilder();
           getManhattanInfoFieldBuilder();
           getMechacoreInfoFieldBuilder();
+          getStarsplaneInfoFieldBuilder();
         }
       }
       private static Builder create() {
@@ -1534,6 +1653,14 @@ public final class GuildChampionship {
           mechacoreInfoBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000400);
+        starsplaneFuncUnlock_ = false;
+        bitField0_ = (bitField0_ & ~0x00000800);
+        if (starsplaneInfoBuilder_ == null) {
+          starsplaneInfo_ = com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.getDefaultInstance();
+        } else {
+          starsplaneInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00001000);
         return this;
       }
 
@@ -1641,6 +1768,18 @@ public final class GuildChampionship {
           result.mechacoreInfo_ = mechacoreInfo_;
         } else {
           result.mechacoreInfo_ = mechacoreInfoBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000800) == 0x00000800)) {
+          to_bitField0_ |= 0x00000080;
+        }
+        result.starsplaneFuncUnlock_ = starsplaneFuncUnlock_;
+        if (((from_bitField0_ & 0x00001000) == 0x00001000)) {
+          to_bitField0_ |= 0x00000100;
+        }
+        if (starsplaneInfoBuilder_ == null) {
+          result.starsplaneInfo_ = starsplaneInfo_;
+        } else {
+          result.starsplaneInfo_ = starsplaneInfoBuilder_.build();
         }
         result.bitField0_ = to_bitField0_;
         onBuilt();
@@ -1767,6 +1906,12 @@ public final class GuildChampionship {
         if (other.hasMechacoreInfo()) {
           mergeMechacoreInfo(other.getMechacoreInfo());
         }
+        if (other.hasStarsplaneFuncUnlock()) {
+          setStarsplaneFuncUnlock(other.getStarsplaneFuncUnlock());
+        }
+        if (other.hasStarsplaneInfo()) {
+          mergeStarsplaneInfo(other.getStarsplaneInfo());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
       }
@@ -1792,6 +1937,12 @@ public final class GuildChampionship {
         }
         if (hasMechacoreInfo()) {
           if (!getMechacoreInfo().isInitialized()) {
+            
+            return false;
+          }
+        }
+        if (hasStarsplaneInfo()) {
+          if (!getStarsplaneInfo().isInitialized()) {
             
             return false;
           }
@@ -3349,6 +3500,172 @@ public final class GuildChampionship {
           mechacoreInfo_ = null;
         }
         return mechacoreInfoBuilder_;
+      }
+
+      // optional bool starsplaneFuncUnlock = 13;
+      private boolean starsplaneFuncUnlock_ ;
+      /**
+       * <code>optional bool starsplaneFuncUnlock = 13;</code>
+       *
+       * <pre>
+       *星轨战机
+       * </pre>
+       */
+      public boolean hasStarsplaneFuncUnlock() {
+        return ((bitField0_ & 0x00000800) == 0x00000800);
+      }
+      /**
+       * <code>optional bool starsplaneFuncUnlock = 13;</code>
+       *
+       * <pre>
+       *星轨战机
+       * </pre>
+       */
+      public boolean getStarsplaneFuncUnlock() {
+        return starsplaneFuncUnlock_;
+      }
+      /**
+       * <code>optional bool starsplaneFuncUnlock = 13;</code>
+       *
+       * <pre>
+       *星轨战机
+       * </pre>
+       */
+      public Builder setStarsplaneFuncUnlock(boolean value) {
+        bitField0_ |= 0x00000800;
+        starsplaneFuncUnlock_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool starsplaneFuncUnlock = 13;</code>
+       *
+       * <pre>
+       *星轨战机
+       * </pre>
+       */
+      public Builder clearStarsplaneFuncUnlock() {
+        bitField0_ = (bitField0_ & ~0x00000800);
+        starsplaneFuncUnlock_ = false;
+        onChanged();
+        return this;
+      }
+
+      // optional .PBStarsplaneInfo starsplaneInfo = 14;
+      private com.hawk.game.protocol.Starsplane.PBStarsplaneInfo starsplaneInfo_ = com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.getDefaultInstance();
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.Starsplane.PBStarsplaneInfo, com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.Builder, com.hawk.game.protocol.Starsplane.PBStarsplaneInfoOrBuilder> starsplaneInfoBuilder_;
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+       */
+      public boolean hasStarsplaneInfo() {
+        return ((bitField0_ & 0x00001000) == 0x00001000);
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+       */
+      public com.hawk.game.protocol.Starsplane.PBStarsplaneInfo getStarsplaneInfo() {
+        if (starsplaneInfoBuilder_ == null) {
+          return starsplaneInfo_;
+        } else {
+          return starsplaneInfoBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+       */
+      public Builder setStarsplaneInfo(com.hawk.game.protocol.Starsplane.PBStarsplaneInfo value) {
+        if (starsplaneInfoBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          starsplaneInfo_ = value;
+          onChanged();
+        } else {
+          starsplaneInfoBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00001000;
+        return this;
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+       */
+      public Builder setStarsplaneInfo(
+          com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.Builder builderForValue) {
+        if (starsplaneInfoBuilder_ == null) {
+          starsplaneInfo_ = builderForValue.build();
+          onChanged();
+        } else {
+          starsplaneInfoBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00001000;
+        return this;
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+       */
+      public Builder mergeStarsplaneInfo(com.hawk.game.protocol.Starsplane.PBStarsplaneInfo value) {
+        if (starsplaneInfoBuilder_ == null) {
+          if (((bitField0_ & 0x00001000) == 0x00001000) &&
+              starsplaneInfo_ != com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.getDefaultInstance()) {
+            starsplaneInfo_ =
+              com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.newBuilder(starsplaneInfo_).mergeFrom(value).buildPartial();
+          } else {
+            starsplaneInfo_ = value;
+          }
+          onChanged();
+        } else {
+          starsplaneInfoBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00001000;
+        return this;
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+       */
+      public Builder clearStarsplaneInfo() {
+        if (starsplaneInfoBuilder_ == null) {
+          starsplaneInfo_ = com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.getDefaultInstance();
+          onChanged();
+        } else {
+          starsplaneInfoBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00001000);
+        return this;
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+       */
+      public com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.Builder getStarsplaneInfoBuilder() {
+        bitField0_ |= 0x00001000;
+        onChanged();
+        return getStarsplaneInfoFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+       */
+      public com.hawk.game.protocol.Starsplane.PBStarsplaneInfoOrBuilder getStarsplaneInfoOrBuilder() {
+        if (starsplaneInfoBuilder_ != null) {
+          return starsplaneInfoBuilder_.getMessageOrBuilder();
+        } else {
+          return starsplaneInfo_;
+        }
+      }
+      /**
+       * <code>optional .PBStarsplaneInfo starsplaneInfo = 14;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          com.hawk.game.protocol.Starsplane.PBStarsplaneInfo, com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.Builder, com.hawk.game.protocol.Starsplane.PBStarsplaneInfoOrBuilder> 
+          getStarsplaneInfoFieldBuilder() {
+        if (starsplaneInfoBuilder_ == null) {
+          starsplaneInfoBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              com.hawk.game.protocol.Starsplane.PBStarsplaneInfo, com.hawk.game.protocol.Starsplane.PBStarsplaneInfo.Builder, com.hawk.game.protocol.Starsplane.PBStarsplaneInfoOrBuilder>(
+                  starsplaneInfo_,
+                  getParentForChildren(),
+                  isClean());
+          starsplaneInfo_ = null;
+        }
+        return starsplaneInfoBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:PBChampionPlayer)
@@ -24897,81 +25214,83 @@ public final class GuildChampionship {
       "\n\027GuildChampionship.proto\032\014Player.proto\032" +
       "\nHero.proto\032\022SuperSoldier.proto\032\013World.p" +
       "roto\032\014Armour.proto\032\017Manhattan.proto\032\017Mec" +
-      "haCore.proto\"\210\003\n\020PBChampionPlayer\022%\n\npla" +
-      "yerInfo\030\001 \001(\0132\021.PlayerSnapshotPB\022$\n\010sold" +
-      "iers\030\002 \003(\0132\022.PBChampionSoldier\022\032\n\005heros\030" +
-      "\003 \003(\0132\013.PBHeroInfo\022)\n\014superSoldier\030\004 \001(\013" +
-      "2\023.PBSuperSoldierInfo\022\034\n\004effs\030\005 \003(\0132\016.PB" +
-      "ChampionEff\022%\n\013armourBrief\030\006 \001(\0132\020.Armou" +
-      "rBriefInfo\022\017\n\007dressId\030\007 \003(\005\022\033\n\023manhattan",
-      "FuncUnlock\030\010 \001(\010\022\'\n\rmanhattanInfo\030\t \001(\0132" +
-      "\020.PBManhattanInfo\022\033\n\023mechacoreFuncUnlock" +
-      "\030\n \001(\010\022\'\n\rmechacoreInfo\030\013 \001(\0132\020.PBMechaC" +
-      "oreInfo\"0\n\rPBChampionEff\022\020\n\010effectId\030\001 \001" +
-      "(\005\022\r\n\005value\030\002 \001(\005\"\210\001\n\021PBChampionSoldier\022" +
-      "\016\n\006armyId\030\001 \001(\005\022\014\n\004star\030\002 \001(\005\022\r\n\005count\030\003" +
-      " \001(\005\022\021\n\tplantStep\030\004 \001(\005\022\027\n\017plantSkillLev" +
-      "el\030\005 \001(\005\022\032\n\022plantMilitaryLevel\030\006 \001(\005\"\243\002\n" +
-      "\013GCStateInfo\022\027\n\005state\030\001 \002(\0162\010.GCState\022\r\n" +
-      "\005stage\030\002 \001(\005\022\025\n\rshowStartTime\030\003 \001(\003\022\025\n\rs",
-      "ignStartTime\030\004 \001(\003\022\026\n\016matchStartTime\030\005 \001" +
-      "(\003\022\024\n\014warStartTime\030\006 \001(\003\022\024\n\014war16to8Time" +
-      "\030\007 \001(\003\022\023\n\013war8to4Time\030\010 \001(\003\022\023\n\013war4to2Ti" +
-      "me\030\t \001(\003\022\023\n\013war2to1Time\030\n \001(\003\022\024\n\014endStar" +
-      "tTime\030\013 \001(\003\022\022\n\nhiddenTime\030\014 \001(\003\022\021\n\tnewly" +
-      "Time\030\r \001(\003\"\371\001\n\nGCPageInfo\022\037\n\tstateInfo\030\001" +
-      " \001(\0132\014.GCStateInfo\022\"\n\013joinPlayers\030\002 \003(\0132" +
-      "\r.GCPlayerInfo\022#\n\013stageBattle\030\003 \003(\0132\016.GC" +
-      "StageBattle\022\r\n\005grade\030\004 \001(\005\022\020\n\010isSigned\030\005" +
-      " \001(\010\022\025\n\rifMatchFinish\030\006 \001(\010\022\021\n\tgroupRank",
-      "\030\007 \001(\005\022\021\n\tlastGrade\030\010 \001(\005\022#\n\013rewardState" +
-      "\030\t \001(\0162\016.GCRewardState\"1\n\014GCFlushMarch\022!" +
-      "\n\tmarchInfo\030\001 \002(\0132\016.WorldMarchReq\"\'\n\023GCG" +
-      "etMemberMarchReq\022\020\n\010playerId\030\001 \002(\t\"7\n\024GC" +
-      "GetMemberMarchResp\022\037\n\004info\030\001 \002(\0132\021.PBCha" +
-      "mpionPlayer\"\332\001\n\013GCGuildInfo\022\n\n\002id\030\001 \002(\t\022" +
-      "\014\n\004name\030\002 \002(\t\022\013\n\003tag\030\003 \002(\t\022\021\n\tguildFlag\030" +
-      "\004 \002(\005\022\020\n\010serverId\030\005 \002(\t\022\021\n\tmemberCnt\030\006 \001" +
-      "(\005\022\r\n\005grade\030\007 \001(\005\022\017\n\007groupId\030\010 \001(\t\022\021\n\tgP" +
-      "osIndex\030\t \001(\005\022\021\n\tlastGrade\030\n \001(\005\022\022\n\nbatt",
-      "leRank\030\013 \001(\005\022\022\n\ntotalPower\030\014 \001(\003\"\354\001\n\014GCP" +
-      "layerInfo\022\n\n\002id\030\001 \002(\t\022\014\n\004name\030\002 \002(\t\022\020\n\010s" +
-      "erverId\030\003 \002(\t\022\014\n\004icon\030\004 \001(\005\022\016\n\006pfIcon\030\005 " +
-      "\001(\t\022\017\n\007guildId\030\006 \002(\t\022\020\n\010guildTag\030\007 \002(\t\022\023" +
-      "\n\013battlePoint\030\010 \002(\003\022\022\n\nbattleRank\030\t \001(\005\022" +
-      "\021\n\tpPosIndex\030\n \001(\003\022\017\n\007armyCnt\030\013 \001(\005\022\016\n\006d" +
-      "isCnt\030\014 \001(\005\022\022\n\nsuccessive\030\r \001(\005\"s\n\014GCBat" +
-      "telInfo\022\021\n\tpBattleId\030\001 \002(\t\022\036\n\007playerA\030\002 " +
-      "\001(\0132\r.GCPlayerInfo\022\036\n\007playerB\030\003 \001(\0132\r.GC" +
-      "PlayerInfo\022\020\n\010winnerId\030\004 \002(\t\"\251\001\n\rGCGuild",
-      "Battle\022\021\n\tgBattleId\030\001 \002(\t\022\021\n\tbPosIndex\030\002" +
-      " \002(\005\022\034\n\006guildA\030\003 \001(\0132\014.GCGuildInfo\022\034\n\006gu" +
-      "ildB\030\004 \001(\0132\014.GCGuildInfo\022!\n\nbattleInfo\030\005" +
-      " \003(\0132\r.GCBattelInfo\022\023\n\013winnerGuild\030\006 \001(\t" +
-      "\"D\n\rGCStageBattle\022\023\n\013battleStage\030\001 \002(\005\022\036" +
-      "\n\006battle\030\002 \003(\0132\016.GCGuildBattle\"\'\n\022GetGui" +
-      "ldBattleInfo\022\021\n\tgBattleId\030\001 \002(\t\"5\n\022GCGet" +
-      "GroupRankResp\022\037\n\tguildInfo\030\001 \003(\0132\014.GCGui" +
-      "ldInfo\";\n\024GetHistoryBattleResp\022#\n\013stageB" +
-      "attle\030\001 \003(\0132\016.GCStageBattle\"<\n\014GCGetRank",
-      "Req\022\035\n\010rankType\030\001 \002(\0162\013.GCRankType\022\r\n\005gr" +
-      "ade\030\002 \001(\005\"\243\001\n\rGCGetRankResp\022\035\n\010rankType\030" +
-      "\001 \002(\0162\013.GCRankType\022\035\n\010rankInfo\030\002 \003(\0132\013.G" +
-      "CRankInfo\022\035\n\010selfRank\030\003 \003(\0132\013.GCSelfRank" +
-      "\022\023\n\013isLastStage\030\004 \002(\010\022\021\n\tselfGrade\030\005 \001(\005" +
-      "\022\r\n\005grade\030\006 \001(\005\"J\n\nGCSelfRank\022\035\n\010rankTyp" +
-      "e\030\001 \002(\0162\013.GCRankType\022\035\n\010rankInfo\030\002 \001(\0132\013" +
-      ".GCRankInfo\"\255\001\n\nGCRankInfo\022\n\n\002id\030\001 \002(\t\022\020" +
-      "\n\010serverId\030\002 \002(\t\022\r\n\005score\030\003 \002(\003\022\014\n\004rank\030" +
-      "\004 \002(\005\022\013\n\003tag\030\005 \002(\t\022\014\n\004name\030\006 \002(\t\022\014\n\004flag",
-      "\030\007 \001(\005\022\014\n\004icon\030\010 \001(\005\022\016\n\006pfIcon\030\t \001(\t\022\035\n\025" +
-      "personalProtectSwitch\030\n \003(\005*Z\n\007GCState\022\014" +
-      "\n\010NOT_OPEN\020\001\022\010\n\004SHOW\020\002\022\013\n\007SIGN_UP\020\003\022\t\n\005M" +
-      "ATCH\020\004\022\007\n\003WAR\020\005\022\007\n\003END\020\006\022\r\n\tGC_HIDDEN\020\007*" +
-      "6\n\rGCRewardState\022\r\n\tNO_REWARD\020\001\022\014\n\010CAN_T" +
-      "AKE\020\002\022\010\n\004TOOK\020\003*<\n\nGCRankType\022\n\n\006G_KILL\020" +
-      "\001\022\n\n\006S_KILL\020\002\022\n\n\006S_CWIN\020\003\022\n\n\006S_BEAT\020\004B\030\n" +
-      "\026com.hawk.game.protocol"
+      "haCore.proto\032\020Starsplane.proto\"\321\003\n\020PBCha" +
+      "mpionPlayer\022%\n\nplayerInfo\030\001 \001(\0132\021.Player" +
+      "SnapshotPB\022$\n\010soldiers\030\002 \003(\0132\022.PBChampio" +
+      "nSoldier\022\032\n\005heros\030\003 \003(\0132\013.PBHeroInfo\022)\n\014" +
+      "superSoldier\030\004 \001(\0132\023.PBSuperSoldierInfo\022" +
+      "\034\n\004effs\030\005 \003(\0132\016.PBChampionEff\022%\n\013armourB" +
+      "rief\030\006 \001(\0132\020.ArmourBriefInfo\022\017\n\007dressId\030",
+      "\007 \003(\005\022\033\n\023manhattanFuncUnlock\030\010 \001(\010\022\'\n\rma" +
+      "nhattanInfo\030\t \001(\0132\020.PBManhattanInfo\022\033\n\023m" +
+      "echacoreFuncUnlock\030\n \001(\010\022\'\n\rmechacoreInf" +
+      "o\030\013 \001(\0132\020.PBMechaCoreInfo\022\034\n\024starsplaneF" +
+      "uncUnlock\030\r \001(\010\022)\n\016starsplaneInfo\030\016 \001(\0132" +
+      "\021.PBStarsplaneInfo\"0\n\rPBChampionEff\022\020\n\010e" +
+      "ffectId\030\001 \001(\005\022\r\n\005value\030\002 \001(\005\"\210\001\n\021PBChamp" +
+      "ionSoldier\022\016\n\006armyId\030\001 \001(\005\022\014\n\004star\030\002 \001(\005" +
+      "\022\r\n\005count\030\003 \001(\005\022\021\n\tplantStep\030\004 \001(\005\022\027\n\017pl" +
+      "antSkillLevel\030\005 \001(\005\022\032\n\022plantMilitaryLeve",
+      "l\030\006 \001(\005\"\243\002\n\013GCStateInfo\022\027\n\005state\030\001 \002(\0162\010" +
+      ".GCState\022\r\n\005stage\030\002 \001(\005\022\025\n\rshowStartTime" +
+      "\030\003 \001(\003\022\025\n\rsignStartTime\030\004 \001(\003\022\026\n\016matchSt" +
+      "artTime\030\005 \001(\003\022\024\n\014warStartTime\030\006 \001(\003\022\024\n\014w" +
+      "ar16to8Time\030\007 \001(\003\022\023\n\013war8to4Time\030\010 \001(\003\022\023" +
+      "\n\013war4to2Time\030\t \001(\003\022\023\n\013war2to1Time\030\n \001(\003" +
+      "\022\024\n\014endStartTime\030\013 \001(\003\022\022\n\nhiddenTime\030\014 \001" +
+      "(\003\022\021\n\tnewlyTime\030\r \001(\003\"\371\001\n\nGCPageInfo\022\037\n\t" +
+      "stateInfo\030\001 \001(\0132\014.GCStateInfo\022\"\n\013joinPla" +
+      "yers\030\002 \003(\0132\r.GCPlayerInfo\022#\n\013stageBattle",
+      "\030\003 \003(\0132\016.GCStageBattle\022\r\n\005grade\030\004 \001(\005\022\020\n" +
+      "\010isSigned\030\005 \001(\010\022\025\n\rifMatchFinish\030\006 \001(\010\022\021" +
+      "\n\tgroupRank\030\007 \001(\005\022\021\n\tlastGrade\030\010 \001(\005\022#\n\013" +
+      "rewardState\030\t \001(\0162\016.GCRewardState\"1\n\014GCF" +
+      "lushMarch\022!\n\tmarchInfo\030\001 \002(\0132\016.WorldMarc" +
+      "hReq\"\'\n\023GCGetMemberMarchReq\022\020\n\010playerId\030" +
+      "\001 \002(\t\"7\n\024GCGetMemberMarchResp\022\037\n\004info\030\001 " +
+      "\002(\0132\021.PBChampionPlayer\"\332\001\n\013GCGuildInfo\022\n" +
+      "\n\002id\030\001 \002(\t\022\014\n\004name\030\002 \002(\t\022\013\n\003tag\030\003 \002(\t\022\021\n" +
+      "\tguildFlag\030\004 \002(\005\022\020\n\010serverId\030\005 \002(\t\022\021\n\tme",
+      "mberCnt\030\006 \001(\005\022\r\n\005grade\030\007 \001(\005\022\017\n\007groupId\030" +
+      "\010 \001(\t\022\021\n\tgPosIndex\030\t \001(\005\022\021\n\tlastGrade\030\n " +
+      "\001(\005\022\022\n\nbattleRank\030\013 \001(\005\022\022\n\ntotalPower\030\014 " +
+      "\001(\003\"\354\001\n\014GCPlayerInfo\022\n\n\002id\030\001 \002(\t\022\014\n\004name" +
+      "\030\002 \002(\t\022\020\n\010serverId\030\003 \002(\t\022\014\n\004icon\030\004 \001(\005\022\016" +
+      "\n\006pfIcon\030\005 \001(\t\022\017\n\007guildId\030\006 \002(\t\022\020\n\010guild" +
+      "Tag\030\007 \002(\t\022\023\n\013battlePoint\030\010 \002(\003\022\022\n\nbattle" +
+      "Rank\030\t \001(\005\022\021\n\tpPosIndex\030\n \001(\003\022\017\n\007armyCnt" +
+      "\030\013 \001(\005\022\016\n\006disCnt\030\014 \001(\005\022\022\n\nsuccessive\030\r \001" +
+      "(\005\"s\n\014GCBattelInfo\022\021\n\tpBattleId\030\001 \002(\t\022\036\n",
+      "\007playerA\030\002 \001(\0132\r.GCPlayerInfo\022\036\n\007playerB" +
+      "\030\003 \001(\0132\r.GCPlayerInfo\022\020\n\010winnerId\030\004 \002(\t\"" +
+      "\251\001\n\rGCGuildBattle\022\021\n\tgBattleId\030\001 \002(\t\022\021\n\t" +
+      "bPosIndex\030\002 \002(\005\022\034\n\006guildA\030\003 \001(\0132\014.GCGuil" +
+      "dInfo\022\034\n\006guildB\030\004 \001(\0132\014.GCGuildInfo\022!\n\nb" +
+      "attleInfo\030\005 \003(\0132\r.GCBattelInfo\022\023\n\013winner" +
+      "Guild\030\006 \001(\t\"D\n\rGCStageBattle\022\023\n\013battleSt" +
+      "age\030\001 \002(\005\022\036\n\006battle\030\002 \003(\0132\016.GCGuildBattl" +
+      "e\"\'\n\022GetGuildBattleInfo\022\021\n\tgBattleId\030\001 \002" +
+      "(\t\"5\n\022GCGetGroupRankResp\022\037\n\tguildInfo\030\001 ",
+      "\003(\0132\014.GCGuildInfo\";\n\024GetHistoryBattleRes" +
+      "p\022#\n\013stageBattle\030\001 \003(\0132\016.GCStageBattle\"<" +
+      "\n\014GCGetRankReq\022\035\n\010rankType\030\001 \002(\0162\013.GCRan" +
+      "kType\022\r\n\005grade\030\002 \001(\005\"\243\001\n\rGCGetRankResp\022\035" +
+      "\n\010rankType\030\001 \002(\0162\013.GCRankType\022\035\n\010rankInf" +
+      "o\030\002 \003(\0132\013.GCRankInfo\022\035\n\010selfRank\030\003 \003(\0132\013" +
+      ".GCSelfRank\022\023\n\013isLastStage\030\004 \002(\010\022\021\n\tself" +
+      "Grade\030\005 \001(\005\022\r\n\005grade\030\006 \001(\005\"J\n\nGCSelfRank" +
+      "\022\035\n\010rankType\030\001 \002(\0162\013.GCRankType\022\035\n\010rankI" +
+      "nfo\030\002 \001(\0132\013.GCRankInfo\"\255\001\n\nGCRankInfo\022\n\n",
+      "\002id\030\001 \002(\t\022\020\n\010serverId\030\002 \002(\t\022\r\n\005score\030\003 \002" +
+      "(\003\022\014\n\004rank\030\004 \002(\005\022\013\n\003tag\030\005 \002(\t\022\014\n\004name\030\006 " +
+      "\002(\t\022\014\n\004flag\030\007 \001(\005\022\014\n\004icon\030\010 \001(\005\022\016\n\006pfIco" +
+      "n\030\t \001(\t\022\035\n\025personalProtectSwitch\030\n \003(\005*Z" +
+      "\n\007GCState\022\014\n\010NOT_OPEN\020\001\022\010\n\004SHOW\020\002\022\013\n\007SIG" +
+      "N_UP\020\003\022\t\n\005MATCH\020\004\022\007\n\003WAR\020\005\022\007\n\003END\020\006\022\r\n\tG" +
+      "C_HIDDEN\020\007*6\n\rGCRewardState\022\r\n\tNO_REWARD" +
+      "\020\001\022\014\n\010CAN_TAKE\020\002\022\010\n\004TOOK\020\003*<\n\nGCRankType" +
+      "\022\n\n\006G_KILL\020\001\022\n\n\006S_KILL\020\002\022\n\n\006S_CWIN\020\003\022\n\n\006" +
+      "S_BEAT\020\004B\030\n\026com.hawk.game.protocol"
     };
     com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
       new com.google.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner() {
@@ -24983,7 +25302,7 @@ public final class GuildChampionship {
           internal_static_PBChampionPlayer_fieldAccessorTable = new
             com.google.protobuf.GeneratedMessage.FieldAccessorTable(
               internal_static_PBChampionPlayer_descriptor,
-              new java.lang.String[] { "PlayerInfo", "Soldiers", "Heros", "SuperSoldier", "Effs", "ArmourBrief", "DressId", "ManhattanFuncUnlock", "ManhattanInfo", "MechacoreFuncUnlock", "MechacoreInfo", });
+              new java.lang.String[] { "PlayerInfo", "Soldiers", "Heros", "SuperSoldier", "Effs", "ArmourBrief", "DressId", "ManhattanFuncUnlock", "ManhattanInfo", "MechacoreFuncUnlock", "MechacoreInfo", "StarsplaneFuncUnlock", "StarsplaneInfo", });
           internal_static_PBChampionEff_descriptor =
             getDescriptor().getMessageTypes().get(1);
           internal_static_PBChampionEff_fieldAccessorTable = new
@@ -25111,6 +25430,7 @@ public final class GuildChampionship {
           com.hawk.game.protocol.Armour.getDescriptor(),
           com.hawk.game.protocol.Manhattan.getDescriptor(),
           com.hawk.game.protocol.MechaCore.getDescriptor(),
+          com.hawk.game.protocol.Starsplane.getDescriptor(),
         }, assigner);
   }
 

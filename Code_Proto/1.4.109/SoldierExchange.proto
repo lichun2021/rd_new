@@ -16,6 +16,7 @@ import "MechaCore.proto";
 message PBSEReq{
 	optional SoldierType fromType = 1;
 	optional SoldierType toType = 2;
+	optional PBSECheckInfo checkInfo = 3;
 }
 
 // 转换 
@@ -26,6 +27,7 @@ message PBSEResp{
 	optional PBSEInfo toInfo = 4;  // 后
 	optional int64 createTime = 5; // 时间
 	repeated int32 checkErr = 9; // 在预览模式下, 不满足条件id
+	optional PBSECheckInfo checkInfo = 10;
 }
 
 
@@ -41,6 +43,8 @@ message PBSEInfo{
 	repeated PBPlantTech plantTechs			= 8; // 泰能强化建筑
 	optional MechaCoreInfoSync mechaCore    = 9; // 机甲核心
 	repeated NationHospitalArmy nhArmyInfo  = 10; //国家医院中的死兵信息
+	repeated int32 superTechnology          = 11;
+	repeated ArmourOtherInfo otherInfo      = 12;
 }
 
 message NationHospitalArmy
@@ -66,6 +70,8 @@ message PBSEActivitySync{
 	repeated string histroyId = 4; // 历史转换记录id列表
 	repeated PBSEResp histroyDetail = 5; // 历史转换记录详细
 	optional int64 cd = 6; // 下次冷却时刻
+	optional int64 techBattlePoint = 7;
+	optional int32 plantScienceBattlePoint = 8;
 }
 
 message PBSEShopBuyCnt{
@@ -81,5 +87,15 @@ message PBSEHistoryReq{
 // 通知跳转机甲/泰能页面
 message PBSEOpenPageReq{
 	optional int32 page = 1; // 1,2,3,4 看策划定
+}
+
+message PBSECheckInfo{
+	optional bool exchangeSuperTech = 1;
+}
+
+message ArmourOtherInfo{
+	required int32 cfgId = 1;
+	required int32 count = 2;
+	optional int32 echoId = 3;
 }
 

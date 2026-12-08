@@ -14,6 +14,8 @@ import "XZQ.proto";
 import "SpaceMecha.proto";
 import "Manhattan.proto";
 import "MechaCore.proto";
+import "Starsplane.proto";
+import "StarsPlaneLocalV1.proto";
 
 // 点类型
 enum WorldPointType
@@ -1105,6 +1107,7 @@ message	WorldMarchPB
 	optional int32 fgylMoveCityCost = 105; // 非免费时间内迁城消耗倍数
 	optional int32 fgylSkill = 106; //  反攻幽灵使用技能 技能点不足的时候勾选关闭
 	optional string mechacoreShowInfo = 107; //机甲核心外显信息（一个或逗号分隔的多个外显id）
+	optional StarsPlaneLocalV1.MemberSnapshot starsPlane = 108; // 星轨战机行军快照
 }
 
 /**星海玩法 停留建筑时状态*/
@@ -1299,6 +1302,8 @@ message	WorldMarchReq
 	optional int32 fgylSkill                  = 28; // 反攻幽灵使用技能 技能点不足的时候勾选关闭
 	optional MechaCoreSuitType mechacoreSuit  = 29;	// 机甲核心套装
 	optional PresetMarchManhattan manhattan   = 30;   // 超武
+	optional StarsPlaneLocalV1.MarchSelection starsPlaneSelection = 31; // 星轨战机出征方案选择
+	repeated int32 starsFighterId             = 32;   // 星轨战机出战列表
 }
 
 // 踢雪球方向
@@ -1831,6 +1836,7 @@ message PresetMarchInfo
 	optional bool isActivateDressGroup 		= 18;   // 是否开启自动套装激活
 	optional MechaCoreSuitType mechacoreSuit = 19;	// 机甲核心套装
 	optional PresetMarchManhattan manhattan = 20;   // 超武
+	optional int32 starsplaneSuit = 21;   // 星轨战机编队方案
 }
 
 //个人所有出征预设编队信息
@@ -1996,6 +2002,7 @@ message AutoMarchPB
 	optional int32 superLab 			  = 8;  // 超能实验室
 	optional MechaCoreSuitType mechacoreSuit  = 9;	// 机甲核心套装
 	optional PresetMarchManhattan manhattan   = 10;   // 超武
+	repeated int32 starsFighterId             = 11;   // 星轨战机出战列表
 }
 
 // 自动打野行军开启状态

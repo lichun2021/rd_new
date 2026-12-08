@@ -53,11 +53,13 @@ message ImmgrationServerInfoDetailResp {
 message ImmgrationServerReq {
 	required string tarServerId = 1; // 目标服id
 	optional string playerId = 2; // 玩家id
+	optional int32 type = 3; // 移民类型（普通/回流/赛季）
 }
 
 message ImmgrationServerResp {
 	required int32 code = 1; // 返回 0-成功 其它待定
 	optional string tarServerId = 2; // 迁服目标服serverId
+	optional int32 type = 3; // 移民类型
 }
 
 
@@ -114,7 +116,24 @@ message PBBackImmgrationActionReq {
 	optional string playerId = 2; // 玩家id
 }
 
+message PBBackImmgrationApplyReq {
+	required string serverId = 1;
+}
 
+message PBBackImmgrationApplyDealReq {
+	required string mailId = 1;
+	required int32 dealType = 2;
+}
+
+message PBBackImmgrationPlayerTargetServer {
+	required string serverId = 1;
+	required int32 type = 2;
+	optional int64 sendApplyTime = 3;
+	optional int32 applyRlt = 4;
+	optional int64 applyRltTime = 5;
+	optional int64 power = 6;
+	optional int32 powerRank = 7;
+}
 
 
 
@@ -123,6 +142,22 @@ message PBCrossBackImmgrationTargetServerRankReq{
 	required string playerId = 1;
 	optional int64 power     = 2; //战力
 	optional int32 cityLevel = 3; //主城等级
+}
+
+message PBCrossBackImmgrationApplyReq {
+	required string serverId = 1;
+	required string playerId = 2;
+	required string playerName = 3;
+	required int64 power = 4;
+}
+
+message PBCrossBackImmgrationApplyDealResp {
+	required string dealServer = 1;
+	required string applyServerId = 2;
+	required string playerId = 3;
+	optional int32 dealType = 4;
+	optional int64 power = 5;
+	optional int32 powerRank = 6;
 }
 
 

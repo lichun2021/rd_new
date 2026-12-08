@@ -7,6 +7,7 @@ import "Armour.proto";
 import "Common.proto";
 import "Manhattan.proto";
 import "MechaCore.proto";
+import "Starsplane.proto";
 
 //攻防模拟战的活动状态
 enum SimulateWarActivityState {
@@ -242,6 +243,8 @@ message PBSimulateWarBattleData {
 	optional PBManhattanInfo manhattanInfo = 11;
 	optional bool mechacoreFuncUnlock      = 12; //机甲核心
 	optional PBMechaCoreInfo mechacoreInfo = 13;
+	optional bool starsplaneFuncUnlock     = 14; //星轨战机
+	optional PBStarsplaneInfo starsplaneInfo = 15;
 }
 
 // 作用号

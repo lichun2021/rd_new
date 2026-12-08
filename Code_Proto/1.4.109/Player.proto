@@ -299,6 +299,8 @@ message PlayerDetailRes
 	optional int64 mechacoreTechPower	    = 46; //机甲核心科技战力
 	optional int64 mechacoreModulePower	    = 47; //机甲核心模块战力
 	optional int64 homeLandPower	    	= 48; //家园战力
+	optional int64 starsplaneAirportPower   = 50; //星轨机场战力
+	optional int64 starsplaneFightPower     = 51; //星轨战机战力
 }
 
 //查询其它玩家信息

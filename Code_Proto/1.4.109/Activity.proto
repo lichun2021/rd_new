@@ -436,6 +436,9 @@ enum ActivityType
 	CFG_GIFT	        = 10001; //走活动更新超值礼包的配置
 	CFG_TRAVEL_SHOP     = 10002; //特惠商人.
 	CFG_SHOP            = 10003; //商城
+	STAR_VOYAGE_408     = 408;   //星轨溯源
+	COIN_FESTIVAL_409   = 409;   //币享周年
+	SEASON_IMMGRATION   = 410;   //赛季移民
 	
 }
 
@@ -9370,3 +9373,146 @@ message LuxuryDressExchangeReq
 
 
 /************** 天奢装扮投放活动 391 *****************/
+
+/************** 星轨溯源活动 408 *****************/
+message StarVoyageInfoResp
+{
+	repeated int32 drawItems = 1;
+	required int32 finishCnt = 2;
+}
+
+message StarVoyageDrawResp
+{
+	required int32 drawId = 1;
+}
+
+/************** 赛季移民活动 410 *****************/
+enum PBSeasonImmgrationState
+{
+	SIS_NONE = 0;
+	SIS_PRE_LAUNCH = 1;
+	SIS_IMMGRATION = 2;
+	SIS_END = 3;
+}
+
+message PBSeasonImmgrationMainInfoResp
+{
+	required PBSeasonImmgrationTimeData timeData = 1;
+	required PBSeasonImmgrationState state = 2;
+	required int64 myStrength = 3;
+	required PBSeasonImmgrationServerData localServerData = 4;
+	repeated PBSeasonImmgrationSelfApplyData selfApplys = 5;
+	repeated PBSeasonImmgrationMemberApplyData memberApps = 6;
+}
+
+message PBSeasonImmgrationServerDataResp
+{
+	repeated PBSeasonImmgrationServerData serverDatas = 1;
+}
+
+message PBSeasonImmgrationServerRankReq
+{
+	required string serverId = 1;
+}
+
+message PBSeasonImmgrationApplyReq
+{
+	required string serverId = 1;
+}
+
+message PBSeasonImmgrationCancenlReq
+{
+	required string serverId = 1;
+}
+
+message PBSeasonImmgrationDealApplyReq
+{
+	required string palyerId = 1;
+	required int32 type = 2;
+}
+
+message PBSeasonImmgrationDealApplyCrossReq
+{
+	required string serverId = 1;
+	required string palyerId = 2;
+	required int32 type = 3;
+}
+
+message PBSeasonImmgrationStrengthLimitEditReq
+{
+	required int64 strengthLimit = 1;
+}
+
+message PBSeasonImmgrationCostReq
+{
+	required string serverId = 1;
+}
+
+message PBSeasonImmgrationCostResp
+{
+	required string serverId = 1;
+	repeated RewardItem cost = 2;
+}
+
+message PBSeasonImmgrationActionReq
+{
+	required string serverId = 1;
+}
+
+message PBSeasonImmgrationServerRecordsResp
+{
+	repeated PBSeasonImmgrationServerRecord records = 1;
+}
+
+message PBSeasonImmgrationTimeData
+{
+	required int64 startTime = 1;
+	required int64 leaderTime = 2;
+	required int64 immgrationTime = 3;
+	required int64 endTime = 4;
+	required int64 hiddenTime = 5;
+}
+
+message PBSeasonImmgrationSelfApplyData
+{
+	required string serverId = 1;
+	required int32 state = 2;
+}
+
+message PBSeasonImmgrationMemberApplyData
+{
+	required string playerId = 1;
+	required string serverId = 2;
+	optional string name = 3;
+	optional int32 icon = 4;
+	optional string pfIcon = 5;
+	optional int32 cityLevel = 6;
+	optional int64 strength = 7;
+	optional int64 power = 8;
+}
+
+message PBSeasonImmgrationServerData
+{
+	required string serverId = 1;
+	required int64 serverStrength = 2;
+	required int64 serverStrengthMax = 3;
+	required int64 immgrationStrengthLimit = 4;
+	required int64 immgrationValue = 5;
+	required int32 immgrationCntLimit = 6;
+	required int32 immgrationCnt = 7;
+	required string leaderId = 8;
+	required string leaderName = 9;
+}
+
+message PBSeasonImmgrationServerRecord
+{
+	required string playerId = 1;
+	required string playerName = 2;
+	required string playerServer = 3;
+	required int64 playerStrength = 4;
+	required int64 immgrationValue = 5;
+	required int32 sourceRank = 6;
+	required int32 immgrationRank = 7;
+	required int64 recordTime = 8;
+	required int32 immgrationType = 9;
+}
