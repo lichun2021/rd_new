@@ -3,6 +3,7 @@ package com.hawk.game.gmscript;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.hawk.config.HawkConfigManager;
 import org.hawk.config.HawkConfigStorage;
@@ -10,11 +11,20 @@ import org.hawk.os.HawkException;
 import org.hawk.os.HawkTime;
 import org.hawk.script.HawkScript;
 import org.hawk.script.HawkScriptHttpInfo;
+import org.hawk.task.HawkTaskManager;
+import org.hawk.thread.HawkTask;
 
 import com.hawk.activity.configupdate.ActivityConfigUpdateManager;
 import com.hawk.game.GsApp;
 import com.hawk.game.GsConfig;
+import com.hawk.game.config.AnniversaryThemeCfg;
+import com.hawk.game.config.HeroMorningBattleCfg;
+import com.hawk.game.config.ManhattanAuthoredBattleCfg;
+import com.hawk.game.global.GlobalData;
 import com.hawk.game.module.ClientCommonModule;
+import com.hawk.game.module.homeland.cfg.HomeLandAuthoredBattleCfg;
+import com.hawk.game.module.plantsoldier.strengthen.general.GeneralServiceCfg;
+import com.hawk.game.player.Player;
 import com.hawk.game.player.roleexchange.RoleExchangeService;
 import com.hawk.game.player.roleexchange.XinyueConst.ServerState;
 import com.hawk.game.protocol.Script.ScriptError;
@@ -111,6 +121,9 @@ public class XmlReloadHandler extends HawkScript {
 				updateList.add("logTable.xml");
 			}
 			
+			// 重载不在 HawkConfigManager 默认扫描包内的策略配置（墨明/梦幻岛/超武/将官开关/八周年主题开关）
+			reloadAuthoredPolicies(updateList);
+			
 			//服务器运行标识（0: 未停服 1: 已停服）
 			RoleExchangeService.getInstance().updateServerState(ServerState.SERVER_RUNNING);
 			
@@ -132,5 +145,49 @@ public class XmlReloadHandler extends HawkScript {
 			HawkException.catchException(e);
 		}
 		return HawkScript.failedResponse(ScriptError.EXCEPTION_VALUE, "");
+	}
+
+	private void reloadAuthoredPolicies(List<String> updateList) {
+		HeroMorningBattleCfg.reload();
+		updateList.add("xml/hero_morning_battle.xml");
+
+		HomeLandAuthoredBattleCfg.reload();
+		updateList.add("xml/homeland_authored_battle.xml");
+
+		ManhattanAuthoredBattleCfg.reload();
+		updateList.add("xml/manhattan_authored_battle.xml");
+
+		GeneralServiceCfg.reload();
+		updateList.add("xml/plant_soldier_general_service.xml");
+
+		AnniversaryThemeCfg.reload();
+		updateList.add("xml/anniversary8_theme.xml");
+		broadcastClientCfgToOnlinePlayers();
+	}
+
+	private void broadcastClientCfgToOnlinePlayers() {
+		Set<Player> onlinePlayers = GlobalData.getInstance().getOnlinePlayers();
+		if (onlinePlayers == null || onlinePlayers.isEmpty()) {
+			return;
+		}
+		int threadNum = HawkTaskManager.getInstance().getThreadNum();
+		for (Player onlinePlayer : onlinePlayers) {
+			if (onlinePlayer == null || !onlinePlayer.isActiveOnline() || onlinePlayer.getXid() == null) {
+				continue;
+			}
+			HawkTaskManager.getInstance().postTask(new HawkTask() {
+				@Override
+				public Object run() {
+					try {
+						if (onlinePlayer.isActiveOnline() && onlinePlayer.getPush() != null) {
+							onlinePlayer.getPush().syncClientCfg();
+						}
+					} catch (Exception e) {
+						HawkException.catchException(e);
+					}
+					return null;
+				}
+			}, onlinePlayer.getXid().getHashThread(threadNum));
+		}
 	}
 }

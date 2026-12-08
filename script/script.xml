@@ -158,6 +158,8 @@
 	<item id="queryActivity"  className="com.hawk.game.script.QueryActivityHandler" />
 	<!-- 泰能兵满级 -->
 	<item id="plantSoldierUp"  className="com.hawk.game.script.PlantSoldierUpHandler" />
+	<!-- 泰能将官运维测试GM -->
+	<item id="plantSoldierGeneral"  className="com.hawk.game.script.PlantSoldierGeneralGmHandler" />
 	<item id="addOrderExp" className="com.hawk.game.script.AddOrderActivityExpHandler" />
 	<!-- 呱呱乐活动测试脚本 -->
 	<item id="lotteryOp"  		    className="com.hawk.game.script.LotteryTicketOprationHandler"/>
@@ -173,4 +175,10 @@
 	<item id="recommendGuild"     className="com.hawk.game.script.RecommendGuildGMHandler" />
 	<!--  不朽装备GM -->
 	<item id="armourImmort"     className="com.hawk.game.script.ArmourImmortHandler" />
+	<!--  星轨战机GM -->
+	<item id="starsPlane"       className="com.hawk.game.script.StarsPlaneGmHandler" />
+	<!--  红警币账本与补单GM -->
+	<item id="redCoin"          className="com.hawk.game.script.RedCoinGmHandler" />
+	<!--  赛季移民410测试与回滚GM -->
+	<item id="seasonImmgration" className="com.hawk.game.script.SeasonImmgrationGmHandler" />
 </script>

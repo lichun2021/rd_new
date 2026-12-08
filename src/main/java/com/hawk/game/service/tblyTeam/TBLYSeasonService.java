@@ -693,7 +693,9 @@ public class TBLYSeasonService extends HawkAppObj {
                 }
             }
             //保存入围时名次数据
-            RedisProxy.getInstance().getRedisSession().hmSet(joinKey, joinMap, 0);
+            if (!joinMap.isEmpty()) {
+                RedisProxy.getInstance().getRedisSession().hmSet(joinKey, joinMap, 0);
+            }
             
             Map<Integer,Map<String,Integer>> termRoomServer = new HashMap<>();
             
@@ -706,6 +708,9 @@ public class TBLYSeasonService extends HawkAppObj {
             	for(int i = 0; i< groups.size(); i++){
             		int groupId = i + 1;
                     List<TBLYSeasonData> groupTeams = groups.get(i);
+                    if (groupTeams == null || groupTeams.isEmpty()) {
+                        continue;
+                    }
                     TBLYSeasonData seasonData = groupTeams.get(0);
                     seasonData.groupId = groupId;
                     seasonData.isSeed = true;
@@ -739,10 +744,14 @@ public class TBLYSeasonService extends HawkAppObj {
                 seasonDataStrMap.put(seasonData.teamId, seasonData.serialize());
                 powerMap.put(seasonData.teamId, String.valueOf(seasonData.initPower));
             }
-            RedisProxy.getInstance().getRedisSession().hmSet(dataKey, seasonDataStrMap, 0);
+            if (!seasonDataStrMap.isEmpty()) {
+                RedisProxy.getInstance().getRedisSession().hmSet(dataKey, seasonDataStrMap, 0);
+            }
             
             //保存一下战力
-            RedisProxy.getInstance().getRedisSession().hmSet(powerKey, powerMap, TiberiumConst.TLW_EXPIRE_SECONDS);
+            if (!powerMap.isEmpty()) {
+                RedisProxy.getInstance().getRedisSession().hmSet(powerKey, powerMap, TiberiumConst.TLW_EXPIRE_SECONDS);
+            }
             HawkLog.logPrintln("TBLYSeasonService-pickJoinTeamAndSchedule-end-season:{}",getSeason());
             return seasonDataMap;
         } catch (Exception e) {
@@ -782,7 +791,13 @@ public class TBLYSeasonService extends HawkAppObj {
      */
     public Map<Integer, List<HawkTuple2<TBLYSeasonData, TBLYSeasonData>>> generateSchedule(List<TBLYSeasonData> teams, int days) {
         Map<Integer, List<HawkTuple2<TBLYSeasonData, TBLYSeasonData>>> schedule = new HashMap<>();
+        if (teams == null) {
+            return schedule;
+        }
         int teamCnt = teams.size();
+        if (teamCnt < 2) {
+            return schedule;
+        }
         for (int day = 0; day < days; day++) {
         	List<HawkTuple2<TBLYSeasonData, TBLYSeasonData>> dayMatches = new ArrayList<>();
             for (int i = 0; i < teamCnt / 2; i++) {

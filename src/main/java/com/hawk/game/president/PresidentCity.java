@@ -190,7 +190,24 @@ public class PresidentCity {
 					SerializeField anno = field.getAnnotation(SerializeField.class);
 					if(anno != null){
 						String key = field.getName();
-						Object obj = LocalRedis.getInstance().getPresidentDataByKey(key, field.getType());
+						Object obj = null;
+						try {
+							obj = LocalRedis.getInstance().getPresidentDataByKey(key, field.getType());
+						} catch (Exception fieldEx) {
+							// 兼容 Redis 中无 version 键但字段已为 JSON 字符串或旧版 Kryo 字节不兼容的情况
+							if (!field.getType().isPrimitive() && field.getType() != String.class) {
+								try {
+									String jsonStr = LocalRedis.getInstance().getPresidentDataByKey(key, String.class);
+									if (jsonStr != null && !jsonStr.isEmpty()) {
+										obj = JSON.parseObject(jsonStr, field.getType());
+									}
+								} catch (Exception jsonEx) {
+									PresidentFightService.logger.warn("president init fallback failed, skip corrupted field: {}, err: {}", key, fieldEx.getMessage());
+								}
+							} else {
+								PresidentFightService.logger.warn("president init failed to read field: {}, err: {}", key, fieldEx.getMessage());
+							}
+						}
 						if(obj != null){
 							field.set(this, obj);
 						}

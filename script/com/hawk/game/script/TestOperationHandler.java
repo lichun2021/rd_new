@@ -48,6 +48,7 @@ import com.hawk.game.entity.CustomDataEntity;
 import com.hawk.game.entity.DressEntity;
 import com.hawk.game.entity.GuildInfoObject;
 import com.hawk.game.entity.GuildScienceEntity;
+import com.hawk.game.entity.ManhattanEntity;
 import com.hawk.game.entity.RechargeEntity;
 import com.hawk.game.entity.StatusDataEntity;
 import com.hawk.game.global.GlobalData;
@@ -55,15 +56,20 @@ import com.hawk.game.global.RedisProxy;
 import com.hawk.game.guild.activestat.PlayerActiveStatService;
 import com.hawk.game.idipscript.util.IdipUtil;
 import com.hawk.game.idipscript.util.IdipUtil.Switch;
+import com.hawk.game.item.AwardItems;
+import com.hawk.game.item.ItemInfo;
 import com.hawk.game.module.mechacore.PlayerMechaCore;
 import com.hawk.game.module.mechacore.entity.MechaCoreModuleEntity;
 import com.hawk.game.nation.NationService;
 import com.hawk.game.nation.tech.NationTechCenter;
 import com.hawk.game.player.Player;
+import com.hawk.game.player.manhattan.ManhattanBase;
+import com.hawk.game.player.manhattan.ManhattanSW;
 import com.hawk.game.player.manhattan.PlayerManhattan;
 import com.hawk.game.player.manhattan.PlayerManhattanModule;
 import com.hawk.game.president.PresidentFightService;
 import com.hawk.game.protocol.HP;
+import com.hawk.log.Action;
 import com.hawk.game.protocol.Activity.ActivityType;
 import com.hawk.game.protocol.Activity.CEBuyPickReq;
 import com.hawk.game.protocol.Activity.CEObstacleRemoveType;
@@ -634,6 +640,53 @@ public class TestOperationHandler extends HawkScript {
 			manhattanSWMaxLv(player);
 			return HawkScript.successResponse("manhattanSWMaxLv");
 		}
+
+		//解锁并可选满配指定超级武器（支持 SW1011/SW2010 绕过 showTime 验证）
+		if (opType.equals("manhattanUnlockSW")) {
+			Player player = GlobalData.getInstance().scriptMakesurePlayer(params);
+			if (player == null) {
+				return HawkScript.failedResponse(-1, "对应玩家不存在");
+			}
+			String swIdParam = params.getOrDefault("swId", "all");
+			boolean maxLv = "1".equals(params.getOrDefault("maxLv", "1")) || "true".equalsIgnoreCase(params.getOrDefault("maxLv", "1"));
+			manhattanUnlockSW(player, swIdParam, maxLv);
+			return HawkScript.successResponse("manhattanUnlockSW swId=" + swIdParam + " maxLv=" + maxLv);
+		}
+
+		//单英雄精准配置（如墨明1125 / 荣耀谭雅2002，不干扰其他英雄存档）
+		if (opType.equals("heroSetup")) {
+			Player player = GlobalData.getInstance().scriptMakesurePlayer(params);
+			if (player == null) {
+				return HawkScript.failedResponse(-1, "对应玩家不存在");
+			}
+			int heroId = Integer.parseInt(params.getOrDefault("heroId", "0"));
+			if (heroId <= 0) {
+				return HawkScript.failedResponse(-1, "heroId 参数缺失");
+			}
+			int star = Integer.parseInt(params.getOrDefault("star", "5"));
+			boolean soulMax = "1".equals(params.getOrDefault("soulMax", "1"));
+			boolean riseMax = "1".equals(params.getOrDefault("riseMax", "0"));
+			return heroSetupSingle(player, heroId, star, soulMax, riseMax);
+		}
+
+		//一键发放梦幻岛建筑道具（默认 1028~1062，自动兼容 1037/1038/1039 特殊道具）
+		if (opType.equals("homelandGrant")) {
+			Player player = GlobalData.getInstance().scriptMakesurePlayer(params);
+			if (player == null) {
+				return HawkScript.failedResponse(-1, "对应玩家不存在");
+			}
+			int startType = Integer.parseInt(params.getOrDefault("startType", "1028"));
+			int endType = Integer.parseInt(params.getOrDefault("endType", "1062"));
+			int count = Integer.parseInt(params.getOrDefault("count", "1"));
+			return homelandGrant(player, startType, endType, count);
+		}
+
+		//八周年主题配置热重载并向全服在线玩家广播 CLIENT_CONFIG_S
+		if (opType.equals("anniversary8Reload")) {
+			AnniversaryThemeCfg cfg = AnniversaryThemeCfg.reload();
+			broadcastAnniversaryClientCfg();
+			return HawkScript.successResponse("anniversary8Reload done, activeCfg=" + (cfg != null));
+		}
 		
 		//查询本服的天奢技能使用情况
 		if (opType.equals("serverLuxurySkill")) {
@@ -697,7 +750,7 @@ public class TestOperationHandler extends HawkScript {
 	}
 	
 	/**
-	 * 超武底座一键满级
+	 * 超武底座一键满级（含欧米伽 3 模块升满 150 级并刷新所有超武 6 阶技能）
 	 * @param player
 	 */
 	private void manhattanBaseMaxLv(Player player) {
@@ -727,6 +780,19 @@ public class TestOperationHandler extends HawkScript {
 							levelConfig = ManhattanBaseLevelCfg.getConfig(posId, base.getPosLevel(posId) + 1);
 						}
 					}
+
+					if (base instanceof ManhattanBase) {
+						ManhattanBase omegaBase = (ManhattanBase) base;
+						for (int posId : ManhattanOmegaLevelCfg.getPosIds()) {
+							while (ManhattanOmegaLevelCfg.getConfig(posId, omegaBase.getOmegaPosLevel(posId) + 1) != null) {
+								omegaBase.omegaLevelUpgrade(posId);
+							}
+						}
+						omegaBase.notifyChange();
+						for (PlayerManhattan sw : player.getAllManhattanSW()) {
+							sw.notifyChange();
+						}
+					}
 					
 					PlayerManhattanModule module = player.getModule(GsConst.ModuleType.MANHATTAN);
 					module.syncManhattanInfo();
@@ -737,6 +803,171 @@ public class TestOperationHandler extends HawkScript {
 			}
 		}, player.getXid().getHashThread(threadNum));
 		
+	}
+
+	private void manhattanUnlockSW(Player player, String swIdParam, boolean maxLv) {
+		List<Integer> targetIds = new ArrayList<>();
+		if ("all".equalsIgnoreCase(swIdParam)) {
+			targetIds.add(1011);
+			targetIds.add(2010);
+		} else {
+			for (String part : swIdParam.split(",")) {
+				String trimmed = part.trim();
+				if (!trimmed.isEmpty()) {
+					targetIds.add(Integer.parseInt(trimmed));
+				}
+			}
+		}
+		int threadNum = HawkTaskManager.getInstance().getThreadNum();
+		HawkTaskManager.getInstance().postTask(new HawkTask() {
+			@Override
+			public Object run() {
+				try {
+					for (int swId : targetIds) {
+						ManhattanSWCfg cfg = HawkConfigManager.getInstance().getConfigByKey(ManhattanSWCfg.class, swId);
+						if (cfg == null) {
+							continue;
+						}
+						PlayerManhattan sw = player.getManhattanSWByCfgId(swId);
+						if (sw == null) {
+							ManhattanEntity entity = new ManhattanEntity();
+							entity.setId(HawkOSOperator.randomUUID());
+							entity.setPlayerId(player.getId());
+							entity.setSwId(swId);
+							entity.setBase(0);
+							sw = ManhattanSW.create(entity);
+							entity.create(true);
+							player.getData().getManhattanEntityList().add(entity);
+						}
+						if (maxLv) {
+							while (ManhattanSWStageCfg.getConfig(swId, sw.getStage() + 1) != null) {
+								sw.stageUpgrade();
+							}
+							for (int posId = 1; posId <= 4; posId++) {
+								while (ManhattanSWLevelCfg.getConfig(swId, posId, sw.getPosLevel(posId) + 1) != null) {
+									sw.levelUpgrade(posId);
+								}
+							}
+						}
+						sw.notifyChange();
+					}
+					PlayerManhattanModule module = player.getModule(GsConst.ModuleType.MANHATTAN);
+					module.syncManhattanInfo();
+				} catch (Exception e) {
+					HawkException.catchException(e);
+				}
+				return null;
+			}
+		}, player.getXid().getHashThread(threadNum));
+	}
+
+	private String heroSetupSingle(Player player, int heroId, int star, boolean soulMax, boolean riseMax) {
+		HeroCfg heroCfg = HawkConfigManager.getInstance().getConfigByKey(HeroCfg.class, heroId);
+		if (heroCfg == null) {
+			return HawkScript.failedResponse(-1, "heroCfg not exist: " + heroId);
+		}
+		int threadNum = HawkTaskManager.getInstance().getThreadNum();
+		HawkTaskManager.getInstance().postTask(new HawkTask() {
+			@Override
+			public Object run() {
+				try {
+					PlayerHero hero = player.getHeroByCfgId(heroId).orElse(null);
+					if (hero == null) {
+						PlayerHeroModule heroModule = player.getModule(GsConst.ModuleType.HERO);
+						hero = heroModule.unLockHero(heroId);
+					}
+					if (hero == null) {
+						return null;
+					}
+					if (star > hero.getStar()) {
+						hero.starUp(star, 0);
+					}
+					if (soulMax && hero.getConfig().getSoulOpen() != 0 && hero.getSoul() != null) {
+						ConfigIterator<HeroSoulLevelCfg> soulLevels = HawkConfigManager.getInstance().getConfigIterator(HeroSoulLevelCfg.class);
+						Map<Integer, Integer> soulLevel = hero.getSoul().getSoulLevel();
+						soulLevel.clear();
+						for (HeroSoulLevelCfg slCfg : soulLevels) {
+							if (slCfg.getHero() == heroId) {
+								soulLevel.put(slCfg.getStage(), slCfg.getLevel());
+							}
+						}
+						ConfigIterator<HeroSoulStageCfg> soulStages = HawkConfigManager.getInstance().getConfigIterator(HeroSoulStageCfg.class);
+						hero.getSoul().getSoulStage().clear();
+						for (HeroSoulStageCfg ssCfg : soulStages) {
+							if (ssCfg.getHero() == heroId) {
+								hero.getSoul().getSoulStage().add(ssCfg.getId());
+							}
+						}
+					}
+					if (riseMax && hero.getRise() != null) {
+						ConfigIterator<HeroRiseNodeCfg> nodeIt = HawkConfigManager.getInstance().getConfigIterator(HeroRiseNodeCfg.class);
+						for (HeroRiseNodeCfg nodeCfg : nodeIt) {
+							if (nodeCfg.getHeroId() == heroId && hero.getRise().getNodeById(nodeCfg.getNodeId()) == null) {
+								hero.getRise().nodeUnlock(nodeCfg.getNodeId());
+							}
+						}
+					}
+					hero.notifyChange();
+					player.refreshPowerElectric(PowerChangeReason.HERO_ATTR_CHANGE);
+				} catch (Exception e) {
+					HawkException.catchException(e);
+				}
+				return null;
+			}
+		}, player.getXid().getHashThread(threadNum));
+		return HawkScript.successResponse("heroSetup scheduled heroId=" + heroId + " star=" + star);
+	}
+
+	private String homelandGrant(Player player, int startType, int endType, int count) {
+		AwardItems award = AwardItems.valueOf();
+		int added = 0;
+		for (int buildType = startType; buildType <= endType; buildType++) {
+			int itemId;
+			if (buildType == 1037) {
+				itemId = 6001001;
+			} else if (buildType == 1038) {
+				itemId = 6001002;
+			} else if (buildType == 1039) {
+				itemId = 60010031;
+			} else {
+				itemId = 6000001 + buildType * 100;
+			}
+			if (HawkConfigManager.getInstance().getConfigByKey(ItemCfg.class, itemId) != null) {
+				award.addItem(new ItemInfo(30000, itemId, Math.max(1, count)));
+				added++;
+			}
+		}
+		if (added == 0) {
+			return HawkScript.failedResponse(-1, "no valid homeland items in range " + startType + "-" + endType);
+		}
+		award.rewardTakeAffectAndPush(player, Action.GM_EXPLOIT, true);
+		return HawkScript.successResponse("homelandGrant items=" + added + " range=" + startType + "-" + endType);
+	}
+
+	private void broadcastAnniversaryClientCfg() {
+		Set<Player> onlinePlayers = GlobalData.getInstance().getOnlinePlayers();
+		if (onlinePlayers == null || onlinePlayers.isEmpty()) {
+			return;
+		}
+		int threadNum = HawkTaskManager.getInstance().getThreadNum();
+		for (Player onlinePlayer : onlinePlayers) {
+			if (onlinePlayer == null || !onlinePlayer.isActiveOnline() || onlinePlayer.getXid() == null) {
+				continue;
+			}
+			HawkTaskManager.getInstance().postTask(new HawkTask() {
+				@Override
+				public Object run() {
+					try {
+						if (onlinePlayer.isActiveOnline() && onlinePlayer.getPush() != null) {
+							onlinePlayer.getPush().syncClientCfg();
+						}
+					} catch (Exception e) {
+						HawkException.catchException(e);
+					}
+					return null;
+				}
+			}, onlinePlayer.getXid().getHashThread(threadNum));
+		}
 	}
 	
 	/**
