@@ -1,13 +1,13 @@
 -- MySQL dump 10.13  Distrib 5.7.44, for Win64 (x86_64)
 --
--- Host: localhost    Database: game_10001
+-- Base: sql/game2.sql + sql/alter_sql.sql (2026-12-22 full 382-table schema)
 -- ------------------------------------------------------
 -- Server version	5.7.44-log
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8 */;
+/*!40101 SET NAMES utf8mb4 */;
 /*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
 /*!40103 SET TIME_ZONE='+00:00' */;
 /*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
@@ -19,7 +19,6 @@
 -- Table structure for table `accumulate_online`
 --
 
-DROP TABLE IF EXISTS `accumulate_online`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `accumulate_online` (
@@ -41,7 +40,6 @@ CREATE TABLE `accumulate_online` (
 -- Table structure for table `activity`
 --
 
-DROP TABLE IF EXISTS `activity`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity` (
@@ -61,7 +59,6 @@ CREATE TABLE `activity` (
 -- Table structure for table `activity_accumulate_consume`
 --
 
-DROP TABLE IF EXISTS `activity_accumulate_consume`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_accumulate_consume` (
@@ -81,7 +78,6 @@ CREATE TABLE `activity_accumulate_consume` (
 -- Table structure for table `activity_accumulate_recharge`
 --
 
-DROP TABLE IF EXISTS `activity_accumulate_recharge`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_accumulate_recharge` (
@@ -101,7 +97,6 @@ CREATE TABLE `activity_accumulate_recharge` (
 -- Table structure for table `activity_accumulate_recharge_two`
 --
 
-DROP TABLE IF EXISTS `activity_accumulate_recharge_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_accumulate_recharge_two` (
@@ -121,7 +116,6 @@ CREATE TABLE `activity_accumulate_recharge_two` (
 -- Table structure for table `activity_after_competition`
 --
 
-DROP TABLE IF EXISTS `activity_after_competition`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_after_competition` (
@@ -143,7 +137,6 @@ CREATE TABLE `activity_after_competition` (
 -- Table structure for table `activity_airdrop_supply`
 --
 
-DROP TABLE IF EXISTS `activity_airdrop_supply`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_airdrop_supply` (
@@ -167,7 +160,6 @@ CREATE TABLE `activity_airdrop_supply` (
 -- Table structure for table `activity_alliance_carnival`
 --
 
-DROP TABLE IF EXISTS `activity_alliance_carnival`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_alliance_carnival` (
@@ -200,7 +192,6 @@ CREATE TABLE `activity_alliance_carnival` (
 -- Table structure for table `activity_alliance_celebrate`
 --
 
-DROP TABLE IF EXISTS `activity_alliance_celebrate`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_alliance_celebrate` (
@@ -221,7 +212,6 @@ CREATE TABLE `activity_alliance_celebrate` (
 -- Table structure for table `activity_alliance_rush`
 --
 
-DROP TABLE IF EXISTS `activity_alliance_rush`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_alliance_rush` (
@@ -251,7 +241,6 @@ CREATE TABLE `activity_alliance_rush` (
 -- Table structure for table `activity_alliance_share_glory`
 --
 
-DROP TABLE IF EXISTS `activity_alliance_share_glory`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_alliance_share_glory` (
@@ -281,7 +270,6 @@ CREATE TABLE `activity_alliance_share_glory` (
 -- Table structure for table `activity_alliance_wish`
 --
 
-DROP TABLE IF EXISTS `activity_alliance_wish`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_alliance_wish` (
@@ -313,7 +301,6 @@ CREATE TABLE `activity_alliance_wish` (
 -- Table structure for table `activity_ally_beat_back`
 --
 
-DROP TABLE IF EXISTS `activity_ally_beat_back`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_ally_beat_back` (
@@ -340,7 +327,6 @@ CREATE TABLE `activity_ally_beat_back` (
 -- Table structure for table `activity_ann7_party`
 --
 
-DROP TABLE IF EXISTS `activity_ann7_party`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_ann7_party` (
@@ -373,7 +359,6 @@ CREATE TABLE `activity_ann7_party` (
 -- Table structure for table `activity_anniversary_gift`
 --
 
-DROP TABLE IF EXISTS `activity_anniversary_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_anniversary_gift` (
@@ -396,7 +381,6 @@ CREATE TABLE `activity_anniversary_gift` (
 -- Table structure for table `activity_appointget`
 --
 
-DROP TABLE IF EXISTS `activity_appointget`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_appointget` (
@@ -417,7 +401,6 @@ CREATE TABLE `activity_appointget` (
 -- Table structure for table `activity_armament_exchange`
 --
 
-DROP TABLE IF EXISTS `activity_armament_exchange`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_armament_exchange` (
@@ -438,7 +421,6 @@ CREATE TABLE `activity_armament_exchange` (
 -- Table structure for table `activity_armies_mass`
 --
 
-DROP TABLE IF EXISTS `activity_armies_mass`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_armies_mass` (
@@ -463,7 +445,6 @@ CREATE TABLE `activity_armies_mass` (
 -- Table structure for table `activity_armour_immort`
 --
 
-DROP TABLE IF EXISTS `activity_armour_immort`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_armour_immort` (
@@ -488,7 +469,6 @@ CREATE TABLE `activity_armour_immort` (
 -- Table structure for table `activity_back_gift`
 --
 
-DROP TABLE IF EXISTS `activity_back_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_back_gift` (
@@ -520,7 +500,6 @@ CREATE TABLE `activity_back_gift` (
 -- Table structure for table `activity_back_privilege`
 --
 
-DROP TABLE IF EXISTS `activity_back_privilege`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_back_privilege` (
@@ -547,7 +526,6 @@ CREATE TABLE `activity_back_privilege` (
 -- Table structure for table `activity_back_soldier_exchange`
 --
 
-DROP TABLE IF EXISTS `activity_back_soldier_exchange`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_back_soldier_exchange` (
@@ -573,7 +551,6 @@ CREATE TABLE `activity_back_soldier_exchange` (
 -- Table structure for table `activity_back_to_new_fly`
 --
 
-DROP TABLE IF EXISTS `activity_back_to_new_fly`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_back_to_new_fly` (
@@ -599,7 +576,6 @@ CREATE TABLE `activity_back_to_new_fly` (
 -- Table structure for table `activity_back_to_new_fly_old`
 --
 
-DROP TABLE IF EXISTS `activity_back_to_new_fly_old`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_back_to_new_fly_old` (
@@ -621,7 +597,6 @@ CREATE TABLE `activity_back_to_new_fly_old` (
 -- Table structure for table `activity_banner_kill`
 --
 
-DROP TABLE IF EXISTS `activity_banner_kill`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_banner_kill` (
@@ -642,7 +617,6 @@ CREATE TABLE `activity_banner_kill` (
 -- Table structure for table `activity_battlefield_treasure`
 --
 
-DROP TABLE IF EXISTS `activity_battlefield_treasure`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_battlefield_treasure` (
@@ -673,7 +647,6 @@ CREATE TABLE `activity_battlefield_treasure` (
 -- Table structure for table `activity_beauty_contest`
 --
 
-DROP TABLE IF EXISTS `activity_beauty_contest`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_beauty_contest` (
@@ -694,7 +667,6 @@ CREATE TABLE `activity_beauty_contest` (
 -- Table structure for table `activity_beauty_final`
 --
 
-DROP TABLE IF EXISTS `activity_beauty_final`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_beauty_final` (
@@ -715,7 +687,6 @@ CREATE TABLE `activity_beauty_final` (
 -- Table structure for table `activity_best_prize`
 --
 
-DROP TABLE IF EXISTS `activity_best_prize`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_best_prize` (
@@ -741,7 +712,6 @@ CREATE TABLE `activity_best_prize` (
 -- Table structure for table `activity_black_tech`
 --
 
-DROP TABLE IF EXISTS `activity_black_tech`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_black_tech` (
@@ -766,7 +736,6 @@ CREATE TABLE `activity_black_tech` (
 -- Table structure for table `activity_blood_corps`
 --
 
-DROP TABLE IF EXISTS `activity_blood_corps`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_blood_corps` (
@@ -790,7 +759,6 @@ CREATE TABLE `activity_blood_corps` (
 -- Table structure for table `activity_bounty_hunter`
 --
 
-DROP TABLE IF EXISTS `activity_bounty_hunter`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_bounty_hunter` (
@@ -822,7 +790,6 @@ CREATE TABLE `activity_bounty_hunter` (
 -- Table structure for table `activity_broken_exchange`
 --
 
-DROP TABLE IF EXISTS `activity_broken_exchange`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_broken_exchange` (
@@ -849,7 +816,6 @@ CREATE TABLE `activity_broken_exchange` (
 -- Table structure for table `activity_broken_exchange_three`
 --
 
-DROP TABLE IF EXISTS `activity_broken_exchange_three`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_broken_exchange_three` (
@@ -876,7 +842,6 @@ CREATE TABLE `activity_broken_exchange_three` (
 -- Table structure for table `activity_broken_exchange_two`
 --
 
-DROP TABLE IF EXISTS `activity_broken_exchange_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_broken_exchange_two` (
@@ -903,7 +868,6 @@ CREATE TABLE `activity_broken_exchange_two` (
 -- Table structure for table `activity_build_level`
 --
 
-DROP TABLE IF EXISTS `activity_build_level`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_build_level` (
@@ -923,7 +887,6 @@ CREATE TABLE `activity_build_level` (
 -- Table structure for table `activity_cake_share`
 --
 
-DROP TABLE IF EXISTS `activity_cake_share`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_cake_share` (
@@ -943,7 +906,6 @@ CREATE TABLE `activity_cake_share` (
 -- Table structure for table `activity_card`
 --
 
-DROP TABLE IF EXISTS `activity_card`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_card` (
@@ -969,7 +931,6 @@ CREATE TABLE `activity_card` (
 -- Table structure for table `activity_celebration_course`
 --
 
-DROP TABLE IF EXISTS `activity_celebration_course`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_celebration_course` (
@@ -993,7 +954,6 @@ CREATE TABLE `activity_celebration_course` (
 -- Table structure for table `activity_celebration_food`
 --
 
-DROP TABLE IF EXISTS `activity_celebration_food`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_celebration_food` (
@@ -1021,7 +981,6 @@ CREATE TABLE `activity_celebration_food` (
 -- Table structure for table `activity_celebration_fund`
 --
 
-DROP TABLE IF EXISTS `activity_celebration_fund`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_celebration_fund` (
@@ -1043,7 +1002,6 @@ CREATE TABLE `activity_celebration_fund` (
 -- Table structure for table `activity_celebration_shop`
 --
 
-DROP TABLE IF EXISTS `activity_celebration_shop`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_celebration_shop` (
@@ -1064,7 +1022,6 @@ CREATE TABLE `activity_celebration_shop` (
 -- Table structure for table `activity_change_server`
 --
 
-DROP TABLE IF EXISTS `activity_change_server`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_change_server` (
@@ -1087,7 +1044,6 @@ CREATE TABLE `activity_change_server` (
 -- Table structure for table `activity_chemistry`
 --
 
-DROP TABLE IF EXISTS `activity_chemistry`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_chemistry` (
@@ -1112,7 +1068,6 @@ CREATE TABLE `activity_chemistry` (
 -- Table structure for table `activity_christmas_recharge`
 --
 
-DROP TABLE IF EXISTS `activity_christmas_recharge`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_christmas_recharge` (
@@ -1133,7 +1088,6 @@ CREATE TABLE `activity_christmas_recharge` (
 -- Table structure for table `activity_christmas_war`
 --
 
-DROP TABLE IF EXISTS `activity_christmas_war`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_christmas_war` (
@@ -1153,7 +1107,6 @@ CREATE TABLE `activity_christmas_war` (
 -- Table structure for table `activity_chrono_gift`
 --
 
-DROP TABLE IF EXISTS `activity_chrono_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_chrono_gift` (
@@ -1175,7 +1128,6 @@ CREATE TABLE `activity_chrono_gift` (
 -- Table structure for table `activity_cmmoand_academy`
 --
 
-DROP TABLE IF EXISTS `activity_cmmoand_academy`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_cmmoand_academy` (
@@ -1199,7 +1151,6 @@ CREATE TABLE `activity_cmmoand_academy` (
 -- Table structure for table `activity_cmmoand_academy_simplify`
 --
 
-DROP TABLE IF EXISTS `activity_cmmoand_academy_simplify`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_cmmoand_academy_simplify` (
@@ -1223,7 +1174,6 @@ CREATE TABLE `activity_cmmoand_academy_simplify` (
 -- Table structure for table `activity_cny_exam`
 --
 
-DROP TABLE IF EXISTS `activity_cny_exam`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_cny_exam` (
@@ -1252,7 +1202,6 @@ CREATE TABLE `activity_cny_exam` (
 -- Table structure for table `activity_common_exchange`
 --
 
-DROP TABLE IF EXISTS `activity_common_exchange`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_common_exchange` (
@@ -1274,7 +1223,6 @@ CREATE TABLE `activity_common_exchange` (
 -- Table structure for table `activity_common_exchange_two`
 --
 
-DROP TABLE IF EXISTS `activity_common_exchange_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_common_exchange_two` (
@@ -1296,7 +1244,6 @@ CREATE TABLE `activity_common_exchange_two` (
 -- Table structure for table `activity_continuous_recharge`
 --
 
-DROP TABLE IF EXISTS `activity_continuous_recharge`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_continuous_recharge` (
@@ -1317,7 +1264,6 @@ CREATE TABLE `activity_continuous_recharge` (
 -- Table structure for table `activity_core_explore`
 --
 
-DROP TABLE IF EXISTS `activity_core_explore`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_core_explore` (
@@ -1351,7 +1297,6 @@ CREATE TABLE `activity_core_explore` (
 -- Table structure for table `activity_coreplate`
 --
 
-DROP TABLE IF EXISTS `activity_coreplate`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_coreplate` (
@@ -1374,7 +1319,6 @@ CREATE TABLE `activity_coreplate` (
 -- Table structure for table `activity_custom_gift`
 --
 
-DROP TABLE IF EXISTS `activity_custom_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_custom_gift` (
@@ -1397,7 +1341,6 @@ CREATE TABLE `activity_custom_gift` (
 -- Table structure for table `activity_daily_recharge`
 --
 
-DROP TABLE IF EXISTS `activity_daily_recharge`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_daily_recharge` (
@@ -1419,7 +1362,6 @@ CREATE TABLE `activity_daily_recharge` (
 -- Table structure for table `activity_daily_recharge_new`
 --
 
-DROP TABLE IF EXISTS `activity_daily_recharge_new`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_daily_recharge_new` (
@@ -1441,7 +1383,6 @@ CREATE TABLE `activity_daily_recharge_new` (
 -- Table structure for table `activity_daily_sign`
 --
 
-DROP TABLE IF EXISTS `activity_daily_sign`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_daily_sign` (
@@ -1466,7 +1407,6 @@ CREATE TABLE `activity_daily_sign` (
 -- Table structure for table `activity_daiy_buy_gift`
 --
 
-DROP TABLE IF EXISTS `activity_daiy_buy_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_daiy_buy_gift` (
@@ -1488,7 +1428,6 @@ CREATE TABLE `activity_daiy_buy_gift` (
 -- Table structure for table `activity_deep_treasure`
 --
 
-DROP TABLE IF EXISTS `activity_deep_treasure`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_deep_treasure` (
@@ -1516,7 +1455,6 @@ CREATE TABLE `activity_deep_treasure` (
 -- Table structure for table `activity_destiny_revolver`
 --
 
-DROP TABLE IF EXISTS `activity_destiny_revolver`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_destiny_revolver` (
@@ -1541,7 +1479,6 @@ CREATE TABLE `activity_destiny_revolver` (
 -- Table structure for table `activity_develop_fast`
 --
 
-DROP TABLE IF EXISTS `activity_develop_fast`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_develop_fast` (
@@ -1566,7 +1503,6 @@ CREATE TABLE `activity_develop_fast` (
 -- Table structure for table `activity_develop_fast_old`
 --
 
-DROP TABLE IF EXISTS `activity_develop_fast_old`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_develop_fast_old` (
@@ -1591,7 +1527,6 @@ CREATE TABLE `activity_develop_fast_old` (
 -- Table structure for table `activity_develop_spurt`
 --
 
-DROP TABLE IF EXISTS `activity_develop_spurt`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_develop_spurt` (
@@ -1620,7 +1555,6 @@ CREATE TABLE `activity_develop_spurt` (
 -- Table structure for table `activity_diff_info_save`
 --
 
-DROP TABLE IF EXISTS `activity_diff_info_save`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_diff_info_save` (
@@ -1645,7 +1579,6 @@ CREATE TABLE `activity_diff_info_save` (
 -- Table structure for table `activity_diff_new_server_tech`
 --
 
-DROP TABLE IF EXISTS `activity_diff_new_server_tech`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_diff_new_server_tech` (
@@ -1666,7 +1599,6 @@ CREATE TABLE `activity_diff_new_server_tech` (
 -- Table structure for table `activity_direct_gift`
 --
 
-DROP TABLE IF EXISTS `activity_direct_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_direct_gift` (
@@ -1686,7 +1618,6 @@ CREATE TABLE `activity_direct_gift` (
 -- Table structure for table `activity_divide_gold`
 --
 
-DROP TABLE IF EXISTS `activity_divide_gold`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_divide_gold` (
@@ -1711,7 +1642,6 @@ CREATE TABLE `activity_divide_gold` (
 -- Table structure for table `activity_dome_exchange`
 --
 
-DROP TABLE IF EXISTS `activity_dome_exchange`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dome_exchange` (
@@ -1732,7 +1662,6 @@ CREATE TABLE `activity_dome_exchange` (
 -- Table structure for table `activity_dome_exchange_two`
 --
 
-DROP TABLE IF EXISTS `activity_dome_exchange_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dome_exchange_two` (
@@ -1753,7 +1682,6 @@ CREATE TABLE `activity_dome_exchange_two` (
 -- Table structure for table `activity_double_gift`
 --
 
-DROP TABLE IF EXISTS `activity_double_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_double_gift` (
@@ -1777,7 +1705,6 @@ CREATE TABLE `activity_double_gift` (
 -- Table structure for table `activity_double_recharge`
 --
 
-DROP TABLE IF EXISTS `activity_double_recharge`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_double_recharge` (
@@ -1797,7 +1724,6 @@ CREATE TABLE `activity_double_recharge` (
 -- Table structure for table `activity_dragon_boat_benefit`
 --
 
-DROP TABLE IF EXISTS `activity_dragon_boat_benefit`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dragon_boat_benefit` (
@@ -1817,7 +1743,6 @@ CREATE TABLE `activity_dragon_boat_benefit` (
 -- Table structure for table `activity_dragon_boat_celebration`
 --
 
-DROP TABLE IF EXISTS `activity_dragon_boat_celebration`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dragon_boat_celebration` (
@@ -1843,7 +1768,6 @@ CREATE TABLE `activity_dragon_boat_celebration` (
 -- Table structure for table `activity_dragon_boat_exchange`
 --
 
-DROP TABLE IF EXISTS `activity_dragon_boat_exchange`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dragon_boat_exchange` (
@@ -1864,7 +1788,6 @@ CREATE TABLE `activity_dragon_boat_exchange` (
 -- Table structure for table `activity_dragon_boat_gift`
 --
 
-DROP TABLE IF EXISTS `activity_dragon_boat_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dragon_boat_gift` (
@@ -1885,7 +1808,6 @@ CREATE TABLE `activity_dragon_boat_gift` (
 -- Table structure for table `activity_dragon_boat_lucky_bag`
 --
 
-DROP TABLE IF EXISTS `activity_dragon_boat_lucky_bag`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dragon_boat_lucky_bag` (
@@ -1906,7 +1828,6 @@ CREATE TABLE `activity_dragon_boat_lucky_bag` (
 -- Table structure for table `activity_dragon_boat_recharge`
 --
 
-DROP TABLE IF EXISTS `activity_dragon_boat_recharge`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dragon_boat_recharge` (
@@ -1929,7 +1850,6 @@ CREATE TABLE `activity_dragon_boat_recharge` (
 -- Table structure for table `activity_dreamy_construction`
 --
 
-DROP TABLE IF EXISTS `activity_dreamy_construction`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dreamy_construction` (
@@ -1951,7 +1871,6 @@ CREATE TABLE `activity_dreamy_construction` (
 -- Table structure for table `activity_dress_collection`
 --
 
-DROP TABLE IF EXISTS `activity_dress_collection`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dress_collection` (
@@ -1972,7 +1891,6 @@ CREATE TABLE `activity_dress_collection` (
 -- Table structure for table `activity_dress_collection_two`
 --
 
-DROP TABLE IF EXISTS `activity_dress_collection_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dress_collection_two` (
@@ -1993,7 +1911,6 @@ CREATE TABLE `activity_dress_collection_two` (
 -- Table structure for table `activity_dress_drawing_search`
 --
 
-DROP TABLE IF EXISTS `activity_dress_drawing_search`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dress_drawing_search` (
@@ -2019,7 +1936,6 @@ CREATE TABLE `activity_dress_drawing_search` (
 -- Table structure for table `activity_dress_energy_gather`
 --
 
-DROP TABLE IF EXISTS `activity_dress_energy_gather`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dress_energy_gather` (
@@ -2041,7 +1957,6 @@ CREATE TABLE `activity_dress_energy_gather` (
 -- Table structure for table `activity_dress_energy_gather_two`
 --
 
-DROP TABLE IF EXISTS `activity_dress_energy_gather_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dress_energy_gather_two` (
@@ -2063,7 +1978,6 @@ CREATE TABLE `activity_dress_energy_gather_two` (
 -- Table structure for table `activity_dress_fire_reignite`
 --
 
-DROP TABLE IF EXISTS `activity_dress_fire_reignite`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dress_fire_reignite` (
@@ -2085,7 +1999,6 @@ CREATE TABLE `activity_dress_fire_reignite` (
 -- Table structure for table `activity_dress_fire_reignite_two`
 --
 
-DROP TABLE IF EXISTS `activity_dress_fire_reignite_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dress_fire_reignite_two` (
@@ -2107,7 +2020,6 @@ CREATE TABLE `activity_dress_fire_reignite_two` (
 -- Table structure for table `activity_dress_gunpowder_rise`
 --
 
-DROP TABLE IF EXISTS `activity_dress_gunpowder_rise`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dress_gunpowder_rise` (
@@ -2129,7 +2041,6 @@ CREATE TABLE `activity_dress_gunpowder_rise` (
 -- Table structure for table `activity_dress_gunpowder_rise_two`
 --
 
-DROP TABLE IF EXISTS `activity_dress_gunpowder_rise_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dress_gunpowder_rise_two` (
@@ -2151,7 +2062,6 @@ CREATE TABLE `activity_dress_gunpowder_rise_two` (
 -- Table structure for table `activity_dress_treasure`
 --
 
-DROP TABLE IF EXISTS `activity_dress_treasure`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dress_treasure` (
@@ -2177,7 +2087,6 @@ CREATE TABLE `activity_dress_treasure` (
 -- Table structure for table `activity_dyzz_achieve`
 --
 
-DROP TABLE IF EXISTS `activity_dyzz_achieve`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_dyzz_achieve` (
@@ -2197,7 +2106,6 @@ CREATE TABLE `activity_dyzz_achieve` (
 -- Table structure for table `activity_energies`
 --
 
-DROP TABLE IF EXISTS `activity_energies`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_energies` (
@@ -2218,7 +2126,6 @@ CREATE TABLE `activity_energies` (
 -- Table structure for table `activity_energy_invest`
 --
 
-DROP TABLE IF EXISTS `activity_energy_invest`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_energy_invest` (
@@ -2239,7 +2146,6 @@ CREATE TABLE `activity_energy_invest` (
 -- Table structure for table `activity_equip_achieve`
 --
 
-DROP TABLE IF EXISTS `activity_equip_achieve`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_equip_achieve` (
@@ -2259,7 +2165,6 @@ CREATE TABLE `activity_equip_achieve` (
 -- Table structure for table `activity_equip_black_market`
 --
 
-DROP TABLE IF EXISTS `activity_equip_black_market`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_equip_black_market` (
@@ -2281,7 +2186,6 @@ CREATE TABLE `activity_equip_black_market` (
 -- Table structure for table `activity_equip_carftsman`
 --
 
-DROP TABLE IF EXISTS `activity_equip_carftsman`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_equip_carftsman` (
@@ -2303,7 +2207,6 @@ CREATE TABLE `activity_equip_carftsman` (
 -- Table structure for table `activity_equip_tech`
 --
 
-DROP TABLE IF EXISTS `activity_equip_tech`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_equip_tech` (
@@ -2323,7 +2226,6 @@ CREATE TABLE `activity_equip_tech` (
 -- Table structure for table `activity_evolution`
 --
 
-DROP TABLE IF EXISTS `activity_evolution`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_evolution` (
@@ -2347,7 +2249,6 @@ CREATE TABLE `activity_evolution` (
 -- Table structure for table `activity_exchange_decorate`
 --
 
-DROP TABLE IF EXISTS `activity_exchange_decorate`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_exchange_decorate` (
@@ -2379,7 +2280,6 @@ CREATE TABLE `activity_exchange_decorate` (
 -- Table structure for table `activity_exclusive_memory`
 --
 
-DROP TABLE IF EXISTS `activity_exclusive_memory`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_exclusive_memory` (
@@ -2401,7 +2301,6 @@ CREATE TABLE `activity_exclusive_memory` (
 -- Table structure for table `activity_festival`
 --
 
-DROP TABLE IF EXISTS `activity_festival`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_festival` (
@@ -2424,7 +2323,6 @@ CREATE TABLE `activity_festival` (
 -- Table structure for table `activity_festival_two`
 --
 
-DROP TABLE IF EXISTS `activity_festival_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_festival_two` (
@@ -2447,7 +2345,6 @@ CREATE TABLE `activity_festival_two` (
 -- Table structure for table `activity_fighter_puzzle`
 --
 
-DROP TABLE IF EXISTS `activity_fighter_puzzle`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_fighter_puzzle` (
@@ -2469,7 +2366,6 @@ CREATE TABLE `activity_fighter_puzzle` (
 -- Table structure for table `activity_fighter_puzzle_serveropen`
 --
 
-DROP TABLE IF EXISTS `activity_fighter_puzzle_serveropen`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_fighter_puzzle_serveropen` (
@@ -2492,7 +2388,6 @@ CREATE TABLE `activity_fighter_puzzle_serveropen` (
 -- Table structure for table `activity_find_store_house`
 --
 
-DROP TABLE IF EXISTS `activity_find_store_house`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_find_store_house` (
@@ -2520,7 +2415,6 @@ CREATE TABLE `activity_find_store_house` (
 -- Table structure for table `activity_fire_work`
 --
 
-DROP TABLE IF EXISTS `activity_fire_work`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_fire_work` (
@@ -2541,7 +2435,6 @@ CREATE TABLE `activity_fire_work` (
 -- Table structure for table `activity_first_recharge`
 --
 
-DROP TABLE IF EXISTS `activity_first_recharge`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_first_recharge` (
@@ -2562,7 +2455,6 @@ CREATE TABLE `activity_first_recharge` (
 -- Table structure for table `activity_first_recharge_three`
 --
 
-DROP TABLE IF EXISTS `activity_first_recharge_three`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_first_recharge_three` (
@@ -2584,7 +2476,6 @@ CREATE TABLE `activity_first_recharge_three` (
 -- Table structure for table `activity_flight_plan`
 --
 
-DROP TABLE IF EXISTS `activity_flight_plan`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_flight_plan` (
@@ -2607,7 +2498,6 @@ CREATE TABLE `activity_flight_plan` (
 -- Table structure for table `activity_fully_armed`
 --
 
-DROP TABLE IF EXISTS `activity_fully_armed`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_fully_armed` (
@@ -2629,7 +2519,6 @@ CREATE TABLE `activity_fully_armed` (
 -- Table structure for table `activity_ghost_secret`
 --
 
-DROP TABLE IF EXISTS `activity_ghost_secret`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_ghost_secret` (
@@ -2652,7 +2541,6 @@ CREATE TABLE `activity_ghost_secret` (
 -- Table structure for table `activity_gift_send`
 --
 
-DROP TABLE IF EXISTS `activity_gift_send`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_gift_send` (
@@ -2673,7 +2561,6 @@ CREATE TABLE `activity_gift_send` (
 -- Table structure for table `activity_gift_zero`
 --
 
-DROP TABLE IF EXISTS `activity_gift_zero`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_gift_zero` (
@@ -2693,7 +2580,6 @@ CREATE TABLE `activity_gift_zero` (
 -- Table structure for table `activity_gift_zero_new`
 --
 
-DROP TABLE IF EXISTS `activity_gift_zero_new`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_gift_zero_new` (
@@ -2714,7 +2600,6 @@ CREATE TABLE `activity_gift_zero_new` (
 -- Table structure for table `activity_global_sign`
 --
 
-DROP TABLE IF EXISTS `activity_global_sign`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_global_sign` (
@@ -2737,7 +2622,6 @@ CREATE TABLE `activity_global_sign` (
 -- Table structure for table `activity_gold_baby`
 --
 
-DROP TABLE IF EXISTS `activity_gold_baby`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_gold_baby` (
@@ -2763,7 +2647,6 @@ CREATE TABLE `activity_gold_baby` (
 -- Table structure for table `activity_gold_baby_new`
 --
 
-DROP TABLE IF EXISTS `activity_gold_baby_new`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_gold_baby_new` (
@@ -2789,7 +2672,6 @@ CREATE TABLE `activity_gold_baby_new` (
 -- Table structure for table `activity_grateful_benefits`
 --
 
-DROP TABLE IF EXISTS `activity_grateful_benefits`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_grateful_benefits` (
@@ -2816,7 +2698,6 @@ CREATE TABLE `activity_grateful_benefits` (
 -- Table structure for table `activity_gratitude_gift`
 --
 
-DROP TABLE IF EXISTS `activity_gratitude_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_gratitude_gift` (
@@ -2836,7 +2717,6 @@ CREATE TABLE `activity_gratitude_gift` (
 -- Table structure for table `activity_great_gift`
 --
 
-DROP TABLE IF EXISTS `activity_great_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_great_gift` (
@@ -2859,7 +2739,6 @@ CREATE TABLE `activity_great_gift` (
 -- Table structure for table `activity_greetings`
 --
 
-DROP TABLE IF EXISTS `activity_greetings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_greetings` (
@@ -2879,7 +2758,6 @@ CREATE TABLE `activity_greetings` (
 -- Table structure for table `activity_group_buy`
 --
 
-DROP TABLE IF EXISTS `activity_group_buy`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_group_buy` (
@@ -2905,7 +2783,6 @@ CREATE TABLE `activity_group_buy` (
 -- Table structure for table `activity_group_purchase`
 --
 
-DROP TABLE IF EXISTS `activity_group_purchase`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_group_purchase` (
@@ -2928,7 +2805,6 @@ CREATE TABLE `activity_group_purchase` (
 -- Table structure for table `activity_grow_up_boost`
 --
 
-DROP TABLE IF EXISTS `activity_grow_up_boost`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_grow_up_boost` (
@@ -2956,7 +2832,6 @@ CREATE TABLE `activity_grow_up_boost` (
 -- Table structure for table `activity_growfund`
 --
 
-DROP TABLE IF EXISTS `activity_growfund`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_growfund` (
@@ -2977,7 +2852,6 @@ CREATE TABLE `activity_growfund` (
 -- Table structure for table `activity_growfund_new`
 --
 
-DROP TABLE IF EXISTS `activity_growfund_new`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_growfund_new` (
@@ -2998,7 +2872,6 @@ CREATE TABLE `activity_growfund_new` (
 -- Table structure for table `activity_guild_back`
 --
 
-DROP TABLE IF EXISTS `activity_guild_back`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_guild_back` (
@@ -3028,7 +2901,6 @@ CREATE TABLE `activity_guild_back` (
 -- Table structure for table `activity_guild_dragon_attack`
 --
 
-DROP TABLE IF EXISTS `activity_guild_dragon_attack`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_guild_dragon_attack` (
@@ -3049,7 +2921,6 @@ CREATE TABLE `activity_guild_dragon_attack` (
 -- Table structure for table `activity_happy_gift`
 --
 
-DROP TABLE IF EXISTS `activity_happy_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_happy_gift` (
@@ -3069,7 +2940,6 @@ CREATE TABLE `activity_happy_gift` (
 -- Table structure for table `activity_heal_exchange`
 --
 
-DROP TABLE IF EXISTS `activity_heal_exchange`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_heal_exchange` (
@@ -3091,7 +2961,6 @@ CREATE TABLE `activity_heal_exchange` (
 -- Table structure for table `activity_heaven_blessing`
 --
 
-DROP TABLE IF EXISTS `activity_heaven_blessing`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_heaven_blessing` (
@@ -3118,7 +2987,6 @@ CREATE TABLE `activity_heaven_blessing` (
 -- Table structure for table `activity_hell_fire`
 --
 
-DROP TABLE IF EXISTS `activity_hell_fire`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hell_fire` (
@@ -3143,7 +3011,6 @@ CREATE TABLE `activity_hell_fire` (
 -- Table structure for table `activity_hell_fire_three`
 --
 
-DROP TABLE IF EXISTS `activity_hell_fire_three`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hell_fire_three` (
@@ -3168,7 +3035,6 @@ CREATE TABLE `activity_hell_fire_three` (
 -- Table structure for table `activity_hell_fire_two`
 --
 
-DROP TABLE IF EXISTS `activity_hell_fire_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hell_fire_two` (
@@ -3193,7 +3059,6 @@ CREATE TABLE `activity_hell_fire_two` (
 -- Table structure for table `activity_hero_achieve`
 --
 
-DROP TABLE IF EXISTS `activity_hero_achieve`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hero_achieve` (
@@ -3213,7 +3078,6 @@ CREATE TABLE `activity_hero_achieve` (
 -- Table structure for table `activity_hero_back`
 --
 
-DROP TABLE IF EXISTS `activity_hero_back`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hero_back` (
@@ -3233,7 +3097,6 @@ CREATE TABLE `activity_hero_back` (
 -- Table structure for table `activity_hero_back_exchange`
 --
 
-DROP TABLE IF EXISTS `activity_hero_back_exchange`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hero_back_exchange` (
@@ -3255,7 +3118,6 @@ CREATE TABLE `activity_hero_back_exchange` (
 -- Table structure for table `activity_hero_love`
 --
 
-DROP TABLE IF EXISTS `activity_hero_love`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hero_love` (
@@ -3277,7 +3139,6 @@ CREATE TABLE `activity_hero_love` (
 -- Table structure for table `activity_hero_skin`
 --
 
-DROP TABLE IF EXISTS `activity_hero_skin`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hero_skin` (
@@ -3302,7 +3163,6 @@ CREATE TABLE `activity_hero_skin` (
 -- Table structure for table `activity_hero_theme`
 --
 
-DROP TABLE IF EXISTS `activity_hero_theme`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hero_theme` (
@@ -3322,7 +3182,6 @@ CREATE TABLE `activity_hero_theme` (
 -- Table structure for table `activity_hero_trial`
 --
 
-DROP TABLE IF EXISTS `activity_hero_trial`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hero_trial` (
@@ -3345,7 +3204,6 @@ CREATE TABLE `activity_hero_trial` (
 -- Table structure for table `activity_hero_wish`
 --
 
-DROP TABLE IF EXISTS `activity_hero_wish`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hero_wish` (
@@ -3369,7 +3227,6 @@ CREATE TABLE `activity_hero_wish` (
 -- Table structure for table `activity_hidden_treasure`
 --
 
-DROP TABLE IF EXISTS `activity_hidden_treasure`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hidden_treasure` (
@@ -3396,7 +3253,6 @@ CREATE TABLE `activity_hidden_treasure` (
 -- Table structure for table `activity_homeland_puzzle`
 --
 
-DROP TABLE IF EXISTS `activity_homeland_puzzle`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_homeland_puzzle` (
@@ -3427,7 +3283,6 @@ CREATE TABLE `activity_homeland_puzzle` (
 -- Table structure for table `activity_homeland_round`
 --
 
-DROP TABLE IF EXISTS `activity_homeland_round`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_homeland_round` (
@@ -3454,7 +3309,6 @@ CREATE TABLE `activity_homeland_round` (
 -- Table structure for table `activity_hongfu_gift`
 --
 
-DROP TABLE IF EXISTS `activity_hongfu_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hongfu_gift` (
@@ -3474,7 +3328,6 @@ CREATE TABLE `activity_hongfu_gift` (
 -- Table structure for table `activity_honor_repay`
 --
 
-DROP TABLE IF EXISTS `activity_honor_repay`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_honor_repay` (
@@ -3496,7 +3349,6 @@ CREATE TABLE `activity_honor_repay` (
 -- Table structure for table `activity_honour_hero_befell`
 --
 
-DROP TABLE IF EXISTS `activity_honour_hero_befell`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_honour_hero_befell` (
@@ -3521,7 +3373,6 @@ CREATE TABLE `activity_honour_hero_befell` (
 -- Table structure for table `activity_honour_hero_return`
 --
 
-DROP TABLE IF EXISTS `activity_honour_hero_return`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_honour_hero_return` (
@@ -3547,7 +3398,6 @@ CREATE TABLE `activity_honour_hero_return` (
 -- Table structure for table `activity_honour_mobilize`
 --
 
-DROP TABLE IF EXISTS `activity_honour_mobilize`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_honour_mobilize` (
@@ -3573,7 +3423,6 @@ CREATE TABLE `activity_honour_mobilize` (
 -- Table structure for table `activity_hot_blood_war`
 --
 
-DROP TABLE IF EXISTS `activity_hot_blood_war`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_hot_blood_war` (
@@ -3606,7 +3455,6 @@ CREATE TABLE `activity_hot_blood_war` (
 -- Table structure for table `activity_inherit`
 --
 
-DROP TABLE IF EXISTS `activity_inherit`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_inherit` (
@@ -3630,7 +3478,6 @@ CREATE TABLE `activity_inherit` (
 -- Table structure for table `activity_inherit_new`
 --
 
-DROP TABLE IF EXISTS `activity_inherit_new`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_inherit_new` (
@@ -3655,7 +3502,6 @@ CREATE TABLE `activity_inherit_new` (
 -- Table structure for table `activity_invest`
 --
 
-DROP TABLE IF EXISTS `activity_invest`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_invest` (
@@ -3675,7 +3521,6 @@ CREATE TABLE `activity_invest` (
 -- Table structure for table `activity_jigsaw_connect`
 --
 
-DROP TABLE IF EXISTS `activity_jigsaw_connect`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_jigsaw_connect` (
@@ -3697,7 +3542,6 @@ CREATE TABLE `activity_jigsaw_connect` (
 -- Table structure for table `activity_jijia_skin`
 --
 
-DROP TABLE IF EXISTS `activity_jijia_skin`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_jijia_skin` (
@@ -3722,7 +3566,6 @@ CREATE TABLE `activity_jijia_skin` (
 -- Table structure for table `activity_joy_buy`
 --
 
-DROP TABLE IF EXISTS `activity_joy_buy`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_joy_buy` (
@@ -3748,7 +3591,6 @@ CREATE TABLE `activity_joy_buy` (
 -- Table structure for table `activity_jxjigsaw_connect`
 --
 
-DROP TABLE IF EXISTS `activity_jxjigsaw_connect`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_jxjigsaw_connect` (
@@ -3770,7 +3612,6 @@ CREATE TABLE `activity_jxjigsaw_connect` (
 -- Table structure for table `activity_login_day`
 --
 
-DROP TABLE IF EXISTS `activity_login_day`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_login_day` (
@@ -3792,7 +3633,6 @@ CREATE TABLE `activity_login_day` (
 -- Table structure for table `activity_login_day_two`
 --
 
-DROP TABLE IF EXISTS `activity_login_day_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_login_day_two` (
@@ -3813,7 +3653,6 @@ CREATE TABLE `activity_login_day_two` (
 -- Table structure for table `activity_login_gift`
 --
 
-DROP TABLE IF EXISTS `activity_login_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_login_gift` (
@@ -3837,7 +3676,6 @@ CREATE TABLE `activity_login_gift` (
 -- Table structure for table `activity_login_sign`
 --
 
-DROP TABLE IF EXISTS `activity_login_sign`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_login_sign` (
@@ -3858,7 +3696,6 @@ CREATE TABLE `activity_login_sign` (
 -- Table structure for table `activity_loginfund`
 --
 
-DROP TABLE IF EXISTS `activity_loginfund`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_loginfund` (
@@ -3881,7 +3718,6 @@ CREATE TABLE `activity_loginfund` (
 -- Table structure for table `activity_loginfund_two`
 --
 
-DROP TABLE IF EXISTS `activity_loginfund_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_loginfund_two` (
@@ -3905,7 +3741,6 @@ CREATE TABLE `activity_loginfund_two` (
 -- Table structure for table `activity_lottery_draw`
 --
 
-DROP TABLE IF EXISTS `activity_lottery_draw`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_lottery_draw` (
@@ -3932,7 +3767,6 @@ CREATE TABLE `activity_lottery_draw` (
 -- Table structure for table `activity_lottery_ticket`
 --
 
-DROP TABLE IF EXISTS `activity_lottery_ticket`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_lottery_ticket` (
@@ -3953,7 +3787,6 @@ CREATE TABLE `activity_lottery_ticket` (
 -- Table structure for table `activity_lover_meet`
 --
 
-DROP TABLE IF EXISTS `activity_lover_meet`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_lover_meet` (
@@ -3975,7 +3808,6 @@ CREATE TABLE `activity_lover_meet` (
 -- Table structure for table `activity_luck_get_gold`
 --
 
-DROP TABLE IF EXISTS `activity_luck_get_gold`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_luck_get_gold` (
@@ -4001,7 +3833,6 @@ CREATE TABLE `activity_luck_get_gold` (
 -- Table structure for table `activity_lucky_box`
 --
 
-DROP TABLE IF EXISTS `activity_lucky_box`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_lucky_box` (
@@ -4027,7 +3858,6 @@ CREATE TABLE `activity_lucky_box` (
 -- Table structure for table `activity_lucky_discount`
 --
 
-DROP TABLE IF EXISTS `activity_lucky_discount`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_lucky_discount` (
@@ -4051,7 +3881,6 @@ CREATE TABLE `activity_lucky_discount` (
 -- Table structure for table `activity_lucky_star`
 --
 
-DROP TABLE IF EXISTS `activity_lucky_star`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_lucky_star` (
@@ -4076,7 +3905,6 @@ CREATE TABLE `activity_lucky_star` (
 -- Table structure for table `activity_lucky_welfare`
 --
 
-DROP TABLE IF EXISTS `activity_lucky_welfare`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_lucky_welfare` (
@@ -4097,7 +3925,6 @@ CREATE TABLE `activity_lucky_welfare` (
 -- Table structure for table `activity_luxury_dress`
 --
 
-DROP TABLE IF EXISTS `activity_luxury_dress`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_luxury_dress` (
@@ -4123,7 +3950,6 @@ CREATE TABLE `activity_luxury_dress` (
 -- Table structure for table `activity_machine_awake`
 --
 
-DROP TABLE IF EXISTS `activity_machine_awake`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_machine_awake` (
@@ -4144,7 +3970,6 @@ CREATE TABLE `activity_machine_awake` (
 -- Table structure for table `activity_machine_awake_two`
 --
 
-DROP TABLE IF EXISTS `activity_machine_awake_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_machine_awake_two` (
@@ -4165,7 +3990,6 @@ CREATE TABLE `activity_machine_awake_two` (
 -- Table structure for table `activity_machine_lab`
 --
 
-DROP TABLE IF EXISTS `activity_machine_lab`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_machine_lab` (
@@ -4196,7 +4020,6 @@ CREATE TABLE `activity_machine_lab` (
 -- Table structure for table `activity_machine_sell`
 --
 
-DROP TABLE IF EXISTS `activity_machine_sell`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_machine_sell` (
@@ -4218,7 +4041,6 @@ CREATE TABLE `activity_machine_sell` (
 -- Table structure for table `activity_material_transport`
 --
 
-DROP TABLE IF EXISTS `activity_material_transport`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_material_transport` (
@@ -4242,7 +4064,6 @@ CREATE TABLE `activity_material_transport` (
 -- Table structure for table `activity_medal_action`
 --
 
-DROP TABLE IF EXISTS `activity_medal_action`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_medal_action` (
@@ -4264,7 +4085,6 @@ CREATE TABLE `activity_medal_action` (
 -- Table structure for table `activity_medal_fund`
 --
 
-DROP TABLE IF EXISTS `activity_medal_fund`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_medal_fund` (
@@ -4285,7 +4105,6 @@ CREATE TABLE `activity_medal_fund` (
 -- Table structure for table `activity_medal_fund_two`
 --
 
-DROP TABLE IF EXISTS `activity_medal_fund_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_medal_fund_two` (
@@ -4306,7 +4125,6 @@ CREATE TABLE `activity_medal_fund_two` (
 -- Table structure for table `activity_merge_competition`
 --
 
-DROP TABLE IF EXISTS `activity_merge_competition`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_merge_competition` (
@@ -4332,7 +4150,6 @@ CREATE TABLE `activity_merge_competition` (
 -- Table structure for table `activity_mid_autumn`
 --
 
-DROP TABLE IF EXISTS `activity_mid_autumn`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_mid_autumn` (
@@ -4359,7 +4176,6 @@ CREATE TABLE `activity_mid_autumn` (
 -- Table structure for table `activity_military_prepare`
 --
 
-DROP TABLE IF EXISTS `activity_military_prepare`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_military_prepare` (
@@ -4383,7 +4199,6 @@ CREATE TABLE `activity_military_prepare` (
 -- Table structure for table `activity_monster2`
 --
 
-DROP TABLE IF EXISTS `activity_monster2`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_monster2` (
@@ -4403,7 +4218,6 @@ CREATE TABLE `activity_monster2` (
 -- Table structure for table `activity_new_first_recharge`
 --
 
-DROP TABLE IF EXISTS `activity_new_first_recharge`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_new_first_recharge` (
@@ -4427,7 +4241,6 @@ CREATE TABLE `activity_new_first_recharge` (
 -- Table structure for table `activity_new_start`
 --
 
-DROP TABLE IF EXISTS `activity_new_start`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_new_start` (
@@ -4463,7 +4276,6 @@ CREATE TABLE `activity_new_start` (
 -- Table structure for table `activity_new_year_store`
 --
 
-DROP TABLE IF EXISTS `activity_new_year_store`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_new_year_store` (
@@ -4484,7 +4296,6 @@ CREATE TABLE `activity_new_year_store` (
 -- Table structure for table `activity_newbie_train`
 --
 
-DROP TABLE IF EXISTS `activity_newbie_train`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_newbie_train` (
@@ -4506,7 +4317,6 @@ CREATE TABLE `activity_newbie_train` (
 -- Table structure for table `activity_newly_experience`
 --
 
-DROP TABLE IF EXISTS `activity_newly_experience`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_newly_experience` (
@@ -4530,7 +4340,6 @@ CREATE TABLE `activity_newly_experience` (
 -- Table structure for table `activity_newyear_lottery`
 --
 
-DROP TABLE IF EXISTS `activity_newyear_lottery`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_newyear_lottery` (
@@ -4552,7 +4361,6 @@ CREATE TABLE `activity_newyear_lottery` (
 -- Table structure for table `activity_newyear_treasure`
 --
 
-DROP TABLE IF EXISTS `activity_newyear_treasure`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_newyear_treasure` (
@@ -4572,7 +4380,6 @@ CREATE TABLE `activity_newyear_treasure` (
 -- Table structure for table `activity_onermb_purchase`
 --
 
-DROP TABLE IF EXISTS `activity_onermb_purchase`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_onermb_purchase` (
@@ -4592,7 +4399,6 @@ CREATE TABLE `activity_onermb_purchase` (
 -- Table structure for table `activity_order`
 --
 
-DROP TABLE IF EXISTS `activity_order`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_order` (
@@ -4618,7 +4424,6 @@ CREATE TABLE `activity_order` (
 -- Table structure for table `activity_order_equip`
 --
 
-DROP TABLE IF EXISTS `activity_order_equip`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_order_equip` (
@@ -4644,7 +4449,6 @@ CREATE TABLE `activity_order_equip` (
 -- Table structure for table `activity_order_new`
 --
 
-DROP TABLE IF EXISTS `activity_order_new`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_order_new` (
@@ -4668,7 +4472,6 @@ CREATE TABLE `activity_order_new` (
 -- Table structure for table `activity_order_two`
 --
 
-DROP TABLE IF EXISTS `activity_order_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_order_two` (
@@ -4699,7 +4502,6 @@ CREATE TABLE `activity_order_two` (
 -- Table structure for table `activity_ordnance_fortress`
 --
 
-DROP TABLE IF EXISTS `activity_ordnance_fortress`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_ordnance_fortress` (
@@ -4726,7 +4528,6 @@ CREATE TABLE `activity_ordnance_fortress` (
 -- Table structure for table `activity_overlord_blessing`
 --
 
-DROP TABLE IF EXISTS `activity_overlord_blessing`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_overlord_blessing` (
@@ -4750,7 +4551,6 @@ CREATE TABLE `activity_overlord_blessing` (
 -- Table structure for table `activity_pandora_box`
 --
 
-DROP TABLE IF EXISTS `activity_pandora_box`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_pandora_box` (
@@ -4773,7 +4573,6 @@ CREATE TABLE `activity_pandora_box` (
 -- Table structure for table `activity_pdd`
 --
 
-DROP TABLE IF EXISTS `activity_pdd`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_pdd` (
@@ -4799,7 +4598,6 @@ CREATE TABLE `activity_pdd` (
 -- Table structure for table `activity_pioneer_gift`
 --
 
-DROP TABLE IF EXISTS `activity_pioneer_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_pioneer_gift` (
@@ -4823,7 +4621,6 @@ CREATE TABLE `activity_pioneer_gift` (
 -- Table structure for table `activity_plan`
 --
 
-DROP TABLE IF EXISTS `activity_plan`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_plan` (
@@ -4843,7 +4640,6 @@ CREATE TABLE `activity_plan` (
 -- Table structure for table `activity_planet_explore`
 --
 
-DROP TABLE IF EXISTS `activity_planet_explore`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_planet_explore` (
@@ -4868,7 +4664,6 @@ CREATE TABLE `activity_planet_explore` (
 -- Table structure for table `activity_plant_fortress`
 --
 
-DROP TABLE IF EXISTS `activity_plant_fortress`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_plant_fortress` (
@@ -4896,7 +4691,6 @@ CREATE TABLE `activity_plant_fortress` (
 -- Table structure for table `activity_plant_secret`
 --
 
-DROP TABLE IF EXISTS `activity_plant_secret`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_plant_secret` (
@@ -4926,7 +4720,6 @@ CREATE TABLE `activity_plant_secret` (
 -- Table structure for table `activity_plant_soldier_factory`
 --
 
-DROP TABLE IF EXISTS `activity_plant_soldier_factory`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_plant_soldier_factory` (
@@ -4952,7 +4745,6 @@ CREATE TABLE `activity_plant_soldier_factory` (
 -- Table structure for table `activity_plant_weapon`
 --
 
-DROP TABLE IF EXISTS `activity_plant_weapon`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_plant_weapon` (
@@ -4985,7 +4777,6 @@ CREATE TABLE `activity_plant_weapon` (
 -- Table structure for table `activity_plant_weapon_back`
 --
 
-DROP TABLE IF EXISTS `activity_plant_weapon_back`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_plant_weapon_back` (
@@ -5011,7 +4802,6 @@ CREATE TABLE `activity_plant_weapon_back` (
 -- Table structure for table `activity_player`
 --
 
-DROP TABLE IF EXISTS `activity_player`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_player` (
@@ -5033,7 +4823,6 @@ CREATE TABLE `activity_player` (
 -- Table structure for table `activity_player_comeback`
 --
 
-DROP TABLE IF EXISTS `activity_player_comeback`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_player_comeback` (
@@ -5060,7 +4849,6 @@ CREATE TABLE `activity_player_comeback` (
 -- Table structure for table `activity_playerteam_back`
 --
 
-DROP TABLE IF EXISTS `activity_playerteam_back`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_playerteam_back` (
@@ -5085,7 +4873,6 @@ CREATE TABLE `activity_playerteam_back` (
 -- Table structure for table `activity_point_sprint`
 --
 
-DROP TABLE IF EXISTS `activity_point_sprint`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_point_sprint` (
@@ -5110,7 +4897,6 @@ CREATE TABLE `activity_point_sprint` (
 -- Table structure for table `activity_power_collect`
 --
 
-DROP TABLE IF EXISTS `activity_power_collect`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_power_collect` (
@@ -5130,7 +4916,6 @@ CREATE TABLE `activity_power_collect` (
 -- Table structure for table `activity_power_send`
 --
 
-DROP TABLE IF EXISTS `activity_power_send`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_power_send` (
@@ -5154,7 +4939,6 @@ CREATE TABLE `activity_power_send` (
 -- Table structure for table `activity_power_up`
 --
 
-DROP TABLE IF EXISTS `activity_power_up`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_power_up` (
@@ -5174,7 +4958,6 @@ CREATE TABLE `activity_power_up` (
 -- Table structure for table `activity_powerfund`
 --
 
-DROP TABLE IF EXISTS `activity_powerfund`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_powerfund` (
@@ -5195,7 +4978,6 @@ CREATE TABLE `activity_powerfund` (
 -- Table structure for table `activity_preferential_surprise`
 --
 
-DROP TABLE IF EXISTS `activity_preferential_surprise`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_preferential_surprise` (
@@ -5215,7 +4997,6 @@ CREATE TABLE `activity_preferential_surprise` (
 -- Table structure for table `activity_present_rebate`
 --
 
-DROP TABLE IF EXISTS `activity_present_rebate`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_present_rebate` (
@@ -5236,7 +5017,6 @@ CREATE TABLE `activity_present_rebate` (
 -- Table structure for table `activity_prestressing_loss`
 --
 
-DROP TABLE IF EXISTS `activity_prestressing_loss`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_prestressing_loss` (
@@ -5262,7 +5042,6 @@ CREATE TABLE `activity_prestressing_loss` (
 -- Table structure for table `activity_quest_treasure`
 --
 
-DROP TABLE IF EXISTS `activity_quest_treasure`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_quest_treasure` (
@@ -5289,7 +5068,6 @@ CREATE TABLE `activity_quest_treasure` (
 -- Table structure for table `activity_question_share`
 --
 
-DROP TABLE IF EXISTS `activity_question_share`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_question_share` (
@@ -5315,7 +5093,6 @@ CREATE TABLE `activity_question_share` (
 -- Table structure for table `activity_radiation_war`
 --
 
-DROP TABLE IF EXISTS `activity_radiation_war`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_radiation_war` (
@@ -5336,7 +5113,6 @@ CREATE TABLE `activity_radiation_war` (
 -- Table structure for table `activity_radiation_war_two`
 --
 
-DROP TABLE IF EXISTS `activity_radiation_war_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_radiation_war_two` (
@@ -5358,7 +5134,6 @@ CREATE TABLE `activity_radiation_war_two` (
 -- Table structure for table `activity_recall_friend`
 --
 
-DROP TABLE IF EXISTS `activity_recall_friend`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_recall_friend` (
@@ -5382,7 +5157,6 @@ CREATE TABLE `activity_recall_friend` (
 -- Table structure for table `activity_recharge_fund`
 --
 
-DROP TABLE IF EXISTS `activity_recharge_fund`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_recharge_fund` (
@@ -5405,7 +5179,6 @@ CREATE TABLE `activity_recharge_fund` (
 -- Table structure for table `activity_recharge_gift`
 --
 
-DROP TABLE IF EXISTS `activity_recharge_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_recharge_gift` (
@@ -5426,7 +5199,6 @@ CREATE TABLE `activity_recharge_gift` (
 -- Table structure for table `activity_recharge_qixi`
 --
 
-DROP TABLE IF EXISTS `activity_recharge_qixi`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_recharge_qixi` (
@@ -5446,7 +5218,6 @@ CREATE TABLE `activity_recharge_qixi` (
 -- Table structure for table `activity_recharge_welfare`
 --
 
-DROP TABLE IF EXISTS `activity_recharge_welfare`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_recharge_welfare` (
@@ -5476,7 +5247,6 @@ CREATE TABLE `activity_recharge_welfare` (
 -- Table structure for table `activity_recovery_exchange`
 --
 
-DROP TABLE IF EXISTS `activity_recovery_exchange`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_recovery_exchange` (
@@ -5500,7 +5270,6 @@ CREATE TABLE `activity_recovery_exchange` (
 -- Table structure for table `activity_red_envelope`
 --
 
-DROP TABLE IF EXISTS `activity_red_envelope`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_red_envelope` (
@@ -5520,7 +5289,6 @@ CREATE TABLE `activity_red_envelope` (
 -- Table structure for table `activity_red_package`
 --
 
-DROP TABLE IF EXISTS `activity_red_package`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_red_package` (
@@ -5540,7 +5308,6 @@ CREATE TABLE `activity_red_package` (
 -- Table structure for table `activity_red_recharge`
 --
 
-DROP TABLE IF EXISTS `activity_red_recharge`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_red_recharge` (
@@ -5563,7 +5330,6 @@ CREATE TABLE `activity_red_recharge` (
 -- Table structure for table `activity_redblue_ticket`
 --
 
-DROP TABLE IF EXISTS `activity_redblue_ticket`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_redblue_ticket` (
@@ -5586,7 +5352,6 @@ CREATE TABLE `activity_redblue_ticket` (
 -- Table structure for table `activity_redkoi`
 --
 
-DROP TABLE IF EXISTS `activity_redkoi`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_redkoi` (
@@ -5609,7 +5374,6 @@ CREATE TABLE `activity_redkoi` (
 -- Table structure for table `activity_resource_defense`
 --
 
-DROP TABLE IF EXISTS `activity_resource_defense`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_resource_defense` (
@@ -5646,7 +5410,6 @@ CREATE TABLE `activity_resource_defense` (
 -- Table structure for table `activity_return_army_exchange`
 --
 
-DROP TABLE IF EXISTS `activity_return_army_exchange`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_return_army_exchange` (
@@ -5670,7 +5433,6 @@ CREATE TABLE `activity_return_army_exchange` (
 -- Table structure for table `activity_return_gift`
 --
 
-DROP TABLE IF EXISTS `activity_return_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_return_gift` (
@@ -5694,7 +5456,6 @@ CREATE TABLE `activity_return_gift` (
 -- Table structure for table `activity_return_puzzle`
 --
 
-DROP TABLE IF EXISTS `activity_return_puzzle`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_return_puzzle` (
@@ -5726,7 +5487,6 @@ CREATE TABLE `activity_return_puzzle` (
 -- Table structure for table `activity_return_upgrade`
 --
 
-DROP TABLE IF EXISTS `activity_return_upgrade`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_return_upgrade` (
@@ -5758,7 +5518,6 @@ CREATE TABLE `activity_return_upgrade` (
 -- Table structure for table `activity_reward_order`
 --
 
-DROP TABLE IF EXISTS `activity_reward_order`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_reward_order` (
@@ -5783,7 +5542,6 @@ CREATE TABLE `activity_reward_order` (
 -- Table structure for table `activity_rose_gift`
 --
 
-DROP TABLE IF EXISTS `activity_rose_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_rose_gift` (
@@ -5808,7 +5566,6 @@ CREATE TABLE `activity_rose_gift` (
 -- Table structure for table `activity_roulette`
 --
 
-DROP TABLE IF EXISTS `activity_roulette`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_roulette` (
@@ -5831,7 +5588,6 @@ CREATE TABLE `activity_roulette` (
 -- Table structure for table `activity_samurai_blackened`
 --
 
-DROP TABLE IF EXISTS `activity_samurai_blackened`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_samurai_blackened` (
@@ -5853,7 +5609,6 @@ CREATE TABLE `activity_samurai_blackened` (
 -- Table structure for table `activity_scene_share`
 --
 
-DROP TABLE IF EXISTS `activity_scene_share`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_scene_share` (
@@ -5874,7 +5629,6 @@ CREATE TABLE `activity_scene_share` (
 -- Table structure for table `activity_sea_treasure`
 --
 
-DROP TABLE IF EXISTS `activity_sea_treasure`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_sea_treasure` (
@@ -5900,7 +5654,6 @@ CREATE TABLE `activity_sea_treasure` (
 -- Table structure for table `activity_season`
 --
 
-DROP TABLE IF EXISTS `activity_season`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_season` (
@@ -5928,7 +5681,6 @@ CREATE TABLE `activity_season` (
 -- Table structure for table `activity_season_guild_grade`
 --
 
-DROP TABLE IF EXISTS `activity_season_guild_grade`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_season_guild_grade` (
@@ -5950,7 +5702,6 @@ CREATE TABLE `activity_season_guild_grade` (
 -- Table structure for table `activity_season_puzzle`
 --
 
-DROP TABLE IF EXISTS `activity_season_puzzle`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_season_puzzle` (
@@ -5975,7 +5726,6 @@ CREATE TABLE `activity_season_puzzle` (
 -- Table structure for table `activity_share_prosperity`
 --
 
-DROP TABLE IF EXISTS `activity_share_prosperity`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_share_prosperity` (
@@ -5997,7 +5747,6 @@ CREATE TABLE `activity_share_prosperity` (
 -- Table structure for table `activity_shooting_practice`
 --
 
-DROP TABLE IF EXISTS `activity_shooting_practice`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_shooting_practice` (
@@ -6028,7 +5777,6 @@ CREATE TABLE `activity_shooting_practice` (
 -- Table structure for table `activity_skin_plan`
 --
 
-DROP TABLE IF EXISTS `activity_skin_plan`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_skin_plan` (
@@ -6049,7 +5797,6 @@ CREATE TABLE `activity_skin_plan` (
 -- Table structure for table `activity_snowball`
 --
 
-DROP TABLE IF EXISTS `activity_snowball`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_snowball` (
@@ -6076,7 +5823,6 @@ CREATE TABLE `activity_snowball` (
 -- Table structure for table `activity_soldier_exchange`
 --
 
-DROP TABLE IF EXISTS `activity_soldier_exchange`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_soldier_exchange` (
@@ -6099,7 +5845,6 @@ CREATE TABLE `activity_soldier_exchange` (
 -- Table structure for table `activity_soldier_exchange_389`
 --
 
-DROP TABLE IF EXISTS `activity_soldier_exchange_389`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_soldier_exchange_389` (
@@ -6122,7 +5867,6 @@ CREATE TABLE `activity_soldier_exchange_389` (
 -- Table structure for table `activity_song_hua`
 --
 
-DROP TABLE IF EXISTS `activity_song_hua`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_song_hua` (
@@ -6145,7 +5889,6 @@ CREATE TABLE `activity_song_hua` (
 -- Table structure for table `activity_space_guard`
 --
 
-DROP TABLE IF EXISTS `activity_space_guard`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_space_guard` (
@@ -6168,7 +5911,6 @@ CREATE TABLE `activity_space_guard` (
 -- Table structure for table `activity_spread`
 --
 
-DROP TABLE IF EXISTS `activity_spread`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_spread` (
@@ -6180,7 +5922,7 @@ CREATE TABLE `activity_spread` (
   `hiddenAchieveIds` varchar(512) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `canRewardTimes` text COLLATE utf8mb4_unicode_ci,
   `rewardedTimes` text COLLATE utf8mb4_unicode_ci,
-  `friends` text COLLATE utf8mb4_unicode_ci,
+  `friends` varchar(512) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `dayReward` int(11) NOT NULL DEFAULT '0',
   `isBindCode` int(11) NOT NULL DEFAULT '0',
   `bindCode` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
@@ -6197,7 +5939,6 @@ CREATE TABLE `activity_spread` (
 -- Table structure for table `activity_star_light_sign`
 --
 
-DROP TABLE IF EXISTS `activity_star_light_sign`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_star_light_sign` (
@@ -6224,7 +5965,6 @@ CREATE TABLE `activity_star_light_sign` (
 -- Table structure for table `activity_start_invest`
 --
 
-DROP TABLE IF EXISTS `activity_start_invest`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_start_invest` (
@@ -6252,7 +5992,6 @@ CREATE TABLE `activity_start_invest` (
 -- Table structure for table `activity_strongest_guild`
 --
 
-DROP TABLE IF EXISTS `activity_strongest_guild`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_strongest_guild` (
@@ -6278,7 +6017,6 @@ CREATE TABLE `activity_strongest_guild` (
 -- Table structure for table `activity_strongest_leader`
 --
 
-DROP TABLE IF EXISTS `activity_strongest_leader`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_strongest_leader` (
@@ -6307,7 +6045,6 @@ CREATE TABLE `activity_strongest_leader` (
 -- Table structure for table `activity_strongpoint`
 --
 
-DROP TABLE IF EXISTS `activity_strongpoint`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_strongpoint` (
@@ -6327,7 +6064,6 @@ CREATE TABLE `activity_strongpoint` (
 -- Table structure for table `activity_submarine_war`
 --
 
-DROP TABLE IF EXISTS `activity_submarine_war`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_submarine_war` (
@@ -6360,7 +6096,6 @@ CREATE TABLE `activity_submarine_war` (
 -- Table structure for table `activity_super_discount`
 --
 
-DROP TABLE IF EXISTS `activity_super_discount`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_super_discount` (
@@ -6385,7 +6120,6 @@ CREATE TABLE `activity_super_discount` (
 -- Table structure for table `activity_super_gold`
 --
 
-DROP TABLE IF EXISTS `activity_super_gold`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_super_gold` (
@@ -6405,7 +6139,6 @@ CREATE TABLE `activity_super_gold` (
 -- Table structure for table `activity_super_gold_two`
 --
 
-DROP TABLE IF EXISTS `activity_super_gold_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_super_gold_two` (
@@ -6425,7 +6158,6 @@ CREATE TABLE `activity_super_gold_two` (
 -- Table structure for table `activity_supersoldier_invest`
 --
 
-DROP TABLE IF EXISTS `activity_supersoldier_invest`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_supersoldier_invest` (
@@ -6446,7 +6178,6 @@ CREATE TABLE `activity_supersoldier_invest` (
 -- Table structure for table `activity_supply_crate`
 --
 
-DROP TABLE IF EXISTS `activity_supply_crate`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_supply_crate` (
@@ -6478,7 +6209,6 @@ CREATE TABLE `activity_supply_crate` (
 -- Table structure for table `activity_supply_station`
 --
 
-DROP TABLE IF EXISTS `activity_supply_station`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_supply_station` (
@@ -6498,7 +6228,6 @@ CREATE TABLE `activity_supply_station` (
 -- Table structure for table `activity_supply_station_two`
 --
 
-DROP TABLE IF EXISTS `activity_supply_station_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_supply_station_two` (
@@ -6520,7 +6249,6 @@ CREATE TABLE `activity_supply_station_two` (
 -- Table structure for table `activity_tiberium_guess`
 --
 
-DROP TABLE IF EXISTS `activity_tiberium_guess`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_tiberium_guess` (
@@ -6539,7 +6267,6 @@ CREATE TABLE `activity_tiberium_guess` (
 -- Table structure for table `activity_time_limit_buy`
 --
 
-DROP TABLE IF EXISTS `activity_time_limit_buy`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_time_limit_buy` (
@@ -6560,7 +6287,6 @@ CREATE TABLE `activity_time_limit_buy` (
 -- Table structure for table `activity_time_limit_drop`
 --
 
-DROP TABLE IF EXISTS `activity_time_limit_drop`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_time_limit_drop` (
@@ -6585,7 +6311,6 @@ CREATE TABLE `activity_time_limit_drop` (
 -- Table structure for table `activity_time_limit_login`
 --
 
-DROP TABLE IF EXISTS `activity_time_limit_login`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_time_limit_login` (
@@ -6605,7 +6330,6 @@ CREATE TABLE `activity_time_limit_login` (
 -- Table structure for table `activity_travel_shop_assist`
 --
 
-DROP TABLE IF EXISTS `activity_travel_shop_assist`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_travel_shop_assist` (
@@ -6625,7 +6349,6 @@ CREATE TABLE `activity_travel_shop_assist` (
 -- Table structure for table `activity_treasure_cavalry`
 --
 
-DROP TABLE IF EXISTS `activity_treasure_cavalry`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_treasure_cavalry` (
@@ -6648,7 +6371,6 @@ CREATE TABLE `activity_treasure_cavalry` (
 -- Table structure for table `activity_treasury`
 --
 
-DROP TABLE IF EXISTS `activity_treasury`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_treasury` (
@@ -6671,7 +6393,6 @@ CREATE TABLE `activity_treasury` (
 -- Table structure for table `activity_virtual_laboratory`
 --
 
-DROP TABLE IF EXISTS `activity_virtual_laboratory`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_virtual_laboratory` (
@@ -6694,7 +6415,6 @@ CREATE TABLE `activity_virtual_laboratory` (
 -- Table structure for table `activity_war_flag_two`
 --
 
-DROP TABLE IF EXISTS `activity_war_flag_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_war_flag_two` (
@@ -6715,7 +6435,6 @@ CREATE TABLE `activity_war_flag_two` (
 -- Table structure for table `activity_warzone_weal`
 --
 
-DROP TABLE IF EXISTS `activity_warzone_weal`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_warzone_weal` (
@@ -6736,7 +6455,6 @@ CREATE TABLE `activity_warzone_weal` (
 -- Table structure for table `activity_yuri_achieve_two`
 --
 
-DROP TABLE IF EXISTS `activity_yuri_achieve_two`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `activity_yuri_achieve_two` (
@@ -6756,7 +6474,6 @@ CREATE TABLE `activity_yuri_achieve_two` (
 -- Table structure for table `agency`
 --
 
-DROP TABLE IF EXISTS `agency`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `agency` (
@@ -6787,7 +6504,6 @@ CREATE TABLE `agency` (
 -- Table structure for table `armour`
 --
 
-DROP TABLE IF EXISTS `armour`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `armour` (
@@ -6820,7 +6536,6 @@ CREATE TABLE `armour` (
 -- Table structure for table `army`
 --
 
-DROP TABLE IF EXISTS `army`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `army` (
@@ -6854,7 +6569,6 @@ CREATE TABLE `army` (
 -- Table structure for table `battle_mission`
 --
 
-DROP TABLE IF EXISTS `battle_mission`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `battle_mission` (
@@ -6875,7 +6589,6 @@ CREATE TABLE `battle_mission` (
 -- Table structure for table `building`
 --
 
-DROP TABLE IF EXISTS `building`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `building` (
@@ -6905,7 +6618,6 @@ CREATE TABLE `building` (
 -- Table structure for table `college_info`
 --
 
-DROP TABLE IF EXISTS `college_info`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `college_info` (
@@ -6931,7 +6643,6 @@ CREATE TABLE `college_info` (
 -- Table structure for table `college_member`
 --
 
-DROP TABLE IF EXISTS `college_member`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `college_member` (
@@ -6961,7 +6672,6 @@ CREATE TABLE `college_member` (
 -- Table structure for table `commander`
 --
 
-DROP TABLE IF EXISTS `commander`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `commander` (
@@ -6980,7 +6690,7 @@ CREATE TABLE `commander` (
   `fgylData` text COLLATE utf8mb4_unicode_ci,
   `mtpremarch` int(11) NOT NULL DEFAULT '0',
   `riseSkillSettings` text COLLATE utf8mb4_unicode_ci,
-  `immortEcho` text COLLATE utf8mb4_unicode_ci,
+  `immortEcho` varchar(512) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   PRIMARY KEY (`playerId`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -6989,7 +6699,6 @@ CREATE TABLE `commander` (
 -- Table structure for table `cross_tech`
 --
 
-DROP TABLE IF EXISTS `cross_tech`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `cross_tech` (
@@ -7010,7 +6719,6 @@ CREATE TABLE `cross_tech` (
 -- Table structure for table `custom_data`
 --
 
-DROP TABLE IF EXISTS `custom_data`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `custom_data` (
@@ -7031,7 +6739,6 @@ CREATE TABLE `custom_data` (
 -- Table structure for table `daily_data`
 --
 
-DROP TABLE IF EXISTS `daily_data`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `daily_data` (
@@ -7070,7 +6777,6 @@ CREATE TABLE `daily_data` (
 -- Table structure for table `dress`
 --
 
-DROP TABLE IF EXISTS `dress`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `dress` (
@@ -7087,7 +6793,6 @@ CREATE TABLE `dress` (
 -- Table structure for table `equip`
 --
 
-DROP TABLE IF EXISTS `equip`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `equip` (
@@ -7108,7 +6813,6 @@ CREATE TABLE `equip` (
 -- Table structure for table `equip_research`
 --
 
-DROP TABLE IF EXISTS `equip_research`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `equip_research` (
@@ -7129,7 +6833,6 @@ CREATE TABLE `equip_research` (
 -- Table structure for table `equipment`
 --
 
-DROP TABLE IF EXISTS `equipment`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `equipment` (
@@ -7150,7 +6853,6 @@ CREATE TABLE `equipment` (
 -- Table structure for table `gacha`
 --
 
-DROP TABLE IF EXISTS `gacha`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `gacha` (
@@ -7175,7 +6877,6 @@ CREATE TABLE `gacha` (
 -- Table structure for table `gm_recharge`
 --
 
-DROP TABLE IF EXISTS `gm_recharge`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `gm_recharge` (
@@ -7196,7 +6897,6 @@ CREATE TABLE `gm_recharge` (
 -- Table structure for table `guild_big_gift`
 --
 
-DROP TABLE IF EXISTS `guild_big_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `guild_big_gift` (
@@ -7218,7 +6918,6 @@ CREATE TABLE `guild_big_gift` (
 -- Table structure for table `guild_building`
 --
 
-DROP TABLE IF EXISTS `guild_building`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `guild_building` (
@@ -7245,7 +6944,6 @@ CREATE TABLE `guild_building` (
 -- Table structure for table `guild_counterattack`
 --
 
-DROP TABLE IF EXISTS `guild_counterattack`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `guild_counterattack` (
@@ -7273,7 +6971,6 @@ CREATE TABLE `guild_counterattack` (
 -- Table structure for table `guild_fgyl`
 --
 
-DROP TABLE IF EXISTS `guild_fgyl`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `guild_fgyl` (
@@ -7292,7 +6989,6 @@ CREATE TABLE `guild_fgyl` (
 -- Table structure for table `guild_hospice`
 --
 
-DROP TABLE IF EXISTS `guild_hospice`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `guild_hospice` (
@@ -7320,7 +7016,6 @@ CREATE TABLE `guild_hospice` (
 -- Table structure for table `guild_info`
 --
 
-DROP TABLE IF EXISTS `guild_info`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `guild_info` (
@@ -7371,7 +7066,6 @@ CREATE TABLE `guild_info` (
 -- Table structure for table `guild_manor`
 --
 
-DROP TABLE IF EXISTS `guild_manor`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `guild_manor` (
@@ -7398,7 +7092,6 @@ CREATE TABLE `guild_manor` (
 -- Table structure for table `guild_member`
 --
 
-DROP TABLE IF EXISTS `guild_member`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `guild_member` (
@@ -7438,7 +7131,6 @@ CREATE TABLE `guild_member` (
 -- Table structure for table `guild_science`
 --
 
-DROP TABLE IF EXISTS `guild_science`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `guild_science` (
@@ -7462,7 +7154,6 @@ CREATE TABLE `guild_science` (
 -- Table structure for table `guild_smail_gift`
 --
 
-DROP TABLE IF EXISTS `guild_smail_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `guild_smail_gift` (
@@ -7485,7 +7176,6 @@ CREATE TABLE `guild_smail_gift` (
 -- Table structure for table `hero`
 --
 
-DROP TABLE IF EXISTS `hero`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `hero` (
@@ -7521,7 +7211,6 @@ CREATE TABLE `hero` (
 -- Table structure for table `hero_archives`
 --
 
-DROP TABLE IF EXISTS `hero_archives`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `hero_archives` (
@@ -7538,7 +7227,6 @@ CREATE TABLE `hero_archives` (
 -- Table structure for table `item`
 --
 
-DROP TABLE IF EXISTS `item`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `item` (
@@ -7559,7 +7247,6 @@ CREATE TABLE `item` (
 -- Table structure for table `laboratory`
 --
 
-DROP TABLE IF EXISTS `laboratory`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `laboratory` (
@@ -7581,7 +7268,6 @@ CREATE TABLE `laboratory` (
 -- Table structure for table `lifetime_card`
 --
 
-DROP TABLE IF EXISTS `lifetime_card`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `lifetime_card` (
@@ -7603,7 +7289,6 @@ CREATE TABLE `lifetime_card` (
 -- Table structure for table `manhattan`
 --
 
-DROP TABLE IF EXISTS `manhattan`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `manhattan` (
@@ -7628,7 +7313,6 @@ CREATE TABLE `manhattan` (
 -- Table structure for table `mecha_core`
 --
 
-DROP TABLE IF EXISTS `mecha_core`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `mecha_core` (
@@ -7653,7 +7337,6 @@ CREATE TABLE `mecha_core` (
 -- Table structure for table `mecha_core_module`
 --
 
-DROP TABLE IF EXISTS `mecha_core_module`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `mecha_core_module` (
@@ -7676,7 +7359,6 @@ CREATE TABLE `mecha_core_module` (
 -- Table structure for table `medal_factory`
 --
 
-DROP TABLE IF EXISTS `medal_factory`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `medal_factory` (
@@ -7704,7 +7386,6 @@ CREATE TABLE `medal_factory` (
 -- Table structure for table `mission`
 --
 
-DROP TABLE IF EXISTS `mission`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `mission` (
@@ -7726,7 +7407,6 @@ CREATE TABLE `mission` (
 -- Table structure for table `money_reissue`
 --
 
-DROP TABLE IF EXISTS `money_reissue`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `money_reissue` (
@@ -7747,7 +7427,6 @@ CREATE TABLE `money_reissue` (
 -- Table structure for table `monster`
 --
 
-DROP TABLE IF EXISTS `monster`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `monster` (
@@ -7773,7 +7452,6 @@ CREATE TABLE `monster` (
 -- Table structure for table `nation_build_quest`
 --
 
-DROP TABLE IF EXISTS `nation_build_quest`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `nation_build_quest` (
@@ -7794,7 +7472,6 @@ CREATE TABLE `nation_build_quest` (
 -- Table structure for table `nation_construction`
 --
 
-DROP TABLE IF EXISTS `nation_construction`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `nation_construction` (
@@ -7815,7 +7492,6 @@ CREATE TABLE `nation_construction` (
 -- Table structure for table `nation_military`
 --
 
-DROP TABLE IF EXISTS `nation_military`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `nation_military` (
@@ -7839,7 +7515,6 @@ CREATE TABLE `nation_military` (
 -- Table structure for table `nation_mission`
 --
 
-DROP TABLE IF EXISTS `nation_mission`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `nation_mission` (
@@ -7863,7 +7538,6 @@ CREATE TABLE `nation_mission` (
 -- Table structure for table `nation_ship_component`
 --
 
-DROP TABLE IF EXISTS `nation_ship_component`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `nation_ship_component` (
@@ -7881,7 +7555,6 @@ CREATE TABLE `nation_ship_component` (
 -- Table structure for table `obelisk`
 --
 
-DROP TABLE IF EXISTS `obelisk`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `obelisk` (
@@ -7902,7 +7575,6 @@ CREATE TABLE `obelisk` (
 -- Table structure for table `officer`
 --
 
-DROP TABLE IF EXISTS `officer`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `officer` (
@@ -7920,7 +7592,6 @@ CREATE TABLE `officer` (
 -- Table structure for table `pay_state`
 --
 
-DROP TABLE IF EXISTS `pay_state`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `pay_state` (
@@ -7940,7 +7611,6 @@ CREATE TABLE `pay_state` (
 -- Table structure for table `plant_factory`
 --
 
-DROP TABLE IF EXISTS `plant_factory`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `plant_factory` (
@@ -7962,7 +7632,6 @@ CREATE TABLE `plant_factory` (
 -- Table structure for table `plant_science`
 --
 
-DROP TABLE IF EXISTS `plant_science`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `plant_science` (
@@ -7981,7 +7650,6 @@ CREATE TABLE `plant_science` (
 -- Table structure for table `plant_soldier_advance`
 --
 
-DROP TABLE IF EXISTS `plant_soldier_advance`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `plant_soldier_advance` (
@@ -8005,7 +7673,6 @@ CREATE TABLE `plant_soldier_advance` (
 -- Table structure for table `plant_soldier_school`
 --
 
-DROP TABLE IF EXISTS `plant_soldier_school`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `plant_soldier_school` (
@@ -8020,6 +7687,7 @@ CREATE TABLE `plant_soldier_school` (
   `militarySerialized` text COLLATE utf8mb4_unicode_ci,
   `militarySerialized3` text COLLATE utf8mb4_unicode_ci,
   `switchInfo` text COLLATE utf8mb4_unicode_ci,
+  `generalSerialized` mediumtext COLLATE utf8mb4_unicode_ci COMMENT '泰能战士将官5模块强化数据JSON',
   PRIMARY KEY (`playerId`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -8028,7 +7696,6 @@ CREATE TABLE `plant_soldier_school` (
 -- Table structure for table `plant_tech`
 --
 
-DROP TABLE IF EXISTS `plant_tech`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `plant_tech` (
@@ -8049,7 +7716,6 @@ CREATE TABLE `plant_tech` (
 -- Table structure for table `player`
 --
 
-DROP TABLE IF EXISTS `player`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `player` (
@@ -8086,7 +7752,7 @@ CREATE TABLE `player` (
   `loginMask` bigint(20) NOT NULL DEFAULT '0',
   `livelyMask` int(11) NOT NULL DEFAULT '0',
   `lastGmailCtime` bigint(20) NOT NULL DEFAULT '0',
-  `factoryUpTime` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `factoryUpTime` text COLLATE utf8mb4_unicode_ci,
   `oilConsumeTime` bigint(20) NOT NULL DEFAULT '0',
   `onlineTimeHistory` int(11) NOT NULL DEFAULT '0',
   `onlineTimeCurDay` int(11) NOT NULL DEFAULT '0',
@@ -8114,7 +7780,6 @@ CREATE TABLE `player` (
 -- Table structure for table `player_achieve`
 --
 
-DROP TABLE IF EXISTS `player_achieve`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `player_achieve` (
@@ -8133,7 +7798,6 @@ CREATE TABLE `player_achieve` (
 -- Table structure for table `player_base`
 --
 
-DROP TABLE IF EXISTS `player_base`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `player_base` (
@@ -8182,7 +7846,6 @@ CREATE TABLE `player_base` (
 -- Table structure for table `player_daily_gift_buy`
 --
 
-DROP TABLE IF EXISTS `player_daily_gift_buy`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `player_daily_gift_buy` (
@@ -8202,7 +7865,6 @@ CREATE TABLE `player_daily_gift_buy` (
 -- Table structure for table `player_ghost_tower`
 --
 
-DROP TABLE IF EXISTS `player_ghost_tower`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `player_ghost_tower` (
@@ -8222,7 +7884,6 @@ CREATE TABLE `player_ghost_tower` (
 -- Table structure for table `player_gift`
 --
 
-DROP TABLE IF EXISTS `player_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `player_gift` (
@@ -8247,7 +7908,6 @@ CREATE TABLE `player_gift` (
 -- Table structure for table `player_homeland`
 --
 
-DROP TABLE IF EXISTS `player_homeland`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `player_homeland` (
@@ -8280,7 +7940,6 @@ CREATE TABLE `player_homeland` (
 -- Table structure for table `player_other`
 --
 
-DROP TABLE IF EXISTS `player_other`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `player_other` (
@@ -8300,7 +7959,6 @@ CREATE TABLE `player_other` (
 -- Table structure for table `player_recharge`
 --
 
-DROP TABLE IF EXISTS `player_recharge`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `player_recharge` (
@@ -8321,7 +7979,6 @@ CREATE TABLE `player_recharge` (
 -- Table structure for table `player_relation`
 --
 
-DROP TABLE IF EXISTS `player_relation`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `player_relation` (
@@ -8347,7 +8004,6 @@ CREATE TABLE `player_relation` (
 -- Table structure for table `player_resource_gift`
 --
 
-DROP TABLE IF EXISTS `player_resource_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `player_resource_gift` (
@@ -8364,7 +8020,6 @@ CREATE TABLE `player_resource_gift` (
 -- Table structure for table `player_war_college`
 --
 
-DROP TABLE IF EXISTS `player_war_college`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `player_war_college` (
@@ -8385,7 +8040,6 @@ CREATE TABLE `player_war_college` (
 -- Table structure for table `player_yqzz`
 --
 
-DROP TABLE IF EXISTS `player_yqzz`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `player_yqzz` (
@@ -8407,7 +8061,6 @@ CREATE TABLE `player_yqzz` (
 -- Table structure for table `plot_battle`
 --
 
-DROP TABLE IF EXISTS `plot_battle`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `plot_battle` (
@@ -8425,7 +8078,6 @@ CREATE TABLE `plot_battle` (
 -- Table structure for table `president`
 --
 
-DROP TABLE IF EXISTS `president`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `president` (
@@ -8454,13 +8106,12 @@ CREATE TABLE `president` (
 -- Table structure for table `push_gift`
 --
 
-DROP TABLE IF EXISTS `push_gift`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `push_gift` (
   `playerId` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `giftIdTime` text COLLATE utf8mb4_unicode_ci,
-  `groupRefreshCount` text COLLATE utf8mb4_unicode_ci,
+  `groupRefreshCount` varchar(512) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `resetTime` bigint(20) NOT NULL DEFAULT '0',
   `createTime` bigint(20) NOT NULL DEFAULT '0',
   `updateTime` bigint(20) NOT NULL DEFAULT '0',
@@ -8473,13 +8124,12 @@ CREATE TABLE `push_gift` (
   `armourStarUpTimes` text COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`playerId`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 /*!40101 SET character_set_client = @saved_cs_client */;
+
 --
 -- Table structure for table `questionnaire`
 --
 
-DROP TABLE IF EXISTS `questionnaire`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `questionnaire` (
@@ -8500,7 +8150,6 @@ CREATE TABLE `questionnaire` (
 -- Table structure for table `queue`
 --
 
-DROP TABLE IF EXISTS `queue`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `queue` (
@@ -8531,7 +8180,6 @@ CREATE TABLE `queue` (
 -- Table structure for table `recharge`
 --
 
-DROP TABLE IF EXISTS `recharge`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `recharge` (
@@ -8562,7 +8210,6 @@ CREATE TABLE `recharge` (
 -- Table structure for table `recharge_back`
 --
 
-DROP TABLE IF EXISTS `recharge_back`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `recharge_back` (
@@ -8591,7 +8238,6 @@ CREATE TABLE `recharge_back` (
 -- Table structure for table `recharge_daily`
 --
 
-DROP TABLE IF EXISTS `recharge_daily`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `recharge_daily` (
@@ -8620,7 +8266,6 @@ CREATE TABLE `recharge_daily` (
 -- Table structure for table `rookie_milestone`
 --
 
-DROP TABLE IF EXISTS `rookie_milestone`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `rookie_milestone` (
@@ -8639,7 +8284,6 @@ CREATE TABLE `rookie_milestone` (
 -- Table structure for table `server_identify`
 --
 
-DROP TABLE IF EXISTS `server_identify`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `server_identify` (
@@ -8656,7 +8300,6 @@ CREATE TABLE `server_identify` (
 -- Table structure for table `shop`
 --
 
-DROP TABLE IF EXISTS `shop`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `shop` (
@@ -8678,7 +8321,6 @@ CREATE TABLE `shop` (
 -- Table structure for table `statistics`
 --
 
-DROP TABLE IF EXISTS `statistics`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `statistics` (
@@ -8718,7 +8360,6 @@ CREATE TABLE `statistics` (
 -- Table structure for table `status_data`
 --
 
-DROP TABLE IF EXISTS `status_data`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `status_data` (
@@ -8742,7 +8383,6 @@ CREATE TABLE `status_data` (
 -- Table structure for table `story_house`
 --
 
-DROP TABLE IF EXISTS `story_house`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `story_house` (
@@ -8765,7 +8405,6 @@ CREATE TABLE `story_house` (
 -- Table structure for table `story_house_base`
 --
 
-DROP TABLE IF EXISTS `story_house_base`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `story_house_base` (
@@ -8791,7 +8430,6 @@ CREATE TABLE `story_house_base` (
 -- Table structure for table `story_house_help`
 --
 
-DROP TABLE IF EXISTS `story_house_help`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `story_house_help` (
@@ -8814,7 +8452,6 @@ CREATE TABLE `story_house_help` (
 -- Table structure for table `story_mission`
 --
 
-DROP TABLE IF EXISTS `story_mission`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `story_mission` (
@@ -8837,7 +8474,6 @@ CREATE TABLE `story_mission` (
 -- Table structure for table `super_soldier`
 --
 
-DROP TABLE IF EXISTS `super_soldier`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `super_soldier` (
@@ -8869,7 +8505,6 @@ CREATE TABLE `super_soldier` (
 -- Table structure for table `talent`
 --
 
-DROP TABLE IF EXISTS `talent`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `talent` (
@@ -8894,7 +8529,6 @@ CREATE TABLE `talent` (
 -- Table structure for table `tavern`
 --
 
-DROP TABLE IF EXISTS `tavern`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `tavern` (
@@ -8914,7 +8548,6 @@ CREATE TABLE `tavern` (
 -- Table structure for table `technology`
 --
 
-DROP TABLE IF EXISTS `technology`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `technology` (
@@ -8936,7 +8569,6 @@ CREATE TABLE `technology` (
 -- Table structure for table `war_flag`
 --
 
-DROP TABLE IF EXISTS `war_flag`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `war_flag` (
@@ -8970,7 +8602,6 @@ CREATE TABLE `war_flag` (
 -- Table structure for table `wharf`
 --
 
-DROP TABLE IF EXISTS `wharf`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `wharf` (
@@ -8991,7 +8622,6 @@ CREATE TABLE `wharf` (
 -- Table structure for table `wishing_well`
 --
 
-DROP TABLE IF EXISTS `wishing_well`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `wishing_well` (
@@ -9010,7 +8640,6 @@ CREATE TABLE `wishing_well` (
 -- Table structure for table `world_march`
 --
 
-DROP TABLE IF EXISTS `world_march`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `world_march` (
@@ -9083,7 +8712,6 @@ CREATE TABLE `world_march` (
 -- Table structure for table `world_point`
 --
 
-DROP TABLE IF EXISTS `world_point`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `world_point` (
@@ -9138,7 +8766,6 @@ CREATE TABLE `world_point` (
 -- Table structure for table `xqhx`
 --
 
-DROP TABLE IF EXISTS `xqhx`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `xqhx` (
@@ -9156,7 +8783,6 @@ CREATE TABLE `xqhx` (
 -- Table structure for table `xqhx_talent`
 --
 
-DROP TABLE IF EXISTS `xqhx_talent`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `xqhx_talent` (
@@ -9176,7 +8802,6 @@ CREATE TABLE `xqhx_talent` (
 -- Table structure for table `yuri_strike`
 --
 
-DROP TABLE IF EXISTS `yuri_strike`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `yuri_strike` (
@@ -9196,6 +8821,173 @@ CREATE TABLE `yuri_strike` (
   KEY `id_Index` (`playerId`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `activity_coin_festival`
+--
+
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE IF NOT EXISTS `activity_coin_festival` (
+  `id` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '主键UUID',
+  `playerId` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '玩家ID',
+  `termId` int(11) NOT NULL DEFAULT '0' COMMENT '活动期数',
+  `rechargeCoin` bigint(20) NOT NULL DEFAULT '0' COMMENT '活动期间累计充值红警币',
+  `consumeCoin` bigint(20) NOT NULL DEFAULT '0' COMMENT '活动期间累计消耗红警币',
+  `rechargeScore` bigint(20) NOT NULL DEFAULT '0' COMMENT '活动充值积分',
+  `consumeScore` bigint(20) NOT NULL DEFAULT '0' COMMENT '活动消耗积分',
+  `passExp` bigint(20) NOT NULL DEFAULT '0' COMMENT '军火战令累计经验',
+  `passLevel` int(11) NOT NULL DEFAULT '1' COMMENT '军火战令当前等级',
+  `authorityId` int(11) NOT NULL DEFAULT '0' COMMENT '已解锁付费战令权限ID(0未解锁)',
+  `rewardNormalLevels` text COLLATE utf8mb4_unicode_ci COMMENT '已领取免费战令奖励等级列表',
+  `rewardAdvancedLevels` text COLLATE utf8mb4_unicode_ci COMMENT '已领取付费战令奖励等级列表',
+  `buyExpIds` text COLLATE utf8mb4_unicode_ci COMMENT '已购买战令经验ID列表',
+  `shopItems` text COLLATE utf8mb4_unicode_ci COMMENT '限时商城已购商品计数映射',
+  `achieveItems` text COLLATE utf8mb4_unicode_ci COMMENT '活动累充/累消任务成就列表',
+  `tips` text COLLATE utf8mb4_unicode_ci COMMENT '兑换/提醒勾选列表',
+  `createTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '创建时间',
+  `updateTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '更新时间',
+  `invalid` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否逻辑删除',
+  PRIMARY KEY (`id`),
+  KEY `idx_coin_festival_player_term` (`playerId`, `termId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='活动409币享周年玩家数据表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `activity_season_immgration`
+--
+
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE IF NOT EXISTS `activity_season_immgration` (
+  `id` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '主键UUID',
+  `playerId` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '玩家ID',
+  `termId` int(11) NOT NULL DEFAULT '0' COMMENT '活动期数',
+  `immgrated` tinyint(1) NOT NULL DEFAULT '0' COMMENT '本期是否已成功移民(0未移民,1已移民)',
+  `targetServerId` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '最终迁入目标服ID',
+  `immgrationTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '成功移民时间戳(ms)',
+  `applyInfo` text COLLATE utf8mb4_unicode_ci COMMENT '个人申请列表序列化(targetServerId:state)',
+  `lastCostItemCount` int(11) NOT NULL DEFAULT '0' COMMENT '最近一次移民扣减21065003数量',
+  `txId` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '最近一次移民事务ID',
+  `txState` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '最近一次移民事务状态',
+  `createTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '创建时间',
+  `updateTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '更新时间',
+  `invalid` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否失效',
+  PRIMARY KEY (`id`),
+  KEY `idx_player_term` (`playerId`, `termId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='活动410赛季移民玩家数据表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `activity_star_voyage`
+--
+
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE IF NOT EXISTS `activity_star_voyage` (
+  `id` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '主键UUID',
+  `playerId` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '玩家ID',
+  `termId` int(11) NOT NULL DEFAULT '0' COMMENT '活动期数',
+  `drawItems` text COLLATE utf8mb4_unicode_ci COMMENT '当前轮次已抽中奖池ID列表',
+  `finishCnt` int(11) NOT NULL DEFAULT '0' COMMENT '已完成溯源轮次数',
+  `totalDrawCnt` int(11) NOT NULL DEFAULT '0' COMMENT '本期累计抽取总次数',
+  `lastDrawTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '上次抽取时间戳(ms)',
+  `dayTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '上次跨天重置时间戳(ms)',
+  `achieveItems` text COLLATE utf8mb4_unicode_ci COMMENT '活动成就列表序列化',
+  `createTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '创建时间(ms)',
+  `updateTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '更新时间(ms)',
+  `invalid` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否失效',
+  PRIMARY KEY (`id`),
+  KEY `idx_star_voyage_player_term` (`playerId`, `termId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='活动408星轨溯源玩家数据表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `red_coin_order`
+--
+
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE IF NOT EXISTS `red_coin_order` (
+  `billno` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '全局唯一订单号',
+  `orderType` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '订单类型: RECHARGE/CONSUME',
+  `status` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '订单状态: INIT/PENDING/PAID/DELIVERED/ROLLED_BACK/REPAIRED',
+  `playerId` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '玩家ID',
+  `puid` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '账号PUID',
+  `serverId` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '服务器ID',
+  `goodsId` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '商品或直购礼包ID',
+  `payMoney` int(11) NOT NULL DEFAULT '0' COMMENT '订单金额(人民币分)',
+  `coinAmount` int(11) NOT NULL DEFAULT '0' COMMENT '红警币数量',
+  `token` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '支付票据或流水token',
+  `riskNote` varchar(512) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '风控/回滚/补单审计备注',
+  `orderTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '业务时间戳(毫秒)',
+  `createTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '创建时间(毫秒)',
+  `updateTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '更新时间(毫秒)',
+  `invalid` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否逻辑删除',
+  PRIMARY KEY (`billno`),
+  UNIQUE KEY `uk_red_coin_order_billno` (`billno`),
+  KEY `idx_red_coin_order_player_time` (`playerId`, `orderTime`),
+  KEY `idx_red_coin_order_player_type_status` (`playerId`, `orderType`, `status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='红警币充值与消费账本订单表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `season_immgration_tx_audit`
+--
+
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE IF NOT EXISTS `season_immgration_tx_audit` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '自增主键',
+  `txId` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '移民事务唯一ID',
+  `termId` int(11) NOT NULL DEFAULT '0' COMMENT '活动期数',
+  `immgrationType` int(11) NOT NULL DEFAULT '3' COMMENT '移民类型(1普通,2回流,3赛季移民410)',
+  `playerId` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '玩家ID',
+  `openId` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '账号OpenId',
+  `fromServerId` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '原区服ID',
+  `tarServerId` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '目标区服ID',
+  `playerStrength` bigint(20) NOT NULL DEFAULT '0' COMMENT '移民时实时实力强度',
+  `sourceRank` int(11) NOT NULL DEFAULT '0' COMMENT '原服实力排名',
+  `projectedRank` int(11) NOT NULL DEFAULT '0' COMMENT '预计目标服实力排名',
+  `costItemId` int(11) NOT NULL DEFAULT '21065003' COMMENT '消耗道具ID',
+  `costItemCount` int(11) NOT NULL DEFAULT '0' COMMENT '消耗道具数量',
+  `txState` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'INIT' COMMENT '事务状态(INIT/RESERVED/CONSUMED/FLUSHED/SENT/COMMITTED/ROLLED_BACK/FAILED)',
+  `quotaReserved` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否已预占目标服额度',
+  `quotaReleased` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否已释放目标服预占额度',
+  `itemConsumed` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否已扣减道具',
+  `itemRefunded` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否已退还道具',
+  `banLoginCleared` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否已解除原服登录封禁',
+  `rollbackReason` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '回滚原因',
+  `createTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '事务创建时间(ms)',
+  `updateTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '最后更新时间(ms)',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_tx_id` (`txId`),
+  KEY `idx_player_state` (`playerId`, `txState`),
+  KEY `idx_term_tar` (`termId`, `tarServerId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='活动410赛季移民分布式事务审计与回滚日志表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `stars_plane`
+--
+
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE IF NOT EXISTS `stars_plane` (
+  `id` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '主键UUID',
+  `playerId` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '玩家ID',
+  `airportLevel` int(11) NOT NULL DEFAULT '1' COMMENT '星轨机场等级',
+  `currSuit` int(11) NOT NULL DEFAULT '1' COMMENT '当前出战编队方案ID(1-8)',
+  `fightersJson` text COLLATE utf8mb4_unicode_ci COMMENT '已解锁战机列表JSON',
+  `suitsJson` text COLLATE utf8mb4_unicode_ci COMMENT '8套编队配置JSON',
+  `createTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '创建时间',
+  `updateTime` bigint(20) NOT NULL DEFAULT '0' COMMENT '更新时间',
+  `invalid` int(11) NOT NULL DEFAULT '0' COMMENT '是否失效',
+  PRIMARY KEY (`id`),
+  KEY `playerId_index` (`playerId`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='星轨战机系统数据表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -9206,4 +8998,4 @@ CREATE TABLE `yuri_strike` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-05-13 23:23:45
+-- Full schema built from sql/game2.sql + sql/alter_sql.sql on 2026-12-22
