@@ -12,3 +12,4 @@
 /GameAcitivity/**/build/
 /GameAcitivity/**/.gradle/
 **/__pycache__/
+/sql/game2.sql
