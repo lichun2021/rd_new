@@ -2,6 +2,7 @@ package com.hawk.game.player.skill.talent;
 
 import java.util.List;
 
+import org.apache.commons.lang.math.NumberUtils;
 import org.hawk.config.HawkConfigManager;
 import org.hawk.os.HawkRand;
 import org.hawk.os.HawkTime;
@@ -40,11 +41,15 @@ public class Skill10103 implements ITalentSkill{
 		int cd = skillCfg.getCd();
 		int buff = player.getEffect().getEffVal(EffType.TALENT_SKILL_CD_REDUS);
 		int buff1550 = player.getEffect().getEffVal(EffType.HERO_1550);
-		cd = (int) (cd * GsConst.EFF_PER * (10000 - buff - buff1550));
+		// 1550 随英雄1055芯片等级和后勤属性增长且无上限，超过 100% 时冷却为 0，加上 continueTime=-1 会立即可用；减冷却总量按 skill.xml param1(万分比)封顶
+		int cdReduce = Math.min(buff + buff1550, NumberUtils.toInt(skillCfg.getParam1(), 10000));
+		cd = (int) (cd * GsConst.EFF_PER * (10000 - cdReduce));
 		cd = Math.max(0, cd);
 		
 		boolean triger1551 = false;
-		if (!player.lastBuff1551Trigered && HawkRand.randInt(10000) < player.getEffect().getEffVal(EffType.HERO_1551)) {
+		// 1551 直接冷却概率同样无上限，按 skill.xml param2(万分比)封顶
+		int rate1551 = Math.min(player.getEffect().getEffVal(EffType.HERO_1551), NumberUtils.toInt(skillCfg.getParam2(), 10000));
+		if (!player.lastBuff1551Trigered && HawkRand.randInt(10000) < rate1551) {
 			cd = 1;
 			triger1551 = true;
 		}
