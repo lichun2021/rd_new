@@ -30,4 +30,5 @@
       <data termId="28" showTime="2026-01-26 00:00:00" startTime="2026-01-26 00:00:00" endTime="2026-02-01 23:59:59" hiddenTime="2026-02-01 23:59:59" />
       <data termId="29" showTime="2026-02-10 00:00:00" startTime="2026-02-10 00:00:00" endTime="2026-02-23 23:59:59" hiddenTime="2026-02-23 23:59:59" />
       <data termId="30" showTime="2026-03-06 00:00:00" startTime="2026-03-06 00:00:00" endTime="2026-03-17 23:59:59" hiddenTime="2026-03-17 23:59:59" />
+      <data termId="31" showTime="2026-12-25 00:00:00" startTime="2026-12-25 00:00:00" endTime="2027-02-01 00:00:00" hiddenTime="2027-02-01 00:00:00" />
 </root>
